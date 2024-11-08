@@ -36,7 +36,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${DMSans.className} ${inter.variable} antialiased`}
+        className={`${DMSans.className} ${inter.variable} antialiased bg-[#f6f7f7]`}
       >
         {children}
       </body>

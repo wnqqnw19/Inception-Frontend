@@ -2,6 +2,7 @@ import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Image from "next/image";
 import MdiEye from "@/app/assets/mdi_eye.png";
+import BidItem from "@/components/BidItem";
 
 export default function BidderViewpage() {
   return (
@@ -25,7 +26,9 @@ export default function BidderViewpage() {
               </div>
             </div>
           </div>
-          <div></div>
+          <div>
+            <BidItem />
+          </div>
         </main>
       </div>
       <Footer />
