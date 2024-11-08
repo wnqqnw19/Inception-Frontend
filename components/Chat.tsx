@@ -7,7 +7,7 @@ import Avartar from "@/app/assets/avatar.svg";
 
 const Chat = () => {
   return (
-    <div className="w-[291px] h-[608px]">
+    <div className="w-[291px] h-[585px]">
       {/* Chat Header */}
       <div className="flex justify-between items-center h-[60px] bg-[#A3A3A340] mb-2 px-5 rounded-tr-[18px] rounded-tl-[18px]">
         <div className="flex gap-2">
