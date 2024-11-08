@@ -2,6 +2,8 @@ import Image from "next/image";
 import DownIcon from "@/app/assets/down.svg";
 import KebabMenu from "@/app/assets/kebab.svg";
 import CancelBtn from "@/app/assets/cancel.svg";
+import SendIcon from "@/app/assets/send.svg";
+import Avartar from "@/app/assets/avatar.svg";
 
 const Chat = () => {
   return (
@@ -25,8 +27,40 @@ const Chat = () => {
           </button>
         </div>
       </div>
-      {/* Message Container */}
-      <div className="flex-1 overflow-y-auto space-y-2"></div>
+      {/* Chat Body */}
+      <div className="flex justify-center">
+        <div className="px-2">
+          {/* Message Container */}
+          <div className="flex-1 overflow-y-auto space-y-2 w-[265px] h-[370px]"></div>
+          {/* Message Input */}
+          <div className="flex items-center p-2 border-t mt-[60px]">
+            <div className="relative flex justify-center items-center rounded-full bg-gradient-to-r from-[#F26423] to-[#FEE403] w-[267px] h-[42px]">
+              <input
+                type="text"
+                value=""
+                className="px-5 w-[265px] h-[40px] rounded-full"
+              />
+              <Image
+                src={Avartar}
+                alt="Avartar"
+                width={24}
+                height={24}
+                className="absolute top-1/2 left-2 -translate-y-1/2"
+              />
+              <button className="">
+                {" "}
+                <Image
+                  src={SendIcon}
+                  alt="Send Icon"
+                  width={21}
+                  height={20}
+                  className="absolute top-1/2 right-4 -translate-y-1/2"
+                />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };

@@ -14,7 +14,7 @@ export default function BidderViewpage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <div className="w-full">
+      <div className="container mx-auto">
         <main className="w-full pl-20 pr-8 pt-8">
           <div className="flex justify-between items-center">
             <p className="text-black text-4xl font-medium leading-[47px]">
@@ -33,8 +33,8 @@ export default function BidderViewpage() {
             </div>
           </div>
 
-          <div className="flex gap-5 mt-4">
-            <div>
+          <div className="flex justify-between mt-4">
+            <div className="flex flex-col">
               <div className="flex gap-6">
                 <VideoPalyer src="#"></VideoPalyer>
                 <div className="flex flex-col gap-4">
