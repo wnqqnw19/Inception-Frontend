@@ -3,12 +3,18 @@ import Header from "@/components/Header";
 import Image from "next/image";
 import MdiEye from "@/app/assets/mdi_eye.png";
 import BidItem from "@/components/BidItem";
+import VideoPalyer from "@/components/VideoPlayer";
+
+import Creator from "@/app/assets/creator.png";
+import Bidder from "@/app/assets/bidder.png";
+
+import Chat from "@/components/Chat";
 
 export default function BidderViewpage() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <div className="w-full">
+      <div className="container mx-auto">
         <main className="w-full pl-20 pr-8 pt-8">
           <div className="flex justify-between items-center">
             <p className="text-black text-4xl font-medium leading-[47px]">
@@ -26,8 +32,37 @@ export default function BidderViewpage() {
               </div>
             </div>
           </div>
-          <div>
-            <BidItem />
+
+          <div className="flex justify-between mt-4">
+            <div className="flex flex-col">
+              <div className="flex gap-6">
+                <VideoPalyer src="#"></VideoPalyer>
+                <div className="flex flex-col gap-4">
+                  <Image
+                    src={Creator}
+                    alt="Creator"
+                    width={170}
+                    height={142}
+                    className="rounded-4"
+                  />
+                  <Image
+                    src={Bidder}
+                    alt="Creator"
+                    width={170}
+                    height={142}
+                    className="rounded-4"
+                  />
+                </div>
+              </div>
+
+              <div className="flex gap-4 mt-4">
+                <BidItem />
+                <BidItem />
+                <BidItem />
+              </div>
+            </div>
+
+            <Chat />
           </div>
         </main>
       </div>
