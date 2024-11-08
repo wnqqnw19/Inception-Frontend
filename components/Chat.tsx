@@ -25,10 +25,8 @@ const Chat = () => {
           </button>
         </div>
       </div>
-      <div></div>
-      <div>
-        <input type="text" />
-      </div>
+      {/* Message Container */}
+      <div className="flex-1 overflow-y-auto space-y-2"></div>
     </div>
   );
 };
