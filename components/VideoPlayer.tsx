@@ -4,8 +4,8 @@ type VideoPlayerProps = {
 
 const VideoPlayer: React.FC<VideoPlayerProps> = ({ src }) => {
   return (
-    <div className="relative w-full h-full">
-      <video src={src} controls className="w-full h-auto rounded-md">
+    <div className="relative w-[771px] h-[451px] rounded-[16px]">
+      <video src={src} controls className="w-full h-full rounded-md">
         {" "}
       </video>
     </div>

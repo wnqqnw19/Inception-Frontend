@@ -3,6 +3,12 @@ import Header from "@/components/Header";
 import Image from "next/image";
 import MdiEye from "@/app/assets/mdi_eye.png";
 import BidItem from "@/components/BidItem";
+import VideoPalyer from "@/components/VideoPlayer";
+
+import Creator from "@/app/assets/creator.png";
+import Bidder from "@/app/assets/bidder.png";
+
+import Chat from "@/components/Chat";
 
 export default function BidderViewpage() {
   return (
@@ -26,8 +32,37 @@ export default function BidderViewpage() {
               </div>
             </div>
           </div>
-          <div>
-            <BidItem />
+
+          <div className="flex gap-5 mt-4">
+            <div>
+              <div className="flex gap-6">
+                <VideoPalyer src="#"></VideoPalyer>
+                <div className="flex flex-col gap-4">
+                  <Image
+                    src={Creator}
+                    alt="Creator"
+                    width={170}
+                    height={142}
+                    className="rounded-4"
+                  />
+                  <Image
+                    src={Bidder}
+                    alt="Creator"
+                    width={170}
+                    height={142}
+                    className="rounded-4"
+                  />
+                </div>
+              </div>
+
+              <div className="flex gap-4 mt-4">
+                <BidItem />
+                <BidItem />
+                <BidItem />
+              </div>
+            </div>
+
+            <Chat />
           </div>
         </main>
       </div>

@@ -6,7 +6,7 @@ import FacebookSvg from "../app/assets/facebook.svg";
 
 export default function Footer() {
   return (
-    <div className="w-full h-[149px] bg-[#f3f1d6] absolute bottom-0">
+    <div className="w-full h-[149px] bg-[#f3f1d6] mt-[70px]">
       <div className="flex justify-between items-center w-full h-[100px]">
         <Image
           src={FooterLogo}
