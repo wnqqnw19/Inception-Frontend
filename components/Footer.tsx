@@ -1,5 +1,5 @@
 import Image from "next/image";
-import FLogo from "../app/assets/FLogo.svg";
+import FooterLogo from "../app/assets/footer_logo.svg";
 import LinkedInSvg from "../app/assets/linkedin.svg";
 import InstagramSvg from "../app/assets/Instagram.svg";
 import FacebookSvg from "../app/assets/facebook.svg";
@@ -9,7 +9,7 @@ export default function Footer() {
     <div className="w-full h-[149px] bg-[#f3f1d6] absolute bottom-0">
       <div className="flex justify-between items-center w-full h-[100px]">
         <Image
-          src={FLogo}
+          src={FooterLogo}
           alt="Logo"
           className="ml-5 sm:ml-20 w-[180px] sm:w-[209px] h-[50px] sm:h-[53px]"
         />
@@ -33,7 +33,7 @@ export default function Footer() {
       </div>
       <div className="w-full text-center px-2">
         <div className="px-5 bg-[#707070] h-[1px]"></div>
-        <p className="font-Inter text-sm sm:text-lg font-normal leading-[26px] text-[#918e8e] pt-3">
+        <p className="font-inter text-sm sm:text-lg font-normal leading-[26px] text-[#918e8e] pt-3">
           Copyright 2024 Inception, All rights reserved
         </p>
       </div>
