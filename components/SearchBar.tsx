@@ -22,7 +22,7 @@ const SearchBar = ({ data, onSearchResults }: SearchBarProps) => {
 
     return parts.map((part, index) =>
       part.toLowerCase() === term.toLowerCase() ? (
-        <span key={index} className="text-yellow-500 font-semibold">
+        <span key={index} className="text-[#f92222] font-semibold">
           {part}
         </span>
       ) : (
