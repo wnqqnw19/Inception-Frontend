@@ -3,6 +3,7 @@
 import SearchBarIcon from "@/app/assets/searchbar.svg";
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import debounce from "lodash.debounce";
 interface SearchBarProps {
   data: { genre: string; hashtag: string }[];
   onSearchResults: (
@@ -30,7 +31,7 @@ const SearchBar = ({ data, onSearchResults }: SearchBarProps) => {
     );
   };
 
-  useEffect(() => {
+  const debouncedSearch = debounce((term: string) => {
     const results = data
       .filter((item) =>
         item.genre.toLowerCase().includes(searchTerm.toLowerCase())
@@ -41,7 +42,13 @@ const SearchBar = ({ data, onSearchResults }: SearchBarProps) => {
       }));
 
     onSearchResults(results);
-  }, [searchTerm, data, onSearchResults]);
+  }, 300);
+
+  useEffect(() => {
+    debouncedSearch(searchTerm);
+
+    return () => debouncedSearch.cancel();
+  }, [searchTerm, data]);
 
   return (
     <div className="relative flex flex-1 flex-shrink-0 mt-10">

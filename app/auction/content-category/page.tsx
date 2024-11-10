@@ -3,16 +3,16 @@ import PopUpModal from "@/components/PopUpModal";
 import PreNextBtn from "@/components/PrevNextBtn";
 
 const contentItem = [
-  {name: "Music"},
-  {name: "Art"}, 
-  {name: "Writing"},
-  {name: "Visual Art"}
-]
+  { name: "Music" },
+  { name: "Art" },
+  { name: "Writing" },
+  { name: "Visual Art" },
+];
 
 const ContentCategoryPage = () => {
   return (
     <div className="container pt-9 sm:pt-11 mx-auto">
-        <PopUpModal />
+      <PopUpModal />
       <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
         <div className="flex flex-col gap-[10px]">
           <p className="text-[18px] leading-[23px] font-normal">
@@ -35,13 +35,15 @@ const ContentCategoryPage = () => {
               Categorize the Video Content
             </p>
             <div className="border-[1px] rounded-2xl px-8 pb-8 border-[#cbd0d7]">
-              <DropdownSection title="Arts (Copyrightable)" items={contentItem} initialVisibleItems={3}/>
+              <DropdownSection
+                title="Arts (Copyrightable)"
+                items={contentItem}
+                initialVisibleItems={3}
+              />
             </div>
           </div>
         </div>
-
-
-        <PreNextBtn prevRouter="/auction/video-type" nextRouter="/auction/"/>
+        <PreNextBtn prevRouter="/auction/video-type" nextRouter="/auction/" />
       </div>
     </div>
   );

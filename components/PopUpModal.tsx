@@ -50,7 +50,15 @@ const PopUpModal = () => {
   const handleSearchResults = (
     results: { genre: React.ReactNode; hashtag: string }[]
   ) => {
-    setFilteredGenres(results);
+    const resultChanged =
+      results.length !== filteredGenres.length ||
+      results.some(
+        (result, index) => result.genre !== filteredGenres[index]?.genre
+      );
+
+    if (resultChanged) {
+      setFilteredGenres(results);
+    }
   };
 
   return (
