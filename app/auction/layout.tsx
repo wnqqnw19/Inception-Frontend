@@ -1,6 +1,9 @@
 import Image from "next/image";
 import QuestionMark from "@/app/assets/question-mark.svg";
 
+import Header from "@/components/Header";
+import ProgressBar from "@/components/ProgressBar";
+
 export default function AuctionLayout({
   children,
 }: {
@@ -8,8 +11,10 @@ export default function AuctionLayout({
 }) {
   return (
     <section>
+      <Header />
+      <ProgressBar progress={20} />
       {/* Question Mark */}
-      <div className="fixed bottom-7 sm:bottom-15 lg:bottom-16 right-6 sm:right-14 bg-black w-[50px] sm:w-[64px] h-[50px] sm:h-[64px] rounded-full flex justify-center items-center">
+      <div className="fixed bottom-7 sm:bottom-15 lg:bottom-[130px] right-6 sm:right-14 xl:right-2 2xl:right-14 bg-black w-[50px] sm:w-[64px] h-[50px] sm:h-[64px] rounded-full flex justify-center items-center z-50">
         <Image
           src={QuestionMark}
           alt="Question Mark"

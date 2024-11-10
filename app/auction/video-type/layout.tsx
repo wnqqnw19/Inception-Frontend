@@ -1,4 +1,5 @@
 import Header from "@/components/Header";
+import ProgressBar from "@/components/ProgressBar";
 
 export default function VideoTypeLayout({
   children,
@@ -7,7 +8,8 @@ export default function VideoTypeLayout({
 }) {
   return (
     <section>
-      <Header />
+      {/* <Header />
+      <ProgressBar progress={20} /> */}
       {children}
     </section>
   );
