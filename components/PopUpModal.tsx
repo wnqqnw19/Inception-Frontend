@@ -1,45 +1,61 @@
 "use client";
 
 import { useState } from "react";
+import SearchBar from "./SearchBar";
 
-const genres1 = [
-  "Pop",
-  "Rock",
-  "Jazz",
-  "Blues",
-  "Country",
-  "Hip-Hop",
-  "Rap",
-  "R&B (Rhythm and Blues)",
-  "Metal",
-  "Alternative",
-  "Indie",
-  "Gospel",
-  "Bluegrass",
-  "Swing",
-  "Techno",
-  "House",
-  "K-Pop",
-  "J-Pop",
-  "Bollywood",
-  "Classical Crossover",
-  "Experimental",
-  "Grunge",
-  "Hard Rock",
-  "Jazz Fusion",
+const musicGenres = [
+  { genre: "Pop", hashtag: "#Pop" },
+  { genre: "Metal", hashtag: "" },
+  { genre: "K-Pop", hashtag: "" },
+  { genre: "Rock", hashtag: "#Rock" },
+  { genre: "Alternative", hashtag: "" },
+  { genre: "J-Pop", hashtag: "" },
+  { genre: "Jazz", hashtag: "#Jazz" },
+  { genre: "Indie", hashtag: "" },
+  { genre: "Bollywood", hashtag: "" },
+  { genre: "Blues", hashtag: "#Blues" },
+  { genre: "Gospel", hashtag: "" },
+  { genre: "Classical Crossover", hashtag: "" },
+  { genre: "Country", hashtag: "#Country" },
+  { genre: "Bluegrass", hashtag: "" },
+  { genre: "Experimental", hashtag: "" },
+  { genre: "Hip-Hop", hashtag: "" },
+  { genre: "Swing", hashtag: "" },
+  { genre: "Grunge", hashtag: "" },
+  { genre: "Rap", hashtag: "" },
+  { genre: "Techno", hashtag: "" },
+  { genre: "Hard Rock", hashtag: "" },
+  { genre: "R&B (Rhythm and Blues)", hashtag: "" },
+  { genre: "House", hashtag: "" },
+  { genre: "Jazz Fusion", hashtag: "" },
 ];
+
 const PopUpModal = () => {
   const [pageNubmer, setPageNumber] = useState(1);
   const [selectedMusic1, setSelectedMusic1] = useState("");
+  const [filterGenres, setFilterGenres] = useState(musicGenres);
 
   const handleDoneClick = () => {
-    console.log(selectedMusic1);
     const pageN = pageNubmer + 1;
     setPageNumber(pageN);
   };
+
   const handleCheck1 = (str: string) => {
     setSelectedMusic1(str);
   };
+
+  const handleSearch = (term: string) => {
+    if (term.trim() === "") {
+      setFilterGenres(musicGenres);
+    } else {
+      const filtered = musicGenres.filter((item) => {
+        item.genre.toLowerCase().includes(term.toLowerCase());
+      });
+
+      setFilterGenres(filtered);
+    }
+  };
+
   return (
     <div className="w-full h-full flex justify-center items-center">
       <div className="w-[746px] px-10 py-10 bg-white rounded-2xl border-[1px]">
@@ -49,10 +65,13 @@ const PopUpModal = () => {
             Add Up to {pageNubmer}
           </p>
         </div>
+
+        <SearchBar onSearch={handleSearch} />
+
         {pageNubmer == 1 && (
           <div className="mt-10">
             <div className="grid grid-cols-3 gap-3">
-              {genres1.map((item, index) => (
+              {musicGenres.map((item, index) => (
                 <div
                   className="flex flex-row gap-[10px]"
                   key={Date.now() * index}
@@ -61,10 +80,18 @@ const PopUpModal = () => {
                     type="radio"
                     key={index}
                     className="w-[21px]"
-                    onChange={() => handleCheck1(item)}
+                    onChange={() => handleCheck1(item.genre)}
                   />
                   <span className="text-base font-normal leading-[22px]">
-                    {item}
+                    {item.genre}{" "}
+                    {item.hashtag && (
+                      <a
+                        href="#"
+                        className="text-base font-normal leading-[22px] text-[#F26423]"
+                      >
+                        {item.hashtag}
+                      </a>
+                    )}
                   </span>
                 </div>
               ))}

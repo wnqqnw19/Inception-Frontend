@@ -1,4 +1,5 @@
 import DropdownSection from "@/components/DropdownSection";
+import PopUpModal from "@/components/PopUpModal";
 import PreNextBtn from "@/components/PrevNextBtn";
 
 const contentItem = [
@@ -11,6 +12,7 @@ const contentItem = [
 const ContentCategoryPage = () => {
   return (
     <div className="container pt-9 sm:pt-11 mx-auto">
+        <PopUpModal />
       <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
         <div className="flex flex-col gap-[10px]">
           <p className="text-[18px] leading-[23px] font-normal">
