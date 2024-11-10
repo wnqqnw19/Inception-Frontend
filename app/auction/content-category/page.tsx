@@ -38,6 +38,7 @@ const ContentCategoryPage = () => {
           </div>
         </div>
 
+
         <PreNextBtn prevRouter="/auction/video-type" nextRouter="/auction/"/>
       </div>
     </div>
