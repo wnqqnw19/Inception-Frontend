@@ -33,27 +33,24 @@ const musicGenres = [
 const PopUpModal = () => {
   const [pageNubmer, setPageNumber] = useState(1);
   const [selectedMusic1, setSelectedMusic1] = useState("");
-  const [filterGenres, setFilterGenres] = useState(musicGenres);
+  const [filteredGenres, setFilteredGenres] =
+    useState<{ genre: React.ReactNode; hashtag: string }[]>(musicGenres);
 
   const handleDoneClick = () => {
-    const pageN = pageNubmer + 1;
-    setPageNumber(pageN);
+    // const pageN = pageNubmer + 1;
+    // setPageNumber(pageN);
+
+    setPageNumber((prevPage) => prevPage + 1);
   };
 
-  const handleCheck1 = (str: string) => {
-    setSelectedMusic1(str);
-  };
+  // const handleCheck1 = (str: string) => {
+  //   setSelectedMusic1(str);
+  // };
 
-  const handleSearch = (term: string) => {
-    if (term.trim() === "") {
-      setFilterGenres(musicGenres);
-    } else {
-      const filtered = musicGenres.filter((item) => {
-        item.genre.toLowerCase().includes(term.toLowerCase());
-      });
-
-      setFilterGenres(filtered);
-    }
+  const handleSearchResults = (
+    results: { genre: React.ReactNode; hashtag: string }[]
+  ) => {
+    setFilteredGenres(results);
   };
 
   return (
@@ -66,21 +63,18 @@ const PopUpModal = () => {
           </p>
         </div>
 
-        <SearchBar onSearch={handleSearch} />
+        <SearchBar data={musicGenres} onSearchResults={handleSearchResults} />
 
         {pageNubmer == 1 && (
           <div className="mt-10">
             <div className="grid grid-cols-3 gap-3">
-              {musicGenres.map((item, index) => (
-                <div
-                  className="flex flex-row gap-[10px]"
-                  key={Date.now() * index}
-                >
+              {filteredGenres.map((item, index) => (
+                <div className="flex flex-row gap-[10px]" key={index}>
                   <input
                     type="radio"
                     key={index}
                     className="w-[21px]"
-                    onChange={() => handleCheck1(item.genre)}
+                    // onChange={() => handleCheck1(item.genre)}
                   />
                   <span className="text-base font-normal leading-[22px]">
                     {item.genre}{" "}

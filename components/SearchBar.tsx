@@ -3,21 +3,46 @@
 import SearchBarIcon from "@/app/assets/searchbar.svg";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-
 interface SearchBarProps {
-  onSearch: (term: string) => void;
+  data: { genre: string; hashtag: string }[];
+  onSearchResults: (
+    results: { genre: React.ReactNode; hashtag: string }[]
+  ) => void;
 }
 
-const SearchBar = ({ onSearch }: SearchBarProps) => {
+const SearchBar = ({ data, onSearchResults }: SearchBarProps) => {
   const [searchTerm, SetSearchTerm] = useState<string>("");
 
-  useEffect(() => {
-    const deplyDebounce = setTimeout(() => {
-      onSearch(searchTerm);
-    }, 300);
+  const highlightMatch = (text: string, term: string): React.ReactNode => {
+    if (!term) return text;
 
-    return () => clearTimeout(deplyDebounce);
-  }, [searchTerm, onSearch]);
+    const regex = new RegExp(`(${term})`, "gi");
+    const parts = text.split(regex);
+
+    return parts.map((part, index) =>
+      part.toLowerCase() === term.toLowerCase() ? (
+        <span key={index} className="text-yellow-500 font-semibold">
+          {part}
+        </span>
+      ) : (
+        part
+      )
+    );
+  };
+
+  useEffect(() => {
+    const results = data
+      .filter((item) =>
+        item.genre.toLowerCase().includes(searchTerm.toLowerCase())
+      )
+      .map((item) => ({
+        genre: highlightMatch(item.genre, searchTerm),
+        hashtag: item.hashtag,
+      }));
+
+    onSearchResults(results);
+  }, [searchTerm, data, onSearchResults]);
+
   return (
     <div className="relative flex flex-1 flex-shrink-0 mt-10">
       <label htmlFor="search" className="sr-only">
