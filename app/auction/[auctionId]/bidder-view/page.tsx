@@ -4,7 +4,7 @@ import Image from "next/image";
 import MdiEye from "@/app/assets/mdi_eye.png";
 import BidItem from "@/components/BidItem";
 import VideoPalyer from "@/components/VideoPlayer";
-
+import WalletIcon from "@/app/assets/wallet.svg";
 import Creator from "@/app/assets/creator.png";
 import Bidder from "@/app/assets/bidder.png";
 
@@ -33,7 +33,7 @@ export default function BidderViewpage() {
             </div>
           </div>
 
-          <div className="flex justify-between mt-4">
+          <div className="flex flex-col xl:flex-row justify-between mt-4">
             <div className="flex flex-col">
               <div className="flex gap-6">
                 <VideoPalyer src="#"></VideoPalyer>
@@ -55,14 +55,25 @@ export default function BidderViewpage() {
                 </div>
               </div>
 
-              <div className="flex gap-4 mt-4">
+              <div className="flex flex-col md:flex-row gap-4 mt-4">
                 <BidItem />
                 <BidItem />
                 <BidItem />
               </div>
             </div>
 
-            <Chat />
+            <div>
+              <Chat />
+              <button className="flex justify-center items-center w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]">
+                {" "}
+                <Image
+                  src={WalletIcon}
+                  alt="Wallet"
+                  className="w-[21px] h-[18px] mr-2"
+                />
+                Connect wallet
+              </button>
+            </div>
           </div>
         </main>
       </div>
