@@ -1,4 +1,5 @@
 import DropdownSection from "@/components/DropdownSection";
+import PreNextBtn from "@/components/PrevNextBtn";
 
 const contentItem = [
   {name: "Music"},
@@ -31,11 +32,13 @@ const ContentCategoryPage = () => {
             <p className="text-[21px] sm:text-[32px] leading-[26px] sm:leading-[42px] font-medium sm:font-bold text-black text-center">
               Categorize the Video Content
             </p>
-            <div className="border-[1px] rounded-2xl p-8 border-[#cbd0d7]">
+            <div className="border-[1px] rounded-2xl px-8 pb-8 border-[#cbd0d7]">
               <DropdownSection title="Arts (Copyrightable)" items={contentItem} initialVisibleItems={3}/>
             </div>
           </div>
         </div>
+
+        <PreNextBtn prevRouter="/auction/video-type" nextRouter="/auction/"/>
       </div>
     </div>
   );

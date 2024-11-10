@@ -3,7 +3,7 @@ import QuestionMark from "@/app/assets/question-mark.svg";
 
 import Header from "@/components/Header";
 import ProgressBar from "@/components/ProgressBar";
-import PreNextBtn from "@/components/PrevNextBtn";
+
 
 export default function AuctionLayout({
   children,
@@ -23,7 +23,6 @@ export default function AuctionLayout({
         />
       </div>
       {children}
-      <PreNextBtn />
     </section>
   );
 }
