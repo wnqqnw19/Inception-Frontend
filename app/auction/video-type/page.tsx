@@ -1,5 +1,3 @@
-// import Header from "@/components/Header";
-
 const VideoTypePage = () => {
   return (
     <div className="container pt-9 sm:pt-11 mx-auto">
@@ -69,18 +67,6 @@ const VideoTypePage = () => {
               </div>
             </div>
           </div>
-        </div>
-
-        <div className="flex justify-end items-end gap-6 mt-[60px]">
-          <div className="flex justify-center items-center bg-gradient-to-r from-[#F26423] to-[#FEE403] w-[182px] h-[56px] rounded-full">
-            <button className="bg-white text-black px-8 py-[10px] text-[20px] leading-[26px] font-bold rounded-[100px] w-[180px] h-[54px]">
-              Previous
-            </button>
-          </div>
-
-          <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-8 py-[10px] text-[20px] leading-[26px] font-bold rounded-[100px] w-[142px] h-[54px]">
-            Next
-          </button>
         </div>
       </div>
     </div>
