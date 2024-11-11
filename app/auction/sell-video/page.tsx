@@ -64,7 +64,7 @@ const SellVideoCopiesPage = () => {
           <div className="flex justify-center items-center">
             <PreNextBtn
               prevRouter="/auction/auction-items"
-              nextRouter="/auction/sell-video"
+              nextRouter="/auction/ownership"
             />
           </div>
         </div>
