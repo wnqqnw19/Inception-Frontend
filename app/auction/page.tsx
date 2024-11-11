@@ -1,8 +1,17 @@
+'use client'
+
 import Image from "next/image";
 import Logo from "@/app/assets/footer_logo.svg";
 import LogoRound from "@/app/assets/logoRound.svg";
+import { useRouter } from "next/navigation";
 
 const AuctionPage = () => {
+  const router = useRouter();
+
+  const handleNextPage = () => {
+    router.push("/auction/video-type");
+  };
+
   return (
     <div className="flex justify-center items-center w-full h-screen">
       <div className="relative">
@@ -22,7 +31,10 @@ const AuctionPage = () => {
               Create Auction
             </p>
             <p className="text-[20px] leading-8 font-bold">Step by Step</p>
-            <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] w-[145px] sm:w-[156px] px-6 sm:px-8 py-[10px] sm:py-[14px] rounded-[100px] font-bold text-base leading-[26px]">
+            <button
+              className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] w-[145px] sm:w-[156px] px-6 sm:px-8 py-[10px] sm:py-[14px] rounded-[100px] font-bold text-base leading-[26px]"
+              onClick={handleNextPage}
+            >
               Get Started
             </button>
           </div>
