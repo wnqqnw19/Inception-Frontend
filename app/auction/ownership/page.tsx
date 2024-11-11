@@ -1,6 +1,6 @@
 "use client";
 
-import DropdownSection from "@/components/DropdownSection";
+import OwnershipDropdown from "@/components/OwnershipDropdown";
 import PreNextBtn from "@/components/PrevNextBtn";
 import { useState } from "react";
 
@@ -41,39 +41,20 @@ const OwnershipPage = () => {
             </p>
 
             <div className="border-[1px] rounded-2xl px-8 pb-8 border-[#cbd0d7] mb-4">
-              <DropdownSection
-                title="Ownership"
-                items={ownershipOptions}
-                initialVisibleItems={2}
-                // onSelect={(selected) => setOwnership(selected)}
-              />
-              <div className="flex flex-col gap-2 mt-4">
-                {ownership === "Exclusive" && (
-                  <input
-                    type="text"
-                    placeholder="Except for:"
-                    className="p-2 mt-2 w-[497px] h-[92px] border-[1px] border-[#00000033] rounded-[4px]"
-                  />
-                )}
-              </div>
+              <div className="divide-y divide-[#cbd0d7]">
+                <OwnershipDropdown
+                  title="Ownership"
+                  items={ownershipOptions}
+                  onSelect={(selected) => setOwnership(selected)}
+                />
 
-              <DropdownSection
-                title="Transferability"
-                items={transferabilityOptions}
-                initialVisibleItems={2}
-                // onSelect={(selected) => setTransferability(selected)}
-              />
-              <div className="flex flex-col gap-2 mt-4">
-                {transferability === "Non-transferable" && (
-                  <input
-                    type="text"
-                    placeholder="Except for:"
-                    className="border rounded-md p-2 mt-2"
-                  />
-                )}
+                <OwnershipDropdown
+                  title="Transferability"
+                  items={transferabilityOptions}
+                  onSelect={(selected) => setTransferability(selected)}
+                />
               </div>
             </div>
-
             <div className="flex justify-end w-full">
               <PreNextBtn
                 prevRouter="/auction/sell-video"
