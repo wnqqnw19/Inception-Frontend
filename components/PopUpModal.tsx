@@ -9,6 +9,7 @@ import musicGenres from "@/data/musicGenres";
 import WritingStyleGenres from "@/data/writingStyleGenres";
 import VisualArtCraftsGenres from "@/data/visualArtCraftsGenres";
 import PaintDrawGenres from "@/data/paintDrawGenres";
+import PatentableGenres from "@/data/patentableGenres";
 
 type onCloseProps = {
   onClose: () => void;
@@ -30,11 +31,16 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
   const [filterPaintDrawGenres, SetFilterPaintDrawGenres] =
     useState<{ genre: React.ReactNode; hashtag: string }[]>(PaintDrawGenres);
 
-  const handleDoneClick = () => {
-    // const pageN = pageNubmer + 1;
-    // setPageNumber(pageN);
+  const [filterPatentableGenres, setFilterPatentableGenres] =
+    useState<
+      { category: React.ReactNode; description: string; hashtags: string[] }[]
+    >(PatentableGenres);
 
-    setPageNumber((prevPage) => prevPage + 1);
+  const handleDoneClick = () => {
+    const pageN = pageNubmer + 1;
+    setPageNumber(pageN);
+    // setPageNumber((prevPage) => prevPage + 1);
+    if (pageN == 6) onClose();
   };
 
   // const handleCheck1 = (str: string) => {
@@ -187,6 +193,35 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
                         className="text-base font-normal leading-[22px] text-[#F26423]"
                       >
                         {item.hashtag}
+                      </a>
+                    )}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {pageNubmer == 5 && (
+            <div className="grid grid-cols-1 gap-3">
+              {filterPatentableGenres.map((item, index) => (
+                <div
+                  className="flex flex-row gap-[10px] items-start"
+                  key={index}
+                >
+                  <input
+                    type="radio"
+                    key={index}
+                    className="w-[21px] mt-[6px]"
+                    // onChange={() => handleCheck1(item.genre)}
+                  />
+                  <span className="text-base font-normal leading-[22px]">
+                    {item.description}{" "}
+                    {item.hashtags && (
+                      <a
+                        href="#"
+                        className="text-base font-normal leading-[22px] text-[#F26423]"
+                      >
+                        {item.hashtags}
                       </a>
                     )}
                   </span>
