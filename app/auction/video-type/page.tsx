@@ -1,3 +1,5 @@
+import PreNextBtn from "@/components/PrevNextBtn";
+
 const VideoTypePage = () => {
   return (
     <div className="container pt-9 sm:pt-11 mx-auto">
@@ -66,6 +68,13 @@ const VideoTypePage = () => {
                 </p>
               </div>
             </div>
+          </div>
+
+          <div className="w-full flex justify-end md:pr-[174px] xl:pr-0">
+            <PreNextBtn
+              prevRouter="/auction"
+              nextRouter="/auction/content-category"
+            />
           </div>
         </div>
       </div>

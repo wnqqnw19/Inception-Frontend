@@ -3,8 +3,13 @@
 import { useState } from "react";
 import SearchBar from "./SearchBar";
 import musicGenres from "@/data/musicGenres";
+import Image from "next/image";
+import ModalCancelIcon from "@/app/assets/modal-cancel.svg";
 
-const PopUpModal = () => {
+type onCloseProps = {
+  onClose: () => void;
+};
+const PopUpModal = ({ onClose }: onCloseProps) => {
   const [pageNubmer, setPageNumber] = useState(1);
   const [selectedMusic1, setSelectedMusic1] = useState("");
   const [filteredGenres, setFilteredGenres] =
@@ -38,6 +43,17 @@ const PopUpModal = () => {
   return (
     <div className="w-full h-full flex justify-center items-center">
       <div className="w-[746px] px-10 py-10 bg-white rounded-2xl border-[1px]">
+        <button
+          className="absolute top-2 right-2 text-gray-600 hover:text-gray-800"
+          onClick={onClose}
+        >
+          <Image
+            src={ModalCancelIcon}
+            alt="Cancel Modal"
+            width={24}
+            height={24}
+          />
+        </button>
         <div className="flex flex-col justify-center items-center gap-1 mt-2">
           <p className="text-2xl font-bold leading-[38px]">Choose Your Music</p>
           <p className="text-base leading-[22px] font-normal">
