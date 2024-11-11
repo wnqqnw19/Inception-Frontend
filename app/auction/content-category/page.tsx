@@ -26,14 +26,8 @@ const ContentCategoryPage = () => {
     <div className="container pt-9 sm:pt-11 mx-auto">
       {isModalVisible && (
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-          <div className="bg-white p-8 max-md mx-auto rounded-lg relative">
-            <button
-              className="absolute top-2 right-2 text-gray-600 hover:text-gray-800"
-              onClick={handleModalClose}
-            >
-              x
-            </button>
-            <PopUpModal />
+          <div className="bg-white max-md mx-auto rounded-lg relative">
+            <PopUpModal onClose={handleModalClose} />
           </div>
         </div>
       )}
@@ -65,13 +59,13 @@ const ContentCategoryPage = () => {
                 initialVisibleItems={3}
               />
             </div>
-          </div>
-          <div className="flex justify-end pr-[160px] w-full">
-            <PreNextBtn
-              prevRouter="/auction/video-type"
-              nextRouter="/auction/"
-              onNext={handleNextClick}
-            />
+            <div className="flex justify-end w-full">
+              <PreNextBtn
+                prevRouter="/auction/video-type"
+                nextRouter="/auction/"
+                onNext={handleNextClick}
+              />
+            </div>
           </div>
         </div>
       </div>
