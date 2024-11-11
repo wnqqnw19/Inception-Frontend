@@ -25,7 +25,7 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
   const [isExplanded, SetIsExpanded] = useState(false);
   const [isShownChevron, SetIsShownChevron] = useState(true);
   const [isClickedRadioBtn, SetIsClickedRadioBtn] = useState(false);
-  
+
   const visibleItems = isExplanded
     ? items
     : items.slice(0, initialVisibleItems);
@@ -68,7 +68,10 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
         <div className="flex flex-col gap-3 justify-start">
           {visibleItems.map((item, index) => (
             <div key={index} className="flex gap-2 items-center">
-              <div className="flex gap-2 items-center relative" onClick={toggleRadioBtn}>
+              <div
+                className="flex gap-2 items-center relative"
+                onClick={toggleRadioBtn}
+              >
                 <Image
                   src={CheckMark}
                   alt="Check Mark"
@@ -103,7 +106,15 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
                 alt="Fichevron Right Icon"
                 className="w-[24px] h-[24px]"
               />
-              {isExplanded ? "Show Less" : "Show More"}
+              {isExplanded ? (
+                <p className="bg-gradient-to-r from-[#F26423] to-[#FEE403] inline-block text-transparent bg-clip-text text-base leading-[26px] font-medium">
+                  Show Less
+                </p>
+              ) : (
+                <p className="bg-gradient-to-r from-[#F26423] to-[#FEE403] inline-block text-transparent bg-clip-text text-base leading-[26px] font-medium">
+                  Show More
+                </p>
+              )}
             </div>
           )}
         </div>
