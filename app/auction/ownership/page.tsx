@@ -34,7 +34,7 @@ const OwnershipPage = () => {
           </div>
         </div>
 
-        <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[50px] gap-10">
+        <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[40px] gap-10">
           <div className="flex flex-col w-full sm:w-[610px] lg:w-[808px] mx-auto">
             <p className="text-[20px] sm:text-[32px] leading-[26px] sm:leading-[42px] font-medium sm:font-bold mb-10 text-black text-center">
               Ownership and transferability for digital video collectibles
@@ -55,7 +55,7 @@ const OwnershipPage = () => {
                 />
               </div>
             </div>
-            <div className="flex justify-end w-full">
+            <div className="flex justify-end w-full -mt-[40px]">
               <PreNextBtn
                 prevRouter="/auction/sell-video"
                 nextRouter="/auction/1/bidder-view"
