@@ -2,11 +2,22 @@
 
 import { useState } from "react";
 
-const QuestionsBtn = () => {
+type QuestionsBtnProps = {
+  onComplete: (completeStatus: boolean) => void;
+  isRadioSelected: boolean;
+};
+
+const QuestionsBtn: React.FC<QuestionsBtnProps> = ({
+  onComplete,
+  isRadioSelected,
+}) => {
   const [isComplete, SetIsComplete] = useState(false);
 
   const handleClick = () => {
-    SetIsComplete((prevState) => !prevState);
+    if (isRadioSelected) {
+      SetIsComplete((prevState) => !prevState);
+      onComplete(!isComplete);
+    }
   };
 
   return (
