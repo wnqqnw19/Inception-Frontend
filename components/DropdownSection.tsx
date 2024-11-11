@@ -5,6 +5,7 @@ import Image from "next/image";
 import FichevronUp from "@/app/assets/fichevronup .svg";
 import FichevronDown from "@/app/assets/fichevrondown.svg";
 import FichevronRight from "@/app/assets/schevronright.svg";
+import CheckMarkIcon from "@/app/assets/check-mark.svg";
 
 type ContentItems = {
   name: string;
@@ -75,11 +76,16 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
               onClick={() => handleRadioSelect(index)}
             >
               <div className="flex gap-2 items-center relative">
-                <div className="w-[24px] h-[24px] border-2 border-gray-500 rounded-full flex items-center justify-center">
-                  {selectedRadioIndex === index && (
-                    <div className="w-[16px] h-[16px] bg-gray-500 rounded-full"></div>
-                  )}
-                </div>
+                {selectedRadioIndex === index ? (
+                  <Image
+                    src={CheckMarkIcon}
+                    alt="Check Mark Icon"
+                    width={24}
+                    height={24}
+                  />
+                ) : (
+                  <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                )}
                 <span className="text-[20px] font-normal leading-[32px]">
                   {item.name}
                 </span>
