@@ -4,7 +4,6 @@ import { useState } from "react";
 import Image from "next/image";
 import FichevronUp from "@/app/assets/fichevronup .svg";
 import FichevronDown from "@/app/assets/fichevrondown.svg";
-import CheckMark from "@/app/assets/checkmark.svg";
 import FichevronRight from "@/app/assets/schevronright.svg";
 
 type ContentItems = {
@@ -24,7 +23,9 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
 }) => {
   const [isExplanded, SetIsExpanded] = useState(false);
   const [isShownChevron, SetIsShownChevron] = useState(true);
-  const [isClickedRadioBtn, SetIsClickedRadioBtn] = useState(false);
+  const [selectedRadioIndex, SetSelectedRadioIndex] = useState<number | null>(
+    null
+  );
 
   const visibleItems = isExplanded
     ? items
@@ -38,8 +39,8 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
     SetIsShownChevron(!isShownChevron);
   };
 
-  const toggleRadioBtn = () => {
-    SetIsClickedRadioBtn(!isClickedRadioBtn);
+  const handleRadioSelect = (index: number) => {
+    SetSelectedRadioIndex(index);
   };
 
   return (
@@ -67,19 +68,17 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
       {isShownChevron && (
         <div className="flex flex-col gap-3 justify-start">
           {visibleItems.map((item, index) => (
-            <div key={index} className="flex gap-2 items-center">
-              <div
-                className="flex gap-2 items-center relative"
-                onClick={toggleRadioBtn}
-              >
-                <Image
-                  src={CheckMark}
-                  alt="Check Mark"
-                  className="w-[24px] h-[24px] cursor-pointer "
-                />
-                {isClickedRadioBtn && (
-                  <div className="bg-gray-500 absolute top-2 left-1 w-[16px] h-[16px] rounded-full"></div>
-                )}
+            <div
+              key={index}
+              className="flex gap-2 items-center"
+              onClick={() => handleRadioSelect(index)}
+            >
+              <div className="flex gap-2 items-center relative">
+                <div className="w-[24px] h-[24px] border-2 border-gray-500 rounded-full flex items-center justify-center">
+                  {selectedRadioIndex === index && (
+                    <div className="w-[16px] h-[16px] bg-gray-500 rounded-full"></div>
+                  )}
+                </div>
                 <span className="text-[20px] font-normal leading-[32px]">
                   {item.name}
                 </span>
@@ -100,7 +99,6 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
               className="flex justify-start text-start cursor-pointer gap-[10px]"
               onClick={toggleExpand}
             >
-              {/* {isExplanded ? "Show Less" : "Show More"} */}
               <Image
                 src={FichevronRight}
                 alt="Fichevron Right Icon"
