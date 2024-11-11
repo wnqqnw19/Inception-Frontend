@@ -3,6 +3,8 @@
 import PreNextBtn from "@/components/PrevNextBtn";
 import QuestionsBtn from "@/components/QuestionsBtn";
 import { useState } from "react";
+import Image from "next/image";
+import PlusIcon from "@/app/assets/plus.svg";
 
 const AuctionItemsPage = () => {
   const [selectedRadioIndex, SetSelectedRadioIndex] = useState<number | null>(
@@ -80,7 +82,11 @@ const AuctionItemsPage = () => {
               ))}
             </div>
 
-            <div className="flex justify-end w-full">
+            <div className="flex justify-end w-full items-center">
+              <button className="w-[162px] h-[40px] rounded-[4px] border-[1px] border-black text-[18px] leading-[26px] font-medium px-3 py-[7px] flex justify-center items-center">
+                <Image src={PlusIcon} alt="Plus Icon" width={20} height={20} />
+                Add Asset
+              </button>
               <PreNextBtn
                 prevRouter="/auction/choose-sports"
                 nextRouter="/auction/"
