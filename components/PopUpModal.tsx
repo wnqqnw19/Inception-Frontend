@@ -9,6 +9,7 @@ import ModalCancelIcon from "@/app/assets/modal-cancel.svg";
 type onCloseProps = {
   onClose: () => void;
 };
+
 const PopUpModal = ({ onClose }: onCloseProps) => {
   const [pageNubmer, setPageNumber] = useState(1);
   const [selectedMusic1, setSelectedMusic1] = useState("");
@@ -44,14 +45,14 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
     <div className="w-full h-full flex justify-center items-center">
       <div className="w-[746px] px-10 py-10 bg-white rounded-2xl border-[1px]">
         <button
-          className="absolute top-2 right-2 text-gray-600 hover:text-gray-800"
+          className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
           onClick={onClose}
         >
           <Image
             src={ModalCancelIcon}
             alt="Cancel Modal"
-            width={24}
-            height={24}
+            width={20}
+            height={20}
           />
         </button>
         <div className="flex flex-col justify-center items-center gap-1 mt-2">

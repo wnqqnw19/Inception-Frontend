@@ -1,4 +1,4 @@
-const categories = [
+const VideoContentCategory = [
   {
     title: "Arts (Copyrightable)",
     options: [
@@ -44,3 +44,5 @@ const categories = [
     ],
   },
 ];
+
+export default VideoContentCategory;

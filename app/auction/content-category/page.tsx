@@ -1,15 +1,10 @@
 "use client";
+
+import { useState } from "react";
 import DropdownSection from "@/components/DropdownSection";
 import PopUpModal from "@/components/PopUpModal";
 import PreNextBtn from "@/components/PrevNextBtn";
-import { useState } from "react";
-
-const contentItem = [
-  { name: "Music" },
-  { name: "Art" },
-  { name: "Writing" },
-  { name: "Visual Art" },
-];
+import VideoContentCategory from "@/data/videoContentCategory";
 
 const ContentCategoryPage = () => {
   const [isModalVisible, SetModalVisible] = useState(false);
@@ -48,17 +43,29 @@ const ContentCategoryPage = () => {
         </div>
 
         <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[50px] gap-10">
-          <div className="flex flex-col w-[400px] sm:w-[610px] lg:w-[808px] mx-auto gap-10">
-            <p className="text-[21px] sm:text-[32px] leading-[26px] sm:leading-[42px] font-medium sm:font-bold text-black text-center">
+          <div className="flex flex-col w-[400px] sm:w-[610px] lg:w-[808px] mx-auto">
+            <p className="text-[21px] sm:text-[32px] leading-[26px] sm:leading-[42px] font-medium sm:font-bold mb-10 text-black text-center">
               Categorize the Video Content
             </p>
-            <div className="border-[1px] rounded-2xl px-8 pb-8 border-[#cbd0d7]">
-              <DropdownSection
-                title="Arts (Copyrightable)"
-                items={contentItem}
-                initialVisibleItems={3}
-              />
+            <div className="border-[1px] rounded-2xl px-8 pb-8 border-[#cbd0d7] mb-4">
+              {VideoContentCategory.map((category, index) => (
+                <div key={index}>
+                  <DropdownSection
+                    title={category.title}
+                    items={category.options.map((option) => ({
+                      name: option.name,
+                      hashtag: option.hashtag,
+                    }))}
+                    initialVisibleItems={4}
+                  />
+                </div>
+              ))}
             </div>
+
+            <p className="text-center text-base leading-[26px] font-normal mt-[15px]">
+              Arts, Trademark, and inventing will be categorized later
+            </p>
+
             <div className="flex justify-end w-full">
               <PreNextBtn
                 prevRouter="/auction/video-type"
