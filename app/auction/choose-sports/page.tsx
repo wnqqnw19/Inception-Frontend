@@ -28,8 +28,8 @@ const ChooseSportsPage = () => {
 
             <div className="flex justify-end w-full">
               <PreNextBtn
-                prevRouter="/auction/content-category"
-                nextRouter="/auction/"
+                prevRouter="/auction/culinary-art"
+                nextRouter="/auction/auction-items"
               />
             </div>
           </div>
