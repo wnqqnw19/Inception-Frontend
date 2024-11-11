@@ -26,7 +26,7 @@ const PreNextBtn: React.FC<RouterProps> = ({
   };
   return (
     <div className="container mx-auto">
-      <div className="flex justify-end items-end gap-6 mt-[40px] sm:mt-[60px] mb-[40px] sm:mb-[45px]">
+      <div className="flex justify-center sm:justify-end items-end gap-6 mt-[40px] sm:mt-[60px] mb-[40px] sm:mb-[45px]">
         <div
           className="flex justify-center items-center bg-gradient-to-r from-[#F26423] to-[#FEE403] w-[100px] sm:w-[182px] h-[36px] sm:h-[56px] rounded-full"
           onClick={handlePrevClick}

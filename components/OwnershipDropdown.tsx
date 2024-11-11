@@ -75,13 +75,13 @@ const OwnershipDropdown: React.FC<OwnershipDropdownProps> = ({
                       <div className="w-[16px] h-[16px] bg-gray-500 rounded-full"></div>
                     )}
                   </div>
-                  <span className="text-[20px] font-normal leading-[32px]">
+                  <span className="text-[18px] sm:text-[20px] font-normal leading-[23px] sm:leading-[32px]">
                     {item.name}
                   </span>
                 </div>
                 {selectedOption === "Exclusive" &&
                   item.name === "Exclusive" && (
-                    <div className="relative mt-2 ml-[31px] w-[497px]">
+                    <div className="relative mt-2 sm:ml-[31px] w-[300px] sm:w-[497px]">
                       <input
                         type="text"
                         placeholder=" "
@@ -95,7 +95,7 @@ const OwnershipDropdown: React.FC<OwnershipDropdownProps> = ({
 
                 {selectedOption === "Non-transferable" &&
                   item.name === "Non-transferable" && (
-                    <div className="relative mt-2 ml-[31px] w-[497px]">
+                    <div className="relative mt-2 sm:ml-[31px] w-[300px] sm:w-[497px]">
                       <input
                         type="text"
                         placeholder=" "
