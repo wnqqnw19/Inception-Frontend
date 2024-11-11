@@ -43,8 +43,9 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
     SetSelectedRadioIndex(index);
   };
 
+  // border-b-[1px] border-[#cbd0d7]
   return (
-    <div className="container flex flex-col gap-4 border-b-[1px] border-[#cbd0d7] py-9">
+    <div className="container flex flex-col gap-4  py-9">
       <div className="flex justify-between">
         <p className="text-base leading-[26px] font-normal">{title}</p>
 
