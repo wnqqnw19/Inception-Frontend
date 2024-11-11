@@ -89,7 +89,7 @@ const AuctionItemsPage = () => {
               </button>
               <PreNextBtn
                 prevRouter="/auction/choose-sports"
-                nextRouter="/auction/"
+                nextRouter="/auction/sell-video"
               />
             </div>
           </div>
