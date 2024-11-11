@@ -1,4 +1,4 @@
-const culinaryArtStyle = [
+const culinaryArtStyleGenres = [
   { genre: "Cooking", hashtag: "#Cooking" },
   { genre: "Baking", hashtag: "Baking" },
   { genre: "Food Presentation", hashtag: "#Food Presentation" },
@@ -6,4 +6,4 @@ const culinaryArtStyle = [
   { genre: "Food Photography", hashtag: "#Food Photography" },
 ];
 
-export default culinaryArtStyle;
+export default culinaryArtStyleGenres;

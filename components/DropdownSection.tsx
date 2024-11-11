@@ -25,6 +25,7 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
   const [isExplanded, SetIsExpanded] = useState(false);
   const [isShownChevron, SetIsShownChevron] = useState(true);
   const [isClickedRadioBtn, SetIsClickedRadioBtn] = useState(false);
+  
   const visibleItems = isExplanded
     ? items
     : items.slice(0, initialVisibleItems);
