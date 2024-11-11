@@ -6,7 +6,10 @@ import musicGenres from "@/data/musicGenres";
 import Image from "next/image";
 import ModalCancelIcon from "@/app/assets/modal-cancel.svg";
 
-const PopUpModal = ({ onClose }) => {
+type onCloseProps = {
+  onClose: () => void;
+};
+const PopUpModal = ({ onClose }: onCloseProps) => {
   const [pageNubmer, setPageNumber] = useState(1);
   const [selectedMusic1, setSelectedMusic1] = useState("");
   const [filteredGenres, setFilteredGenres] =
