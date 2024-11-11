@@ -1,4 +1,5 @@
 import PreNextBtn from "@/components/PrevNextBtn";
+import QuestionsBtn from "@/components/QuestionsBtn";
 
 const AuctionItemsPage = () => {
   return (
@@ -9,10 +10,66 @@ const AuctionItemsPage = () => {
             <p className="text-[21px] sm:text-[32px] leading-[26px] sm:leading-[42px] font-medium sm:font-bold mb-10 text-black text-center">
               Choose Items to Auction
             </p>
-            <div>
-              <div className="flex flex-row gap-[10px] items-center">
-                <input type="radio" className="w-[32px]" />
-                <span className="text-[20px] font-normal leading-8"></span>
+            <div className="flex flex-col gap-8">
+              <div className="flex flex-row justify-between gap-[10px] items-center">
+                <div>
+                  <input type="radio" className="w-[32px]" />
+                  <span className="text-[20px] font-normal leading-8">
+                    Digital video collectibles from the live stream
+                  </span>
+                </div>
+                <QuestionsBtn />
+              </div>
+
+              <div className="flex flex-row justify-between gap-[10px] items-center">
+                <div>
+                  <input type="radio" className="w-[32px]" />
+                  <span className="text-[20px] font-normal leading-8">
+                    Copyright rights for the live stream video
+                  </span>
+                </div>
+                <QuestionsBtn />
+              </div>
+
+              <div className="flex flex-row justify-between gap-[10px] items-center">
+                <div>
+                  <input type="radio" className="w-[32px]" />
+                  <span className="text-[20px] font-normal leading-8">
+                    Asset(s) (physical or digital) created during the live
+                    stream
+                  </span>
+                </div>
+                <QuestionsBtn />
+              </div>
+
+              <div className="flex flex-row justify-between gap-[10px] items-center">
+                <div>
+                  <input type="radio" className="w-[32px]" />
+                  <span className="text-[20px] font-normal leading-8">
+                    File upload (before auction, like OpenSea)
+                  </span>
+                </div>
+                <QuestionsBtn />
+              </div>
+
+              <div className="flex flex-row justify-between gap-[10px] items-center">
+                <div>
+                  <input type="radio" className="w-[32px]" />
+                  <span className="text-[20px] font-normal leading-8">
+                    Unscalpable Tickets
+                  </span>
+                </div>
+                <QuestionsBtn />
+              </div>
+
+              <div className="flex flex-row justify-between gap-[10px] items-center">
+                <div>
+                  <input type="radio" className="w-[32px]" />
+                  <span className="text-[20px] font-normal leading-8">
+                    Text Based Asset
+                  </span>
+                </div>
+                <QuestionsBtn />
               </div>
             </div>
 
