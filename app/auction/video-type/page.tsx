@@ -1,4 +1,10 @@
 import PreNextBtn from "@/components/PrevNextBtn";
+import LiveStreamingIcon from "@/app/assets/live-streaming.svg";
+import MultiStreamIcon from "@/app/assets/multi-stream.svg";
+import CollaborativeVideoIcon from "@/app/assets/collaboration-video.svg";
+import NoVideoIcon from "@/app/assets/no-video.svg";
+import NoAudioIcon from "@/app/assets/no-audio.svg";
+import Image from "next/image";
 
 const VideoTypePage = () => {
   return (
@@ -21,7 +27,13 @@ const VideoTypePage = () => {
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-6">
             <div className="w-[211px] h-[202px] rounded-2xl bg-gradient-to-r from-[#FEE40332] to-[#F2642332] z-10 flex justify-center items-center">
               <div className="relative w-[209px] h-[200px] p-3 rounded-2xl z-20 bg-[#fffef3] text-center">
-                {/* <Image src={} alt="" className=""/> */}
+                <Image
+                  src={LiveStreamingIcon}
+                  alt="Live Streaming"
+                  width={60}
+                  height={60}
+                  className="mx-1 my-1"
+                />
                 <p className="absolute bottom-3 text-base leading-6 font-medium max-w-[177px]">
                   Single/Dual Stream <br></br> Video (1 Webcam and/ or 1 Desktop
                   Capture){" "}
@@ -31,7 +43,13 @@ const VideoTypePage = () => {
 
             <div className="w-[211px] h-[202px] rounded-2xl bg-gradient-to-r from-[#FEE40332] to-[#F2642332] z-10 flex justify-center items-center">
               <div className="relative w-[209px] h-[200px] p-3 rounded-2xl z-20 bg-[#fffef3] text-center">
-                {/* <Image src={} alt="" className=""/> */}
+                <Image
+                  src={MultiStreamIcon}
+                  alt="Live Streaming"
+                  width={60}
+                  height={60}
+                  className="mx-1 my-1"
+                />
                 <p className="absolute bottom-3 text-base leading-6 font-medium max-w-[177px]">
                   Single/Dual Stream <br></br> Video (1 Webcam and/ or 1 Desktop
                   Capture){" "}
@@ -41,7 +59,13 @@ const VideoTypePage = () => {
 
             <div className="w-[211px] h-[202px] rounded-2xl bg-gradient-to-r from-[#FEE40332] to-[#F2642332] z-10 flex justify-center items-center">
               <div className="relative w-[209px] h-[200px] p-3 rounded-2xl z-20 bg-[#fffef3] text-center">
-                {/* <Image src={} alt="" className=""/> */}
+                <Image
+                  src={CollaborativeVideoIcon}
+                  alt="Live Streaming"
+                  width={60}
+                  height={60}
+                  className="mx-1 my-1"
+                />
                 <p className="absolute bottom-3 text-base leading-6 font-medium max-w-[177px]">
                   Single/Dual Stream <br></br> Video (1 Webcam and/ or 1 Desktop
                   Capture){" "}
@@ -51,7 +75,13 @@ const VideoTypePage = () => {
 
             <div className="w-[211px] h-[202px] rounded-2xl bg-gradient-to-r from-[#FEE40332] to-[#F2642332] z-10 flex justify-center items-center">
               <div className="relative w-[209px] h-[200px] p-3 rounded-2xl z-20 bg-[#fffef3] text-center">
-                {/* <Image src={} alt="" className=""/> */}
+                <Image
+                  src={NoVideoIcon}
+                  alt="Live Streaming"
+                  width={60}
+                  height={60}
+                  className="mx-1 my-1"
+                />
                 <p className="absolute bottom-3 text-base leading-6 font-medium max-w-[177px]">
                   Single/Dual Stream <br></br> Video (1 Webcam and/ or 1 Desktop
                   Capture){" "}
@@ -61,7 +91,13 @@ const VideoTypePage = () => {
 
             <div className="w-[211px] h-[202px] rounded-2xl bg-gradient-to-r from-[#FEE40332] to-[#F2642332] z-10 flex justify-center items-center">
               <div className="relative w-[209px] h-[200px] p-3 rounded-2xl z-20 bg-[#fffef3] text-center">
-                {/* <Image src={} alt="" className=""/> */}
+                <Image
+                  src={NoAudioIcon}
+                  alt="Live Streaming"
+                  width={60}
+                  height={60}
+                  className="mx-1 my-1"
+                />
                 <p className="absolute bottom-3 text-base leading-6 font-medium max-w-[177px]">
                   Single/Dual Stream <br></br> Video (1 Webcam and/ or 1 Desktop
                   Capture){" "}

@@ -2,24 +2,52 @@
 
 import { useState } from "react";
 import SearchBar from "./SearchBar";
-import musicGenres from "@/data/musicGenres";
 import Image from "next/image";
 import ModalCancelIcon from "@/app/assets/modal-cancel.svg";
+
+import musicGenres from "@/data/musicGenres";
+import WritingStyleGenres from "@/data/writingStyleGenres";
+import VisualArtCraftsGenres from "@/data/visualArtCraftsGenres";
+import PaintDrawGenres from "@/data/paintDrawGenres";
+import PatentableGenres from "@/data/patentableGenres";
+
+import router from "next/navigation";
+// import { useRouter } from "next/router";
 
 type onCloseProps = {
   onClose: () => void;
 };
+
 const PopUpModal = ({ onClose }: onCloseProps) => {
+  // const router = useRouter();
   const [pageNubmer, setPageNumber] = useState(1);
   const [selectedMusic1, setSelectedMusic1] = useState("");
   const [filteredGenres, setFilteredGenres] =
     useState<{ genre: React.ReactNode; hashtag: string }[]>(musicGenres);
 
-  const handleDoneClick = () => {
-    // const pageN = pageNubmer + 1;
-    // setPageNumber(pageN);
+  const [filterWSGenres, SetFilterGenres] =
+    useState<{ genre: React.ReactNode; hashtag: string }[]>(WritingStyleGenres);
 
-    setPageNumber((prevPage) => prevPage + 1);
+  const [filterVisualACGenres, SetFilterVisualACGenres] = useState<
+    { genre: React.ReactNode; hashtag: string }[]
+  >(VisualArtCraftsGenres);
+
+  const [filterPaintDrawGenres, SetFilterPaintDrawGenres] =
+    useState<{ genre: React.ReactNode; hashtag: string }[]>(PaintDrawGenres);
+
+  const [filterPatentableGenres, setFilterPatentableGenres] =
+    useState<
+      { category: React.ReactNode; description: string; hashtags: string[] }[]
+    >(PatentableGenres);
+
+  const handleDoneClick = () => {
+    const pageN = pageNubmer + 1;
+    setPageNumber(pageN);
+    // setPageNumber((prevPage) => prevPage + 1);
+    if (pageN == 6) {
+      onClose();
+      // router.push("/auction/culinary-art");
+    }
   };
 
   // const handleCheck1 = (str: string) => {
@@ -44,14 +72,14 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
     <div className="w-full h-full flex justify-center items-center">
       <div className="w-[746px] px-10 py-10 bg-white rounded-2xl border-[1px]">
         <button
-          className="absolute top-2 right-2 text-gray-600 hover:text-gray-800"
+          className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
           onClick={onClose}
         >
           <Image
             src={ModalCancelIcon}
             alt="Cancel Modal"
-            width={24}
-            height={24}
+            width={20}
+            height={20}
           />
         </button>
         <div className="flex flex-col justify-center items-center gap-1 mt-2">
@@ -63,11 +91,14 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
 
         <SearchBar data={musicGenres} onSearchResults={handleSearchResults} />
 
-        {pageNubmer == 1 && (
-          <div className="mt-10">
+        <div className="mt-10">
+          {pageNubmer == 1 && (
             <div className="grid grid-cols-3 gap-3">
               {filteredGenres.map((item, index) => (
-                <div className="flex flex-row gap-[10px]" key={index}>
+                <div
+                  className="flex flex-row gap-[10px] items-center"
+                  key={index}
+                >
                   <input
                     type="radio"
                     key={index}
@@ -88,11 +119,125 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
                 </div>
               ))}
             </div>
-          </div>
-        )}
-        {pageNubmer == 2 && <div>page2</div>}
-        {pageNubmer == 3 && <div>page3</div>}
-        {pageNubmer == 4 && <div>page4</div>}
+          )}
+
+          {pageNubmer == 2 && (
+            <div className="grid grid-cols-3 gap-3">
+              {filterWSGenres.map((item, index) => (
+                <div
+                  className="flex flex-row gap-[10px] items-center"
+                  key={index}
+                >
+                  <input
+                    type="radio"
+                    key={index}
+                    className="w-[21px]"
+                    // onChange={() => handleCheck1(item.genre)}
+                  />
+                  <span className="text-base font-normal leading-[22px]">
+                    {item.genre}{" "}
+                    {item.hashtag && (
+                      <a
+                        href="#"
+                        className="text-base font-normal leading-[22px] text-[#F26423]"
+                      >
+                        {item.hashtag}
+                      </a>
+                    )}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {pageNubmer == 3 && (
+            <div className="grid grid-cols-3 gap-3">
+              {filterVisualACGenres.map((item, index) => (
+                <div
+                  className="flex flex-row gap-[10px] items-center"
+                  key={index}
+                >
+                  <input
+                    type="radio"
+                    key={index}
+                    className="w-[21px]"
+                    // onChange={() => handleCheck1(item.genre)}
+                  />
+                  <span className="text-base font-normal leading-[22px]">
+                    {item.genre}{" "}
+                    {item.hashtag && (
+                      <a
+                        href="#"
+                        className="text-base font-normal leading-[22px] text-[#F26423]"
+                      >
+                        {item.hashtag}
+                      </a>
+                    )}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {pageNubmer == 4 && (
+            <div className="grid grid-cols-3 gap-3">
+              {filterPaintDrawGenres.map((item, index) => (
+                <div
+                  className="flex flex-row gap-[10px] items-center"
+                  key={index}
+                >
+                  <input
+                    type="radio"
+                    key={index}
+                    className="w-[21px]"
+                    // onChange={() => handleCheck1(item.genre)}
+                  />
+                  <span className="text-base font-normal leading-[22px]">
+                    {item.genre}{" "}
+                    {item.hashtag && (
+                      <a
+                        href="#"
+                        className="text-base font-normal leading-[22px] text-[#F26423]"
+                      >
+                        {item.hashtag}
+                      </a>
+                    )}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {pageNubmer == 5 && (
+            <div className="grid grid-cols-1 gap-3">
+              {filterPatentableGenres.map((item, index) => (
+                <div
+                  className="flex flex-row gap-[10px] items-start"
+                  key={index}
+                >
+                  <input
+                    type="radio"
+                    key={index}
+                    className="w-[21px] mt-[6px]"
+                    // onChange={() => handleCheck1(item.genre)}
+                  />
+                  <span className="text-base font-normal leading-[22px]">
+                    {item.description}{" "}
+                    {item.hashtags && (
+                      <a
+                        href="#"
+                        className="text-base font-normal leading-[22px] text-[#F26423]"
+                      >
+                        {item.hashtags}
+                      </a>
+                    )}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
         <div className="flex justify-end mt-12">
           <button
             onClick={handleDoneClick}
