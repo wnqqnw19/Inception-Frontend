@@ -1,6 +1,8 @@
+"use client";
 import DropdownSection from "@/components/DropdownSection";
 import PopUpModal from "@/components/PopUpModal";
 import PreNextBtn from "@/components/PrevNextBtn";
+import { useState } from "react";
 
 const contentItem = [
   { name: "Music" },
@@ -10,9 +12,31 @@ const contentItem = [
 ];
 
 const ContentCategoryPage = () => {
+  const [isModalVisible, SetModalVisible] = useState(false);
+
+  const handleNextClick = () => {
+    SetModalVisible(true);
+  };
+
+  const handleModalClose = () => {
+    SetModalVisible(false);
+  };
+
   return (
     <div className="container pt-9 sm:pt-11 mx-auto">
-      <PopUpModal />
+      {isModalVisible && (
+        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+          <div className="bg-white p-8 max-md mx-auto rounded-lg relative">
+            <button
+              className="absolute top-2 right-2 text-gray-600 hover:text-gray-800"
+              onClick={handleModalClose}
+            >
+              x
+            </button>
+            <PopUpModal />
+          </div>
+        </div>
+      )}
       <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
         <div className="flex flex-col gap-[10px]">
           <p className="text-[18px] leading-[23px] font-normal">
@@ -42,8 +66,14 @@ const ContentCategoryPage = () => {
               />
             </div>
           </div>
+          <div className="flex justify-end pr-[160px] w-full">
+            <PreNextBtn
+              prevRouter="/auction/video-type"
+              nextRouter="/auction/"
+              onNext={handleNextClick}
+            />
+          </div>
         </div>
-        <PreNextBtn prevRouter="/auction/video-type" nextRouter="/auction/" />
       </div>
     </div>
   );
