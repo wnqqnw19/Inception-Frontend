@@ -1,6 +1,7 @@
 "use client";
 
 import DropdownSection from "@/components/DropdownSection";
+import PreNextBtn from "@/components/PrevNextBtn";
 import { useState } from "react";
 
 const OwnershipPage = () => {
@@ -15,7 +16,7 @@ const OwnershipPage = () => {
   ];
 
   return (
-    <div className="container pt-9 sm:pt-11 mx-auto">
+    <div className="container pt-9 sm:pt-11 mx-auto z-50 relative">
       <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
         <div className="flex flex-col gap-[10px]">
           <p className="text-[18px] leading-[23px] font-normal">
@@ -44,13 +45,14 @@ const OwnershipPage = () => {
                 title="Ownership"
                 items={ownershipOptions}
                 initialVisibleItems={2}
+                // onSelect={(selected) => setOwnership(selected)}
               />
               <div className="flex flex-col gap-2 mt-4">
                 {ownership === "Exclusive" && (
                   <input
                     type="text"
                     placeholder="Except for:"
-                    className="border rounded-md p-2 mt-2"
+                    className="p-2 mt-2 w-[497px] h-[92px] border-[1px] border-[#00000033] rounded-[4px]"
                   />
                 )}
               </div>
@@ -59,6 +61,7 @@ const OwnershipPage = () => {
                 title="Transferability"
                 items={transferabilityOptions}
                 initialVisibleItems={2}
+                // onSelect={(selected) => setTransferability(selected)}
               />
               <div className="flex flex-col gap-2 mt-4">
                 {transferability === "Non-transferable" && (
@@ -71,6 +74,12 @@ const OwnershipPage = () => {
               </div>
             </div>
 
+            <div className="flex justify-end w-full">
+              <PreNextBtn
+                prevRouter="/auction/sell-video"
+                nextRouter="/auction/auction/1/bidder-view"
+              />
+            </div>
           </div>
         </div>
       </div>
