@@ -27,15 +27,18 @@ const CulinaryArtStylePage = () => {
               Choose Culinary Art Style
             </p>
             <div className="border-[1px] rounded-2xl px-8 pb-8 border-[#cbd0d7] mb-4">
-              {culinaryArtStyleGenres.map((item, index) => (
-                <div key={index}>
-                  <DropdownSection
-                    title={item.genre}
-                    items={[]}
-                    initialVisibleItems={4}
-                  />
-                </div>
-              ))}
+              <div className="divide-y divide-[#cbd0d7]">
+                {" "}
+                {culinaryArtStyleGenres.map((item, index) => (
+                  <div key={index}>
+                    <DropdownSection
+                      title={item.genre}
+                      items={[]}
+                      initialVisibleItems={4}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="flex justify-end w-full">
