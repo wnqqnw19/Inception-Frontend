@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import FichevronUp from "@/app/assets/fichevronup .svg";
 import FichevronDown from "@/app/assets/fichevrondown.svg";
+import CheckMarkIcon from "@/app/assets/check-mark.svg";
 
 type ContentItems = {
   name: string;
@@ -70,15 +71,26 @@ const OwnershipDropdown: React.FC<OwnershipDropdownProps> = ({
             >
               <div className="flex flex-col">
                 <div className="flex items-center gap-2 relative">
-                  <div className="w-[24px] h-[24px] border-2 border-gray-500 rounded-full flex items-center justify-center">
+                  {/* <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center">
                     {selectedOption === item.name && (
-                      <div className="w-[16px] h-[16px] bg-gray-500 rounded-full"></div>
+                      <Image src={CheckMarkIcon} alt="Check Mark Icon" width={24} height={24}/>
                     )}
-                  </div>
+                  </div> */}
+                  {selectedOption === item.name ? (
+                    <Image
+                      src={CheckMarkIcon}
+                      alt="Check Mark Icon"
+                      width={24}
+                      height={24}
+                    />
+                  ) : (
+                    <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                  )}
                   <span className="text-[18px] sm:text-[20px] font-normal leading-[23px] sm:leading-[32px]">
                     {item.name}
                   </span>
                 </div>
+
                 {selectedOption === "Exclusive" &&
                   item.name === "Exclusive" && (
                     <div className="relative mt-2 sm:ml-[31px] w-[300px] sm:w-[497px]">
@@ -92,7 +104,6 @@ const OwnershipDropdown: React.FC<OwnershipDropdownProps> = ({
                       </label>
                     </div>
                   )}
-
                 {selectedOption === "Non-transferable" &&
                   item.name === "Non-transferable" && (
                     <div className="relative mt-2 sm:ml-[31px] w-[300px] sm:w-[497px]">

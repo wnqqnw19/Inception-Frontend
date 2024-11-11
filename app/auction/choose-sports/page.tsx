@@ -12,18 +12,20 @@ const ChooseSportsPage = () => {
               Choose Your Sports(Select Any One)
             </p>
             <div className="border-[1px] rounded-2xl px-8 pb-8 border-[#cbd0d7] mb-4">
-              {SportsContentCategory.map((category, index) => (
-                <div key={index}>
-                  <DropdownSection
-                    title={category.title}
-                    items={category.options.map((option) => ({
-                      name: option.name,
-                      hashtag: option.hashtag,
-                    }))}
-                    initialVisibleItems={3}
-                  />
-                </div>
-              ))}
+              <div className="divide-y divide-[#cbd0d7]">
+                {SportsContentCategory.map((category, index) => (
+                  <div key={index}>
+                    <DropdownSection
+                      title={category.title}
+                      items={category.options.map((option) => ({
+                        name: option.name,
+                        hashtag: option.hashtag,
+                      }))}
+                      initialVisibleItems={3}
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
 
             <div className="flex justify-end w-full">

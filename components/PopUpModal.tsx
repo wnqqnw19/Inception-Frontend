@@ -11,15 +11,14 @@ import VisualArtCraftsGenres from "@/data/visualArtCraftsGenres";
 import PaintDrawGenres from "@/data/paintDrawGenres";
 import PatentableGenres from "@/data/patentableGenres";
 
-import router from "next/navigation";
-// import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 
 type onCloseProps = {
   onClose: () => void;
 };
 
 const PopUpModal = ({ onClose }: onCloseProps) => {
-  // const router = useRouter();
+  const router = useRouter();
   const [pageNubmer, setPageNumber] = useState(1);
   const [selectedMusic1, setSelectedMusic1] = useState("");
   const [filteredGenres, setFilteredGenres] =
@@ -46,7 +45,7 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
     // setPageNumber((prevPage) => prevPage + 1);
     if (pageN == 6) {
       onClose();
-      // router.push("/auction/culinary-art");
+      router.push("/auction/culinary-art");
     }
   };
 

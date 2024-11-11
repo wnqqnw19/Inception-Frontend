@@ -6,6 +6,29 @@ import NoVideoIcon from "@/app/assets/no-video.svg";
 import NoAudioIcon from "@/app/assets/no-audio.svg";
 import Image from "next/image";
 
+const videoOptions = [
+  {
+    icon: LiveStreamingIcon,
+    label: "Single/Dual Stream Video (1 Webcam and/ or 1 Desktop Capture)",
+  },
+  {
+    icon: MultiStreamIcon,
+    label: "Multi-Stream (Coming Soon)",
+  },
+  {
+    icon: CollaborativeVideoIcon,
+    label: "Collaboration Video (Conference)",
+  },
+  {
+    icon: NoVideoIcon,
+    label: "No Video , just audio",
+  },
+  {
+    icon: NoAudioIcon,
+    label: "No audio or video. Just an auction for pre-made assets.",
+  },
+];
+
 const VideoTypePage = () => {
   return (
     <div className="container pt-9 sm:pt-11 mx-auto">
@@ -20,90 +43,33 @@ const VideoTypePage = () => {
         </div>
 
         <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[50px] gap-10">
-          <p className="text-[21px] sm:text-[32px] leading-[26px] sm:leading-[42px] font-medium sm:font-bold text-black max-w-[620px] text-center">
+          <p className="text-[20px] sm:text-[32px] leading-[23px] sm:leading-[42px] font-medium sm:font-bold text-black max-w-[620px] text-center">
             What kind of video do you want to use for your auction (pick one)
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-6">
-            <div className="w-[211px] h-[202px] rounded-2xl bg-gradient-to-r from-[#FEE40332] to-[#F2642332] z-10 flex justify-center items-center">
-              <div className="relative w-[209px] h-[200px] p-3 rounded-2xl z-20 bg-[#fffef3] text-center">
-                <Image
-                  src={LiveStreamingIcon}
-                  alt="Live Streaming"
-                  width={60}
-                  height={60}
-                  className="mx-1 my-1"
-                />
-                <p className="absolute bottom-3 text-base leading-6 font-medium max-w-[177px]">
-                  Single/Dual Stream <br></br> Video (1 Webcam and/ or 1 Desktop
-                  Capture){" "}
-                </p>
+            {videoOptions.map(({ icon, label }, index) => (
+              <div
+                key={index}
+                className="w-[211px] h-[202px] rounded-2xl bg-gradient-to-r from-[#FEE40332] to-[#F2642332] flex justify-center items-center"
+              >
+                <div className="relative w-[209px] h-[200px] p-3 rounded-2xl bg-[#fffef3] text-start">
+                  <Image
+                    src={icon}
+                    alt={label}
+                    width={45}
+                    height={45}
+                    className="mx-[6px] my-[6px]"
+                  />
+                  <a href="#" className="absolute top-[15px] right-[15px] text-base font-normal leading-6 text-[#008A3F]">
+                    #Live
+                  </a>
+                  <p className="absolute top-[110px] text-base leading-6 font-medium max-w-[177px]">
+                    {label}
+                  </p>
+                </div>
               </div>
-            </div>
-
-            <div className="w-[211px] h-[202px] rounded-2xl bg-gradient-to-r from-[#FEE40332] to-[#F2642332] z-10 flex justify-center items-center">
-              <div className="relative w-[209px] h-[200px] p-3 rounded-2xl z-20 bg-[#fffef3] text-center">
-                <Image
-                  src={MultiStreamIcon}
-                  alt="Live Streaming"
-                  width={60}
-                  height={60}
-                  className="mx-1 my-1"
-                />
-                <p className="absolute bottom-3 text-base leading-6 font-medium max-w-[177px]">
-                  Single/Dual Stream <br></br> Video (1 Webcam and/ or 1 Desktop
-                  Capture){" "}
-                </p>
-              </div>
-            </div>
-
-            <div className="w-[211px] h-[202px] rounded-2xl bg-gradient-to-r from-[#FEE40332] to-[#F2642332] z-10 flex justify-center items-center">
-              <div className="relative w-[209px] h-[200px] p-3 rounded-2xl z-20 bg-[#fffef3] text-center">
-                <Image
-                  src={CollaborativeVideoIcon}
-                  alt="Live Streaming"
-                  width={60}
-                  height={60}
-                  className="mx-1 my-1"
-                />
-                <p className="absolute bottom-3 text-base leading-6 font-medium max-w-[177px]">
-                  Single/Dual Stream <br></br> Video (1 Webcam and/ or 1 Desktop
-                  Capture){" "}
-                </p>
-              </div>
-            </div>
-
-            <div className="w-[211px] h-[202px] rounded-2xl bg-gradient-to-r from-[#FEE40332] to-[#F2642332] z-10 flex justify-center items-center">
-              <div className="relative w-[209px] h-[200px] p-3 rounded-2xl z-20 bg-[#fffef3] text-center">
-                <Image
-                  src={NoVideoIcon}
-                  alt="Live Streaming"
-                  width={60}
-                  height={60}
-                  className="mx-1 my-1"
-                />
-                <p className="absolute bottom-3 text-base leading-6 font-medium max-w-[177px]">
-                  Single/Dual Stream <br></br> Video (1 Webcam and/ or 1 Desktop
-                  Capture){" "}
-                </p>
-              </div>
-            </div>
-
-            <div className="w-[211px] h-[202px] rounded-2xl bg-gradient-to-r from-[#FEE40332] to-[#F2642332] z-10 flex justify-center items-center">
-              <div className="relative w-[209px] h-[200px] p-3 rounded-2xl z-20 bg-[#fffef3] text-center">
-                <Image
-                  src={NoAudioIcon}
-                  alt="Live Streaming"
-                  width={60}
-                  height={60}
-                  className="mx-1 my-1"
-                />
-                <p className="absolute bottom-3 text-base leading-6 font-medium max-w-[177px]">
-                  Single/Dual Stream <br></br> Video (1 Webcam and/ or 1 Desktop
-                  Capture){" "}
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
 
           <div className="w-full flex justify-end md:pr-[174px] xl:pr-0">
