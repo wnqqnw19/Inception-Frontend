@@ -1,0 +1,94 @@
+"use client";
+
+import PreNextBtn from "@/components/PrevNextBtn";
+import QuestionsBtn from "@/components/QuestionsBtn";
+import { useState } from "react";
+
+const AuctionItemsPage = () => {
+  const [selectedRadioIndex, SetSelectedRadioIndex] = useState<number | null>(
+    null
+  );
+  const [isComplete, SetIsCompleted] = useState<boolean>(false);
+
+  const handleRadioChange = (index: number) => {
+    if (selectedRadioIndex == index) {
+      SetSelectedRadioIndex(null);
+      SetIsCompleted(false);
+    } else {
+      SetSelectedRadioIndex(index);
+      SetIsCompleted(false);
+    }
+  };
+
+  const handleComplete = (completeStatus: boolean) => {
+    SetIsCompleted(completeStatus);
+  };
+
+  const auctionItems = [
+    "Digital video collectibles from the live stream",
+    "Copyright rights for the live stream video",
+    "Asset(s) (physical or digital) created during the live stream",
+    "File upload (before auction, like OpenSea)",
+    "Unscalpable Tickets",
+    "Text Based Asset",
+  ];
+
+  return (
+    <div className="container pt-9 sm:pt-11 mx-auto">
+      <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
+        <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[50px] gap-10">
+          <div className="flex flex-col w-full mx-auto">
+            <p className="text-[21px] sm:text-[32px] leading-[26px] sm:leading-[42px] font-medium sm:font-bold mb-10 text-black text-center">
+              Choose Items to Auction
+            </p>
+            <div className="flex flex-col gap-8">
+              {auctionItems.map((item, index) => (
+                <div key={index} className="flex flex-col gap-[10px]">
+                  <div className="flex justify-between w-full items-center">
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="radio"
+                        className="w-[32px]"
+                        checked={selectedRadioIndex === index}
+                        onChange={() => handleRadioChange(index)}
+                      />
+                      <span className="text-[20px] font-normal leading-8">
+                        {item}
+                      </span>
+                    </div>
+                    <QuestionsBtn
+                      onComplete={handleComplete}
+                      isRadioSelected={selectedRadioIndex === index}
+                    />
+                  </div>
+                  {/* Additional Information Section */}
+                  {selectedRadioIndex === index && isComplete && (
+                    <div className="md:w-[640px] md:h-[109px] rounded-2xl border-[1px] border-[#F2642350] bg-[#F2642315] px-[16px] py-[17px] gap-[10px] flex flex-col">
+                      <div className="w-[78px] h-[25px] bg-[#F26423] rounded-[4px] text-white text-center">
+                        Assets #{index + 1}
+                      </div>
+                      <p className="text-base leading-[21px] font-normal">
+                        172 Auctioned Single/Dual Stream Video Digital Video
+                        Collectibles Non-exclusive, transferrable Personal
+                        License{" "}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="flex justify-end w-full">
+              <PreNextBtn
+                prevRouter="/auction/choose-sports"
+                nextRouter="/auction/"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AuctionItemsPage;

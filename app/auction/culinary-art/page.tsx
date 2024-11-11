@@ -41,7 +41,7 @@ const CulinaryArtStylePage = () => {
             <div className="flex justify-end w-full">
               <PreNextBtn
                 prevRouter="/auction/content-category"
-                nextRouter="/auction/"
+                nextRouter="/auction/choose-sports"
               />
             </div>
           </div>
