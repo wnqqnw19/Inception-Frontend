@@ -2,9 +2,11 @@
 
 import { useState } from "react";
 import SearchBar from "./SearchBar";
-import musicGenres from "@/data/musicGenres";
 import Image from "next/image";
 import ModalCancelIcon from "@/app/assets/modal-cancel.svg";
+
+import musicGenres from "@/data/musicGenres";
+import WritingStyleGenres from "@/data/writingStyleGenres";
 
 type onCloseProps = {
   onClose: () => void;
@@ -15,6 +17,9 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
   const [selectedMusic1, setSelectedMusic1] = useState("");
   const [filteredGenres, setFilteredGenres] =
     useState<{ genre: React.ReactNode; hashtag: string }[]>(musicGenres);
+
+  const [filterWSGenres, SetFilterGenres] =
+    useState<{ genre: React.ReactNode; hashtag: string }[]>(WritingStyleGenres);
 
   const handleDoneClick = () => {
     // const pageN = pageNubmer + 1;
@@ -64,11 +69,11 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
 
         <SearchBar data={musicGenres} onSearchResults={handleSearchResults} />
 
-        {pageNubmer == 1 && (
-          <div className="mt-10">
+        <div className="mt-10">
+          {pageNubmer == 1 && (
             <div className="grid grid-cols-3 gap-3">
               {filteredGenres.map((item, index) => (
-                <div className="flex flex-row gap-[10px]" key={index}>
+                <div className="flex flex-row gap-[10px] items-center" key={index}>
                   <input
                     type="radio"
                     key={index}
@@ -89,9 +94,35 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
                 </div>
               ))}
             </div>
-          </div>
-        )}
-        {pageNubmer == 2 && <div>page2</div>}
+          )}
+          
+          {pageNubmer == 2 && (
+            <div className="grid grid-cols-3 gap-3">
+              {filterWSGenres.map((item, index) => (
+                <div className="flex flex-row gap-[10px] items-center" key={index}>
+                  <input
+                    type="radio"
+                    key={index}
+                    className="w-[21px]"
+                    // onChange={() => handleCheck1(item.genre)}
+                  />
+                  <span className="text-base font-normal leading-[22px]">
+                    {item.genre}{" "}
+                    {item.hashtag && (
+                      <a
+                        href="#"
+                        className="text-base font-normal leading-[22px] text-[#F26423]"
+                      >
+                        {item.hashtag}
+                      </a>
+                    )}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
         {pageNubmer == 3 && <div>page3</div>}
         {pageNubmer == 4 && <div>page4</div>}
         <div className="flex justify-end mt-12">
