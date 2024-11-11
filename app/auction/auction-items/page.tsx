@@ -44,7 +44,7 @@ const AuctionItemsPage = () => {
             <div className="flex flex-col gap-8">
               {auctionItems.map((item, index) => (
                 <div key={index} className="flex flex-col gap-[10px]">
-                  <div className="flex justify-between w-full items-center">
+                  <div className="flex flex-col md:flex-row md:justify-between items-start md:items-center w-full gap-2 md:gap-0">
                     <div className="flex items-center gap-2">
                       <input
                         type="radio"
@@ -56,10 +56,12 @@ const AuctionItemsPage = () => {
                         {item}
                       </span>
                     </div>
-                    <QuestionsBtn
-                      onComplete={handleComplete}
-                      isRadioSelected={selectedRadioIndex === index}
-                    />
+                    <div className="flex justify-end items-end w-full md:w-auto">
+                      <QuestionsBtn
+                        onComplete={handleComplete}
+                        isRadioSelected={selectedRadioIndex === index}
+                      />
+                    </div>
                   </div>
                   {/* Additional Information Section */}
                   {selectedRadioIndex === index && isComplete && (
