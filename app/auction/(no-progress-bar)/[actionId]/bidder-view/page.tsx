@@ -12,23 +12,46 @@ import Bidder from "@/app/assets/bidder.png";
 import Chat from "@/components/Chat";
 import { useState } from "react";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
+import CustomBid from "@/components/modal/CustomBid";
 
 export default function BidderViewpage() {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
+  const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
 
   const handleBidClick = () => {
-    setIsModalOpen(true);
+    setIsAuctionModalOpen(true);
   };
 
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
+  const handleCloseAuctionModal = () => {
+    setIsAuctionModalOpen(false);
   };
+
+  const handleOpenCustomBidModal = () => {
+    setIsAuctionModalOpen(false);
+    setIsCustomBidModalOpen(true);
+  };
+
+  const handleCloseCustomBidModal = () => {
+    setIsCustomBidModalOpen(false);
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
-      {isModalOpen && (
+      {isAuctionModalOpen && (
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative">
-            <AuctionItemDetailCard onClose={handleCloseModal} />
+            <AuctionItemDetailCard
+              onClose={handleCloseAuctionModal}
+              onBidNow={handleOpenCustomBidModal}
+            />
+          </div>
+        </div>
+      )}
+
+      {isCustomBidModalOpen && (
+        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+          <div className="bg-white max-md mx-auto rounded-lg relative">
+            <CustomBid onClose={handleCloseCustomBidModal} />
           </div>
         </div>
       )}

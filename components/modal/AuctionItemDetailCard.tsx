@@ -1,13 +1,14 @@
 import Image from "next/image";
 import VideoIcon from "@/app/assets/mid-video.svg";
 import ModalCancelIcon from "@/app/assets/modal-cancel.svg";
-
 interface AuctionItemDetailCardProps {
   onClose: () => void;
+  onBidNow: () => void;
 }
 
 const AuctionItemDetailCard: React.FC<AuctionItemDetailCardProps> = ({
   onClose,
+  onBidNow,
 }) => {
   return (
     <div className="w-full h-full flex justify-center items-center">
@@ -66,7 +67,10 @@ const AuctionItemDetailCard: React.FC<AuctionItemDetailCardProps> = ({
                     <p className="text-xl leading-8 font-bold text-[#010101]">
                       Current Bid
                     </p>
-                    <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] w-[324px] h-[53px] py-4 px-8 rounded-full text-base font-bold leading-[21px]">
+                    <button
+                      onClick={onBidNow}
+                      className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] w-[324px] h-[53px] py-4 px-8 rounded-full text-base font-bold leading-[21px]"
+                    >
                       Bid Now
                     </button>
                   </div>

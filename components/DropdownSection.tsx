@@ -95,20 +95,21 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
                     alt="Check Mark Icon"
                     width={24}
                     height={24}
+                    className="min-w-6"
                   />
                 ) : (
-                  <div className="w-6 h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                  <div className="min-w-6 h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
                 )}
-                <span className="text-xl font-normal leading-[32px]">
+                <span className="text-base md:text-xl font-normal leading-[24px] md:leading-[32px]">
                   {item.name}
                 </span>
                 <a
                   href="#"
-                  className="text-[#F26423] text-xl leading-8 font-medium"
+                  className="text-[#F26423] text-base md:text-xl leading-6 md:leading-8 font-medium"
                 >
                   {item.hashtag}
                 </a>
-                <span className="text-xl font-normal leading-[32px]">
+                <span className="text-base md:text-xl font-normal leading-[24px] md:leading-[32px]">
                   {item.description}
                 </span>
               </div>

@@ -1,51 +1,39 @@
 import culinaryArtStyleGenres from "@/data/culinaryArtStyleGenres";
 import DropdownSection from "@/components/DropdownSection";
 import PreNextBtn from "@/components/PrevNextBtn";
-type ContentItems = {
-  name: string;
-  hashtag: string;
-  description: string;
-};
+
 const CulinaryArtStylePage = () => {
   return (
-    <div className="container pt-9 sm:pt-11 mx-auto">
-      <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
-        <div className="flex flex-col gap-[10px]">
-          <p className="text-[18px] leading-[23px] font-normal">
+    <div className="container pt-6 sm:pt-9 md:pt-11 mx-auto">
+      <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
+        <div className="flex flex-col gap-2 md:gap-[10px]">
+          <p className="text-base md:text-[18px] leading-5 md:leading-[23px] font-normal">
             Your Selections:
-          </p>{" "}
-          <div className="flex items-center gap-2">
-            <div className="w-[78px] h-[25px] bg-[#F26423] rounded-[4px] px-[6px] py-[2px] text-white font-medium text-base leading-[21px]">
+          </p>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center gap-2">
+            <div className="w-[72px] h-[24px] sm:w-[78px] sm:h-[25px] bg-[#F26423] rounded-[4px] px-2 py-[1px] sm:px-[6px] sm:py-[2px] text-white font-medium text-sm sm:text-base leading-5 sm:leading-[21px]">
               Asset #1
             </div>
-            <p className="text-[18px] font-normal leading-6">
+            <p className="text-base md:text-[18px] font-normal leading-5 md:leading-6">
               2 Auctioned Single/Dual Stream Culinary Arts{" "}
               <span className="font-bold text-[#F26423]">Baking</span> Video
             </p>
           </div>
         </div>
 
-        <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[50px] gap-10">
-          <div className="flex flex-col w-[400px] sm:w-[610px] lg:w-[808px] mx-auto">
-            <p className="text-[21px] sm:text-[32px] leading-[26px] sm:leading-[42px] font-medium sm:font-bold mb-10 text-black text-center">
+        <div className="flex flex-col justify-center items-center mt-6 md:mt-[35px] lg:mt-[50px] gap-6 md:gap-10">
+          <div className="flex flex-col w-full sm:w-[400px] md:w-[610px] lg:w-[808px] mx-auto">
+            <p className="text-lg sm:text-[21px] md:text-[32px] leading-6 sm:leading-[26px] md:leading-[42px] font-medium md:font-bold mb-6 md:mb-10 text-black text-center">
               Choose Culinary Art Style
             </p>
-            <div className="border-[1px] rounded-2xl px-8 pb-8 border-[#cbd0d7] mb-4">
+            <div className="border rounded-xl sm:rounded-2xl px-4 sm:px-8 pb-6 sm:pb-8 border-[#cbd0d7] mb-4">
               <div className="divide-y divide-[#cbd0d7]">
-                {" "}
                 {culinaryArtStyleGenres.map((item, index) => (
                   <div key={index}>
                     <DropdownSection
                       title={item.genre}
                       hashtag={item.hashtag}
                       items={[]}
-                      // items={[
-                      //   {
-                      //     name: item.genre,
-                      //     hashtag: item.hashtag,
-                      //     description: "",
-                      //   },
-                      // ]}
                       initialVisibleItems={4}
                     />
                   </div>
