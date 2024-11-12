@@ -21,7 +21,7 @@ export default function BidderViewpage() {
             <div className="flex gap-[7px]">
               <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
                 <Image src={MdiEye} alt="Eye" width={16} height={16} />
-                <p className="text-xs leading-[16px] font-semibold">3K+</p>
+                <p className="text-xs leading-4 font-semibold">3K+</p>
               </div>
               <div className="bg-[#F70000] border rounded-[100px] w-[70px] h-[30px] text-center">
                 <p className="text-white font-medium text-xl leading-[26px]">

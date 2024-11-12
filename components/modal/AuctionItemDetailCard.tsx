@@ -43,7 +43,7 @@ const AuctionItemDetailCard = () => {
                   $50
                 </p>
                 <div className="flex gap-2">
-                  <p className="text-[20px] leading-8 font-bold text-[#010101]">
+                  <p className="text-xl leading-8 font-bold text-[#010101]">
                     Current Bid
                   </p>
                   <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] w-[324px] h-[53px] py-4 px-8 rounded-full text-base font-bold leading-[21px]">

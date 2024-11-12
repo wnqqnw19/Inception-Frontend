@@ -26,7 +26,7 @@ const OwnershipPage = () => {
             <div className="w-[78px] h-[25px] bg-[#F26423] rounded-[4px] px-[6px] py-[2px] text-white font-medium text-base leading-[21px]">
               Asset #1
             </div>
-            <p className="text-base sm:text-[18px] font-normal leading-[24px]">
+            <p className="text-base sm:text-[18px] font-normal leading-6">
               <span className="font-bold text-[#F26423]">172 </span>
               Auctioned Single/Dual Stream Video Collectibles, non-exclusive,
               transferrable
@@ -36,7 +36,7 @@ const OwnershipPage = () => {
 
         <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[40px] gap-10">
           <div className="flex flex-col w-full sm:w-[610px] lg:w-[808px] mx-auto">
-            <p className="text-[20px] sm:text-[32px] leading-[26px] sm:leading-[42px] font-medium sm:font-bold mb-10 text-black text-center">
+            <p className="text-xl sm:text-[32px] leading-[26px] sm:leading-[42px] font-medium sm:font-bold mb-10 text-black text-center">
               Ownership and transferability for digital video collectibles
             </p>
 

@@ -43,7 +43,7 @@ const VideoTypePage = () => {
         </div>
 
         <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[50px] gap-10">
-          <p className="text-[20px] sm:text-[32px] leading-[23px] sm:leading-[42px] font-medium sm:font-bold text-black max-w-[620px] text-center">
+          <p className="text-xl sm:text-[32px] leading-[23px] sm:leading-[42px] font-medium sm:font-bold text-black max-w-[620px] text-center">
             What kind of video do you want to use for your auction (pick one)
           </p>
 

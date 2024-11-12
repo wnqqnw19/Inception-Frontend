@@ -64,9 +64,9 @@ const AuctionItemsPage = () => {
                           height={24}
                         />
                       ) : (
-                        <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                        <div className="w-6 h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
                       )}
-                      <span className="text-[20px] font-normal leading-8">
+                      <span className="text-xl font-normal leading-8">
                         {item}
                       </span>
                     </div>
@@ -79,7 +79,7 @@ const AuctionItemsPage = () => {
                   </div>
                   {/* Additional Information Section */}
                   {selectedRadioIndex === index && isComplete && (
-                    <div className="md:w-[640px] md:h-[109px] rounded-2xl border-[1px] border-[#F2642350] bg-[#F2642315] px-[16px] py-[17px] gap-[10px] flex flex-col">
+                    <div className="md:w-[640px] md:h-[109px] rounded-2xl border-[1px] border-[#F2642350] bg-[#F2642315] px-4 py-[17px] gap-[10px] flex flex-col">
                       <div className="w-[78px] h-[25px] bg-[#F26423] rounded-[4px] text-white text-center">
                         Assets #{index + 1}
                       </div>

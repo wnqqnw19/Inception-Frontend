@@ -67,14 +67,14 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
           <Image
             src={FichevronUp}
             alt="Chevron Up"
-            className="w-[24px] h-[24px] cursor-pointer"
+            className="w-6 h-6 cursor-pointer"
             onClick={toggleChevropShown}
           />
         ) : (
           <Image
             src={FichevronDown}
             alt="Chevron Up"
-            className="w-[24px] h-[24px] cursor-pointer"
+            className="w-6 h-6 cursor-pointer"
             onClick={toggleChevropShown}
           />
         )}
@@ -97,18 +97,18 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
                     height={24}
                   />
                 ) : (
-                  <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                  <div className="w-6 h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
                 )}
-                <span className="text-[20px] font-normal leading-[32px]">
+                <span className="text-xl font-normal leading-[32px]">
                   {item.name}
                 </span>
                 <a
                   href="#"
-                  className="text-[#F26423] text-[20px] leading-8 font-medium"
+                  className="text-[#F26423] text-xl leading-8 font-medium"
                 >
                   {item.hashtag}
                 </a>
-                <span className="text-[20px] font-normal leading-[32px]">
+                <span className="text-xl font-normal leading-[32px]">
                   {item.description}
                 </span>
               </div>
@@ -123,7 +123,7 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
               <Image
                 src={FichevronRight}
                 alt="Fichevron Right Icon"
-                className="w-[24px] h-[24px]"
+                className="w-6 h-6"
               />
               {isExplanded ? (
                 <p className="bg-gradient-to-r from-[#F26423] to-[#FEE403] inline-block text-transparent bg-clip-text text-base leading-[26px] font-medium">

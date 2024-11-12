@@ -48,14 +48,14 @@ const OwnershipDropdown: React.FC<OwnershipDropdownProps> = ({
           <Image
             src={FichevronUp}
             alt="Chevron Up"
-            className="w-[24px] h-[24px] cursor-pointer"
+            className="w-6 h-6 cursor-pointer"
             onClick={toggleChevropShown}
           />
         ) : (
           <Image
             src={FichevronDown}
             alt="Chevron Up"
-            className="w-[24px] h-[24px] cursor-pointer"
+            className="w-6 h-6 cursor-pointer"
             onClick={toggleChevropShown}
           />
         )}
@@ -71,7 +71,7 @@ const OwnershipDropdown: React.FC<OwnershipDropdownProps> = ({
             >
               <div className="flex flex-col">
                 <div className="flex items-center gap-2 relative">
-                  {/* <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center">
+                  {/* <div className="w-6 h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center">
                     {selectedOption === item.name && (
                       <Image src={CheckMarkIcon} alt="Check Mark Icon" width={24} height={24}/>
                     )}
@@ -84,9 +84,9 @@ const OwnershipDropdown: React.FC<OwnershipDropdownProps> = ({
                       height={24}
                     />
                   ) : (
-                    <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                    <div className="w-6 h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
                   )}
-                  <span className="text-[18px] sm:text-[20px] font-normal leading-[23px] sm:leading-[32px]">
+                  <span className="text-[18px] sm:text-xl font-normal leading-[23px] sm:leading-[32px]">
                     {item.name}
                   </span>
                 </div>
