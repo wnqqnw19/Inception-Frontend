@@ -56,6 +56,7 @@ const ContentCategoryPage = () => {
                       items={category.options.map((option) => ({
                         name: option.name,
                         hashtag: option.hashtag,
+                        description: option.description,
                       }))}
                       initialVisibleItems={4}
                     />

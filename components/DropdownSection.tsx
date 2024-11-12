@@ -9,6 +9,8 @@ import CheckMarkIcon from "@/app/assets/check-mark.svg";
 
 type ContentItems = {
   name: string;
+  hashtag: string;
+  description: string;
 };
 
 type DropdownSectionProps = {
@@ -44,7 +46,6 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
     SetSelectedRadioIndex(index);
   };
 
-  // border-b-[1px] border-[#cbd0d7]
   return (
     <div className="container flex flex-col gap-4  py-9">
       <div className="flex justify-between">
@@ -89,15 +90,16 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
                 <span className="text-[20px] font-normal leading-[32px]">
                   {item.name}
                 </span>
+                <a
+                  href="#"
+                  className="text-[#F26423] text-[20px] leading-8 font-medium"
+                >
+                  {item.hashtag}
+                </a>
+                <span className="text-[20px] font-normal leading-[32px]">
+                  {item.description}
+                </span>
               </div>
-
-              {/* <span>
-                  {item.hashtags.map((tag, idx) => (
-                    <span key={idx}>
-                      #{tag} {idx < item.hashtags.length - 1 && ","}
-                    </span>
-                  ))}
-                </span> */}
             </div>
           ))}
 
