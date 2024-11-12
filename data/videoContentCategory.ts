@@ -2,30 +2,43 @@ const VideoContentCategory = [
   {
     title: "Arts (Copyrightable)",
     options: [
-      { name: "Music", hashtag: "#Music" },
-      { name: "Art", hashtag: "#Art" },
+      { name: "Music", hashtag: "#Music", description: "" },
+      { name: "Art", hashtag: "#Art", description: "" },
       {
         name: "Writing (Screenplay, book, short story, movie, play)",
         hashtag: "#Writing",
+        description: "",
       },
-      { name: "Visual Arts/Crafts", hashtag: "#VisualArts/Crafts" },
+      {
+        name: "Visual Arts/Crafts",
+        hashtag: "#VisualArts/Crafts",
+        description: "",
+      },
     ],
   },
   {
     title: "Trademark",
-    options: [{ name: "Trademarkable", hashtag: "#Trademarkable" }],
+    options: [
+      { name: "Trademarkable", hashtag: "#Trademarkable", description: "" },
+    ],
   },
   {
     title: "Inventing",
-    options: [{ name: "Inventing (Patentable)", hashtag: "#Inventing" }],
+    options: [
+      {
+        name: "Inventing (Patentable)",
+        hashtag: "#Inventing",
+        description: "",
+      },
+    ],
   },
   {
     title: "Other",
     options: [
-      { name: "Culinary Arts", hashtag: "#CulinaryArts" },
-      { name: "Sports", hashtag: "#Sports" },
-      { name: "Unknown", hashtag: "#UncategorizedContent" },
-      { name: "Fill-In", hashtag: "#FillIn" },
+      { name: "Culinary Arts", hashtag: "#CulinaryArts", description: "" },
+      { name: "Sports", hashtag: "#Sports", description: "" },
+      { name: "Unknown", hashtag: "#UncategorizedContent", description: "" },
+      { name: "Fill-In", hashtag: "#FillIn", description: "" },
     ],
   },
   {

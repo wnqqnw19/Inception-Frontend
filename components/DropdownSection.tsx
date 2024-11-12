@@ -9,10 +9,13 @@ import CheckMarkIcon from "@/app/assets/check-mark.svg";
 
 type ContentItems = {
   name: string;
+  hashtag: string;
+  description: string;
 };
 
 type DropdownSectionProps = {
   title: string;
+  hashtag: string;
   items: ContentItems[];
   initialVisibleItems?: number;
 };
@@ -20,6 +23,7 @@ type DropdownSectionProps = {
 const DropdownSection: React.FC<DropdownSectionProps> = ({
   title,
   items,
+  hashtag,
   initialVisibleItems = 3,
 }) => {
   const [isExplanded, SetIsExpanded] = useState(false);
@@ -44,11 +48,20 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
     SetSelectedRadioIndex(index);
   };
 
-  // border-b-[1px] border-[#cbd0d7]
   return (
     <div className="container flex flex-col gap-4  py-9">
       <div className="flex justify-between">
-        <p className="text-base leading-[26px] font-normal">{title}</p>
+        <p className="text-base leading-[26px] font-normal">
+          {title}{" "}
+          {hashtag && (
+            <a
+              href="#"
+              className="text-[#F26423] text-base font-normal leading-[26px]"
+            >
+              {hashtag}
+            </a>
+          )}
+        </p>
 
         {isShownChevron ? (
           <Image
@@ -89,15 +102,16 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
                 <span className="text-[20px] font-normal leading-[32px]">
                   {item.name}
                 </span>
+                <a
+                  href="#"
+                  className="text-[#F26423] text-[20px] leading-8 font-medium"
+                >
+                  {item.hashtag}
+                </a>
+                <span className="text-[20px] font-normal leading-[32px]">
+                  {item.description}
+                </span>
               </div>
-
-              {/* <span>
-                  {item.hashtags.map((tag, idx) => (
-                    <span key={idx}>
-                      #{tag} {idx < item.hashtags.length - 1 && ","}
-                    </span>
-                  ))}
-                </span> */}
             </div>
           ))}
 
