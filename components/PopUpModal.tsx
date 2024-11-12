@@ -40,11 +40,14 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
     setSelectedRadioIndex((prev) => {
       const selectedIndices = prev[pageNumber] || [];
 
-      const updatedSelections = selectedIndices.includes(index)
-        ? selectedIndices.filter((i) => i !== index)
-        : selectedIndices.length < 3
-        ? [...selectedIndices, index]
-        : selectedIndices;
+      const updatedSelections =
+        pageNumber === 5
+          ? [index] 
+          : selectedIndices.includes(index)
+          ? selectedIndices.filter((i) => i !== index)
+          : selectedIndices.length < 3
+          ? [...selectedIndices, index]
+          : selectedIndices;
 
       return {
         ...prev,
@@ -98,7 +101,13 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
         </button>
         <div className="flex flex-col justify-center items-center gap-1 mt-2">
           <p className="text-2xl font-bold leading-[38px]">Choose Your Music</p>
-          <p className="text-base leading-[22px] font-normal">Add Up to 3</p>
+          {pageNumber == 5 ? (
+            <p className="text-base leading-[22px] font-normal">
+              Select Any One
+            </p>
+          ) : (
+            <p className="text-base leading-[22px] font-normal">Add Up to 3</p>
+          )}
         </div>
 
         <SearchBar
