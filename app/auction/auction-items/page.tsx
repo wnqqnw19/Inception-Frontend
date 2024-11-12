@@ -27,14 +27,18 @@ const AuctionItemsPage = () => {
     SetIsCompleted(completeStatus);
   };
 
-  const auctionItems = [
+  const [auctionItems, setAuctionItems] = useState<string[]>([
     "Digital video collectibles from the live stream",
     "Copyright rights for the live stream video",
     "Asset(s) (physical or digital) created during the live stream",
     "File upload (before auction, like OpenSea)",
     "Unscalpable Tickets",
     "Text Based Asset",
-  ];
+  ]);
+
+  const addAssest = () => {
+    setAuctionItems((prevItems) => [...prevItems, "New Assets"]);
+  };
 
   return (
     <div className="container pt-9 sm:pt-11 mx-auto">
@@ -91,7 +95,10 @@ const AuctionItemsPage = () => {
             </div>
 
             <div className="flex justify-end w-full items-center">
-              <button className="w-[162px] h-[40px] rounded-[4px] border-[1px] border-black text-[18px] leading-[26px] font-medium px-3 py-[7px] flex justify-center items-center">
+              <button
+                onClick={addAssest}
+                className="w-[162px] h-[40px] rounded-[4px] border-[1px] border-black text-[18px] leading-[26px] font-medium px-3 py-[7px] flex justify-center items-center"
+              >
                 <Image src={PlusIcon} alt="Plus Icon" width={20} height={20} />
                 Add Asset
               </button>
