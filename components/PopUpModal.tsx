@@ -24,7 +24,7 @@ const genreData = [
   { data: PatentableGenres, columns: 1 },
 ];
 interface SelectedRadioIndex {
-  [pageNumber: number]: number; // pageNumber as key, index as value
+  [pageNumber: number]: number[];
 }
 const PopUpModal = ({ onClose }: onCloseProps) => {
   const router = useRouter();
@@ -37,14 +37,24 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
     useState<SelectedRadioIndex>({});
 
   const handleRadioSelect = (pageNumber: number, index: number) => {
-    setSelectedRadioIndex((prev) => ({
-      ...prev,
-      [pageNumber]: index, // Set pageNumber as key and index as value
-    }));
+    setSelectedRadioIndex((prev) => {
+      const selectedIndices = prev[pageNumber] || [];
+
+      const updatedSelections = selectedIndices.includes(index)
+        ? selectedIndices.filter((i) => i !== index)
+        : selectedIndices.length < 3
+        ? [...selectedIndices, index]
+        : selectedIndices;
+
+      return {
+        ...prev,
+        [pageNumber]: updatedSelections,
+      };
+    });
   };
 
   const handleDoneClick = () => {
-    if (selectedRadioIndex[pageNumber] !== undefined) {
+    if ((selectedRadioIndex[pageNumber]?.length || 0) > 0) {
       if (pageNumber < genreData.length) {
         setPageNumber(pageNumber + 1);
         setFilteredGenres(
@@ -59,7 +69,7 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
         router.push("/auction/culinary-art");
       }
     } else {
-      console.log("Please choose at least one option.");
+      alert("Please choose at least one option.");
     }
   };
 
@@ -88,9 +98,7 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
         </button>
         <div className="flex flex-col justify-center items-center gap-1 mt-2">
           <p className="text-2xl font-bold leading-[38px]">Choose Your Music</p>
-          <p className="text-base leading-[22px] font-normal">
-            Add Up to {pageNumber}
-          </p>
+          <p className="text-base leading-[22px] font-normal">Add Up to 3</p>
         </div>
 
         <SearchBar
@@ -112,7 +120,7 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
               key={index}
               onClick={() => handleRadioSelect(pageNumber, index)}
             >
-              {selectedRadioIndex[pageNumber] === index ? (
+              {selectedRadioIndex[pageNumber]?.includes(index) ? (
                 <Image
                   src={CheckMarkIcon}
                   alt="Check Mark Icon"
