@@ -5,6 +5,7 @@ import QuestionsBtn from "@/components/QuestionsBtn";
 import { useState } from "react";
 import Image from "next/image";
 import PlusIcon from "@/app/assets/plus.svg";
+import CheckMarkIcon from "@/app/assets/check-mark.svg";
 
 const AuctionItemsPage = () => {
   const [selectedRadioIndex, SetSelectedRadioIndex] = useState<number | null>(
@@ -47,13 +48,20 @@ const AuctionItemsPage = () => {
               {auctionItems.map((item, index) => (
                 <div key={index} className="flex flex-col gap-[10px]">
                   <div className="flex flex-col md:flex-row md:justify-between items-start md:items-center w-full gap-2 md:gap-0">
-                    <div className="flex items-center gap-2">
-                      <input
-                        type="radio"
-                        className="w-[32px]"
-                        checked={selectedRadioIndex === index}
-                        onChange={() => handleRadioChange(index)}
-                      />
+                    <div
+                      className="flex items-center gap-2"
+                      onClick={() => handleRadioChange(index)}
+                    >
+                      {selectedRadioIndex === index ? (
+                        <Image
+                          src={CheckMarkIcon}
+                          alt="Check Mark Icon"
+                          width={24}
+                          height={24}
+                        />
+                      ) : (
+                        <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                      )}
                       <span className="text-[20px] font-normal leading-8">
                         {item}
                       </span>
