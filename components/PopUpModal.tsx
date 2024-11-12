@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import SearchBar from "./SearchBar";
 import Image from "next/image";
 import ModalCancelIcon from "@/app/assets/modal-cancel.svg";
-
+import CheckMarkIcon from "@/app/assets/check-mark.svg";
 import musicGenres from "@/data/musicGenres";
 import WritingStyleGenres from "@/data/writingStyleGenres";
 import VisualArtCraftsGenres from "@/data/visualArtCraftsGenres";
@@ -22,21 +22,25 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
   // const [searchData, setSearchData] = useState(musicGenres);
   const [pageNubmer, setPageNumber] = useState(1);
   const [selectedMusic1, setSelectedMusic1] = useState("");
+  const [selectedRadioIndex, SetSelectedRadioIndex] = useState<number | null>(
+    null
+  );
+
   const [filteredGenres, setFilteredGenres] =
     useState<{ genre: React.ReactNode; hashtag: string }[]>(musicGenres);
-
   const [filterWSGenres, SetFilterGenres] =
     useState<{ genre: React.ReactNode; hashtag: string }[]>(WritingStyleGenres);
-
   const [filterVisualACGenres, SetFilterVisualACGenres] = useState<
     { genre: React.ReactNode; hashtag: string }[]
   >(VisualArtCraftsGenres);
-
   const [filterPaintDrawGenres, SetFilterPaintDrawGenres] =
     useState<{ genre: React.ReactNode; hashtag: string }[]>(PaintDrawGenres);
-
   const [filterPatentableGenres, setFilterPatentableGenres] =
     useState<{ genre: React.ReactNode; hashtag: string }[]>(PatentableGenres);
+
+  const handleRadioSelect = (index: number) => {
+    SetSelectedRadioIndex(index);
+  };
 
   const handleDoneClick = () => {
     const pageN = pageNubmer + 1;
@@ -129,13 +133,18 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
                 <div
                   className="flex flex-row gap-[10px] items-center"
                   key={index}
+                  onClick={() => handleRadioSelect(index)}
                 >
-                  <input
-                    type="radio"
-                    key={index}
-                    className="w-[21px]"
-                    // onChange={() => handleCheck1(item.genre)}
-                  />
+                  {selectedRadioIndex === index ? (
+                    <Image
+                      src={CheckMarkIcon}
+                      alt="Check Mark Icon"
+                      width={24}
+                      height={24}
+                    />
+                  ) : (
+                    <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                  )}
                   <span className="text-base font-normal leading-[22px]">
                     {item.genre}{" "}
                     {item.hashtag && (
@@ -158,13 +167,18 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
                 <div
                   className="flex flex-row gap-[10px] items-center"
                   key={index}
+                  onClick={() => handleRadioSelect(index)}
                 >
-                  <input
-                    type="radio"
-                    key={index}
-                    className="w-[21px]"
-                    // onChange={() => handleCheck1(item.genre)}
-                  />
+                  {selectedRadioIndex === index ? (
+                    <Image
+                      src={CheckMarkIcon}
+                      alt="Check Mark Icon"
+                      width={24}
+                      height={24}
+                    />
+                  ) : (
+                    <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                  )}
                   <span className="text-base font-normal leading-[22px]">
                     {item.genre}{" "}
                     {item.hashtag && (
@@ -187,13 +201,18 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
                 <div
                   className="flex flex-row gap-[10px] items-center"
                   key={index}
+                  onClick={() => handleRadioSelect(index)}
                 >
-                  <input
-                    type="radio"
-                    key={index}
-                    className="w-[21px]"
-                    // onChange={() => handleCheck1(item.genre)}
-                  />
+                  {selectedRadioIndex === index ? (
+                    <Image
+                      src={CheckMarkIcon}
+                      alt="Check Mark Icon"
+                      width={24}
+                      height={24}
+                    />
+                  ) : (
+                    <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                  )}
                   <span className="text-base font-normal leading-[22px]">
                     {item.genre}{" "}
                     {item.hashtag && (
@@ -216,13 +235,18 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
                 <div
                   className="flex flex-row gap-[10px] items-center"
                   key={index}
+                  onClick={() => handleRadioSelect(index)}
                 >
-                  <input
-                    type="radio"
-                    key={index}
-                    className="w-[21px]"
-                    // onChange={() => handleCheck1(item.genre)}
-                  />
+                  {selectedRadioIndex === index ? (
+                    <Image
+                      src={CheckMarkIcon}
+                      alt="Check Mark Icon"
+                      width={24}
+                      height={24}
+                    />
+                  ) : (
+                    <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                  )}
                   <span className="text-base font-normal leading-[22px]">
                     {item.genre}{" "}
                     {item.hashtag && (
@@ -245,13 +269,18 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
                 <div
                   className="flex flex-row gap-[10px] items-start"
                   key={index}
+                  onClick={() => handleRadioSelect(index)}
                 >
-                  <input
-                    type="radio"
-                    key={index}
-                    className="w-[21px] mt-[6px]"
-                    // onChange={() => handleCheck1(item.genre)}
-                  />
+                  {selectedRadioIndex === index ? (
+                    <Image
+                      src={CheckMarkIcon}
+                      alt="Check Mark Icon"
+                      width={24}
+                      height={24}
+                    />
+                  ) : (
+                    <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                  )}
                   <span className="text-base font-normal leading-[22px]">
                     {item.genre}{" "}
                     {item.hashtag && (
