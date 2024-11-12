@@ -2,7 +2,11 @@ import Image from "next/image";
 import Video from "@/app/assets/video.svg";
 import Pin from "@/app/assets/pin.svg";
 
-const BidItem = () => {
+interface BidItemProps {
+  onBidClick: () => void;
+}
+
+const BidItem: React.FC<BidItemProps> = ({ onBidClick }) => {
   return (
     <div className="w-[281px] h-[141px] relative bg-white rounded-2xl">
       <div className="flex w-[28px] h-[28px] rounded-[500px] bg-gradient-to-r from-[#F2642310] to-[#FEE40310] absolute -top-2 right-0 justify-center items-center">
@@ -25,7 +29,10 @@ const BidItem = () => {
         </div>
         <div className="flex items-center gap-[18px]">
           <p className="font-semibold text-[32px] leading-[42px]">$40.24</p>
-          <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-8 py-[10px] rounded-[100px]">
+          <button
+            onClick={onBidClick}
+            className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-8 py-[10px] rounded-[100px]"
+          >
             Bid Now
           </button>
         </div>

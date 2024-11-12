@@ -1,3 +1,5 @@
+"use client";
+
 import Footer from "@/components/Footer";
 import Image from "next/image";
 import MdiEye from "@/app/assets/mdi_eye.png";
@@ -8,10 +10,28 @@ import Creator from "@/app/assets/creator.png";
 import Bidder from "@/app/assets/bidder.png";
 
 import Chat from "@/components/Chat";
+import { useState } from "react";
+import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 
 export default function BidderViewpage() {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleBidClick = () => {
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
   return (
     <div className="flex flex-col min-h-screen">
+      {isModalOpen && (
+        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+          <div className="bg-white max-md mx-auto rounded-lg relative">
+            <AuctionItemDetailCard onClose={handleCloseModal} />
+          </div>
+        </div>
+      )}
       <div className="container mx-auto">
         <main className="w-full pl-20 pr-8 pt-8">
           <div className="flex justify-between items-center">
@@ -54,9 +74,9 @@ export default function BidderViewpage() {
               </div>
 
               <div className="flex flex-col md:flex-row gap-4 mt-4">
-                <BidItem />
-                <BidItem />
-                <BidItem />
+                <BidItem onBidClick={handleBidClick} />
+                <BidItem onBidClick={handleBidClick} />
+                <BidItem onBidClick={handleBidClick} />
               </div>
             </div>
 
