@@ -1,43 +1,38 @@
 const PatentableGenres = [
   {
-    category: "Agriculture",
-    description:
-      "Inventions that improve the production, processing, or distribution of food and other agricultural products.",
-    hashtags: ["#Agriculture"],
+    genre:
+      "Agriculture: Inventions that improve the production, processing, or distribution of food and other agricultural products.",
+    hashtag: "#Agriculture",
   },
   {
-    category: "Business Method",
-    description: "Inventions that involve a new way of doing business.",
-    hashtags: ["#Business"],
+    genre:
+      "Business Method: Inventions that involve a new way of doing business.",
+    hashtag: "#Business",
   },
   {
-    category: "Artificial Intelligence",
-    description:
-      "Inventions that use artificial intelligence to automate tasks or solve problems.",
-    hashtags: ["#ArtificialIntelligence", "#AI"],
+    genre:
+      "Artificial Intelligence: Inventions that use artificial intelligence to automate tasks or solve problems.",
+    hashtag: "#ArtificialIntelligence, #AI",
   },
   {
-    category: "Business Method",
-    description: "Inventions that involve a new way of doing business.",
-    hashtags: ["#Business"],
+    genre:
+      "Business Method: Inventions that involve a new way of doing business.",
+    hashtag: "#Business",
   },
   {
-    category: "Clean Energy",
-    description:
-      "Inventions that generate or use energy in a more sustainable way.",
-    hashtags: ["#CleanEnergy"],
+    genre:
+      "Clean Energy: Inventions that generate or use energy in a more sustainable way.",
+    hashtag: "#CleanEnergy",
   },
   {
-    category: "Communication",
-    description:
-      "Inventions that improve the way we communicate with each other.",
-    hashtags: ["#Communication"],
+    genre:
+      "Communication: Inventions that improve the way we communicate with each other.",
+    hashtag: "#Communication",
   },
   {
-    category: "Computers",
-    description:
-      "Inventions that improve the performance, power, or usability of computers.",
-    hashtags: ["#Computers"],
+    genre:
+      "Computers: Inventions that improve the performance, power, or usability of computers.",
+    hashtag: "#Computers",
   },
 ];
 

@@ -33,14 +33,14 @@ const SearchBar = ({ data, onSearchResults }: SearchBarProps) => {
 
   const debouncedSearch = debounce((term: string) => {
     const results = data
-      .filter((item) =>
-        item.genre.toLowerCase().includes(searchTerm.toLowerCase())
-      )
-      .map((item) => ({
-        genre: highlightMatch(item.genre, searchTerm),
-        hashtag: item.hashtag,
-      }));
-
+    .filter((item) =>
+      item.genre.toLowerCase().includes(searchTerm.toLowerCase())
+  )
+  .map((item) => ({
+    genre: highlightMatch(item.genre, searchTerm),
+    hashtag: item.hashtag,
+  }));
+  
     onSearchResults(results);
   }, 300);
 
