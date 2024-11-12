@@ -4,14 +4,14 @@ import SportsContentCategory from "@/data/SportsContentCategory";
 
 const ChooseSportsPage = () => {
   return (
-    <div className="container pt-9 sm:pt-11 mx-auto">
-      <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
-        <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[50px] gap-10">
-          <div className="flex flex-col w-[400px] sm:w-[610px] lg:w-[808px] mx-auto">
-            <p className="text-[21px] sm:text-[32px] leading-[26px] sm:leading-[42px] font-medium sm:font-bold mb-10 text-black text-center">
-              Choose Your Sports(Select Any One)
+    <div className="container pt-6 sm:pt-9 md:pt-11 mx-auto z-50 relative">
+      <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
+        <div className="flex flex-col justify-center items-center mt-6 md:mt-[35px] lg:mt-[50px] gap-6 md:gap-10">
+          <div className="flex flex-col w-full sm:w-[400px] md:w-[610px] lg:w-[808px] mx-auto">
+            <p className="text-lg sm:text-[21px] md:text-[32px] leading-6 sm:leading-[26px] md:leading-[42px] font-medium md:font-bold mb-6 md:mb-10 text-black text-center">
+              Choose Your Sports (Select Any One)
             </p>
-            <div className="border-[1px] rounded-2xl px-8 pb-8 border-[#cbd0d7] mb-4">
+            <div className="border rounded-xl sm:rounded-2xl px-4 sm:px-8 pb-6 sm:pb-8 border-[#cbd0d7] mb-4">
               <div className="divide-y divide-[#cbd0d7]">
                 {SportsContentCategory.map((category, index) => (
                   <div key={index}>
