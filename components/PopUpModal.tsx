@@ -49,33 +49,15 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
   // const handleCheck1 = (str: string) => {
   //   setSelectedMusic1(str);
   // };
-  useEffect(() => {
-    console.log({ filterVisualACGenres });
-  }, [filterVisualACGenres]);
   const handleSearchResults = (
     results: { genre: React.ReactNode; hashtag: string }[]
   ) => {
     switch (pageNubmer) {
       case 1:
-        const resultChanged =
-          results.length !== filteredGenres.length ||
-          results.some(
-            (result, index) => result.genre !== filteredGenres[index]?.genre
-          );
-        if (resultChanged) {
-          setFilteredGenres(results);
-        }
+        setFilteredGenres(results);
         break;
       case 2:
-        const resultChangedWS =
-          results.length !== filterWSGenres.length ||
-          results.some(
-            (result, index) => result.genre !== filterWSGenres[index]?.genre
-          );
-
-        if (resultChangedWS) {
-          SetFilterGenres(results);
-        }
+        SetFilterGenres(results);
         break;
       case 3:
         SetFilterVisualACGenres(results);
