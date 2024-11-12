@@ -40,19 +40,19 @@ const AuctionItemDetailCard: React.FC<AuctionItemDetailCardProps> = ({
                 <div className="flex flex-col items-center text-center">
                   <a
                     href="#"
-                    className="text-sm leading-[21px] font-normal text-[#3A006E]"
+                    className="text-sm leading-[21px] font-normal text-[#3A006E] underline decoration-2"
                   >
                     Standard Personal Right{" "}
                   </a>
                   <a
                     href="#"
-                    className="text-sm leading-[21px] font-normal text-[#0088D1]"
+                    className="text-sm leading-[21px] font-normal text-[#0088D1] underline decoration-2"
                   >
                     Full copyright{" "}
                   </a>
                   <a
                     href="#"
-                    className="bg-gradient-to-r from-[#F26423] to-[#FEE403] inline-block text-transparent bg-clip-text text-sm leading-[21px] font-normal
+                    className="bg-gradient-to-r from-[#F26423] to-[#FEE403] underline decoration-2 decoration-[#EF6C00] underline-offset-2 inline-block text-transparent bg-clip-text text-sm leading-[21px] font-normal
                 "
                   >
                     Custom copyright
