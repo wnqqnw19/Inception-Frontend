@@ -1,81 +1,93 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import SearchBar from "./SearchBar";
+import { useRef, useState } from "react";
+import SearchBar, { SearchBarRef } from "./SearchBar";
 import Image from "next/image";
 import ModalCancelIcon from "@/app/assets/modal-cancel.svg";
-
+import CheckMarkIcon from "@/app/assets/check-mark.svg";
 import musicGenres from "@/data/musicGenres";
 import WritingStyleGenres from "@/data/writingStyleGenres";
 import VisualArtCraftsGenres from "@/data/visualArtCraftsGenres";
 import PaintDrawGenres from "@/data/paintDrawGenres";
 import PatentableGenres from "@/data/patentableGenres";
-
 import { useRouter } from "next/navigation";
 
 type onCloseProps = {
   onClose: () => void;
 };
 
+const genreData = [
+  { data: musicGenres, columns: 3 },
+  { data: WritingStyleGenres, columns: 3 },
+  { data: VisualArtCraftsGenres, columns: 3 },
+  { data: PaintDrawGenres, columns: 3 },
+  { data: PatentableGenres, columns: 1 },
+];
+interface SelectedRadioIndex {
+  [pageNumber: number]: number[];
+}
 const PopUpModal = ({ onClose }: onCloseProps) => {
   const router = useRouter();
-  // const [searchData, setSearchData] = useState(musicGenres);
-  const [pageNubmer, setPageNumber] = useState(1);
-  const [selectedMusic1, setSelectedMusic1] = useState("");
+  const [pageNumber, setPageNumber] = useState(1);
+  const searchBarRef = useRef<SearchBarRef>(null);
   const [filteredGenres, setFilteredGenres] =
     useState<{ genre: React.ReactNode; hashtag: string }[]>(musicGenres);
 
-  const [filterWSGenres, SetFilterGenres] =
-    useState<{ genre: React.ReactNode; hashtag: string }[]>(WritingStyleGenres);
+  const [selectedRadioIndex, setSelectedRadioIndex] =
+    useState<SelectedRadioIndex>({});
 
-  const [filterVisualACGenres, SetFilterVisualACGenres] = useState<
-    { genre: React.ReactNode; hashtag: string }[]
-  >(VisualArtCraftsGenres);
+  const handleRadioSelect = (pageNumber: number, index: number) => {
+    setSelectedRadioIndex((prev) => {
+      const selectedIndices = prev[pageNumber] || [];
 
-  const [filterPaintDrawGenres, SetFilterPaintDrawGenres] =
-    useState<{ genre: React.ReactNode; hashtag: string }[]>(PaintDrawGenres);
+      const updatedSelections =
+        pageNumber === 5
+          ? [index] 
+          : selectedIndices.includes(index)
+          ? selectedIndices.filter((i) => i !== index)
+          : selectedIndices.length < 3
+          ? [...selectedIndices, index]
+          : selectedIndices;
 
-  const [filterPatentableGenres, setFilterPatentableGenres] =
-    useState<{ genre: React.ReactNode; hashtag: string }[]>(PatentableGenres);
+      return {
+        ...prev,
+        [pageNumber]: updatedSelections,
+      };
+    });
+  };
 
   const handleDoneClick = () => {
-    const pageN = pageNubmer + 1;
-    setPageNumber(pageN);
-    if (pageN == 6) {
-      onClose();
-      router.push("/auction/culinary-art");
+    if ((selectedRadioIndex[pageNumber]?.length || 0) > 0) {
+      if (pageNumber < genreData.length) {
+        setPageNumber(pageNumber + 1);
+        setFilteredGenres(
+          genreData[pageNumber].data.map((item) => ({
+            genre: item.genre as React.ReactNode,
+            hashtag: item.hashtag,
+          }))
+        );
+        searchBarRef.current?.resetSearchTerm();
+      } else {
+        onClose();
+        router.push("/auction/culinary-art");
+      }
+    } else {
+      alert("Please choose at least one option.");
     }
   };
-  // const handleCheck1 = (str: string) => {
-  //   setSelectedMusic1(str);
-  // };
+
   const handleSearchResults = (
     results: { genre: React.ReactNode; hashtag: string }[]
   ) => {
-    switch (pageNubmer) {
-      case 1:
-        setFilteredGenres(results);
-        break;
-      case 2:
-        SetFilterGenres(results);
-        break;
-      case 3:
-        SetFilterVisualACGenres(results);
-        break;
-
-      case 4:
-        SetFilterPaintDrawGenres(results);
-        break;
-
-      case 5:
-        setFilterPatentableGenres(results);
-        break;
-    }
+    setFilteredGenres(results);
   };
+
+  const currentGenres = genreData[pageNumber - 1];
+  const columns = currentGenres.columns;
 
   return (
     <div className="w-full h-full flex justify-center items-center">
-      <div className="w-[746px] px-10 py-10 bg-white rounded-2xl border-[1px]">
+      <div className="w-[746px] px-10 py-10 bg-white rounded-2xl border-[1px] relative">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
           onClick={onClose}
@@ -89,184 +101,57 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
         </button>
         <div className="flex flex-col justify-center items-center gap-1 mt-2">
           <p className="text-2xl font-bold leading-[38px]">Choose Your Music</p>
-          <p className="text-base leading-[22px] font-normal">
-            Add Up to {pageNubmer}
-          </p>
+          {pageNumber == 5 ? (
+            <p className="text-base leading-[22px] font-normal">
+              Select Any One
+            </p>
+          ) : (
+            <p className="text-base leading-[22px] font-normal">Add Up to 3</p>
+          )}
         </div>
 
-        {pageNubmer == 1 && (
-          <SearchBar data={musicGenres} onSearchResults={handleSearchResults} />
-        )}
-        {pageNubmer == 2 && (
-          <SearchBar
-            data={WritingStyleGenres}
-            onSearchResults={handleSearchResults}
-          />
-        )}
-        {pageNubmer == 3 && (
-          <SearchBar
-            data={VisualArtCraftsGenres}
-            onSearchResults={handleSearchResults}
-          />
-        )}
-        {pageNubmer == 4 && (
-          <SearchBar
-            data={PaintDrawGenres}
-            onSearchResults={handleSearchResults}
-          />
-        )}
-        {pageNubmer == 5 && (
-          <SearchBar
-            data={PatentableGenres}
-            onSearchResults={handleSearchResults}
-          />
-        )}
+        <SearchBar
+          ref={searchBarRef}
+          data={currentGenres.data}
+          onSearchResults={handleSearchResults}
+        />
 
-        <div className="mt-10">
-          {pageNubmer == 1 && (
-            <div className="grid grid-cols-3 gap-3">
-              {filteredGenres.map((item, index) => (
-                <div
-                  className="flex flex-row gap-[10px] items-center"
-                  key={index}
-                >
-                  <input
-                    type="radio"
-                    key={index}
-                    className="w-[21px]"
-                    // onChange={() => handleCheck1(item.genre)}
-                  />
-                  <span className="text-base font-normal leading-[22px]">
-                    {item.genre}{" "}
-                    {item.hashtag && (
-                      <a
-                        href="#"
-                        className="text-base font-normal leading-[22px] text-[#F26423]"
-                      >
-                        {item.hashtag}
-                      </a>
-                    )}
-                  </span>
-                </div>
-              ))}
+        <div
+          className="mt-10 grid"
+          style={{
+            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+            gap: "1rem",
+          }}
+        >
+          {filteredGenres.map((item, index) => (
+            <div
+              className="flex flex-row gap-[10px] items-center"
+              key={index}
+              onClick={() => handleRadioSelect(pageNumber, index)}
+            >
+              {selectedRadioIndex[pageNumber]?.includes(index) ? (
+                <Image
+                  src={CheckMarkIcon}
+                  alt="Check Mark Icon"
+                  width={24}
+                  height={24}
+                />
+              ) : (
+                <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+              )}
+              <span className="text-base font-normal leading-[22px]">
+                {item.genre}{" "}
+                {item.hashtag && (
+                  <a
+                    href="#"
+                    className="text-base font-normal leading-[22px] text-[#F26423]"
+                  >
+                    {item.hashtag}
+                  </a>
+                )}
+              </span>
             </div>
-          )}
-
-          {pageNubmer == 2 && (
-            <div className="grid grid-cols-3 gap-3">
-              {filterWSGenres.map((item, index) => (
-                <div
-                  className="flex flex-row gap-[10px] items-center"
-                  key={index}
-                >
-                  <input
-                    type="radio"
-                    key={index}
-                    className="w-[21px]"
-                    // onChange={() => handleCheck1(item.genre)}
-                  />
-                  <span className="text-base font-normal leading-[22px]">
-                    {item.genre}{" "}
-                    {item.hashtag && (
-                      <a
-                        href="#"
-                        className="text-base font-normal leading-[22px] text-[#F26423]"
-                      >
-                        {item.hashtag}
-                      </a>
-                    )}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {pageNubmer == 3 && (
-            <div className="grid grid-cols-3 gap-3">
-              {filterVisualACGenres.map((item, index) => (
-                <div
-                  className="flex flex-row gap-[10px] items-center"
-                  key={index}
-                >
-                  <input
-                    type="radio"
-                    key={index}
-                    className="w-[21px]"
-                    // onChange={() => handleCheck1(item.genre)}
-                  />
-                  <span className="text-base font-normal leading-[22px]">
-                    {item.genre}{" "}
-                    {item.hashtag && (
-                      <a
-                        href="#"
-                        className="text-base font-normal leading-[22px] text-[#F26423]"
-                      >
-                        {item.hashtag}
-                      </a>
-                    )}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {pageNubmer == 4 && (
-            <div className="grid grid-cols-3 gap-3">
-              {filterPaintDrawGenres.map((item, index) => (
-                <div
-                  className="flex flex-row gap-[10px] items-center"
-                  key={index}
-                >
-                  <input
-                    type="radio"
-                    key={index}
-                    className="w-[21px]"
-                    // onChange={() => handleCheck1(item.genre)}
-                  />
-                  <span className="text-base font-normal leading-[22px]">
-                    {item.genre}{" "}
-                    {item.hashtag && (
-                      <a
-                        href="#"
-                        className="text-base font-normal leading-[22px] text-[#F26423]"
-                      >
-                        {item.hashtag}
-                      </a>
-                    )}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
-
-          {pageNubmer == 5 && (
-            <div className="grid grid-cols-1 gap-3">
-              {filterPatentableGenres.map((item, index) => (
-                <div
-                  className="flex flex-row gap-[10px] items-start"
-                  key={index}
-                >
-                  <input
-                    type="radio"
-                    key={index}
-                    className="w-[21px] mt-[6px]"
-                    // onChange={() => handleCheck1(item.genre)}
-                  />
-                  <span className="text-base font-normal leading-[22px]">
-                    {item.genre}{" "}
-                    {item.hashtag && (
-                      <a
-                        href="#"
-                        className="text-base font-normal leading-[22px] text-[#F26423]"
-                      >
-                        {item.hashtag}
-                      </a>
-                    )}
-                  </span>
-                </div>
-              ))}
-            </div>
-          )}
+          ))}
         </div>
 
         <div className="flex justify-end mt-12">
