@@ -87,7 +87,7 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
 
   return (
     <div className="w-full h-full flex justify-center items-center">
-      <div className="w-[746px] px-10 py-10 bg-white rounded-2xl border-[1px] relative">
+      <div className="w-full md:w-[746px] px-10 py-10 bg-white rounded-2xl border-[1px] relative">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
           onClick={onClose}
@@ -115,13 +115,12 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
           data={currentGenres.data}
           onSearchResults={handleSearchResults}
         />
-
         <div
-          className="mt-10 grid"
-          style={{
-            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-            gap: "1rem",
-          }}
+          className={`mt-10 grid gap-4 ${
+            columns === 1
+              ? "grid-cols-1"
+              : `grid-cols-1 md:grid-cols-${columns}`
+          }`}
         >
           {filteredGenres.map((item, index) => (
             <div

@@ -43,7 +43,7 @@ const ContentCategoryPage = () => {
         </div>
 
         <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[50px] gap-10">
-          <div className="flex flex-col w-[400px] sm:w-[610px] lg:w-[808px] mx-auto">
+          <div className="flex flex-col w-full sm:w-[610px] lg:w-[808px] mx-auto">
             <p className="text-[21px] sm:text-[32px] leading-[26px] sm:leading-[42px] font-medium sm:font-bold mb-10 text-black text-center">
               Categorize the Video Content
             </p>
