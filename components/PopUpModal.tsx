@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SearchBar from "./SearchBar";
 import Image from "next/image";
 import ModalCancelIcon from "@/app/assets/modal-cancel.svg";
@@ -19,6 +19,7 @@ type onCloseProps = {
 
 const PopUpModal = ({ onClose }: onCloseProps) => {
   const router = useRouter();
+  // const [searchData, setSearchData] = useState(musicGenres);
   const [pageNubmer, setPageNumber] = useState(1);
   const [selectedMusic1, setSelectedMusic1] = useState("");
   const [filteredGenres, setFilteredGenres] =
@@ -35,35 +36,58 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
     useState<{ genre: React.ReactNode; hashtag: string }[]>(PaintDrawGenres);
 
   const [filterPatentableGenres, setFilterPatentableGenres] =
-    useState<
-      { category: React.ReactNode; description: string; hashtags: string[] }[]
-    >(PatentableGenres);
+    useState<{ genre: React.ReactNode; hashtag: string }[]>(PatentableGenres);
 
   const handleDoneClick = () => {
     const pageN = pageNubmer + 1;
     setPageNumber(pageN);
-    // setPageNumber((prevPage) => prevPage + 1);
     if (pageN == 6) {
       onClose();
       router.push("/auction/culinary-art");
     }
   };
-
   // const handleCheck1 = (str: string) => {
   //   setSelectedMusic1(str);
   // };
-
+  useEffect(() => {
+    console.log({ filterVisualACGenres });
+  }, [filterVisualACGenres]);
   const handleSearchResults = (
     results: { genre: React.ReactNode; hashtag: string }[]
   ) => {
-    const resultChanged =
-      results.length !== filteredGenres.length ||
-      results.some(
-        (result, index) => result.genre !== filteredGenres[index]?.genre
-      );
+    switch (pageNubmer) {
+      case 1:
+        const resultChanged =
+          results.length !== filteredGenres.length ||
+          results.some(
+            (result, index) => result.genre !== filteredGenres[index]?.genre
+          );
+        if (resultChanged) {
+          setFilteredGenres(results);
+        }
+        break;
+      case 2:
+        const resultChangedWS =
+          results.length !== filterWSGenres.length ||
+          results.some(
+            (result, index) => result.genre !== filterWSGenres[index]?.genre
+          );
 
-    if (resultChanged) {
-      setFilteredGenres(results);
+        if (resultChangedWS) {
+          SetFilterGenres(results);
+        }
+        break;
+      case 3:
+        SetFilterVisualACGenres(results);
+        break;
+
+      case 4:
+        SetFilterPaintDrawGenres(results);
+        break;
+
+      case 5:
+        setFilterPatentableGenres(results);
+        break;
     }
   };
 
@@ -88,7 +112,33 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
           </p>
         </div>
 
-        <SearchBar data={musicGenres} onSearchResults={handleSearchResults} />
+        {pageNubmer == 1 && (
+          <SearchBar data={musicGenres} onSearchResults={handleSearchResults} />
+        )}
+        {pageNubmer == 2 && (
+          <SearchBar
+            data={WritingStyleGenres}
+            onSearchResults={handleSearchResults}
+          />
+        )}
+        {pageNubmer == 3 && (
+          <SearchBar
+            data={VisualArtCraftsGenres}
+            onSearchResults={handleSearchResults}
+          />
+        )}
+        {pageNubmer == 4 && (
+          <SearchBar
+            data={PaintDrawGenres}
+            onSearchResults={handleSearchResults}
+          />
+        )}
+        {pageNubmer == 5 && (
+          <SearchBar
+            data={PatentableGenres}
+            onSearchResults={handleSearchResults}
+          />
+        )}
 
         <div className="mt-10">
           {pageNubmer == 1 && (
@@ -221,13 +271,13 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
                     // onChange={() => handleCheck1(item.genre)}
                   />
                   <span className="text-base font-normal leading-[22px]">
-                    {item.description}{" "}
-                    {item.hashtags && (
+                    {item.genre}{" "}
+                    {item.hashtag && (
                       <a
                         href="#"
                         className="text-base font-normal leading-[22px] text-[#F26423]"
                       >
-                        {item.hashtags}
+                        {item.hashtag}
                       </a>
                     )}
                   </span>
