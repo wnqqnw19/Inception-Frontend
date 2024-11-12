@@ -15,6 +15,7 @@ type ContentItems = {
 
 type DropdownSectionProps = {
   title: string;
+  hashtag: string;
   items: ContentItems[];
   initialVisibleItems?: number;
 };
@@ -22,6 +23,7 @@ type DropdownSectionProps = {
 const DropdownSection: React.FC<DropdownSectionProps> = ({
   title,
   items,
+  hashtag,
   initialVisibleItems = 3,
 }) => {
   const [isExplanded, SetIsExpanded] = useState(false);
@@ -49,7 +51,17 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
   return (
     <div className="container flex flex-col gap-4  py-9">
       <div className="flex justify-between">
-        <p className="text-base leading-[26px] font-normal">{title}</p>
+        <p className="text-base leading-[26px] font-normal">
+          {title}{" "}
+          {hashtag && (
+            <a
+              href="#"
+              className="text-[#F26423] text-base font-normal leading-[26px]"
+            >
+              {hashtag}
+            </a>
+          )}
+        </p>
 
         {isShownChevron ? (
           <Image

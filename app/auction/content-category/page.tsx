@@ -53,6 +53,7 @@ const ContentCategoryPage = () => {
                   <div key={index}>
                     <DropdownSection
                       title={category.title}
+                      hashtag=""
                       items={category.options.map((option) => ({
                         name: option.name,
                         hashtag: option.hashtag,

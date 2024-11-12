@@ -1,7 +1,11 @@
 import culinaryArtStyleGenres from "@/data/culinaryArtStyleGenres";
 import DropdownSection from "@/components/DropdownSection";
 import PreNextBtn from "@/components/PrevNextBtn";
-
+type ContentItems = {
+  name: string;
+  hashtag: string;
+  description: string;
+};
 const CulinaryArtStylePage = () => {
   return (
     <div className="container pt-9 sm:pt-11 mx-auto">
@@ -33,7 +37,15 @@ const CulinaryArtStylePage = () => {
                   <div key={index}>
                     <DropdownSection
                       title={item.genre}
+                      hashtag={item.hashtag}
                       items={[]}
+                      // items={[
+                      //   {
+                      //     name: item.genre,
+                      //     hashtag: item.hashtag,
+                      //     description: "",
+                      //   },
+                      // ]}
                       initialVisibleItems={4}
                     />
                   </div>
