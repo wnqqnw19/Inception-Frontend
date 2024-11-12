@@ -23,7 +23,9 @@ const genreData = [
   { data: PaintDrawGenres, columns: 3 },
   { data: PatentableGenres, columns: 1 },
 ];
-
+interface SelectedRadioIndex {
+  [pageNumber: number]: number; // pageNumber as key, index as value
+}
 const PopUpModal = ({ onClose }: onCloseProps) => {
   const router = useRouter();
   const [pageNumber, setPageNumber] = useState(1);
@@ -31,27 +33,33 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
   const [filteredGenres, setFilteredGenres] =
     useState<{ genre: React.ReactNode; hashtag: string }[]>(musicGenres);
 
-  const [selectedRadioIndex, setSelectedRadioIndex] = useState<number | null>(
-    null
-  );
+  const [selectedRadioIndex, setSelectedRadioIndex] =
+    useState<SelectedRadioIndex>({});
 
-  const handleRadioSelect = (index: number) => {
-    setSelectedRadioIndex(index);
+  const handleRadioSelect = (pageNumber: number, index: number) => {
+    setSelectedRadioIndex((prev) => ({
+      ...prev,
+      [pageNumber]: index, // Set pageNumber as key and index as value
+    }));
   };
 
   const handleDoneClick = () => {
-    if (pageNumber < genreData.length) {
-      setPageNumber(pageNumber + 1);
-      setFilteredGenres(
-        genreData[pageNumber].data.map((item) => ({
-          genre: item.genre as React.ReactNode,
-          hashtag: item.hashtag,
-        }))
-      );
-      searchBarRef.current?.resetSearchTerm();
+    if (selectedRadioIndex[pageNumber] !== undefined) {
+      if (pageNumber < genreData.length) {
+        setPageNumber(pageNumber + 1);
+        setFilteredGenres(
+          genreData[pageNumber].data.map((item) => ({
+            genre: item.genre as React.ReactNode,
+            hashtag: item.hashtag,
+          }))
+        );
+        searchBarRef.current?.resetSearchTerm();
+      } else {
+        onClose();
+        router.push("/auction/culinary-art");
+      }
     } else {
-      onClose();
-      router.push("/auction/culinary-art");
+      console.log("Please choose at least one option.");
     }
   };
 
@@ -102,9 +110,9 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
             <div
               className="flex flex-row gap-[10px] items-center"
               key={index}
-              onClick={() => handleRadioSelect(index)}
+              onClick={() => handleRadioSelect(pageNumber, index)}
             >
-              {selectedRadioIndex === index ? (
+              {selectedRadioIndex[pageNumber] === index ? (
                 <Image
                   src={CheckMarkIcon}
                   alt="Check Mark Icon"
