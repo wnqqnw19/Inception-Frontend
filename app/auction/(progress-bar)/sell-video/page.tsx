@@ -22,7 +22,7 @@ const SellVideoCopiesPage = () => {
             <div className="w-[78px] h-[25px] bg-[#F26423] rounded-[4px] px-[6px] py-[2px] text-white font-medium text-base leading-[21px]">
               Asset #1
             </div>
-            <p className="text-[18px] font-normal leading-[24px]">
+            <p className="text-[18px] font-normal leading-6">
               <span className="font-bold text-[#F26423]">172</span> Auctioned
               Single/Dual Stream{" "}
             </p>
@@ -35,7 +35,7 @@ const SellVideoCopiesPage = () => {
               <span className="font-normal text-[#000000B2]">(If yes)</span> How
               many copies of the video do you want to sell?
             </p>
-            <div className="flex gap-[15px] sm:gap-[20px]">
+            <div className="flex gap-[15px] sm:gap-5">
               <Image
                 src={DecreaseIcon}
                 alt="Increase Icon"
@@ -45,7 +45,7 @@ const SellVideoCopiesPage = () => {
                 className="cursor-pointer"
               />
               <div className="relative flex justify-center items-center bg-gradient-to-r from-[#F26423] to-[#FEE403] w-[76px] sm:w-[86px] h-[76px] sm:h-[86px] rounded-full">
-                <div className="flex justify-center items-center bg-white text-black px-8 py-[10px] text-[20px] leading-[26px] font-bold rounded-full w-[70px] sm:w-[80px] h-[70px] sm:h-[80px]">
+                <div className="flex justify-center items-center bg-white text-black px-8 py-[10px] text-xl leading-[26px] font-bold rounded-full w-[70px] sm:w-[80px] h-[70px] sm:h-[80px]">
                   <span className="text-2xl leading-[38px] font-normal text-[#F26423]">
                     {quantity}
                   </span>

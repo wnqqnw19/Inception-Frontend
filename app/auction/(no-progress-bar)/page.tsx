@@ -25,7 +25,7 @@ const AuctionPage = () => {
             <p className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[80px] sm:leading-[94px] tracking-tighter">
               Create Auction
             </p>
-            <p className="text-[20px] leading-8 font-bold">Step by Step</p>
+            <p className="text-xl leading-8 font-bold">Step by Step</p>
             <button
               className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] w-[145px] sm:w-[156px] px-6 sm:px-8 py-[10px] sm:py-[14px] rounded-[100px] font-bold text-base leading-[26px]"
               onClick={handleNextPage}

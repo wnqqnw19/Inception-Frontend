@@ -35,7 +35,7 @@ const ContentCategoryPage = () => {
             <div className="w-[78px] h-[25px] bg-[#F26423] rounded-[4px] px-[6px] py-[2px] text-white font-medium text-base leading-[21px]">
               Asset #1
             </div>
-            <p className="text-[18px] font-normal leading-[24px]">
+            <p className="text-[18px] font-normal leading-6">
               2 Auctioned Single/Dual Stream{" "}
               <span className="font-bold text-[#F26423]">Music</span> Video
             </p>

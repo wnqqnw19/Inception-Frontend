@@ -42,7 +42,7 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
 
       const updatedSelections =
         pageNumber === 5
-          ? [index] 
+          ? [index]
           : selectedIndices.includes(index)
           ? selectedIndices.filter((i) => i !== index)
           : selectedIndices.length < 3
@@ -135,9 +135,10 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
                   alt="Check Mark Icon"
                   width={24}
                   height={24}
+                  className="min-w-6"
                 />
               ) : (
-                <div className="w-[24px] h-[24px] border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                <div className="min-w-6 h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
               )}
               <span className="text-base font-normal leading-[22px]">
                 {item.genre}{" "}
