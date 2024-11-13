@@ -4,7 +4,7 @@ import LinkedInSvg from "../app/assets/auction/linkedin.svg";
 import InstagramSvg from "../app/assets/auction/Instagram.svg";
 import FacebookSvg from "../app/assets/auction/facebook.svg";
 
-export default function Footer() {
+export default function ViewFooter() {
   return (
     <div className="w-full h-[149px] bg-[#f3f1d6] mt-[70px]">
       <div className="flex justify-between items-center w-full h-[100px]">

@@ -1,6 +1,6 @@
 "use client";
 
-import Footer from "@/components/Footer";
+import ViewFooter from "@/components/Footer/ViewFooter";
 import Image from "next/image";
 import MdiEye from "@/app/assets/auction/mdi_eye.png";
 import BidItem from "@/components/BidItem";
@@ -118,7 +118,7 @@ export default function BidderViewpage() {
           </div>
         </main>
       </div>
-      <Footer />
+      <ViewFooter />
     </div>
   );
 }
