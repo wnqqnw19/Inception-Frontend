@@ -1,9 +1,9 @@
 import PreNextBtn from "@/components/PrevNextBtn";
-import LiveStreamingIcon from "@/app/assets/live-streaming.svg";
-import MultiStreamIcon from "@/app/assets/multi-stream.svg";
-import CollaborativeVideoIcon from "@/app/assets/collaboration-video.svg";
-import NoVideoIcon from "@/app/assets/no-video.svg";
-import NoAudioIcon from "@/app/assets/no-audio.svg";
+import LiveStreamingIcon from "@/app/assets/auction/live-streaming.svg";
+import MultiStreamIcon from "@/app/assets/auction/multi-stream.svg";
+import CollaborativeVideoIcon from "@/app/assets/auction/collaboration-video.svg";
+import NoVideoIcon from "@/app/assets/auction/no-video.svg";
+import NoAudioIcon from "@/app/assets/auction/no-audio.svg";
 import Image from "next/image";
 
 const videoOptions = [

@@ -2,8 +2,8 @@
 
 import PreNextBtn from "@/components/PrevNextBtn";
 import Image from "next/image";
-import IncreaseIcon from "@/app/assets/increase.svg";
-import DecreaseIcon from "@/app/assets/decrease.svg";
+import IncreaseIcon from "@/app/assets/auction/increase.svg";
+import DecreaseIcon from "@/app/assets/auction/decrease.svg";
 import { useState } from "react";
 
 const SellVideoCopiesPage = () => {

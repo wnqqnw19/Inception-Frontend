@@ -1,5 +1,5 @@
 import Image from "next/image";
-import Logo from "../app/assets/Logo.svg";
+import Logo from "../app/assets/auction/Logo.svg";
 
 const Header = () => {
   return (

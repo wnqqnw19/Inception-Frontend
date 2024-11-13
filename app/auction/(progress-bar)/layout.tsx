@@ -1,9 +1,9 @@
 import Image from "next/image";
-import QuestionMark from "@/app/assets/question-mark.svg";
+import QuestionMark from "@/app/assets/auction/question-mark.svg";
 
 import Header from "@/components/Header";
 import ProgressBar from "@/components/ProgressBar";
-import LogoRound from "@/app/assets/logoRound.svg";
+import LogoRound from "@/app/assets/auction/logoRound.svg";
 export default function AuctionLayout({
   children,
 }: {
