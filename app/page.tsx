@@ -1,5 +1,6 @@
 import Image from "next/image";
-import HiroImg from "@/app/assets/homepage/hiro.png";
+import HeroImg from "@/app/assets/homepage/hero.png";
+import MarketingSkechesImg from "@/app/assets/homepage/making-skeches.png";
 
 export default function Home() {
   return (
@@ -32,12 +33,57 @@ export default function Home() {
           </div>
           <div className="mt-8 md:mt-0">
             <Image
-              src={HiroImg}
+              src={HeroImg}
               alt="Hero Image"
               width={300}
               height={310}
               className="w-full md:w-[520px] h-auto"
             />
+          </div>
+        </section>
+      </div>
+
+      {/* About us section */}
+      <div className="w-full max-w-[1440px] mx-auto px-4">
+        <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[810px] bg-[black] py-10 md:py-0 gap-2 xl:gap-6">
+          <div className="mt-8 md:mt-0 px-2 xl:px-0 ml-0 xl:ml-[130px]">
+            <Image
+              src={MarketingSkechesImg}
+              alt="Hero Image"
+              width={552}
+              height={451}
+              className="w-full md:w-[552px] h-auto"
+            />
+          </div>
+          <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left px-4 xl:mr-[140px]">
+            <div className="flex flex-col gap-2 md:gap-[14px]">
+              <div className="flex flex-col gap-4  md:max-w-[516px]">
+                <p className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold text-white">
+                  About us
+                </p>
+                <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-white">
+                  We are a dynamic team of artists, tech enthusiasts, and
+                  industry experts who have come together to create a
+                  groundbreaking platform that combines the best elements of
+                  live video streaming, NFT auctions, and collaborative
+                  engagement. Our goal is to provide a space where creators can
+                  make unique content, connect with their audiences in
+                  unprecedented ways, and take control of their artistic
+                  journey.
+                </p>
+              </div>
+              <p className="text-base leading-6 font-normal text-[#FFFFFF]">
+                Inception was born from a passionate belief that artists and
+                creators should have the freedom to share their work, connect
+                with fans.
+              </p>
+            </div>
+
+            <div className="flex flex-col md:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
+              <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]">
+                Learn More
+              </button>
+            </div>
           </div>
         </section>
       </div>
