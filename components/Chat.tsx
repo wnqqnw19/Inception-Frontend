@@ -1,9 +1,9 @@
 import Image from "next/image";
-import DownIcon from "@/app/assets/down.svg";
-import KebabMenu from "@/app/assets/kebab.svg";
-import CancelBtn from "@/app/assets/cancel.svg";
-import SendIcon from "@/app/assets/send.svg";
-import Avartar from "@/app/assets/avatar.svg";
+import DownIcon from "@/app/assets/auction/down.svg";
+import KebabMenu from "@/app/assets/auction/kebab.svg";
+import CancelBtn from "@/app/assets/auction/cancel.svg";
+import SendIcon from "@/app/assets/auction/send.svg";
+import Avartar from "@/app/assets/auction/avatar.svg";
 
 const Chat = () => {
   return (

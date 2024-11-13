@@ -4,8 +4,8 @@ import PreNextBtn from "@/components/PrevNextBtn";
 import QuestionsBtn from "@/components/QuestionsBtn";
 import { useState } from "react";
 import Image from "next/image";
-import PlusIcon from "@/app/assets/plus.svg";
-import CheckMarkIcon from "@/app/assets/check-mark.svg";
+import PlusIcon from "@/app/assets/auction/plus.svg";
+import CheckMarkIcon from "@/app/assets/auction/check-mark.svg";
 
 const AuctionItemsPage = () => {
   const [selectedRadioIndex, SetSelectedRadioIndex] = useState<number | null>(

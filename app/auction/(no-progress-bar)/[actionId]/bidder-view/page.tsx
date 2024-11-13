@@ -2,12 +2,12 @@
 
 import Footer from "@/components/Footer";
 import Image from "next/image";
-import MdiEye from "@/app/assets/mdi_eye.png";
+import MdiEye from "@/app/assets/auction/mdi_eye.png";
 import BidItem from "@/components/BidItem";
 import VideoPalyer from "@/components/VideoPlayer";
-import WalletIcon from "@/app/assets/wallet.svg";
-import Creator from "@/app/assets/creator.png";
-import Bidder from "@/app/assets/bidder.png";
+import WalletIcon from "@/app/assets/auction/wallet.svg";
+import Creator from "@/app/assets/auction/creator.png";
+import Bidder from "@/app/assets/auction/bidder.png";
 
 import Chat from "@/components/Chat";
 import { useState } from "react";

@@ -1,6 +1,6 @@
 "use client";
 
-import SearchBarIcon from "@/app/assets/searchbar.svg";
+import SearchBarIcon from "@/app/assets/auction/searchbar.svg";
 import Image from "next/image";
 import {
   useState,

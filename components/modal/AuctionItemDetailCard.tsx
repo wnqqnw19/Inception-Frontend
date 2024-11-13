@@ -1,6 +1,6 @@
 import Image from "next/image";
-import VideoIcon from "@/app/assets/mid-video.svg";
-import ModalCancelIcon from "@/app/assets/modal-cancel.svg";
+import VideoIcon from "@/app/assets/auction/mid-video.svg";
+import ModalCancelIcon from "@/app/assets/auction/modal-cancel.svg";
 interface AuctionItemDetailCardProps {
   onClose: () => void;
   onBidNow: () => void;

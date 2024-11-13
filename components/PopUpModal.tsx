@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 import SearchBar, { SearchBarRef } from "./SearchBar";
 import Image from "next/image";
-import ModalCancelIcon from "@/app/assets/modal-cancel.svg";
-import CheckMarkIcon from "@/app/assets/check-mark.svg";
+import ModalCancelIcon from "@/app/assets/auction/modal-cancel.svg";
+import CheckMarkIcon from "@/app/assets/auction/check-mark.svg";
 import musicGenres from "@/data/musicGenres";
 import WritingStyleGenres from "@/data/writingStyleGenres";
 import VisualArtCraftsGenres from "@/data/visualArtCraftsGenres";

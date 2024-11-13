@@ -1,6 +1,6 @@
 import Image from "next/image";
-import Video from "@/app/assets/video.svg";
-import Pin from "@/app/assets/pin.svg";
+import Video from "@/app/assets/auction/video.svg";
+import Pin from "@/app/assets/auction/pin.svg";
 
 interface BidItemProps {
   onBidClick: () => void;
