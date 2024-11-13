@@ -1,6 +1,7 @@
 import Image from "next/image";
 import HeroImg from "@/app/assets/homepage/hero.png";
 import MarketingSkechesImg from "@/app/assets/homepage/making-skeches.png";
+import GuiterImg from "@/app/assets/homepage/guiter-back.png";
 
 export default function Home() {
   return (
@@ -83,6 +84,41 @@ export default function Home() {
               <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]">
                 Learn More
               </button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      {/* New connect section */}
+      <div className="w-full max-w-[1440px] mx-auto py-10 sm:px-4">
+        <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[580px] bg-[#FFFEF5] py-10 md:py-0 gap-2 xl:gap-6 relative">
+          <div className="absolute top-[40px] z-20">
+            <Image
+              src={GuiterImg}
+              alt="Hero Image"
+              width={1030}
+              height={509}
+              className="w-full md:w-[800px] lg:w-[1030px] h-auto"
+            />
+          </div>
+          <div className="flex flex-col gap-6 md:gap-10  text-center md:text-left px-4 z-30">
+            <div className="flex flex-col items-center gap-7 md:gap-10">
+              <div className="flex flex-col gap-4 text-center max-w-full md:max-w-[660px]">
+                <p className="text-[32px] md:text-[48px] leading-[36px] md:leading-[53px] font-bold text-[#010101]">
+                  Announcing new concert every week
+                </p>
+                <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#010101]">
+                  Get ready for an incredible experience! We are thrilled to
+                  announce that we will be bringing you a brand new concert
+                  every week. Prepare for unforgettable performances and
+                  thrilling live music moments. Stay tuned!
+                </p>
+              </div>
+              <div className="flex flex-col md:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
+                <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[149px] h-[46px]">
+                  Get Ticket
+                </button>
+              </div>
             </div>
           </div>
         </section>
