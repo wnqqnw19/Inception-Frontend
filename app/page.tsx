@@ -4,7 +4,7 @@ import ServiceFeatureCard from "@/components/ServiceFeatureCard";
 import MarketingSkechesImg from "@/app/assets/homepage/making-skeches.png";
 import GuiterImg from "@/app/assets/homepage/guiter-back.png";
 import Features from "@/data/Services";
-
+import MusicFansImg from "@/app/assets/homepage/music-fans.png";
 // const features = [
 //   {
 //     icon: AuctionIcon,
@@ -175,6 +175,23 @@ export default function Home() {
                   description={feature.description}
                 />
               ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Creative Journey section */}
+        <section className="flex flex-col md:flex-row h-auto lg:h-[980px] justify-center bg-white gap-2 xl:gap-6">
+          <div className="flex flex-col gap-8 xl:gap-[45px] text-center xl:px-[150px] pt-20 xl:pt-[150px] pb-20 xl:pb-0 ">
+            <p className="text-[32px] md:text-[48px] leading-[36px] md:leading-[53px] font-bold text-black">
+              See our Creative Journey
+            </p>
+            <div className="">
+              <Image
+                src={MusicFansImg}
+                alt="Creative Journey Image"
+                width={1140}
+                height={642}
+              />
             </div>
           </div>
         </section>
