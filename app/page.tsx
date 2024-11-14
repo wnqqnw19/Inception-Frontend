@@ -5,44 +5,10 @@ import MarketingSkechesImg from "@/app/assets/homepage/making-skeches.png";
 import GuiterImg from "@/app/assets/homepage/guiter-back.png";
 import Features from "@/data/Services";
 import MusicFansImg from "@/app/assets/homepage/music-fans.png";
-// const features = [
-//   {
-//     icon: AuctionIcon,
-//     title: "Auction Creations",
-//     description:
-//       "Create custom auctions, selling videos of their creative process and the final content itself.",
-//   },
-//   {
-//     icon: GuardIcon,
-//     title: "Artistic Rights Guard",
-//     description:
-//       "Secure copyright rights for each associated NFT, ensuring protection and control over their artistic works.",
-//   },
-//   {
-//     icon: CommunityIcon,
-//     title: "Creative Connections",
-//     description:
-//       "Engage with fans and potential collaborators, fostering a sense of community and connection from the inception of their creations.",
-//   },
-//   {
-//     icon: MysteryIcon,
-//     title: "Mystery Auctions",
-//     description:
-//       "Break free from traditional intermediaries, enabling musicians to earn fair compensation without relying on record labels or unfair streaming practices.",
-//   },
-//   {
-//     icon: MusicIcon,
-//     title: "Music Fusion",
-//     description:
-//       "Stream their music and connect with a global audience through our curated compilation streams of new music.",
-//   },
-//   {
-//     icon: ShowcaseIcon,
-//     title: "Showcase Secrets",
-//     description:
-//       "Participate in TV show-like experiences, such as auctioning songs while choosing not to reveal their identity until the end, or pitching ideas for investment or sale.",
-//   },
-// ];
+import FirstStepIcon from "@/app/assets/homepage/first-step.svg";
+import SecondStepIcon from "@/app/assets/homepage/second-step.svg";
+import ThirdStepIcon from "@/app/assets/homepage/third-step.svg";
+import StepLineIcon from "@/app/assets/homepage/step-line.svg";
 
 export default function Home() {
   return (
@@ -192,6 +158,79 @@ export default function Home() {
                 width={1140}
                 height={642}
               />
+            </div>
+          </div>
+        </section>
+
+        {/* Our services section */}
+        <section className="flex flex-col md:flex-row h-auto lg:h-[650px] justify-center bg-[black] gap-2 xl:gap-6">
+          <div className="flex flex-col px-5 lg:px-[150px] pt-20 xl:pt-[150px] pb-20 gap-10 xl:gap-[56px] text-center">
+            <p className="text-[32px] md:text-[48px] leading-[36px] md:leading-[53px] font-bold text-[#FFFFFF]">
+              How it works
+            </p>
+            <div className="flex flex-col sm:flex-row items-center gap-2 lg:gap-[35px]">
+              <div className="flex flex-col rounded-[15px] gap-7 justify-end items-center">
+                <Image
+                  src={FirstStepIcon}
+                  alt="Step 1"
+                  width={182}
+                  height={179}
+                />
+                <div className="flex flex-col text-center gap-2">
+                  <p className="text-2xl leading-9 font-semibold text-[#FAFAFA]">
+                    Step 1
+                  </p>
+                  <p className="text-base leading-6 font-normal text-[#FAFAFA] lg:max-w-[205px]">
+                    A video of the musician creating a new song
+                  </p>
+                </div>
+              </div>
+              <Image
+                src={StepLineIcon}
+                alt=""
+                width={148}
+                height={5}
+                className="hidden sm:block mb-[70px] w-12 md:w-24 xl:w-[148px]"
+              />
+              <div className="flex flex-col rounded-[15px] gap-7 justify-end items-center">
+                <Image
+                  src={SecondStepIcon}
+                  alt="Step 1"
+                  width={182}
+                  height={179}
+                />
+                <div className="flex flex-col text-center gap-[5px]">
+                  <p className="text-2xl leading-9 font-semibold text-[#FAFAFA]">
+                    Step 2
+                  </p>
+                  <p className="text-base leading-6 font-normal text-[#FAFAFA] xl:max-w-[180px]">
+                    An mp3 of the completed song
+                  </p>
+                </div>
+              </div>
+              <Image
+                src={StepLineIcon}
+                alt=""
+                width={148}
+                height={5}
+                className="hidden sm:block mb-[70px] w-12 md:w-24 lg:w-[148px]"
+              />
+              <div className="flex flex-col rounded-[15px] gap-7 justify-end items-center">
+                <Image
+                  src={ThirdStepIcon}
+                  alt="Step 1"
+                  width={182}
+                  height={179}
+                />
+                <div className="flex flex-col text-center gap-2">
+                  <p className="text-2xl leading-9 font-semibold text-[#FAFAFA]">
+                    Step 3
+                  </p>
+                  <p className="text-base leading-6 font-normal text-[#FAFAFA] xl:max-w-[150px]">
+                    A ticket to an upcoming concert.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>
