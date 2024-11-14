@@ -1,5 +1,6 @@
 import Image from "next/image";
 import MeetingImg from "@/app/assets/homepage/about-us/meeting.png";
+import BrandStoryImg from "@/app/assets/homepage/about-us/brand-story.png";
 
 const AboutUsPage = () => {
   return (
@@ -16,6 +17,48 @@ const AboutUsPage = () => {
             <p className="text-3xl md:text-[80px] leading-tight md:leading-[88px] font-bold text-white text-center px-4 md:px-0">
               About us
             </p>
+          </div>
+        </section>
+
+        <section className="flex flex-col md:flex-row items-center justify-center h-auto md:h-[810px] bg-white py-10 md:py-0 gap-2 xl:gap-6">
+          <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left px-4">
+            <div className="flex flex-col gap-2 md:gap-[14px]">
+              <div className="flex flex-col gap-4  md:max-w-[470px] lg:max-w-[516px]">
+                <p className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold text-[#010101]">
+                  Brand Story
+                </p>
+                <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#010101]">
+                  Inception was born from a passionate belief that artists and
+                  creators should have the freedom to share their work, connect
+                  with fans, and be fairly compensated for their talent. We set
+                  out to build a platform that transcends boundaries, fuses
+                  cutting-edge technology with artistic expression, and
+                  redefines the future of creative empowerment.
+                </p>
+              </div>
+              <p className="text-base leading-6 font-normal text-[#010101]">
+                We are a dynamic team of artists, tech enthusiasts, and industry
+                experts who have come together to create a groundbreaking
+                platform that combines the best elements of live video
+                streaming, NFT auctions, and collaborative engagement
+              </p>
+            </div>
+
+            <div className="flex flex-col md:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
+              <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]">
+                Learn More
+              </button>
+            </div>
+          </div>
+
+          <div className="mt-8 md:mt-0 px-2 xl:px-0">
+            <Image
+              src={BrandStoryImg}
+              alt="Hero Image"
+              width={581}
+              height={451}
+              className="w-full md:w-[581px] h-auto"
+            />
           </div>
         </section>
       </div>
