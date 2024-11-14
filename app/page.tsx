@@ -21,10 +21,10 @@ import faqItems from "@/data/FAQItems";
 
 export default function Home() {
   return (
-    <div className="bg-white text-gray-800mx-auto">
+    <div className="bg-white text-gray-800mx-auto mt-[100px]">
       <div className="w-full max-w-[1440px] mx-auto">
         {/* Hero section */}
-        <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[810px] bg-[#FFFEF5] py-10 md:py-0">
+        <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[810px] bg-[#FFFEF5] py-10 md:py-0 px-6">
           <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left">
             <div className="flex flex-col gap-2 md:gap-4">
               <p className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold">
