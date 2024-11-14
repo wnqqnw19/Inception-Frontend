@@ -22,7 +22,7 @@ import faqItems from "@/data/FAQItems";
 export default function Home() {
   return (
     <div className="bg-white text-gray-800mx-auto">
-      <div className="w-full max-w-[1440px] mx-auto px-4">
+      <div className="w-full max-w-[1440px] mx-auto">
         {/* Hero section */}
         <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[810px] bg-[#FFFEF5] py-10 md:py-0">
           <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left">

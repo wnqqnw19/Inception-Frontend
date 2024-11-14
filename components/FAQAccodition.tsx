@@ -18,7 +18,7 @@ const FAQAccordion = ({ items }: { items: FAQItem[] }) => {
   };
 
   return (
-    <div className="flex flex-col w-full md:w-[879px] gap-4 divide-y divide-[#010101] px-4 sm:px-6 lg:px-0">
+    <div className="flex flex-col w-full lg:w-[879px] gap-4 divide-y divide-[#010101] px-4 sm:px-6 lg:px-0">
       {items.map((item, index) => (
         <div
           key={index}
