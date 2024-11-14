@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Logo from "../app/assets/auction/Logo.svg";
+import Logo from "@/app/assets/auction/Logo.svg";
 import MenuOpenIcon from "@/app/assets/homepage/menu-open.svg";
 import MenuCloseIcon from "@/app/assets/homepage/menu-close.svg";
 import { useState } from "react";
@@ -13,7 +13,7 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
-    <header className="flex justify-center items-center z-10 fixed top-0 w-full">
+    <header className="flex justify-center items-center z-50 fixed top-0 w-full">
       <div
         className={`flex items-center w-full xl:w-[1440px] max-w-[1440px] mx-auto h-[100px] z-30 bg-black px-10 xl:px-[105px] ${
           isLoggIn ? "justify-center" : "justify-between"
@@ -28,13 +28,13 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
               {" "}
               <nav className="flex items-center sm:space-x-3 lg:space-x-6 xl:space-x-12">
                 <a
-                  href="#"
+                  href="/"
                   className="text-base leading-6 font-normal text-white"
                 >
                   Home
                 </a>
                 <a
-                  href="#"
+                  href="/about-us"
                   className="text-base leading-6 font-normal text-white"
                 >
                   About us

@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-import Header from "@/components/Header";
+import Header from "@/components/Header/Header";
 import LogoRound from "@/app/assets/auction/logoRound.svg";
 export default function AuctionLayout({
   children,
