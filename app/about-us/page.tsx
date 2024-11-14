@@ -41,7 +41,7 @@ const AboutUsPage = () => {
                   redefines the future of creative empowerment.
                 </p>
               </div>
-              <p className="text-base leading-6 font-normal text-[#010101]">
+              <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#010101]">
                 We are a dynamic team of artists, tech enthusiasts, and industry
                 experts who have come together to create a groundbreaking
                 platform that combines the best elements of live video
