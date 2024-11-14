@@ -1,7 +1,7 @@
-import Image from "next/image";
+import Image, { StaticImageData } from "next/image";
 
 interface FeatureCardProps {
-  icon: string;
+  icon: StaticImageData;
   title: string;
   description: string;
 }
