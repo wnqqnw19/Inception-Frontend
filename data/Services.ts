@@ -1,9 +1,9 @@
-import AuctionIcon from "@/app/assets/homepage/auction.svg";
-import CommunityIcon from "@/app/assets/homepage/community.svg";
-import MusicIcon from "@/app/assets/homepage/musical-note.svg";
-import MysteryIcon from "@/app/assets/homepage/mystery.svg";
-import ShowcaseIcon from "@/app/assets/homepage/showcase.svg";
-import GuardIcon from "@/app/assets/homepage/guard.svg";
+import AuctionIcon from "@/app/assets/homepage/services/auction.svg";
+import CommunityIcon from "@/app/assets/homepage/services/community.svg";
+import MusicIcon from "@/app/assets/homepage/services/musical-note.svg";
+import MysteryIcon from "@/app/assets/homepage/services/mystery.svg";
+import ShowcaseIcon from "@/app/assets/homepage/services/showcase.svg";
+import GuardIcon from "@/app/assets/homepage/services/guard.svg";
 
 const Features = [
   {

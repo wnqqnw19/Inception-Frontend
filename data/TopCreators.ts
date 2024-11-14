@@ -5,7 +5,7 @@ import LeslieImg from "@/app/assets/homepage/top-creators/leslie.png";
 import BrooklyImg from "@/app/assets/homepage/top-creators/brooklyn.png";
 import DiannieImg from "@/app/assets/homepage/top-creators/dianne.png";
 
-const TopCreatorsData = [
+const TopCreators = [
   {
     name: "Theresa Webb",
     ethAmount: 542.298,
@@ -45,4 +45,4 @@ const TopCreatorsData = [
   },
 ];
 
-export default TopCreatorsData;
+export default TopCreators;

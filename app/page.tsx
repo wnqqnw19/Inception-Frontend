@@ -5,11 +5,11 @@ import MarketingSkechesImg from "@/app/assets/homepage/making-skeches.png";
 import GuiterImg from "@/app/assets/homepage/guiter-back.png";
 import Features from "@/data/Services";
 import MusicFansImg from "@/app/assets/homepage/music-fans.png";
-import FirstStepIcon from "@/app/assets/homepage/first-step.svg";
-import SecondStepIcon from "@/app/assets/homepage/second-step.svg";
-import ThirdStepIcon from "@/app/assets/homepage/third-step.svg";
-import StepLineIcon from "@/app/assets/homepage/step-line.svg";
-import TopCreatorsData from "@/data/TopCreatorsData";
+import FirstStepIcon from "@/app/assets/homepage/how-it-wroks/first-step.svg";
+import SecondStepIcon from "@/app/assets/homepage/how-it-wroks/second-step.svg";
+import ThirdStepIcon from "@/app/assets/homepage/how-it-wroks/third-step.svg";
+import StepLineIcon from "@/app/assets/homepage/how-it-wroks/step-line.svg";
+import TopCreators from "@/data/TopCreators";
 
 export default function Home() {
   return (
@@ -244,7 +244,7 @@ export default function Home() {
             </p>
             <div className="flex flex-col justify-center items-center">
               <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 p-4 ">
-                {TopCreatorsData.map((user, index) =>
+                {TopCreators.map((user, index) =>
                   user.name === "Theresa Webb" ? (
                     <div
                       key={index}
