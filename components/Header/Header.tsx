@@ -64,9 +64,9 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
               </nav>
             </div>
             <div className="hidden md:flex gap-1 lg:gap-4">
-              <button className="text-white w-[112px] h-[46px] px-3 py-[11px] rounded-full text-base leading-6 font-semibold">
+              <a href="/creator" className="text-white w-[112px] h-[46px] px-3 py-[11px] rounded-full text-base leading-6 font-semibold">
                 Contact Us
-              </button>
+              </a>
               <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full md:w-auto">
                 <button
                   className={`bg-black text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold 4${
