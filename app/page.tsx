@@ -15,6 +15,9 @@ import AuctionList from "@/components/AuctionCard";
 import AuctionCardItems from "@/data/auctionCardItems";
 import LargeFlowIcon from "@/app/assets/homepage/live-auctions/large-flow.svg";
 import SmallFlowIcon from "@/app/assets/homepage/live-auctions/small-flow.svg";
+import FAQAccodition from "@/components/FAQAccodition";
+
+import faqItems from "@/data/FAQItems";
 
 export default function Home() {
   return (
@@ -241,7 +244,7 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Top Creators */}
+        {/* Top Creators section*/}
         <section className="flex flex-col md:flex-row items-center justify-center h-auto xl:h-[761px] bg-[#FFFEF5]">
           <div className="flex flex-col gap-5 sm:gap-[45px] text-center py-16 sm:py-24 xl:py-[150px]">
             <p className="text-3xl md:text-4xl lg:text-5xl leading-[53px] font-bold">
@@ -326,15 +329,15 @@ export default function Home() {
             </div>
           </div>
         </section>
-        
-        {/* Live Auction */}
+
+        {/* Live Auction section*/}
         <section className="flex flex-col md:flex-row h-auto lg:h-[902px] justify-center bg-black gap-2 xl:gap-6 relative">
           <Image
             src={LiveAuctionBackImg}
             alt="Live Auction Background"
             className="w-full h-full absolute top-0 left-0 z-20"
           />
-          <div className="pt-[150px] pb-[100px] flex flex-col gap-[45px] z-30">
+          <div className="pt-[100px] sm:pt-[150px] pb-[100px] flex flex-col gap-[45px] z-30">
             <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center">
               Live Auctions
             </p>
@@ -369,6 +372,16 @@ export default function Home() {
                 />
               </div>
             </div>
+          </div>
+        </section>
+
+        {/* FAQ section */}
+        <section className="flex flex-col md:flex-row h-auto md:h-[810px] bg-[#FFFEF5] pt-[100px] sm:pt-[150px] pb-10 sm:pb-0">
+          <div className="flex flex-col mx-auto gap-11 sm:gap-[65px]">
+            <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#010101] text-center">
+              Frequently asked questions
+            </p>
+            <FAQAccodition items={faqItems} />{" "}
           </div>
         </section>
       </div>
