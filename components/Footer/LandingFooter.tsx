@@ -6,8 +6,8 @@ import InstagramIcon from "@/app/assets/homepage/footer/instagram.svg";
 
 const LandingFooter = () => {
   return (
-    <footer className="w-full absolute left-0">
-      <div className="w-full max-w-[1440px] h-full md:h-[425px] bg-[#11110E] text-white flex flex-col justify-between mx-auto pt-14">
+    <footer className="w-full absolute left-0 bg-[#11110E]">
+      <div className="w-full max-w-[1440px] h-full md:h-[425px]  text-white flex flex-col justify-between mx-auto pt-14">
         <div className="flex flex-col md:flex-row justify-around gap-8 px-12">
           <div className="flex flex-1 flex-col w-full md:w-[407px] lg:ml-20 xl:ml-[102px]">
             <Image src={Logo} alt="Logo" width={196} height={47} />

@@ -16,86 +16,90 @@ import AuctionCardItems from "@/data/auctionCardItems";
 import LargeFlowIcon from "@/app/assets/homepage/live-auctions/large-flow.svg";
 import SmallFlowIcon from "@/app/assets/homepage/live-auctions/small-flow.svg";
 import FAQAccodition from "@/components/FAQAccodition";
+import VideoRunIcon from "@/app/assets/homepage/video-run.png";
 
 import faqItems from "@/data/FAQItems";
 
 export default function Home() {
   return (
-    <div className="bg-white text-gray-800mx-auto mt-[100px]">
-      <div className="w-full max-w-[1440px] mx-auto">
-        <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[810px] bg-[#FFFEF5] py-10 md:py-0 px-6">
-          <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left">
-            <div className="flex flex-col gap-2 md:gap-4">
-              <p className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold">
-                Engage your fans as you create
-              </p>
-              <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#010101]">
-                Platform lets creators showcase, auction, and sell multiple
-                assets (videos, images, audio, physical art) with customized
-                copyright rights.
-              </p>
-            </div>
+    <div className="bg-[#FFFEF5] mx-auto mt-[100px]">
+      <div className="w-full mx-auto">
+        <section className="flex justify-center">
+          <div className="flex flex-col md:flex-row items-center justify-around w-full xl:w-[1320px] h-auto md:h-[810px] bg-[#FFFEF5] py-10 md:py-0 px-6">
+            <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left">
+              <div className="flex flex-col gap-2 md:gap-4">
+                <p className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold">
+                  Engage your fans as you create
+                </p>
+                <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#010101]">
+                  Platform lets creators showcase, auction, and sell multiple
+                  assets (videos, images, audio, physical art) with customized
+                  copyright rights.
+                </p>
+              </div>
 
-            <div className="flex flex-col md:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
-              <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]">
-                Create Auction
-              </button>
-              <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full md:w-auto">
-                <button className="bg-white text-black w-full md:w-[129px] h-[46px] px-6 md:px-[34px] py-2 md:py-[11px] rounded-full text-sm md:text-base leading-5 md:leading-6 font-semibold">
-                  Sign up
+              <div className="flex flex-col md:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
+                <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]">
+                  Create Auction
                 </button>
+                <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full md:w-auto">
+                  <button className="bg-white text-black w-full md:w-[129px] h-[46px] px-6 md:px-[34px] py-2 md:py-[11px] rounded-full text-sm md:text-base leading-5 md:leading-6 font-semibold">
+                    Sign up
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-          <div className="mt-8 md:mt-0">
-            <Image
-              src={HeroImg}
-              alt="Hero Image"
-              width={300}
-              height={310}
-              className="w-full md:w-[520px] h-auto"
-            />
+            <div className="mt-8 md:mt-0">
+              <Image
+                src={HeroImg}
+                alt="Hero Image"
+                width={300}
+                height={310}
+                className="w-full md:w-[520px] h-auto"
+              />
+            </div>
           </div>
         </section>
-
-        <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[810px] bg-[black] py-10 md:py-0 gap-2 xl:gap-6">
-          <div className="mt-8 md:mt-0 px-2 xl:px-0 ml-0 xl:ml-[130px]">
-            <Image
-              src={MarketingSkechesImg}
-              alt="Hero Image"
-              width={552}
-              height={451}
-              className="w-full md:w-[552px] h-auto"
-            />
-          </div>
-          <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left px-4 xl:mr-[140px]">
-            <div className="flex flex-col gap-2 md:gap-[14px]">
-              <div className="flex flex-col gap-4  md:max-w-[516px]">
-                <p className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold text-white">
-                  About us
-                </p>
-                <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-white">
-                  We are a dynamic team of artists, tech enthusiasts, and
-                  industry experts who have come together to create a
-                  groundbreaking platform that combines the best elements of
-                  live video streaming, NFT auctions, and collaborative
-                  engagement. Our goal is to provide a space where creators can
-                  make unique content, connect with their audiences in
-                  unprecedented ways, and take control of their artistic
-                  journey.
+        <section className="flex justify-center bg-[black]">
+          <div className="flex flex-col md:flex-row items-center justify-around w-[1440px] h-auto md:h-[810px] py-10 md:py-0 gap-2 xl:gap-6">
+            <div className="mt-8 md:mt-0 px-2 xl:px-0 ml-0 xl:ml-[130px]">
+              <Image
+                src={MarketingSkechesImg}
+                alt="Hero Image"
+                width={552}
+                height={451}
+                className="w-full md:w-[552px] h-auto"
+              />
+            </div>
+            <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left px-4 xl:mr-[140px]">
+              <div className="flex flex-col gap-2 md:gap-[14px]">
+                <div className="flex flex-col gap-4  md:max-w-[516px]">
+                  <p className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold text-white">
+                    About us
+                  </p>
+                  <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-white">
+                    We are a dynamic team of artists, tech enthusiasts, and
+                    industry experts who have come together to create a
+                    groundbreaking platform that combines the best elements of
+                    live video streaming, NFT auctions, and collaborative
+                    engagement. Our goal is to provide a space where creators
+                    can make unique content, connect with their audiences in
+                    unprecedented ways, and take control of their artistic
+                    journey.
+                  </p>
+                </div>
+                <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#FFFFFF]">
+                  Inception was born from a passionate belief that artists and
+                  creators should have the freedom to share their work, connect
+                  with fans.
                 </p>
               </div>
-              <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#FFFFFF]">
-                Inception was born from a passionate belief that artists and
-                creators should have the freedom to share their work, connect
-                with fans.
-              </p>
-            </div>
 
-            <div className="flex flex-col md:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
-              <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]">
-                Learn More
-              </button>
+              <div className="flex flex-col md:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
+                <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]">
+                  Learn More
+                </button>
+              </div>
             </div>
           </div>
         </section>
@@ -155,12 +159,19 @@ export default function Home() {
             <p className="text-[32px] md:text-[48px] leading-[36px] md:leading-[53px] font-bold text-black">
               See our Creative Journey
             </p>
-            <div className="">
+            <div className="relative">
               <Image
                 src={MusicFansImg}
                 alt="Creative Journey Image"
                 width={1140}
                 height={642}
+              />
+              <Image
+                src={VideoRunIcon}
+                alt="Creative Journey Image"
+                width={73}
+                height={73}
+                className="absolute top-1/2 -translate-x-1/2 left-1/2 -translate-y-1/2"
               />
             </div>
           </div>
@@ -323,51 +334,53 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="flex flex-col md:flex-row h-auto lg:h-[902px] justify-center bg-black gap-2 xl:gap-6 relative">
+        <section className="w-full flex justify-center bg-black relative">
           <Image
             src={LiveAuctionBackImg}
             alt="Live Auction Background"
             className="w-full h-full absolute top-0 left-0 z-20"
           />
-          <div className="pt-[100px] sm:pt-[150px] pb-[100px] flex flex-col gap-[45px] z-30">
-            <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center">
-              Live Auctions
-            </p>
-            <div className="flex flex-col items-center gap-[45px]">
-              <div className="flex gap-6">
-                <AuctionList items={AuctionCardItems} />
-              </div>
-              <div className="flex gap-[7px]">
-                <Image
-                  src={LargeFlowIcon}
-                  alt="Large flow"
-                  width={54}
-                  height={11}
-                />
-                <Image
-                  src={SmallFlowIcon}
-                  alt="Large flow"
-                  width={19}
-                  height={11}
-                />
-                <Image
-                  src={SmallFlowIcon}
-                  alt="Large flow"
-                  width={19}
-                  height={11}
-                />
-                <Image
-                  src={SmallFlowIcon}
-                  alt="Large flow"
-                  width={19}
-                  height={11}
-                />
+          <div className="flex flex-col md:flex-row max-w-[1440px] h-auto lg:h-[902px] justify-center bg-black gap-2 xl:gap-6 relative">
+            <div className="pt-[100px] sm:pt-[150px] pb-[100px] flex flex-col gap-[45px] z-30">
+              <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center">
+                Live Auctions
+              </p>
+              <div className="flex flex-col items-center gap-[45px]">
+                <div className="flex gap-6">
+                  <AuctionList items={AuctionCardItems} />
+                </div>
+                <div className="flex gap-[7px]">
+                  <Image
+                    src={LargeFlowIcon}
+                    alt="Large flow"
+                    width={54}
+                    height={11}
+                  />
+                  <Image
+                    src={SmallFlowIcon}
+                    alt="Large flow"
+                    width={19}
+                    height={11}
+                  />
+                  <Image
+                    src={SmallFlowIcon}
+                    alt="Large flow"
+                    width={19}
+                    height={11}
+                  />
+                  <Image
+                    src={SmallFlowIcon}
+                    alt="Large flow"
+                    width={19}
+                    height={11}
+                  />
+                </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="flex flex-col md:flex-row h-auto md:h-[810px] bg-[#FFFEF5] pt-[100px] sm:pt-[150px] pb-10 sm:pb-0">
+        <section className="flex flex-col md:flex-row h-auto md:h-[810px] pt-[100px] sm:pt-[150px] pb-10 sm:pb-0">
           <div className="flex flex-col mx-auto gap-11 sm:gap-[65px]">
             <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#010101] text-center">
               Frequently asked questions
