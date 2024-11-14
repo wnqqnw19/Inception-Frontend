@@ -40,13 +40,13 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
                   About us
                 </a>
                 <a
-                  href="#"
+                  href="/services"
                   className="text-base leading-6 font-normal text-white"
                 >
                   Services
                 </a>
                 <a
-                  href="#"
+                  href="/faq"
                   className="text-base leading-6 font-normal text-white"
                 >
                   FAQ
@@ -95,16 +95,16 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
       {/* Mobile Navigation */}
       {!isLoggIn && isMobileMenuOpen && (
         <nav className="md:hidden bg-black text-white flex flex-col items-center space-y-4 py-4 w-full absolute top-[100px] right-0">
-          <a href="#" className="text-base leading-6 font-normal">
+          <a href="/" className="text-base leading-6 font-normal">
             Home
           </a>
-          <a href="#" className="text-base leading-6 font-normal">
+          <a href="/about-us" className="text-base leading-6 font-normal">
             About us
           </a>
-          <a href="#" className="text-base leading-6 font-normal">
+          <a href="/services" className="text-base leading-6 font-normal">
             Services
           </a>
-          <a href="#" className="text-base leading-6 font-normal">
+          <a href="/faq" className="text-base leading-6 font-normal">
             FAQ
           </a>
           <button className="text-white w-full sm:w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold">

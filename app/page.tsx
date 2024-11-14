@@ -23,7 +23,6 @@ export default function Home() {
   return (
     <div className="bg-white text-gray-800mx-auto mt-[100px]">
       <div className="w-full max-w-[1440px] mx-auto">
-        {/* Hero section */}
         <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[810px] bg-[#FFFEF5] py-10 md:py-0 px-6">
           <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left">
             <div className="flex flex-col gap-2 md:gap-4">
@@ -59,7 +58,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* About us section */}
         <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[810px] bg-[black] py-10 md:py-0 gap-2 xl:gap-6">
           <div className="mt-8 md:mt-0 px-2 xl:px-0 ml-0 xl:ml-[130px]">
             <Image
@@ -87,7 +85,7 @@ export default function Home() {
                   journey.
                 </p>
               </div>
-              <p className="text-base leading-6 font-normal text-[#FFFFFF]">
+              <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#FFFFFF]">
                 Inception was born from a passionate belief that artists and
                 creators should have the freedom to share their work, connect
                 with fans.
@@ -102,7 +100,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Announce New connect section */}
         <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[580px] bg-[#FFFEF5] py-16 md:py-0 gap-2 xl:gap-6 relative">
           <div className="absolute top-[40px] z-20">
             <Image
@@ -135,7 +132,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Our services section */}
         <section className="flex flex-col md:flex-row h-auto lg:h-[1061px] justify-center bg-[black] gap-2 xl:gap-6">
           <div className="flex flex-col xl:px-[150px] pt-20 xl:pt-[150px] xl:gap-[45px] text-center pb-10">
             <p className="text-[32px] md:text-[48px] leading-[36px] md:leading-[53px] font-bold text-[#FFFFFF]">
@@ -154,7 +150,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Creative Journey section */}
         <section className="flex flex-col md:flex-row h-auto lg:h-[980px] justify-center bg-white gap-2 xl:gap-6">
           <div className="flex flex-col gap-8 xl:gap-[45px] text-center xl:px-[150px] pt-20 xl:pt-[150px] pb-20 xl:pb-0 ">
             <p className="text-[32px] md:text-[48px] leading-[36px] md:leading-[53px] font-bold text-black">
@@ -171,7 +166,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Our services section */}
         <section className="flex flex-col md:flex-row h-auto lg:h-[650px] justify-center bg-[black] gap-2 xl:gap-6">
           <div className="flex flex-col px-5 lg:px-[150px] pt-20 xl:pt-[150px] pb-20 gap-10 xl:gap-[56px] text-center">
             <p className="text-[32px] md:text-[48px] leading-[36px] md:leading-[53px] font-bold text-[#FFFFFF]">
@@ -244,7 +238,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Top Creators section*/}
         <section className="flex flex-col md:flex-row items-center justify-center h-auto xl:h-[761px] bg-[#FFFEF5]">
           <div className="flex flex-col gap-5 sm:gap-[45px] text-center py-16 sm:py-24 xl:py-[150px]">
             <p className="text-3xl md:text-4xl lg:text-5xl leading-[53px] font-bold">
@@ -330,7 +323,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Live Auction section*/}
         <section className="flex flex-col md:flex-row h-auto lg:h-[902px] justify-center bg-black gap-2 xl:gap-6 relative">
           <Image
             src={LiveAuctionBackImg}
@@ -375,7 +367,6 @@ export default function Home() {
           </div>
         </section>
 
-        {/* FAQ section */}
         <section className="flex flex-col md:flex-row h-auto md:h-[810px] bg-[#FFFEF5] pt-[100px] sm:pt-[150px] pb-10 sm:pb-0">
           <div className="flex flex-col mx-auto gap-11 sm:gap-[65px]">
             <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#010101] text-center">
