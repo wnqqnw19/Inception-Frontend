@@ -10,6 +10,11 @@ import SecondStepIcon from "@/app/assets/homepage/how-it-wroks/second-step.svg";
 import ThirdStepIcon from "@/app/assets/homepage/how-it-wroks/third-step.svg";
 import StepLineIcon from "@/app/assets/homepage/how-it-wroks/step-line.svg";
 import TopCreators from "@/data/TopCreators";
+import LiveAuctionBackImg from "@/app/assets/homepage/live-auctions/live-auction-back.png";
+import AuctionList from "@/components/AuctionCard";
+import AuctionCardItems from "@/data/auctionCardItems";
+import LargeFlowIcon from "@/app/assets/homepage/live-auctions/large-flow.svg";
+import SmallFlowIcon from "@/app/assets/homepage/live-auctions/small-flow.svg";
 
 export default function Home() {
   return (
@@ -317,6 +322,51 @@ export default function Home() {
                     </div>
                   )
                 )}
+              </div>
+            </div>
+          </div>
+        </section>
+        
+        {/* Live Auction */}
+        <section className="flex flex-col md:flex-row h-auto lg:h-[902px] justify-center bg-black gap-2 xl:gap-6 relative">
+          <Image
+            src={LiveAuctionBackImg}
+            alt="Live Auction Background"
+            className="w-full h-full absolute top-0 left-0 z-20"
+          />
+          <div className="pt-[150px] pb-[100px] flex flex-col gap-[45px] z-30">
+            <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-white text-center">
+              Live Auctions
+            </p>
+            <div className="flex flex-col items-center gap-[45px]">
+              <div className="flex gap-6">
+                <AuctionList items={AuctionCardItems} />
+              </div>
+              <div className="flex gap-[7px]">
+                <Image
+                  src={LargeFlowIcon}
+                  alt="Large flow"
+                  width={54}
+                  height={11}
+                />
+                <Image
+                  src={SmallFlowIcon}
+                  alt="Large flow"
+                  width={19}
+                  height={11}
+                />
+                <Image
+                  src={SmallFlowIcon}
+                  alt="Large flow"
+                  width={19}
+                  height={11}
+                />
+                <Image
+                  src={SmallFlowIcon}
+                  alt="Large flow"
+                  width={19}
+                  height={11}
+                />
               </div>
             </div>
           </div>
