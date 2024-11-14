@@ -3,6 +3,7 @@ import MeetingImg from "@/app/assets/homepage/about-us/meeting.png";
 import BrandStoryImg from "@/app/assets/homepage/about-us/brand-story.png";
 import LogoLeftIcon from "@/app/assets/homepage/about-us/logo-left.png";
 import LogoRightIcon from "@/app/assets/homepage/about-us/logo-right.png";
+import DancingImg from "@/app/assets/homepage/about-us/dancing.png";
 
 const AboutUsPage = () => {
   return (
@@ -103,6 +104,41 @@ const AboutUsPage = () => {
                   Get Started
                 </button>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[810px] bg-white py-10 md:py-0 gap-2 xl:gap-6">
+          <div className="mt-8 md:mt-0 px-2 xl:px-0 ml-0 xl:ml-[130px]">
+            <Image
+              src={DancingImg}
+              alt="Hero Image"
+              width={552}
+              height={451}
+              className="w-full md:w-[552px] h-auto"
+            />
+          </div>
+          <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left px-4 xl:mr-[140px]">
+            <div className="flex flex-col gap-2 md:gap-[14px]">
+              <div className="flex flex-col gap-4  md:max-w-[516px]">
+                <p className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold text-[#010101]">
+                  Our vision
+                </p>
+                <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#010101]">
+                  We envision a world where artists are not bound by traditional
+                  barriers, where the creation and appreciation of art are
+                  democratized, and where creators are valued for their unique
+                  contributions. We aim to be the catalyst for this
+                  transformation, fostering a global community that celebrates
+                  the diversity and beauty of artistic expression.
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-col md:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
+              <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]">
+                Get Started
+              </button>
             </div>
           </div>
         </section>
