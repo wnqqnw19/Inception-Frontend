@@ -1,7 +1,48 @@
 import Image from "next/image";
 import HeroImg from "@/app/assets/homepage/hero.png";
+import ServiceFeatureCard from "@/components/ServiceFeatureCard";
 import MarketingSkechesImg from "@/app/assets/homepage/making-skeches.png";
 import GuiterImg from "@/app/assets/homepage/guiter-back.png";
+import Features from "@/data/Services";
+
+// const features = [
+//   {
+//     icon: AuctionIcon,
+//     title: "Auction Creations",
+//     description:
+//       "Create custom auctions, selling videos of their creative process and the final content itself.",
+//   },
+//   {
+//     icon: GuardIcon,
+//     title: "Artistic Rights Guard",
+//     description:
+//       "Secure copyright rights for each associated NFT, ensuring protection and control over their artistic works.",
+//   },
+//   {
+//     icon: CommunityIcon,
+//     title: "Creative Connections",
+//     description:
+//       "Engage with fans and potential collaborators, fostering a sense of community and connection from the inception of their creations.",
+//   },
+//   {
+//     icon: MysteryIcon,
+//     title: "Mystery Auctions",
+//     description:
+//       "Break free from traditional intermediaries, enabling musicians to earn fair compensation without relying on record labels or unfair streaming practices.",
+//   },
+//   {
+//     icon: MusicIcon,
+//     title: "Music Fusion",
+//     description:
+//       "Stream their music and connect with a global audience through our curated compilation streams of new music.",
+//   },
+//   {
+//     icon: ShowcaseIcon,
+//     title: "Showcase Secrets",
+//     description:
+//       "Participate in TV show-like experiences, such as auctioning songs while choosing not to reveal their identity until the end, or pitching ideas for investment or sale.",
+//   },
+// ];
 
 export default function Home() {
   return (
@@ -42,10 +83,8 @@ export default function Home() {
             />
           </div>
         </section>
-      </div>
 
-      {/* About us section */}
-      <div className="w-full max-w-[1440px] mx-auto px-4">
+        {/* About us section */}
         <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[810px] bg-[black] py-10 md:py-0 gap-2 xl:gap-6">
           <div className="mt-8 md:mt-0 px-2 xl:px-0 ml-0 xl:ml-[130px]">
             <Image
@@ -87,11 +126,9 @@ export default function Home() {
             </div>
           </div>
         </section>
-      </div>
 
-      {/* New connect section */}
-      <div className="w-full max-w-[1440px] mx-auto py-10 sm:px-4">
-        <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[580px] bg-[#FFFEF5] py-10 md:py-0 gap-2 xl:gap-6 relative">
+        {/* Announce New connect section */}
+        <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[580px] bg-[#FFFEF5] py-16 md:py-0 gap-2 xl:gap-6 relative">
           <div className="absolute top-[40px] z-20">
             <Image
               src={GuiterImg}
@@ -119,6 +156,25 @@ export default function Home() {
                   Get Ticket
                 </button>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Our services section */}
+        <section className="flex flex-col md:flex-row h-auto lg:h-[1061px] justify-center bg-[black] gap-2 xl:gap-6">
+          <div className="flex flex-col xl:px-[150px] pt-20 xl:pt-[150px] xl:gap-[45px] text-center">
+            <p className="text-[32px] md:text-[48px] leading-[36px] md:leading-[53px] font-bold text-[#FFFFFF]">
+              Our services
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
+              {Features.map((feature, index) => (
+                <ServiceFeatureCard
+                  key={index}
+                  icon={feature.icon}
+                  title={feature.title}
+                  description={feature.description}
+                />
+              ))}
             </div>
           </div>
         </section>
