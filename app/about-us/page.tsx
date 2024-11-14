@@ -4,6 +4,8 @@ import BrandStoryImg from "@/app/assets/homepage/about-us/brand-story.png";
 import LogoLeftIcon from "@/app/assets/homepage/about-us/logo-left.png";
 import LogoRightIcon from "@/app/assets/homepage/about-us/logo-right.png";
 import DancingImg from "@/app/assets/homepage/about-us/dancing.png";
+import FAQAccodition from "@/components/FAQAccodition";
+import faqItems from "@/data/FAQItems";
 
 const AboutUsPage = () => {
   return (
@@ -108,7 +110,7 @@ const AboutUsPage = () => {
           </div>
         </section>
 
-        <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[810px] bg-white py-10 md:py-0 gap-2 xl:gap-6">
+        <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[600px] bg-white py-10 md:py-0 gap-2 xl:gap-6">
           <div className="mt-8 md:mt-0 px-2 xl:px-0 ml-0 xl:ml-[130px]">
             <Image
               src={DancingImg}
@@ -140,6 +142,15 @@ const AboutUsPage = () => {
                 Get Started
               </button>
             </div>
+          </div>
+        </section>
+
+        <section className="flex flex-col md:flex-row h-auto md:h-[810px] bg-[#FFFEF5] pt-11 sm:pt-20 pb-10 sm:pb-0">
+          <div className="flex flex-col mx-auto gap-11 sm:gap-[65px]">
+            <p className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#010101] text-center">
+              Frequently asked questions
+            </p>
+            <FAQAccodition items={faqItems} />{" "}
           </div>
         </section>
       </div>
