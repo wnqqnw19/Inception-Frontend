@@ -1,6 +1,8 @@
 import Image from "next/image";
 import MeetingImg from "@/app/assets/homepage/about-us/meeting.png";
 import BrandStoryImg from "@/app/assets/homepage/about-us/brand-story.png";
+import LogoLeftIcon from "@/app/assets/homepage/about-us/logo-left.png";
+import LogoRightIcon from "@/app/assets/homepage/about-us/logo-right.png";
 
 const AboutUsPage = () => {
   return (
@@ -59,6 +61,49 @@ const AboutUsPage = () => {
               height={451}
               className="w-full md:w-[581px] h-auto"
             />
+          </div>
+        </section>
+
+        <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[580px] bg-[#010101] py-16 md:py-0 gap-2 xl:gap-6 relative">
+          <div className="absolute top-1/2 -translate-y-1/2 left-0 z-20">
+            <Image
+              src={LogoLeftIcon}
+              alt="Hero Image"
+              width={315}
+              height={341}
+              className="w-[150px] md:w-[315px] h-auto"
+            />
+          </div>
+          <div className="absolute top-1/2 -translate-y-1/2 right-0 z-20">
+            <Image
+              src={LogoRightIcon}
+              alt="Hero Image"
+              width={315}
+              height={341}
+              className="w-[150px] md:w-[315px] h-auto"
+            />
+          </div>
+          <div className="flex flex-col gap-6 md:gap-10  text-center md:text-left px-4 z-30">
+            <div className="flex flex-col items-center gap-7 md:gap-10">
+              <div className="flex flex-col gap-4 text-center max-w-full md:max-w-[660px]">
+                <p className="text-[32px] md:text-[48px] leading-[36px] md:leading-[53px] font-bold text-[#FAFAFA]">
+                  Mission Statement
+                </p>
+                <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#FAFAFA]">
+                  Our mission is to revolutionize the way artists and creators
+                  bring their visions to life, by providing them with a powerful
+                  platform that enables them to monetize their work, engage with
+                  their fans, and retain control over their artistic rights. We
+                  strive to empower artists, nurture their talents, and create a
+                  sustainable ecosystem where creativity thrives.
+                </p>
+              </div>
+              <div className="flex flex-col md:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
+                <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[161px] h-[46px]">
+                  Get Started
+                </button>
+              </div>
+            </div>
           </div>
         </section>
       </div>
