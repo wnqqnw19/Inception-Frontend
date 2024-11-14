@@ -4,18 +4,28 @@ import Image from "next/image";
 import Logo from "@/app/assets/auction/Logo.svg";
 import MenuOpenIcon from "@/app/assets/homepage/menu-open.svg";
 import MenuCloseIcon from "@/app/assets/homepage/menu-close.svg";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 type HeaderProps = {
   isLoggIn: boolean;
 };
 
 const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
+  const pathname = usePathname();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
+  const isBlackBg = useMemo(() => {
+    return !(pathname.includes("/about") || pathname.includes("/service"));
+  }, [pathname]);
+
   return (
-    <header className="flex justify-center items-center z-50 fixed top-0 w-full">
+    <header
+      className={`flex justify-center items-center z-50 fixed top-0 w-full ${
+        isBlackBg ? "bg-black" : "backdrop-blur bg-black/20"
+      }`}
+    >
       <div
-        className={`flex items-center w-full xl:w-[1440px] max-w-[1440px] mx-auto h-[100px] z-30 bg-black px-10 xl:px-[105px] ${
+        className={`flex items-center w-full xl:w-[1440px] max-w-[1440px] mx-auto h-[70px] sm:h-[100px] z-30 px-10 xl:px-[136px] ${
           isLoggIn ? "justify-center" : "justify-between"
         }`}
       >
@@ -58,7 +68,11 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
                 Contact Us
               </button>
               <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full md:w-auto">
-                <button className="bg-black text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold">
+                <button
+                  className={`bg-black text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold 4${
+                    isBlackBg ? "bg-black" : "backdrop-blur"
+                  }`}
+                >
                   Login
                 </button>
               </div>{" "}
@@ -94,7 +108,11 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
       </div>
       {/* Mobile Navigation */}
       {!isLoggIn && isMobileMenuOpen && (
-        <nav className="md:hidden bg-black text-white flex flex-col items-center space-y-4 py-4 w-full absolute top-[100px] right-0">
+        <nav
+          className={`md:hidden bg-black text-white flex flex-col items-center space-y-4 py-4 w-full absolute top-[70px] right-0 ${
+            isBlackBg ? "bg-black" : "backdrop-blur bg-black/40"
+          }`}
+        >
           <a href="/" className="text-base leading-6 font-normal">
             Home
           </a>
