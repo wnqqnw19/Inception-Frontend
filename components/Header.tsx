@@ -1,12 +1,122 @@
+"use client";
+
 import Image from "next/image";
 import Logo from "../app/assets/auction/Logo.svg";
+import MenuOpenIcon from "@/app/assets/homepage/menu-open.svg";
+import MenuCloseIcon from "@/app/assets/homepage/menu-close.svg";
+import { useState } from "react";
+type HeaderProps = {
+  isLoggIn: boolean;
+};
 
-const Header = () => {
+const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   return (
-    <header className="w-full h-[101px] bg-gradient-to-r from-[#F26423] to-[#FEE403] z-10">
-      <div className="w-full h-[100px] flex justify-center items-center z-30 bg-black">
-        <Image src={Logo} alt="Logo" width={209} height={53} />
+    <header className="flex justify-center items-center z-10 fixed top-0 w-full">
+      <div
+        className={`flex items-center w-full xl:w-[1440px] max-w-[1440px] mx-auto h-[100px] z-30 bg-black px-10 xl:px-[105px] ${
+          isLoggIn ? "justify-center" : "justify-between"
+        }`}
+      >
+        {isLoggIn && <Image src={Logo} alt="Logo" width={209} height={53} />}
+        {!isLoggIn && (
+          <>
+            {" "}
+            <Image src={Logo} alt="Logo" width={162} height={39} />
+            <div className="hidden md:flex">
+              {" "}
+              <nav className="flex items-center sm:space-x-3 lg:space-x-6 xl:space-x-12">
+                <a
+                  href="#"
+                  className="text-base leading-6 font-normal text-white"
+                >
+                  Home
+                </a>
+                <a
+                  href="#"
+                  className="text-base leading-6 font-normal text-white"
+                >
+                  About us
+                </a>
+                <a
+                  href="#"
+                  className="text-base leading-6 font-normal text-white"
+                >
+                  Services
+                </a>
+                <a
+                  href="#"
+                  className="text-base leading-6 font-normal text-white"
+                >
+                  FAQ
+                </a>
+              </nav>
+            </div>
+            <div className="hidden md:flex gap-1 lg:gap-4">
+              <button className="text-white w-[112px] h-[46px] px-3 py-[11px] rounded-full text-base leading-6 font-semibold">
+                Contact Us
+              </button>
+              <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full md:w-auto">
+                <button className="bg-black text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold">
+                  Login
+                </button>
+              </div>{" "}
+            </div>
+            {/* Mobile Menu Button */}
+            <div className="md:hidden">
+              <button
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                className="focus:outline-none"
+              >
+                {isMobileMenuOpen ? (
+                  <Image
+                    src={MenuCloseIcon}
+                    alt="Menu Open"
+                    width={25}
+                    height={25}
+                    className="bg-black text-white"
+                  />
+                ) : (
+                  // <p className="text-white">Close</p>
+                  <Image
+                    src={MenuOpenIcon}
+                    alt="Menu Open"
+                    width={25}
+                    height={25}
+                    className="bg-black text-white"
+                  />
+                )}
+              </button>
+            </div>
+          </>
+        )}
       </div>
+      {/* Mobile Navigation */}
+      {!isLoggIn && isMobileMenuOpen && (
+        <nav className="md:hidden bg-black text-white flex flex-col items-center space-y-4 py-4 w-full absolute top-[100px] right-0">
+          <a href="#" className="text-base leading-6 font-normal">
+            Home
+          </a>
+          <a href="#" className="text-base leading-6 font-normal">
+            About us
+          </a>
+          <a href="#" className="text-base leading-6 font-normal">
+            Services
+          </a>
+          <a href="#" className="text-base leading-6 font-normal">
+            FAQ
+          </a>
+          <button className="text-white w-full sm:w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold">
+            Contact Us
+          </button>
+          <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full">
+            <button className="bg-black text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold">
+              Login
+            </button>
+          </div>
+        </nav>
+      )}
     </header>
   );
 };

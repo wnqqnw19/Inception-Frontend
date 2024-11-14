@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { DM_Sans, Inter } from "next/font/google";
 import LandingFooter from "@/components/Footer/LandingFooter";
+import Header from "@/components/Header";
 
 const DMSans = DM_Sans({
   weight: ["400", "500", "600", "700"],
@@ -39,6 +40,7 @@ export default function RootLayout({
       <body
         className={`${DMSans.className} ${inter.variable} antialiased bg-[#f6f7f7]`}
       >
+        <Header isLoggIn={false}/>
         {children}
         <LandingFooter />
       </body>
