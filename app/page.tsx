@@ -9,12 +9,13 @@ import FirstStepIcon from "@/app/assets/homepage/first-step.svg";
 import SecondStepIcon from "@/app/assets/homepage/second-step.svg";
 import ThirdStepIcon from "@/app/assets/homepage/third-step.svg";
 import StepLineIcon from "@/app/assets/homepage/step-line.svg";
+import TopCreatorsData from "@/data/TopCreatorsData";
 
 export default function Home() {
   return (
     <div className="bg-white text-gray-800mx-auto">
-      {/* Hero section */}
       <div className="w-full max-w-[1440px] mx-auto px-4">
+        {/* Hero section */}
         <section className="flex flex-col md:flex-row items-center justify-around h-auto md:h-[810px] bg-[#FFFEF5] py-10 md:py-0">
           <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left">
             <div className="flex flex-col gap-2 md:gap-4">
@@ -128,7 +129,7 @@ export default function Home() {
 
         {/* Our services section */}
         <section className="flex flex-col md:flex-row h-auto lg:h-[1061px] justify-center bg-[black] gap-2 xl:gap-6">
-          <div className="flex flex-col xl:px-[150px] pt-20 xl:pt-[150px] xl:gap-[45px] text-center">
+          <div className="flex flex-col xl:px-[150px] pt-20 xl:pt-[150px] xl:gap-[45px] text-center pb-10">
             <p className="text-[32px] md:text-[48px] leading-[36px] md:leading-[53px] font-bold text-[#FFFFFF]">
               Our services
             </p>
@@ -230,6 +231,92 @@ export default function Home() {
                     A ticket to an upcoming concert.
                   </p>
                 </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Top Creators */}
+        <section className="flex flex-col md:flex-row items-center justify-center h-auto xl:h-[761px] bg-[#FFFEF5]">
+          <div className="flex flex-col gap-5 sm:gap-[45px] text-center py-16 sm:py-24 xl:py-[150px]">
+            <p className="text-3xl md:text-4xl lg:text-5xl leading-[53px] font-bold">
+              Top Creators
+            </p>
+            <div className="flex flex-col justify-center items-center">
+              <div className="grid grid-cols-1 xl:grid-cols-2 gap-6 p-4 ">
+                {TopCreatorsData.map((user, index) =>
+                  user.name === "Theresa Webb" ? (
+                    <div
+                      key={index}
+                      className="w-full p-px bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-[15px]"
+                    >
+                      <div className="w-full bg-white rounded-[15px]">
+                        <div className="flex items-center justify-between w-full md:w-[558px] px-4 py-2 sm:py-4 shadow-md bg-[#9F9F9F20] rounded-[15px]">
+                          <div className="flex gap-2 items-center">
+                            {" "}
+                            <div className="relative w-16 sm:w-[74px] h-16 sm:h-[74px] rounded-full overflow-hidden mr-4">
+                              <Image
+                                src={user.imageSrc}
+                                alt={user.name}
+                                fill
+                                className="object-cover rounded-full"
+                              />
+                            </div>
+                            <div className="flex-1 text-start">
+                              <p className="font-semibold text-[18px] leading-[27px] text-[#010101]">
+                                {user.name}
+                              </p>
+                              <p className="bg-gradient-to-r from-[#F26423] to-[#FEE403] inline-block text-transparent bg-clip-text text-base leading-6 font-normal mt-1">
+                                {user.ethAmount} ETH
+                              </p>
+                            </div>
+                          </div>
+                          <p
+                            className={`font-semibold ${
+                              user.change > 0
+                                ? "text-green-500"
+                                : "text-red-500"
+                            }`}
+                          >
+                            {user.change > 0 ? `+${user.change}` : user.change}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  ) : (
+                    <div
+                      key={index}
+                      className="flex items-center justify-between w-full md:w-[558px] px-4 py-2 sm:py-4 shadow-md bg-[#9F9F9F20] border-[1px] border-[#DCDCDC80] rounded-[15px]"
+                    >
+                      <div className="flex gap-2 items-center">
+                        {" "}
+                        <div className="relative w-16 sm:w-[74px] h-16 sm:h-[74px] rounded-full overflow-hidden mr-4">
+                          <Image
+                            src={user.imageSrc}
+                            alt={user.name}
+                            fill
+                            className="object-cover rounded-full"
+                          />
+                        </div>
+                        <div className="flex-1 text-start">
+                          <p className="font-semibold text-[18px] leading-[27px] text-[#010101]">
+                            {user.name}
+                          </p>
+                          <p className="bg-gradient-to-r from-[#F26423] to-[#FEE403] inline-block text-transparent bg-clip-text text-base leading-6 font-normal mt-1">
+                            {user.ethAmount} ETH
+                          </p>
+                        </div>
+                      </div>
+                      <p
+                        className={`font-semibold ${
+                          user.change > 0 ? "text-green-500" : "text-red-500"
+                        }`}
+                      >
+                        {user.change > 0 ? `+${user.change}` : user.change}
+                      </p>
+                    </div>
+                  )
+                )}
               </div>
             </div>
           </div>
