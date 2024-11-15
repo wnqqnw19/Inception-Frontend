@@ -4,7 +4,7 @@ import TwitterIcon from "@/app/assets/homepage/twitter.png";
 import FacebookIcon from "@/app/assets/homepage/facebook.png";
 import InstagramIcon from "@/app/assets/homepage/instagram.png";
 
-const Community = () => {
+const CommunitySection = () => {
   return (
     <div className="w-full flex justify-center mt-10 mb-24">
       <div className="w-full md:w-[915px] h-[319px] relative px-3 ">
@@ -53,4 +53,4 @@ const Community = () => {
   );
 };
 
-export default Community;
+export default CommunitySection;

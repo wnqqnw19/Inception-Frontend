@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { DM_Sans, Inter } from "next/font/google";
-import LandingFooter from "@/components/Footer/LandingFooter";
-import Header from "@/components/Header/Header";
+import LandingFooter from "@/components/footer/LandingFooter";
+import Header from "@/components/header/Header";
 
 const DMSans = DM_Sans({
   weight: ["400", "500", "600", "700"],

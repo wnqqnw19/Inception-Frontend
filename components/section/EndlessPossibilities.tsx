@@ -1,14 +1,18 @@
-import Image from "next/image";
-import CreatorBackImg from "@/app/assets/homepage/creator-back.png";
-import ServiceFeatureCard from "./ServiceFeatureCard";
-import Possibilities from "@/data/Possibilities";
+import Image, { StaticImageData } from "next/image";
 
-const EndlessPossibilities = () => {
+
+import Possibilities from "@/data/Possibilities";
+import ServiceFeatureCard from "../ServiceFeatureCard";
+
+interface EndlessPossibilitiesProps {
+  imgSrc: StaticImageData;
+}
+const EndlessPossibilitiesSection = ({imgSrc}: EndlessPossibilitiesProps) => {
   return (
     <div className="relative w-full flex justify-center bg-black lg:bg-white">
       <Image
-        src={CreatorBackImg}
-        alt="Creator Background Image"
+        src={imgSrc}
+        alt="Background Image"
         className="absolute top-0 left-0 w-full h-[1464px] hidden md:block z-20"
       />
       <div className="flex flex-col items-center gap-6 relative z-30 xl:px-[150px] pt-16 sm:pt-20 lg:pt-[150px] pb-[100px]">
@@ -30,4 +34,4 @@ const EndlessPossibilities = () => {
   );
 };
 
-export default EndlessPossibilities;
+export default EndlessPossibilitiesSection;
