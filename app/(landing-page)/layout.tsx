@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import "../globals.css";
 import { DM_Sans, Inter } from "next/font/google";
 import LandingFooter from "@/components/footer/LandingFooter";
 import Header from "@/components/header/Header";
