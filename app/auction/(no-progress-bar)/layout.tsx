@@ -14,7 +14,7 @@ export default function AuctionLayout({
         alt="Logo Icon"
         className="w-[450px] sm:w-[530px] md:w-[580px] lg:w-[630px] h-[450px] sm:h-[530px] md:h-[580px] lg:h-[630px] opacity-[6%] fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0"
       />
-      <Header />
+      <Header isLoggIn={true}/>
       {children}
     </section>
   );

@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import HeroImg from "@/app/assets/homepage/hero.png";
 import ServiceFeatureCard from "@/components/ServiceFeatureCard";
@@ -19,8 +21,14 @@ import FAQAccodition from "@/components/FAQAccodition";
 import VideoRunIcon from "@/app/assets/homepage/video-run.png";
 
 import faqItems from "@/data/FAQItems";
+import { useRouter } from "next/navigation";
 
 export default function Home() {
+  const router = useRouter();
+  const handleCreateAuction = () => {
+    router.push("/auction");
+  };
+
   return (
     <div className="bg-[#FFFEF5] mx-auto mt-[100px]">
       <div className="w-full mx-auto">
@@ -39,7 +47,10 @@ export default function Home() {
               </div>
 
               <div className="flex flex-col md:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
-                <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]">
+                <button
+                  onClick={handleCreateAuction}
+                  className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]"
+                >
                   Create Auction
                 </button>
                 <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full md:w-auto">

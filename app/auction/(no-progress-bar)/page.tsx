@@ -13,7 +13,7 @@ const AuctionPage = () => {
 
   return (
     <div className="flex justify-center items-center w-full pt-[200px]">
-      <div className="relative">
+      <div className="relative sm:mt-[100px]">
         <div className="flex flex-col gap-2 md:gap-5 lg:gap-6 items-center relative z-50">
           <Image
             src={Logo}

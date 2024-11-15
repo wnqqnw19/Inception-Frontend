@@ -4,7 +4,7 @@ import SportsContentCategory from "@/data/SportsContentCategory";
 
 const ChooseSportsPage = () => {
   return (
-    <div className="container pt-6 sm:pt-9 md:pt-11 mx-auto z-50 relative">
+    <div className="container pt-6 sm:pt-9 md:pt-11 mx-auto z-30 relative">
       <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
         <div className="flex flex-col justify-center items-center mt-6 md:mt-[35px] lg:mt-[50px] gap-6 md:gap-10">
           <div className="flex flex-col w-full sm:w-[400px] md:w-[610px] lg:w-[808px] mx-auto">
