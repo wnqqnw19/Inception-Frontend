@@ -1,6 +1,6 @@
 "use client";
 
-import ViewFooter from "@/components/Footer/ViewFooter";
+import ViewFooter from "@/components/footer/ViewFooter";
 import Image from "next/image";
 import MdiEye from "@/app/assets/auction/mdi_eye.png";
 import BidItem from "@/components/BidItem";

@@ -1,5 +1,9 @@
 import Image from "next/image";
 import EngageFansImg from "@/app/assets/homepage/engage-fans.png";
+import CommunitySection from "@/components/section/Community";
+import JourneySection from "@/components/section/Journey";
+import EndlessPossibilitiesSection from "@/components/section/EndlessPossibilities";
+import CreatorBackImg from "@/app/assets/homepage/creator-back.png";
 
 const CreatorPage = () => {
   return (
@@ -65,6 +69,9 @@ const CreatorPage = () => {
             </div>
           </div>
         </section>
+        <CommunitySection />
+        <EndlessPossibilitiesSection imgSrc={CreatorBackImg} />
+        <JourneySection />
       </div>
     </div>
   );
