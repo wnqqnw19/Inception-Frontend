@@ -31,7 +31,7 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
           isLoggIn ? "justify-center" : "justify-between"
         }`}
       >
-        {isLoggIn && <Image src={Logo} alt="Logo" width={209} height={53} />}
+        {isLoggIn && <Image src={Logo} alt="Logo" className="w-[137px] sm:w-[209px] h-[35px] sm:h-[53px]"/>}
         {!isLoggIn && (
           <>
             {" "}
