@@ -8,12 +8,13 @@ import Bidder from "@/app/assets/images/bidder/bidder.png";
 import MdiEye from "@/app/assets/images/bidder/mdi_eye.png";
 import Creator from "@/app/assets/images/bidder/creator.png";
 import WalletIcon from "@/app/assets/images/bidder/wallet.svg";
+import AuctionStatusView from "@/components/AuctionStatusView";
 
 export default function BidderViewpage() {
   return (
     <div className="flex flex-col h-auto mt-[70px] sm:mt-[100px]">
       <div className="container mx-auto">
-        <main className="w-full pl-20 pr-8 pt-8">
+        <main className="w-full pl-2 md:pl-20 pr-2 md:pr-8 pt-8">
           <div className="flex justify-between items-center">
             <p className="text-black text-4xl font-medium leading-[47px]">
               Sailor Twift - New Pop Song
@@ -53,7 +54,9 @@ export default function BidderViewpage() {
                 </div>
               </div>
 
-              <div className="flex flex-col md:flex-row gap-4 mt-4"></div>
+              <div className="flex flex-col md:flex-row gap-4 mt-4">
+                <AuctionStatusView />
+              </div>
             </div>
 
             <div>
