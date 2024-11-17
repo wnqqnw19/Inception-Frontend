@@ -30,7 +30,7 @@ export default function Home() {
   const router = useRouter();
 
   const handleCreateAuction = () => {
-    router.push("/auction");
+    router.push("/auction/create");
   };
 
   return (

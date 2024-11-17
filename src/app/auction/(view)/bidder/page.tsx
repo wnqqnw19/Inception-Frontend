@@ -4,14 +4,14 @@ import Image from "next/image";
 import { useState } from "react";
 
 import Chat from "@/components/Chat";
-import BidItem from "@/components/BidItem"
-import VideoPalyer from "@/components/VideoPlayer"
+import BidItem from "@/components/BidItem";
+import VideoPalyer from "@/components/VideoPlayer";
 import Bidder from "@/app/assets/images/bidder/bidder.png";
 import MdiEye from "@/app/assets/images/bidder/mdi_eye.png";
 import Creator from "@/app/assets/images/bidder/creator.png";
 import WalletIcon from "@/app/assets/images/bidder/wallet.svg";
-import CustomBid from "@/components/modal/CustomBid"
-import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard"
+import CustomBid from "@/components/modal/CustomBid";
+import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 
 export default function BidderViewpage() {
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
@@ -54,9 +54,10 @@ export default function BidderViewpage() {
           </div>
         </div>
       )}
-      <div className="container mx-auto">
-        <main className="w-full pl-20 pr-8 pt-8">
-          <div className="flex justify-between items-center">
+
+      <div className="flex justify-center items-center max-w-[1280px] mx-auto">
+        <main className="w-[343px] sm:w-full pt-1 sm:pt-8">
+          <div className="hidden sm:flex justify-between items-center">
             <p className="text-black text-4xl font-medium leading-[47px]">
               Sailor Twift - New Pop Song
             </p>
@@ -75,9 +76,26 @@ export default function BidderViewpage() {
 
           <div className="flex flex-col xl:flex-row justify-between mt-4">
             <div className="flex flex-col">
-              <div className="flex gap-6">
+              <div className="flex flex-col sm:flex-row gap-6 relative">
                 <VideoPalyer src="#"></VideoPalyer>
-                <div className="flex flex-col gap-4">
+                <div className="flex sm:hidden justify-between items-center">
+                  <p className="text-black text-xl font-medium leading-[26px] max-w-[194px]">
+                    Sailor Twift - New Pop Song
+                  </p>
+                  <div className="flex gap-[7px]">
+                    <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
+                      <Image src={MdiEye} alt="Eye" width={16} height={16} />
+                      <p className="text-xs leading-4 font-semibold">3K+</p>
+                    </div>
+                    <div className="bg-[#F70000] border rounded-[100px] w-[70px] h-[30px] text-center">
+                      <p className="text-white font-medium text-xl leading-[26px]">
+                        Live
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-row sm:flex-col gap-4">
                   <Image
                     src={Creator}
                     alt="Creator"
@@ -102,9 +120,9 @@ export default function BidderViewpage() {
               </div>
             </div>
 
-            <div>
+            <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
               <Chat />
-              <button className="flex justify-center items-center w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]">
+              <button className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]">
                 {" "}
                 <Image
                   src={WalletIcon}

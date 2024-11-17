@@ -1,3 +1,4 @@
+import { useState } from "react";
 import Image from "next/image";
 import DownIcon from "@/app/assets/images/bidder/down.svg";
 import KebabMenu from "@/app/assets/images/bidder/kebab.svg";
@@ -6,10 +7,18 @@ import SendIcon from "@/app/assets/images/bidder/send.svg";
 import Avartar from "@/app/assets/images/bidder/avatar.svg";
 
 const Chat = () => {
+  const [isCloseChat, setIsCloseChat] = useState(false);
+
+  const handleCloseChat = () => {
+    setIsCloseChat(!isCloseChat);
+  };
+
   return (
-    <div className="w-[291px] h-[585px]">
+    <div
+      className={`w-[343px] sm:w-[291px] ${isCloseChat ? "hidden" : "block"}`}
+    >
       {/* Chat Header */}
-      <div className="flex justify-between items-center h-[60px] bg-[#A3A3A340] mb-2 px-5 rounded-tr-[18px] rounded-tl-[18px]">
+      <div className="flex justify-between items-center h-[60px] bg-[#A3A3A340] mb-2 px-3 sm:px-5 rounded-tr-[18px] rounded-tl-[18px]">
         <div className="flex gap-2">
           <p className="text-base font-medium leading-[21px] text-black">
             Top chat
@@ -19,7 +28,7 @@ const Chat = () => {
           </button>
         </div>
         <div className="flex items-center gap-2">
-          <button>
+          <button onClick={handleCloseChat}>
             <Image src={CancelBtn} alt="Cancel Button" width={24} height={24} />
           </button>
           <button>
@@ -28,17 +37,17 @@ const Chat = () => {
         </div>
       </div>
       {/* Chat Body */}
-      <div className="flex justify-center">
-        <div className="px-2">
+      <div className="flex justify-center h-[296px] sm:h-[522px] mt-3">
+        <div className="flex flex-col gap-5 sm:gap-[38px] px-2 w-[343px] ">
           {/* Message Container */}
-          <div className="flex-1 overflow-y-auto space-y-2 w-[265px] h-[370px]"></div>
+          <div className="flex overflow-y-auto space-y-2 w-full h-[296px] sm:h-[444px]"></div>
           {/* Message Input */}
-          <div className="flex items-center p-2 border-t mt-[60px]">
-            <div className="relative flex justify-center items-center rounded-full bg-gradient-to-r from-[#F26423] to-[#FEE403] w-[267px] h-[42px]">
+          <div className="flex items-center p-2 border-t">
+            <div className="relative flex justify-center items-center rounded-full bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px">
               <input
                 type="text"
                 placeholder="please chat..."
-                className="px-5 w-[265px] h-[40px] rounded-full placeholder:pl-5"
+                className="px-5 w-full sm:w-[265px] h-[40px] rounded-full placeholder:pl-5"
               />
               <Image
                 src={Avartar}
