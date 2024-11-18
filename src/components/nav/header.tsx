@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import Logo from "@/app/assets/images/landing/logo.svg";
 import MenuOpenIcon from "@/app/assets/images/landing/menu-open.svg";
 import MenuCloseIcon from "@/app/assets/images/landing/menu-close.svg";
+import { AuthButton } from "../AuthButton";
 
 type HeaderProps = {
   isLoggIn: boolean;
@@ -31,7 +32,13 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
           isLoggIn ? "justify-center" : "justify-between"
         }`}
       >
-        {isLoggIn && <Image src={Logo} alt="Logo" className="w-[137px] sm:w-[209px] h-[35px] sm:h-[53px]"/>}
+        {isLoggIn && (
+          <Image
+            src={Logo}
+            alt="Logo"
+            className="w-[137px] sm:w-[209px] h-[35px] sm:h-[53px]"
+          />
+        )}
         {!isLoggIn && (
           <>
             {" "}
@@ -69,15 +76,7 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
               <button className="text-white w-[112px] h-[46px] px-3 py-[11px] rounded-full text-base leading-6 font-semibold">
                 Contact Us
               </button>
-              <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full md:w-auto">
-                <button
-                  className={`bg-black text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold 4${
-                    isBlackBg ? "bg-black" : "backdrop-blur"
-                  }`}
-                >
-                  Login
-                </button>
-              </div>{" "}
+              <AuthButton />
             </div>
             {/* Mobile Menu Button */}
             <div className="md:hidden">
@@ -130,11 +129,7 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
           <button className="text-white w-full sm:w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold">
             Contact Us
           </button>
-          <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full">
-            <button className="bg-black text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold">
-              Login
-            </button>
-          </div>
+          <AuthButton />
         </nav>
       )}
     </header>
