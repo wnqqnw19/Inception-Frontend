@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
-// import { Web3AuthProvider } from "@/context/Web3AuthContext";
+import Web3AuthProviderContext from "@/context/Web3AuthProviderContext";
 
 const DMSans = DM_Sans({
   weight: ["400", "500", "600", "700"],
@@ -28,7 +28,7 @@ export default function RootLayout({
       <body
         className={`${DMSans.className} ${inter.variable} antialiased bg-[#f6f7f7]`}
       >
-        {children}
+        <Web3AuthProviderContext>{children}</Web3AuthProviderContext>
       </body>
     </html>
   );
