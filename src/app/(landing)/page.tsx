@@ -25,12 +25,19 @@ import SectionWithBtnSection from "@/components/sections/section-withbtn";
 import ServiceFeatureCard from "@/components/ui/feature-card";
 import AuctionCardList from "@/components/ui/auction_card_list";
 import FAQAccordition from "@/components/FAQAccordition";
+import { useWeb3Auth } from "@web3auth/modal-react-hooks";
 
 export default function Home() {
+  const { isConnected, connect } = useWeb3Auth();
+
   const router = useRouter();
 
   const handleCreateAuction = () => {
-    router.push("/auction/create");
+    if (isConnected) {
+      router.push("/auction/create");
+    } else {
+      alert("Kindly register!");
+    }
   };
 
   return (
@@ -58,7 +65,10 @@ export default function Home() {
                 Create Auction
               </button>
               <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full md:w-auto">
-                <button className="bg-white text-black w-full md:w-[129px] h-[46px] px-6 md:px-[34px] py-2 md:py-[11px] rounded-full text-sm md:text-base leading-5 md:leading-6 font-semibold">
+                <button
+                  onClick={connect}
+                  className="bg-white text-black w-full md:w-[129px] h-[46px] px-6 md:px-[34px] py-2 md:py-[11px] rounded-full text-sm md:text-base leading-5 md:leading-6 font-semibold"
+                >
                   Sign up
                 </button>
               </div>
