@@ -7,7 +7,7 @@ import VideoPalyer from "@/components/VideoPlayer";
 import Bidder from "@/app/assets/images/bidder/bidder.png";
 import MdiEye from "@/app/assets/images/bidder/mdi_eye.png";
 import Creator from "@/app/assets/images/bidder/creator.png";
-import WalletIcon from "@/app/assets/images/bidder/wallet.svg";
+// import WalletIcon from "@/app/assets/images/bidder/wallet.svg";
 import AuctionStatusView from "@/components/AuctionStatusView";
 
 export default function BidderViewpage() {
@@ -78,15 +78,6 @@ export default function BidderViewpage() {
 
             <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
               <Chat />
-              <button className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]">
-                {" "}
-                <Image
-                  src={WalletIcon}
-                  alt="Wallet"
-                  className="w-[21px] h-[18px] mr-2"
-                />
-                Connect wallet
-              </button>
             </div>
           </div>
         </main>
