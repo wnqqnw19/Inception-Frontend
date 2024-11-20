@@ -1,21 +1,65 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownSection from "@/components/DropdownSection";
 
 import PreNextBtn from "@/components/PrevNextBtn";
 import video_content_category from "@/data/video-content-cetegory";
 import ContentModal from "@/components/modal/ContentModal";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@/redux/store";
+import { setVideoContent } from "@/redux/slices/auctionSlice";
+
+interface VideoContent {
+  title: string;
+  item: number;
+}
 
 const ContentCategoryPage = () => {
-  const [isModalVisible, SetModalVisible] = useState(false);
+  const dispatch = useDispatch<AppDispatch>();
 
+  const videoContent = useSelector<RootState>(
+    (state) => state.auction.videoContent
+  );
+
+  const [isModalVisible, SetModalVisible] = useState(false);
+  const [selectedVideoContent, setSelectedVideoContent] = useState<
+    VideoContent[]
+  >([]);
+
+  useEffect(() => {
+    console.log({ videoContent });
+    console.log({ selectedVideoContent });
+  }, [videoContent, selectedVideoContent]);
+  
   const handleNextClick = () => {
     SetModalVisible(true);
+    dispatch(setVideoContent(selectedVideoContent));
   };
 
   const handleModalClose = () => {
     SetModalVisible(false);
+  };
+
+  const handleItemClick = (item: any) => {
+    let newSelectedVideoContent: VideoContent[] = [];
+    const isExisting = selectedVideoContent.some(
+      (vContent) => vContent.title === item.title
+    );
+
+    if (isExisting) {
+      // Replace the existing item
+      newSelectedVideoContent = selectedVideoContent.map(
+        (vContent) =>
+          vContent.title === item.title
+            ? { ...vContent, item: item.item } // Replace item if title matches
+            : vContent // Keep unchanged items
+      );
+    } else {
+      // Add the new item to the array
+      newSelectedVideoContent = [...selectedVideoContent, item];
+    }
+    setSelectedVideoContent(newSelectedVideoContent);
   };
 
   return (
@@ -61,6 +105,9 @@ const ContentCategoryPage = () => {
                         description: option.description,
                       }))}
                       initialVisibleItems={4}
+                      onItemClick={(item) => {
+                        handleItemClick(item);
+                      }}
                     />
                   </div>
                 ))}{" "}

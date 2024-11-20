@@ -1,30 +1,37 @@
-// import { loginOrRegister } from "@/api/auth";
 import { useWeb3Auth } from "@web3auth/modal-react-hooks";
-// import { IProvider } from "@web3auth/base";
-
-import { useEffect, useState } from "react";
-import { usePlayground } from "@/services/playground";
+import { useEffect } from "react";
+import { ethers } from "ethers";
 
 const AuthButton = () => {
-  const { address, chainList } = usePlayground();
-  const { userInfo, isConnected, connect, logout } = useWeb3Auth();
-  // const [provider, setProvider] = useState<IProvider | null>(null);
-  const [addressToShow, setAddressToShow] = useState<string>(address || "");
-  // const [chainDetails, setChainDetails] = useState<CustomChainConfig>(chainList[selectedChain]);
-
-  console.log(address);
+  const { isConnected, provider, connect, logout } = useWeb3Auth();
 
   useEffect(() => {
-    console.log("connected, welcome!");
-    try {
-      setAddressToShow(address || "");
-      console.log("WalletAddress:", addressToShow);
-      // setChainDetails(chainList[selectedChain]);
-    } catch (error) {
-      console.error("Error getting account:", error);
-    }
-  }, [address]);
-  
+    const fetchAddress = async () => {
+      if (provider) {
+        try {
+          const ethersProvider = new ethers.BrowserProvider(provider as any);
+          const signer = await ethersProvider.getSigner();
+          const address = await signer.getAddress();
+          console.log("Connected Wallet Address:", address);
+        } catch (error) {
+          if (error instanceof Error) {
+            console.log("Error fetching wallet address:", error.message);
+
+            if ((error as any).code === 5222) {
+              console.error("Invalid session. Clearing session...");
+              await logout();
+              await connect();
+            }
+          } else {
+            console.error("Unknown error occured:", error);
+          }
+        }
+      }
+    };
+
+    fetchAddress();
+  }, [provider]);
+
   return (
     <>
       {isConnected ? (
