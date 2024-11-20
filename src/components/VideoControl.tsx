@@ -6,7 +6,15 @@ import MdiMuteIcon from "@/app/assets/images/creator/video-control/mdi-mute.svg"
 import SendSquareIcon from "@/app/assets/images/creator/video-control/send-square.svg";
 import MessageNotificationIcon from "@/app/assets/images/creator/video-control/mdi-message-notification.svg";
 
-const VideoControl = () => {
+type VideoControlProps = {
+  toggleChat: () => void;
+  isChatVisible: boolean;
+};
+
+const VideoControl: React.FC<VideoControlProps> = ({
+  toggleChat,
+  isChatVisible,
+}) => {
   return (
     <>
       <div className="hidden sm:flex gap-3 mb-6">
@@ -66,11 +74,16 @@ const VideoControl = () => {
           </span>
         </div>
 
-        <div className="flex justify-center items-center bg-white px-1 py-[11px] rounded-[100px] w-[119px]">
-          <span className="text-[18px] font-bold leading-5 text-[#010101]">
-            Show Chat
-          </span>
-        </div>
+        {!isChatVisible && (
+          <div
+            className="flex justify-center cursor-pointer items-center bg-white px-1 py-[11px] rounded-[100px] w-[119px]"
+            onClick={toggleChat}
+          >
+            <span className="text-[18px] font-bold leading-5 text-[#010101]">
+              Show Chat
+            </span>
+          </div>
+        )}
       </div>
       {/* small size part */}
       <div className="flex sm:hidden">

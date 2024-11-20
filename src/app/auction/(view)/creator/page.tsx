@@ -1,16 +1,21 @@
 "use client";
 
 import Image from "next/image";
-
+import { useState } from "react";
 import Chat from "@/components/Chat";
 import VideoPalyer from "@/components/VideoPlayer";
 import Bidder from "@/app/assets/images/bidder/bidder.png";
 import MdiEye from "@/app/assets/images/bidder/mdi_eye.png";
 import Creator from "@/app/assets/images/bidder/creator.png";
-// import WalletIcon from "@/app/assets/images/bidder/wallet.svg";
 import AuctionStatusView from "@/components/AuctionStatusView";
 
 export default function BidderViewpage() {
+  const [isChatVisible, setIsChatVisible] = useState(true);
+
+  const toggleChatVisibility = () => {
+    setIsChatVisible((prev) => !prev);
+  };
+
   return (
     <div className="flex flex-col h-auto mt-[70px] sm:mt-[100px]">
       <div className="flex justify-center items-center max-w-[1280px] mx-auto">
@@ -35,7 +40,11 @@ export default function BidderViewpage() {
           <div className="flex flex-col xl:flex-row justify-between mt-4">
             <div className="flex flex-col">
               <div className="flex flex-col sm:flex-row gap-6 relative">
-                <VideoPalyer src="#"></VideoPalyer>
+                <VideoPalyer
+                  src="#"
+                  toggleChat={toggleChatVisibility}
+                  isChatVisible={isChatVisible}
+                ></VideoPalyer>
                 <div className="flex sm:hidden justify-between items-center">
                   <p className="text-black text-xl font-medium leading-[26px] max-w-[194px]">
                     Sailor Twift - New Pop Song
@@ -77,7 +86,7 @@ export default function BidderViewpage() {
             </div>
 
             <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
-              <Chat />
+              {isChatVisible && <Chat toggleChat={toggleChatVisibility} />}
             </div>
           </div>
         </main>

@@ -46,7 +46,7 @@ const VideoTypePage = () => {
     dispatch(setVideoType(index))
   }
   return (
-    <div className="container pt-9 sm:pt-11 mx-auto z-50 relative">
+    <div className="container pt-9 sm:pt-11 mx-auto z-30 relative">
       <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
         <div className="flex flex-col gap-[10px]">
           <p className="text-[18px] leading-[23px] font-normal">

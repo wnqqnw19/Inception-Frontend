@@ -1,4 +1,3 @@
-import { useState } from "react";
 import Image from "next/image";
 import DownIcon from "@/app/assets/images/bidder/down.svg";
 import KebabMenu from "@/app/assets/images/bidder/kebab.svg";
@@ -6,17 +5,13 @@ import CancelBtn from "@/app/assets/images/bidder/cancel.svg";
 import SendIcon from "@/app/assets/images/bidder/send.svg";
 import Avartar from "@/app/assets/images/bidder/avatar.svg";
 
-const Chat = () => {
-  const [isCloseChat, setIsCloseChat] = useState(false);
+type ChatProps = {
+  toggleChat: () => void;
+};
 
-  const handleCloseChat = () => {
-    setIsCloseChat(!isCloseChat);
-  };
-
+const Chat: React.FC<ChatProps> = ({ toggleChat }) => {
   return (
-    <div
-      className={`w-[343px] sm:w-[291px] ${isCloseChat ? "hidden" : "block"}`}
-    >
+    <div className="w-[343px] sm:w-[291px]">
       {/* Chat Header */}
       <div className="flex justify-between items-center h-[60px] bg-[#A3A3A340] mb-2 px-3 sm:px-5 rounded-tr-[18px] rounded-tl-[18px]">
         <div className="flex gap-2">
@@ -28,7 +23,7 @@ const Chat = () => {
           </button>
         </div>
         <div className="flex items-center gap-2">
-          <button onClick={handleCloseChat}>
+          <button onClick={toggleChat}>
             <Image src={CancelBtn} alt="Cancel Button" width={24} height={24} />
           </button>
           <button>
