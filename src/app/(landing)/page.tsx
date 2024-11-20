@@ -64,14 +64,16 @@ export default function Home() {
               >
                 Create Auction
               </button>
-              <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full md:w-auto">
-                <button
-                  onClick={connect}
-                  className="bg-white text-black w-full md:w-[129px] h-[46px] px-6 md:px-[34px] py-2 md:py-[11px] rounded-full text-sm md:text-base leading-5 md:leading-6 font-semibold"
-                >
-                  Sign up
-                </button>
-              </div>
+              {!isConnected && (
+                <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full md:w-auto">
+                  <button
+                    onClick={connect}
+                    className="bg-white text-black w-full md:w-[129px] h-[46px] px-6 md:px-[34px] py-2 md:py-[11px] rounded-full text-sm md:text-base leading-5 md:leading-6 font-semibold"
+                  >
+                    Sign up
+                  </button>
+                </div>
+              )}
             </div>
           </div>
           <div className="mt-8 md:mt-0">

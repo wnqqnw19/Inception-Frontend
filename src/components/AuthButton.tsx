@@ -1,33 +1,36 @@
-// import { loginOrRegister } from "@/api/auth";
 import { useWeb3Auth } from "@web3auth/modal-react-hooks";
-import { IProvider } from "@web3auth/base";
-
-import { useEffect, useState } from "react";
-import getAccount from "@/api/wallet";
+import { useEffect } from "react";
+import { ethers } from "ethers";
 
 const AuthButton = () => {
-  const { userInfo, isConnected, connect, logout } = useWeb3Auth();
-  const [provider, setProvider] = useState<IProvider | null>(null);
-  const [address, setAddress] = useState<string | null>(null);
+  const { isConnected, provider, connect, logout } = useWeb3Auth();
 
   useEffect(() => {
-    console.log('in useeffect')
-    console.log(userInfo)
-    const fetchAccount = async () => {
-      if (isConnected && provider) {
+    const fetchAddress = async () => {
+      if (provider) {
         try {
-          const userAddress = await getAccount(provider);
-          setAddress(userAddress);
-          console.log(userAddress);
-          console.log(userInfo);
+          const ethersProvider = new ethers.BrowserProvider(provider as any);
+          const signer = await ethersProvider.getSigner();
+          const address = await signer.getAddress();
+          console.log("Connected Wallet Address:", address);
         } catch (error) {
-          console.error("Error getting account:", error);
+          if (error instanceof Error) {
+            console.log("Error fetching wallet address:", error.message);
+
+            if ((error as any).code === 5222) {
+              console.error("Invalid session. Clearing session...");
+              await logout();
+              await connect();
+            }
+          } else {
+            console.error("Unknown error occured:", error);
+          }
         }
       }
     };
 
-    fetchAccount();
-  }, [isConnected, provider, userInfo]);
+    fetchAddress();
+  }, [provider]);
 
   return (
     <>

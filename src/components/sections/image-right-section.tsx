@@ -5,7 +5,6 @@ interface ImageRightSectionProps {
   topContent: string;
   bottomContent: string;
   imgSrc: StaticImageData;
-  height: string;
 }
 
 const ImageRightSection = ({
