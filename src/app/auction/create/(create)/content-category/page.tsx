@@ -31,7 +31,7 @@ const ContentCategoryPage = () => {
     console.log({ videoContent });
     console.log({ selectedVideoContent });
   }, [videoContent, selectedVideoContent]);
-  
+
   const handleNextClick = () => {
     SetModalVisible(true);
     dispatch(setVideoContent(selectedVideoContent));
@@ -66,7 +66,7 @@ const ContentCategoryPage = () => {
     <div className="container pt-9 sm:pt-11 mx-auto">
       {isModalVisible && (
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-          <div className="bg-white max-md mx-auto rounded-lg relative">
+          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[80vh] overflow-y-auto">
             <ContentModal onClose={handleModalClose} />
           </div>
         </div>

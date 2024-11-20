@@ -37,7 +37,7 @@ export default function BidderViewpage() {
             </div>
           </div>
 
-          <div className="flex flex-col xl:flex-row justify-between mt-4">
+          <div className="flex flex-col lg:flex-row justify-between mt-4">
             <div className="flex flex-col">
               <div className="flex flex-col sm:flex-row gap-6 relative">
                 <VideoPalyer

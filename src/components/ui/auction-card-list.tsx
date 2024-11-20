@@ -11,13 +11,13 @@ const AuctionCartItem = ({
   currentBid,
   description,
 }: AuctionItem) => (
-  <div className="flex flex-col w-full max-w-[364px] h-[453px] rounded-[15px] bg-[#9F9F9F0D] border border-[#FAFAFA54]">
+  <div className="flex flex-col w-full max-w-[364px] h-[453px] rounded-[15px] bg-[#9F9F9F0D] border border-[#FAFAFA54] box-gradient-border hover:cursor-pointer">
     <Image
       src={imageSrc}
       alt="Auction item"
       width={364}
       height={224}
-      className="rounded-t-[15px] w-full h-[224px] object-cover"
+      className="rounded-t-[15px] w-full h-[224px] object-cover p-px"
     />
     <div className="w-full mx-auto flex justify-center h-1/2 sm:h-full p-6">
       <div className="flex flex-col justify-between gap-4 w-full">
@@ -29,11 +29,11 @@ const AuctionCartItem = ({
             {description}
           </p>
         </div>
-        <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full">
-          <button className="bg-transparent text-white w-full h-[46px] rounded-full text-sm md:text-base font-semibold">
+        {/* <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full"> */}
+          <button className="btn-gradient-border text-white w-full h-[46px] rounded-full text-sm md:text-base font-semibold">
             Place Bid
           </button>
-        </div>
+        {/* </div> */}
       </div>
     </div>
   </div>
