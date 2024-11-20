@@ -11,14 +11,13 @@ export default function AuctionLayout({
 }) {
   return (
     <section className="relative mt-[70px] sm:mt-[100px]">
+      <Image
+        src={LogoRound}
+        alt="Logo Icon"
+        className="w-[450px] sm:w-[530px] md:w-[580px] lg:w-[630px] h-[450px] sm:h-[530px] md:h-[580px] lg:h-[630px] opacity-[6%] fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0"
+      />
       <header className="flex justify-center items-center z-50 fixed top-0 w-full bg-black">
-        <div className="flex items-center w-full xl:w-[1440px] max-w-[1440px] mx-auto h-[70px] sm:h-[100px] z-30 px-10 xl:px-[136px] justify-center">
-          <Image
-            src={LogoRound}
-            alt="Logo Icon"
-            className="w-[450px] sm:w-[530px] md:w-[580px] lg:w-[630px] h-[450px] sm:h-[530px] md:h-[580px] lg:h-[630px] opacity-[6%] fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0"
-          />
-        </div>
+        <div className="flex items-center w-full xl:w-[1440px] max-w-[1440px] mx-auto h-[70px] sm:h-[100px] z-0 px-10 xl:px-[136px] justify-center relative"></div>
       </header>
       <ProgressBar progress={20} />
       <div className="fixed bottom-7 sm:bottom-15 lg:bottom-[130px] right-6 sm:right-14 xl:right-2 2xl:right-14 bg-black w-[50px] sm:w-[64px] h-[50px] sm:h-[64px] rounded-full flex justify-center items-center z-50">

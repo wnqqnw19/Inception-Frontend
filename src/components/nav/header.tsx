@@ -114,19 +114,38 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
             isBlackBg ? "bg-black" : "backdrop-blur bg-black/40"
           }`}
         >
-          <Link href="/" className="text-base leading-6 font-normal">
+          <Link
+            href="/"
+            className="text-base leading-6 font-normal"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             Home
           </Link>
-          <Link href="/about" className="text-base leading-6 font-normal">
+          <Link
+            href="/about"
+            className="text-base leading-6 font-normal"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             About us
           </Link>
-          <Link href="/services" className="text-base leading-6 font-normal">
+          <Link
+            href="/services"
+            className="text-base leading-6 font-normal"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             Services
           </Link>
-          <Link href="/faq" className="text-base leading-6 font-normal">
+          <Link
+            href="/faq"
+            className="text-base leading-6 font-normal"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             FAQ
           </Link>
-          <button className="text-white w-full sm:w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold">
+          <button
+            className="text-white w-full sm:w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold"
+            onClick={() => setIsMobileMenuOpen(false)}
+          >
             Contact Us
           </button>
           <AuthButton />

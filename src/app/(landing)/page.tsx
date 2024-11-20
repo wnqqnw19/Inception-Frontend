@@ -23,7 +23,7 @@ import SmallFlowIcon from "@/app/assets/images/landing/homepage/small-flow.svg";
 
 import SectionWithBtnSection from "@/components/sections/section-withbtn";
 import ServiceFeatureCard from "@/components/ui/feature-card";
-import AuctionCardList from "@/components/ui/auction_card_list";
+import AuctionCardList from "@/components/ui/auction-card-list";
 import FAQAccordition from "@/components/FAQAccordition";
 import { useWeb3Auth } from "@web3auth/modal-react-hooks";
 
