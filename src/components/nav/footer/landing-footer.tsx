@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import Logo from "@/assets/images/landing/footer/logo.png";
 import TwitterIcon from "@/assets/images/landing/footer/twitter.svg";
 import FacebookIcon from "@/assets/images/landing/footer/facebook.svg";
@@ -18,7 +19,7 @@ const LandingFooter = () => {
             </p>
             <div className="flex space-x-4 mt-12">
               <a
-                href="#"
+                href="https://x.com/Inception_LIVE"
                 aria-label="Twitter"
                 className="bg-[#FAFAFA26] p-2 rounded-full flex justify-center items-center"
               >
@@ -31,7 +32,7 @@ const LandingFooter = () => {
                 />
               </a>
               <a
-                href="#"
+                href="https://www.facebook.com/profile.php?id=61565823746928"
                 aria-label="Facebook"
                 className="bg-[#FAFAFA26] p-2 rounded-full flex justify-center items-center"
               >
@@ -44,7 +45,7 @@ const LandingFooter = () => {
                 />
               </a>
               <a
-                href="#"
+                href="https://www.instagram.com/inceptionlivecom"
                 aria-label="Instagram"
                 className="bg-[#FAFAFA26] p-2 rounded-full flex justify-center items-center"
               >
@@ -66,29 +67,29 @@ const LandingFooter = () => {
                 <h2 className="text-base font-normal leading-6">Quick Links</h2>
                 <ul className="text-[#FAFAFA] flex flex-col font-base leading-6 font-normal gap-2 sm:gap-[14px]">
                   <li>
-                    <a href="/" className="hover:text-white">
+                    <Link href="/" className="hover:text-white">
                       Home
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/about" className="hover:text-white">
+                    <Link href="/about" className="hover:text-white">
                       About
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/services" className="hover:text-white">
+                    <Link href="/services" className="hover:text-white">
                       Service
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/story" className="hover:text-white">
+                    <Link href="/story" className="hover:text-white">
                       Our Story
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="/creator" className="hover:text-white">
+                    <Link href="/creator" className="hover:text-white">
                       Creators
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -98,19 +99,19 @@ const LandingFooter = () => {
                 <h2 className="text-base font-normal leading-6">Company</h2>
                 <ul className="flex flex-col gap-2 sm:gap-[14px] font-base leading-6 font-normal text-[#FAFAFA]">
                   <li>
-                    <a href="#" className="hover:text-white">
+                    <Link href="#" className="hover:text-white">
                       Auction
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#" className="hover:text-white">
+                    <Link href="#" className="hover:text-white">
                       Security
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="#" className="hover:text-white">
+                    <Link href="#" className="hover:text-white">
                       Legal
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
@@ -120,17 +121,17 @@ const LandingFooter = () => {
                 <h2 className="text-base font-normal leading-6">Contact us</h2>
                 <ul className="flex flex-col gap-2 sm:gap-[14px] font-base leading-6 font-normal text-[#FAFAFA]">
                   <li>
-                    <a
+                    <Link
                       href="mailto:info@inception.com"
                       className="hover:text-white"
                     >
                       info@inception.com
-                    </a>
+                    </Link>
                   </li>
                   <li>
-                    <a href="tel:+1234567890" className="hover:text-white">
+                    <Link href="tel:+1234567890" className="hover:text-white">
                       +12 345 67890
-                    </a>
+                    </Link>
                   </li>
                 </ul>
               </div>
