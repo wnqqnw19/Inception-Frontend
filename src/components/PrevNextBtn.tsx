@@ -11,7 +11,7 @@ type RouterProps = {
 const PreNextBtn: React.FC<RouterProps> = ({
   prevRouter,
   nextRouter,
-  progressIncresment = 16,
+  progressIncresment = 20,
   onNext,
 }) => {
   const router = useRouter();

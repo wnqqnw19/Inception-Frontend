@@ -3,7 +3,6 @@ type ProgressBarProps = {
 };
 
 const ProgressBar: React.FC<ProgressBarProps> = ({ progress }) => {
-  console.log(progress);
   return (
     <div className="w-full flex justify-center pt-6 sm:pt-8">
       <div className="w-[605px] md:w-[735px] lg:w-[1024px] xl:w-[1140px] px-4 sm:px-0">

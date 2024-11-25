@@ -9,6 +9,7 @@ import ContentModal from "@/components/modal/ContentModal";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { setVideoContent } from "@/redux/slices/auctionSlice";
+import { useRouter } from "next/navigation";
 
 interface VideoContent {
   title: string;
@@ -17,6 +18,7 @@ interface VideoContent {
 
 const ContentCategoryPage = () => {
   const dispatch = useDispatch<AppDispatch>();
+  const router = useRouter();
 
   const videoContent = useSelector<RootState>(
     (state) => state.auction.videoContent
@@ -30,12 +32,21 @@ const ContentCategoryPage = () => {
     useState<VideoContent | null>(null);
 
   const [selectedItemTitle, setSelectedItemTitle] = useState<string | null>("");
+  const [selectedItemContent, setSelectedItemContent] = useState<string | null>(
+    ""
+  );
 
   useEffect(() => {}, [videoContent, selectedVideoContent]);
 
   const handleNextClick = () => {
-    SetModalVisible(true);
+    // SetModalVisible(true);
     dispatch(setVideoContent(selectedVideoContent));
+    if (selectedItemContent == "Culinary Arts") {
+      router.push("/auction/create/culinary-art");
+    }
+    if (selectedItemContent == "Sports") {
+      router.push("/auction/create/choose-sports");
+    }
   };
 
   const handleModalClose = () => {
@@ -66,11 +77,14 @@ const ContentCategoryPage = () => {
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleItemClick = (item: any) => {
-    console.log("Title:", item.title);
     const selItem = video_content_category.find(
       (iitem) => iitem.title === item.title
     );
+    const selItemContent = selItem?.options[item.item].name;
+    setSelectedItemContent(selItemContent ?? "");
+
     console.log("Content Item:", selItem?.options[item.item].name);
+
     setSelectedVideoContent(item);
     setSelectedItemTitle(item.title);
   };
