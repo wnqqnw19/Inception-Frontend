@@ -2,8 +2,6 @@
 
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-
-import HeroImg from "@/assets/images/landing//homepage/hero.png";
 import GuiterBackgroundImg from "@/assets/images/landing/homepage/guiter-background.png";
 import MusicFansImg from "@/assets/images/landing/homepage/music-fans.png";
 import VideoRunningBtnIcon from "@/assets/images/landing/homepage/video-runnig-btn.png";
@@ -20,7 +18,8 @@ import service_features from "@/data/service-features";
 import LiveAuctionBackImg from "@/assets/images/landing/homepage/live-auction-back.png";
 import LargeFlowIcon from "@/assets/images/landing/homepage/large-flow.svg";
 import SmallFlowIcon from "@/assets/images/landing/homepage/small-flow.svg";
-import HomepageServiceImg from '@/assets/images/landing/homepage-service.png'
+import HomepageServiceImg from "@/assets/images/landing/homepage-service.png";
+import HeroBackgroundImg from "@/assets/images/landing/hero-background.png";
 import SectionWithBtnSection from "@/components/sections/section-withbtn";
 import ServiceFeatureCard from "@/components/ui/feature-card";
 import AuctionCardList from "@/components/ui/auction-card-list";
@@ -28,7 +27,7 @@ import FAQAccordition from "@/components/FAQAccordition";
 import { useWeb3Auth } from "@web3auth/modal-react-hooks";
 
 export default function Home() {
-  const { isConnected, connect } = useWeb3Auth();
+  const { isConnected } = useWeb3Auth();
 
   const router = useRouter();
 
@@ -40,50 +39,49 @@ export default function Home() {
     }
   };
 
+  const handleBrowseAuction = () => {
+    router.push("/auction/bidder");
+  };
+
   return (
-    <div className="w-full bg-[#FFFEF5] mx-auto mt-[100px]">
+    <div className="w-full bg-[#FFFEF5] mx-auto mt-[70px] sm:mt-[100px]">
       {" "}
-      <section className="flex justify-center">
-        <div className="flex flex-col md:flex-row items-center justify-around w-full xl:w-[1320px] h-auto md:h-[810px] bg-[#FFFEF5] py-10 md:py-0 px-6">
-          <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left">
+      <section className="flex justify-center relative">
+        <Image
+          src={HeroBackgroundImg}
+          alt="Hero Background Image"
+          className="absolute top-0 left-0 w-full h-full z-20 backdrop-blur-xl"
+        />
+        <div className="flex flex-col md:flex-row items-center justify-start w-full xl:w-[1320px] h-auto md:h-[810px] py-10 md:py-0 px-3 lg:pl-20 z-30">
+          <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[625px] text-center md:text-left">
             <div className="flex flex-col gap-2 md:gap-4">
-              <p className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold">
-                Engage your fans as you create
+              <p className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold text-[#F8F2DA]">
+                Monetize creativity. Engage fans. Bid live.
               </p>
-              <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#010101] max-w-[415px]">
-                Platform lets creators showcase, auction, and sell multiple
-                assets (videos, images, audio, physical art) with customized
-                copyright rights.
+              <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#F8F2DA] max-w-[415px]">
+                Inception is a live marketplace connecting <br /> creators with
+                collectors through real-time auctions.
               </p>
             </div>
 
-            <div className="flex flex-col md:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
+            <div className="flex flex-col sm:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
               <button
                 onClick={handleCreateAuction}
                 className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]"
               >
                 Create Auction
               </button>
-              {!isConnected && (
-                <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full md:w-auto">
-                  <button
-                    onClick={connect}
-                    className="bg-white text-black w-full md:w-[129px] h-[46px] px-6 md:px-[34px] py-2 md:py-[11px] rounded-full text-sm md:text-base leading-5 md:leading-6 font-semibold"
-                  >
-                    Sign up
-                  </button>
-                </div>
-              )}
+              <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full md:w-auto">
+                <button
+                  onClick={handleBrowseAuction}
+                  className="bg-white w-full md:w-[203px] h-[46px] px-6 md:px-[34px] py-2 md:py-[11px] rounded-full "
+                >
+                  <span className="bg-gradient-to-r from-[#FEE403] to-[#F26423] inline-block text-transparent bg-clip-text text-sm md:text-base leading-5 md:leading-6 font-semibold">
+                    Browse Auctions
+                  </span>
+                </button>
+              </div>
             </div>
-          </div>
-          <div className="mt-8 md:mt-0">
-            <Image
-              src={HeroImg}
-              alt="Hero Image"
-              width={300}
-              height={310}
-              className="w-full md:w-[520px] h-auto"
-            />
           </div>
         </div>
       </section>
