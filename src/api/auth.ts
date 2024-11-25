@@ -4,6 +4,7 @@ const API_BASE_URL = "https://localhost:5000/api";
 
 export const loginOrRegister = async (address: string) => {
   try {
+    console.log("address:", address);
     const response = await axios.post(`${API_BASE_URL}/auth`, {
       address,
     });
