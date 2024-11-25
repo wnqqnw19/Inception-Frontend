@@ -26,7 +26,7 @@ body {
 }
 
 .btn-gradient-border:before {
-  @apply pointer-events-none absolute inset-0 -z-[1] rounded-full bg-gradient-to-l from-[#F26423] to-[#FEE403] p-px;
+  @apply pointer-events-none absolute inset-0 -z-[1] rounded-full bg-gradient-to-l from-[#F26423] to-[#FEE403] p-[2px];
   content: '';
   -webkit-mask:
      linear-gradient(#fff 0 0) content-box,
