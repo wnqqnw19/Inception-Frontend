@@ -93,7 +93,6 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
                     className="bg-black text-white"
                   />
                 ) : (
-                  // <p className="text-white">Close</p>
                   <Image
                     src={MenuOpenIcon}
                     alt="Menu Open"

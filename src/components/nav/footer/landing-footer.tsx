@@ -4,6 +4,8 @@ import Logo from "@/assets/images/landing/footer/logo.png";
 import TwitterIcon from "@/assets/images/landing/footer/twitter.svg";
 import FacebookIcon from "@/assets/images/landing/footer/facebook.svg";
 import InstagramIcon from "@/assets/images/landing/footer/instagram.svg";
+import TiktokIcon from "@/assets/images/landing/footer/tiktok.svg";
+import DiscordIcon from "@/assets/images/landing/footer/discord.svg";
 
 const LandingFooter = () => {
   return (
@@ -53,6 +55,32 @@ const LandingFooter = () => {
                 <Image
                   src={InstagramIcon}
                   alt="Twitter Icon"
+                  width={17}
+                  height={17}
+                />
+              </a>
+              <a
+                href="https://www.tiktok.com/@inceptionlive"
+                aria-label="Tiktok"
+                className="bg-[#FAFAFA26] p-2 rounded-full flex justify-center items-center"
+              >
+                {/* Instagram icon */}
+                <Image
+                  src={TiktokIcon}
+                  alt="Toltok Icon"
+                  width={17}
+                  height={17}
+                />
+              </a>
+              <a
+                href="#"
+                aria-label="Discord"
+                className="bg-[#FAFAFA26] p-2 rounded-full flex justify-center items-center"
+              >
+                {/* Instagram icon */}
+                <Image
+                  src={DiscordIcon}
+                  alt="Discord Icon"
                   width={17}
                   height={17}
                 />
