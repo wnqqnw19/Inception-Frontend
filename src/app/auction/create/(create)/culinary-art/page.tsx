@@ -3,11 +3,14 @@
 import culinary_art_styles from "@/data/culinary-art-styles";
 import DropdownSection from "@/components/DropdownSection";
 import PreNextBtn from "@/components/PrevNextBtn";
+import { useState } from "react";
 
 const CulinaryArtStylePage = () => {
+  const [selectedItemTitle, setSelectedItemTitle] = useState<string | null>("");
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleItemClick = (item: any) => {
     console.log(item);
+    setSelectedItemTitle(item.title);
   };
 
   return (
@@ -42,6 +45,7 @@ const CulinaryArtStylePage = () => {
                       hashtag={item.hashtag}
                       items={[]}
                       initialVisibleItems={4}
+                      selectedItemTitle={selectedItemTitle ?? ""}
                       onItemClick={(item) => {
                         handleItemClick(item);
                       }}
@@ -54,7 +58,7 @@ const CulinaryArtStylePage = () => {
             <div className="flex justify-end w-full">
               <PreNextBtn
                 prevRouter="/auction/create/content-category"
-                nextRouter="/auction/create/choose-sports"
+                nextRouter="/auction/create/choose-auction-items"
               />
             </div>
           </div>

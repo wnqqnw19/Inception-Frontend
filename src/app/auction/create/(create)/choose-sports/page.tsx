@@ -1,13 +1,19 @@
-'use client'
+"use client";
 
 import DropdownSection from "@/components/DropdownSection";
 import PreNextBtn from "@/components/PrevNextBtn";
 import sports_content_category from "@/data/sports-content-category";
+import { useState } from "react";
 
 const ChooseSportsPage = () => {
+  const [selectedItemTitle, setSelectedItemTitle] = useState<string | null>("");
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleItemClick = (item: any) => {
     console.log("Item Click");
+    setSelectedItemTitle(item.title);
   };
+
   return (
     <div className="container pt-6 sm:pt-9 md:pt-11 mx-auto z-30 relative">
       <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
@@ -26,9 +32,10 @@ const ChooseSportsPage = () => {
                       items={category.options.map((option) => ({
                         name: option.name,
                         hashtag: option.hashtag,
-                        description: ""
+                        description: "",
                       }))}
                       initialVisibleItems={3}
+                      selectedItemTitle={selectedItemTitle ?? ""}
                       onItemClick={(item) => {
                         handleItemClick(item);
                       }}
@@ -40,7 +47,7 @@ const ChooseSportsPage = () => {
 
             <div className="flex justify-end w-full">
               <PreNextBtn
-                prevRouter="/auction/create/culinary-art"
+                prevRouter="/auction/create/content-category"
                 nextRouter="/auction/create/choose-auction-items"
               />
             </div>
