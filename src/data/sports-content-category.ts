@@ -2,24 +2,24 @@ const sports_content_category = [
     {
       title: "E-Sports",
       options: [
-        { name: "eSports", hashtag: "#eSports" },
+        { name: "eSports", hashtag: "#eSports", description: "" },
       ],
     },
     {
       title: "Team Sports",
       options: [
-        { name: "American Football (NFL)", hashtag: "#AmericanFootball, #Football" },
-        { name: "Soccer (Football outside of North America)", hashtag: "#Soccer, #Football" },
+        { name: "American Football (NFL)", hashtag: "#AmericanFootball, #Football",  description: ""  },
+        { name: "Soccer (Football outside of North America)", hashtag: "#Soccer, #Football",  description: ""  },
         { name: "Basketball", hashtag: "" },
       ],
     },
     {
       title: "Individual and Dual Sports",
       options: [
-        { name: "Tennis", hashtag: "" },
-        { name: "Golf", hashtag: "" },
-        { name: "Table Tennis", hashtag: "" },
-        { name: "Badminton", hashtag: "" },
+        { name: "Tennis", hashtag: "",  description: ""  },
+        { name: "Golf", hashtag: "",  description: ""  },
+        { name: "Table Tennis", hashtag: "",  description: ""  },
+        { name: "Badminton", hashtag: "",  description: ""  },
       ],
     },
     {

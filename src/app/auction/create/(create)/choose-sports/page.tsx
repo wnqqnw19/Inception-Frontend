@@ -1,8 +1,13 @@
+'use client'
+
 import DropdownSection from "@/components/DropdownSection";
 import PreNextBtn from "@/components/PrevNextBtn";
 import sports_content_category from "@/data/sports-content-category";
 
 const ChooseSportsPage = () => {
+  const handleItemClick = (item: any) => {
+    console.log("Item Click");
+  };
   return (
     <div className="container pt-6 sm:pt-9 md:pt-11 mx-auto z-30 relative">
       <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
@@ -17,11 +22,16 @@ const ChooseSportsPage = () => {
                   <div key={index}>
                     <DropdownSection
                       title={category.title}
+                      hashtag=""
                       items={category.options.map((option) => ({
                         name: option.name,
                         hashtag: option.hashtag,
+                        description: ""
                       }))}
                       initialVisibleItems={3}
+                      onItemClick={(item) => {
+                        handleItemClick(item);
+                      }}
                     />
                   </div>
                 ))}

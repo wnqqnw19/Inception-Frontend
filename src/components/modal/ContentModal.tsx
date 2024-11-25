@@ -86,7 +86,7 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
   const columns = currentGenres.columns;
 
   return (
-    <div className="w-full h-full flex justify-center items-center">
+    <div className="w-full flex justify-center items-center">
       <div className="w-full md:w-[746px] px-10 py-10 bg-white rounded-2xl border-[1px] relative">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"

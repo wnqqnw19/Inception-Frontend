@@ -20,7 +20,7 @@ import service_features from "@/data/service-features";
 import LiveAuctionBackImg from "@/app/assets/images/landing/homepage/live-auction-back.png";
 import LargeFlowIcon from "@/app/assets/images/landing/homepage/large-flow.svg";
 import SmallFlowIcon from "@/app/assets/images/landing/homepage/small-flow.svg";
-
+import HomepageServiceImg from '@/app/assets/images/landing/homepage-service.png'
 import SectionWithBtnSection from "@/components/sections/section-withbtn";
 import ServiceFeatureCard from "@/components/ui/feature-card";
 import AuctionCardList from "@/components/ui/auction-card-list";
@@ -34,7 +34,7 @@ export default function Home() {
 
   const handleCreateAuction = () => {
     if (isConnected) {
-      router.push("/auction/create");
+      router.push("/auction/create/video-type");
     } else {
       alert("Kindly register!");
     }
@@ -50,7 +50,7 @@ export default function Home() {
               <p className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold">
                 Engage your fans as you create
               </p>
-              <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#010101]">
+              <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#010101] max-w-[415px]">
                 Platform lets creators showcase, auction, and sell multiple
                 assets (videos, images, audio, physical art) with customized
                 copyright rights.
@@ -112,7 +112,7 @@ export default function Home() {
               <p className="text-[32px] md:text-[48px] leading-[36px] md:leading-[53px] font-bold text-[#010101]">
                 Announcing new concert every week
               </p>
-              <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#010101]">
+              <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#010101] max-w-[620px]">
                 Get ready for an incredible experience! We are thrilled to
                 announce that we will be bringing you a brand new concert every
                 week. Prepare for unforgettable performances and thrilling live
@@ -127,8 +127,13 @@ export default function Home() {
           </div>
         </div>
       </section>
-      <section className="flex flex-col md:flex-row h-auto lg:h-[1061px] justify-center bg-[black] gap-2 xl:gap-6">
-        <div className="flex flex-col xl:px-[150px] pt-20 xl:pt-[150px] xl:gap-[45px] text-center pb-10">
+      <section className="flex flex-col md:flex-row h-auto lg:h-[1061px] justify-center bg-[black] gap-2 xl:gap-6 relative">
+        <Image
+          src={HomepageServiceImg}
+          alt="Service Background Image"
+          className="absolute top-0 left-0 w-full h-full object-cover opacity-[12%] hidden md:block z-20"
+        />
+        <div className="flex flex-col xl:px-[150px] pt-20 xl:pt-[150px] xl:gap-[45px] text-center pb-10 relative z-30">
           <p className="text-[32px] md:text-[48px] leading-[36px] md:leading-[53px] font-bold text-[#FFFFFF]">
             Our services
           </p>

@@ -12,7 +12,7 @@ import { setVideoContent } from "@/redux/slices/auctionSlice";
 
 interface VideoContent {
   title: string;
-  item: number;
+  item: { name: string; hashtag: string; description: string };
 }
 
 const ContentCategoryPage = () => {
@@ -23,15 +23,16 @@ const ContentCategoryPage = () => {
   );
 
   const [isModalVisible, SetModalVisible] = useState(false);
-  const [selectedVideoContent, setSelectedVideoContent] = useState<
-    VideoContent[]
-  >([]);
+  // const [selectedVideoContent, setSelectedVideoContent] = useState<
+  //   VideoContent[]
+  // >([]);
+  const [selectedVideoContent, setSelectedVideoContent] =
+    useState<VideoContent | null>(null);
 
-  useEffect(() => {
-    console.log({ videoContent });
-    console.log({ selectedVideoContent });
-  }, [videoContent, selectedVideoContent]);
-  
+  const [selectedItemTitle, setSelectedItemTitle] = useState<string | null>("");
+
+  useEffect(() => {}, [videoContent, selectedVideoContent]);
+
   const handleNextClick = () => {
     SetModalVisible(true);
     dispatch(setVideoContent(selectedVideoContent));
@@ -41,32 +42,44 @@ const ContentCategoryPage = () => {
     SetModalVisible(false);
   };
 
-  const handleItemClick = (item: any) => {
-    let newSelectedVideoContent: VideoContent[] = [];
-    const isExisting = selectedVideoContent.some(
-      (vContent) => vContent.title === item.title
-    );
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // const handleItemClick = (item: any) => {
+  //   let newSelectedVideoContent: VideoContent[] = [];
+  //   const isExisting = selectedVideoContent.some(
+  //     (vContent) => vContent.title === item.title
+  //   );
 
-    if (isExisting) {
-      // Replace the existing item
-      newSelectedVideoContent = selectedVideoContent.map(
-        (vContent) =>
-          vContent.title === item.title
-            ? { ...vContent, item: item.item } // Replace item if title matches
-            : vContent // Keep unchanged items
-      );
-    } else {
-      // Add the new item to the array
-      newSelectedVideoContent = [...selectedVideoContent, item];
-    }
-    setSelectedVideoContent(newSelectedVideoContent);
+  //   if (isExisting) {
+  //     // Replace the existing item
+  //     newSelectedVideoContent = selectedVideoContent.map(
+  //       (vContent) =>
+  //         vContent.title === item.title
+  //           ? { ...vContent, item: item.item } // Replace item if title matches
+  //           : vContent // Keep unchanged items
+  //     );
+  //   } else {
+  //     // Add the new item to the array
+  //     newSelectedVideoContent = [...selectedVideoContent, item];
+  //   }
+  //   setSelectedVideoContent(newSelectedVideoContent);
+  // };
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleItemClick = (item: any) => {
+    console.log("Title:", item.title);
+    const selItem = video_content_category.find(
+      (iitem) => iitem.title === item.title
+    );
+    console.log("Content Item:", selItem?.options[item.item].name);
+    setSelectedVideoContent(item);
+    setSelectedItemTitle(item.title);
   };
 
   return (
     <div className="container pt-9 sm:pt-11 mx-auto">
       {isModalVisible && (
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-          <div className="bg-white max-md mx-auto rounded-lg relative">
+          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[80vh] overflow-y-auto">
             <ContentModal onClose={handleModalClose} />
           </div>
         </div>
@@ -74,7 +87,10 @@ const ContentCategoryPage = () => {
       <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
         <div className="flex flex-col gap-[10px]">
           <p className="text-[18px] leading-[23px] font-normal">
-            Your Selections:
+            Your Selections:{" "}
+            <span>
+              {selectedVideoContent && <> {selectedVideoContent.item.name} </>}
+            </span>
           </p>{" "}
           <div className="flex items-center gap-2">
             <div className="w-[78px] h-[25px] bg-[#F26423] rounded-[4px] px-[6px] py-[2px] text-white font-medium text-base leading-[21px]">
@@ -105,6 +121,7 @@ const ContentCategoryPage = () => {
                         description: option.description,
                       }))}
                       initialVisibleItems={4}
+                      selectedItemTitle={selectedItemTitle ?? ""}
                       onItemClick={(item) => {
                         handleItemClick(item);
                       }}

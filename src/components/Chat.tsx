@@ -38,7 +38,7 @@ const Chat: React.FC<ChatProps> = ({ toggleChat }) => {
           <div className="flex overflow-y-auto space-y-2 w-full h-[296px] sm:h-[444px]"></div>
           {/* Message Input */}
           <div className="flex items-center p-2 border-t">
-            <div className="relative flex justify-center items-center rounded-full bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px">
+            <div className="relative flex justify-center w-full items-center rounded-full bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px">
               <input
                 type="text"
                 placeholder="please chat..."
