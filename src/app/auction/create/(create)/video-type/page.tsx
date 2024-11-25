@@ -1,4 +1,4 @@
-"use client"
+"use client";
 import PreNextBtn from "@/components/PrevNextBtn";
 import LiveStreamingIcon from "@/app/assets/images/creator/live-streaming.svg";
 import MultiStreamIcon from "@/app/assets/images/creator/multi-stream.svg";
@@ -6,7 +6,7 @@ import CollaborativeVideoIcon from "@/app/assets/images/creator/collaboration-vi
 import NoVideoIcon from "@/app/assets/images/creator/no-video.svg";
 import NoAudioIcon from "@/app/assets/images/creator/no-audio.svg";
 import Image from "next/image";
-import { setVideoType } from '@/redux/slices/auctionSlice'
+import { setVideoType } from "@/redux/slices/auctionSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { useEffect } from "react";
@@ -36,15 +36,17 @@ const videoOptions = [
 
 const VideoTypePage = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const videoType = useSelector<RootState>(state => state.auction.videoType)
+  const videoType = useSelector<RootState>((state) => state.auction.videoType);
 
-  useEffect(()=> {
-    console.log({videoType})
-  }, [videoType])
+  useEffect(() => {
+    console.log({ videoType });
+  }, [videoType]);
 
   const handleVideoTypeClick = (index: number) => {
-    dispatch(setVideoType(index))
-  }
+    console.log(videoOptions[index].label);
+    dispatch(setVideoType(index));
+  };
+
   return (
     <div className="container pt-9 sm:pt-11 mx-auto z-30 relative">
       <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
@@ -66,8 +68,12 @@ const VideoTypePage = () => {
             {videoOptions.map(({ icon, label }, index) => (
               <div
                 key={index}
-                className="cursor-pointer w-[211px] h-[202px] rounded-2xl bg-gradient-to-r from-[#FEE40332] to-[#F2642332] flex justify-center items-center"
-                onClick={()=>handleVideoTypeClick(index)}
+                className={`cursor-pointer w-[211px] h-[202px] rounded-2xl ${
+                  videoType != index ? "box-gradient-border" : ""
+                } bg-gradient-to-r from-[#FEE40332] to-[#F2642332] flex justify-center items-center ${
+                  videoType == index ? "box-select-gradient-border" : ""
+                }`}
+                onClick={() => handleVideoTypeClick(index)}
               >
                 <div className="relative w-[209px] h-[200px] p-3 rounded-2xl bg-[#fffef3] text-start">
                   <Image
@@ -77,7 +83,10 @@ const VideoTypePage = () => {
                     height={45}
                     className="mx-[6px] my-[6px]"
                   />
-                  <a href="#" className="absolute top-[15px] right-[15px] text-base font-normal leading-6 text-[#008A3F]">
+                  <a
+                    href="#"
+                    className="absolute top-[15px] right-[15px] text-base font-normal leading-6 text-[#008A3F]"
+                  >
                     #Live
                   </a>
                   <p className="absolute top-[110px] text-base leading-6 font-medium max-w-[177px]">

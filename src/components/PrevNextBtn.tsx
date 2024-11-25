@@ -1,19 +1,24 @@
 "use client";
+import { useProgress } from "@/context/ProgressProvider";
 import { useRouter } from "next/navigation";
 
 type RouterProps = {
   prevRouter: string;
   nextRouter: string;
+  progressIncresment?: number;
   onNext?: () => void;
 };
 const PreNextBtn: React.FC<RouterProps> = ({
   prevRouter,
   nextRouter,
+  progressIncresment = 16,
   onNext,
 }) => {
   const router = useRouter();
+  const { updateProgress } = useProgress();
 
   const handlePrevClick = () => {
+    updateProgress(-progressIncresment);
     router.push(prevRouter);
   };
 
@@ -21,6 +26,8 @@ const PreNextBtn: React.FC<RouterProps> = ({
     if (onNext) {
       onNext();
     } else {
+      console.log("Progress Incresment in next button", progressIncresment);
+      updateProgress(progressIncresment);
       router.push(nextRouter);
     }
   };

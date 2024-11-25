@@ -12,7 +12,7 @@ const ServiceFeatureCard: React.FC<FeatureCardProps> = ({
   description,
 }) => {
   return (
-    <div className="w-full box-gradient-border sm:w-[300px] md:w-[364px] h-auto sm:h-[300px] md:h-[363px] rounded-[15px] px-4 sm:px-6 md:px-[31px] pt-6 sm:pt-10 md:pt-[44px] hover:cursor-pointer">
+    <div className="w-full box-gradient-border sm:w-[300px] md:w-[364px] h-auto sm:h-[300px] md:h-[363px] rounded-[15px] px-4 sm:px-6 md:px-[31px] pt-6 sm:pt-10 md:pt-[44px]">
       <div className="flex flex-col gap-4 sm:gap-[20px] md:gap-[34px] items-center">
         <Image
           src={icon}

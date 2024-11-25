@@ -1,8 +1,15 @@
+"use client";
+
 import culinary_art_styles from "@/data/culinary-art-styles";
 import DropdownSection from "@/components/DropdownSection";
 import PreNextBtn from "@/components/PrevNextBtn";
 
 const CulinaryArtStylePage = () => {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleItemClick = (item: any) => {
+    console.log(item);
+  };
+
   return (
     <div className="container pt-6 sm:pt-9 md:pt-11 mx-auto">
       <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
@@ -35,6 +42,9 @@ const CulinaryArtStylePage = () => {
                       hashtag={item.hashtag}
                       items={[]}
                       initialVisibleItems={4}
+                      onItemClick={(item) => {
+                        handleItemClick(item);
+                      }}
                     />
                   </div>
                 ))}

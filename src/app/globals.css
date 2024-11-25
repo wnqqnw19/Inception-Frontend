@@ -57,3 +57,21 @@ body {
 .box-gradient-border:before:hover {
   @apply from-[#FEE403] to-[#F26423]
 }
+
+.box-select-gradient-border {
+  @apply relative z-[1] rounded-[15px];
+}
+
+.box-select-gradient-border:before {
+  @apply pointer-events-none absolute inset-0 -z-[1] rounded-[15px] bg-gradient-to-l from-transparent to-transparent p-px;
+  content: '';
+  -webkit-mask:
+     linear-gradient(#fff 0 0) content-box,
+     linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.box-select-gradient-border {
+  @apply to-[#FEE403] from-[#F26423]
+}

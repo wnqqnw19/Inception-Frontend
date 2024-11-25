@@ -1,8 +1,11 @@
+"use client";
+
 import Image from "next/image";
 import QuestionMark from "@/app/assets/images/creator/question-mark.svg";
 import Logo from "@/app/assets/images/landing/logo.svg";
 import LogoRound from "@/app/assets/images/creator/logoRound.svg";
 import ProgressBar from "@/components/ProgressBar";
+import { ProgressProvider, useProgress } from "@/context/ProgressProvider";
 
 export default function AuctionLayout({
   children,
@@ -25,7 +28,7 @@ export default function AuctionLayout({
           />
         </div>
       </header>
-      <ProgressBar progress={20} />
+      {/* <ProgressBar progress={20} /> */}
       <div className="fixed bottom-7 sm:bottom-15 lg:bottom-[130px] right-6 sm:right-14 xl:right-2 2xl:right-14 bg-black w-[50px] sm:w-[64px] h-[50px] sm:h-[64px] rounded-full flex justify-center items-center z-50">
         <Image
           src={QuestionMark}
@@ -33,7 +36,14 @@ export default function AuctionLayout({
           className="w-[30px] sm:w-[34px] h-[30px] sm:h-[34px]"
         />
       </div>
-      {children}
+      <ProgressProvider>
+        <ProgressBarWrapper />
+        {children}
+      </ProgressProvider>
     </section>
   );
 }
+const ProgressBarWrapper = () => {
+  const { progress } = useProgress();
+  return <ProgressBar progress={progress} />;
+};

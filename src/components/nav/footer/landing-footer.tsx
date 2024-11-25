@@ -66,27 +66,27 @@ const LandingFooter = () => {
                 <h2 className="text-base font-normal leading-6">Quick Links</h2>
                 <ul className="text-[#FAFAFA] flex flex-col font-base leading-6 font-normal gap-2 sm:gap-[14px]">
                   <li>
-                    <a href="#" className="hover:text-white">
+                    <a href="/" className="hover:text-white">
                       Home
                     </a>
                   </li>
                   <li>
-                    <a href="#" className="hover:text-white">
+                    <a href="/about" className="hover:text-white">
                       About
                     </a>
                   </li>
                   <li>
-                    <a href="#" className="hover:text-white">
+                    <a href="/services" className="hover:text-white">
                       Service
                     </a>
                   </li>
                   <li>
-                    <a href="#" className="hover:text-white">
+                    <a href="/story" className="hover:text-white">
                       Our Story
                     </a>
                   </li>
                   <li>
-                    <a href="#" className="hover:text-white">
+                    <a href="/creator" className="hover:text-white">
                       Creators
                     </a>
                   </li>

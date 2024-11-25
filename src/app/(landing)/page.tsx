@@ -34,7 +34,7 @@ export default function Home() {
 
   const handleCreateAuction = () => {
     if (isConnected) {
-      router.push("/auction/create");
+      router.push("/auction/create/video-type");
     } else {
       alert("Kindly register!");
     }

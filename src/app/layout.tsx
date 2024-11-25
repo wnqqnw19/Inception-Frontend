@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import { DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import Web3AuthProviderContext from "@/context/Web3AuthProviderContext";
-import { Provider } from "react-redux";
-import { store } from "@/redux/store";
 
 const DMSans = DM_Sans({
   weight: ["400", "500", "600", "700"],

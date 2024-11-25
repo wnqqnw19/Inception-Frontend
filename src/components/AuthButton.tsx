@@ -15,12 +15,10 @@ const AuthButton = () => {
           const address = await signer.getAddress();
           console.log("Connected Wallet Address:", address);
 
-          if (address) {
-            console.log("before user data")
-
-            const userData = await loginOrRegister(address);
-            console.log("Wallet address:", userData);
-          }
+          // if (address) {
+          //   const userData = await loginOrRegister(address);
+          //   console.log("Wallet address:", userData);
+          // }
         } catch (error) {
           if (error instanceof Error) {
             console.log("Error fetching wallet address:", error.message);
