@@ -1,6 +1,6 @@
 import Image from "next/image";
-import ModalCancelIcon from "@/app/assets/images/bidder/modal-cancel.svg";
-import DocumentIcon from "@/app/assets/images/bidder/document.svg";
+import ModalCancelIcon from "@/assets/images/bidder/modal-cancel.svg";
+import DocumentIcon from "@/assets/images/bidder/document.svg";
 
 interface CustomBidProps {
   onClose: () => void;

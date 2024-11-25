@@ -4,9 +4,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { usePathname } from "next/navigation";
-import Logo from "@/app/assets/images/landing/logo.svg";
-import MenuOpenIcon from "@/app/assets/images/landing/menu-open.svg";
-import MenuCloseIcon from "@/app/assets/images/landing/menu-close.svg";
+import Logo from "@/assets/images/landing/logo.svg";
+import MenuOpenIcon from "@/assets/images/landing/menu-open.svg";
+import MenuCloseIcon from "@/assets/images/landing/menu-close.svg";
 import AuthButton from "../AuthButton";
 
 type HeaderProps = {

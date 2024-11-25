@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Logo from "@/app/assets/images/footer_logo.svg";
+import Logo from "@/assets/images/footer_logo.svg";
 import { useRouter } from "next/navigation";
 
 const AuctionPage = () => {

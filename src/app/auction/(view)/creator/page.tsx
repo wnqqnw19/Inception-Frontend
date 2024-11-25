@@ -4,9 +4,9 @@ import Image from "next/image";
 import { useState } from "react";
 import Chat from "@/components/Chat";
 import VideoPalyer from "@/components/VideoPlayer";
-import Bidder from "@/app/assets/images/bidder/bidder.png";
-import MdiEye from "@/app/assets/images/bidder/mdi_eye.png";
-import Creator from "@/app/assets/images/bidder/creator.png";
+import Bidder from "@/assets/images/bidder/bidder.png";
+import MdiEye from "@/assets/images/bidder/mdi_eye.png";
+import Creator from "@/assets/images/bidder/creator.png";
 import AuctionStatusView from "@/components/AuctionStatusView";
 
 export default function BidderViewpage() {

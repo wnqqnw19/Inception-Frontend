@@ -1,8 +1,8 @@
 import Image from "next/image";
-import DiscordIcon from "@/app/assets/images/landing/creator/discord.png";
-import TwitterIcon from "@/app/assets/images/landing/creator/twitter.png";
-import FacebookIcon from "@/app/assets/images/landing/creator/facebook.png";
-import InstagramIcon from "@/app/assets/images/landing/creator/instagram.png";
+import DiscordIcon from "@/assets/images/landing/creator/discord.png";
+import TwitterIcon from "@/assets/images/landing/creator/twitter.png";
+import FacebookIcon from "@/assets/images/landing/creator/facebook.png";
+import InstagramIcon from "@/assets/images/landing/creator/instagram.png";
 
 const CommunitySection = () => {
   return (

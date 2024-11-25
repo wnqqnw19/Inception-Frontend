@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import PreNextBtn from "@/components/PrevNextBtn";
-import PlusIcon from "@/app/assets/images/creator/plus.svg";
-import CheckMarkIcon from "@/app/assets/images/creator/check-mark.svg";
+import PlusIcon from "@/assets/images/creator/plus.svg";
+import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
 import Questions from "@/components/Questions";
 
 const AuctionItemsPage = () => {

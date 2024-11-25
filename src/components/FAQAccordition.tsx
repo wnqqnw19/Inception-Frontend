@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import ArrowUpIcon from "@/app/assets/images/landing/homepage/arrow-up.svg";
-import ArrowDownIcon from "@/app/assets/images/landing/homepage/arrow-down.svg";
+import ArrowUpIcon from "@/assets/images/landing/homepage/arrow-up.svg";
+import ArrowDownIcon from "@/assets/images/landing/homepage/arrow-down.svg";
 
 interface FAQItem {
   question: string;

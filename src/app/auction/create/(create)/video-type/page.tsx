@@ -1,10 +1,10 @@
 "use client";
 import PreNextBtn from "@/components/PrevNextBtn";
-import LiveStreamingIcon from "@/app/assets/images/creator/live-streaming.svg";
-import MultiStreamIcon from "@/app/assets/images/creator/multi-stream.svg";
-import CollaborativeVideoIcon from "@/app/assets/images/creator/collaboration-video.svg";
-import NoVideoIcon from "@/app/assets/images/creator/no-video.svg";
-import NoAudioIcon from "@/app/assets/images/creator/no-audio.svg";
+import LiveStreamingIcon from "@/assets/images/creator/live-streaming.svg";
+import MultiStreamIcon from "@/assets/images/creator/multi-stream.svg";
+import CollaborativeVideoIcon from "@/assets/images/creator/collaboration-video.svg";
+import NoVideoIcon from "@/assets/images/creator/no-video.svg";
+import NoAudioIcon from "@/assets/images/creator/no-audio.svg";
 import Image from "next/image";
 import { setVideoType } from "@/redux/slices/auctionSlice";
 import { useDispatch, useSelector } from "react-redux";

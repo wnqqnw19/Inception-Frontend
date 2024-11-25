@@ -1,10 +1,10 @@
 import Image from "next/image";
-import BxsVideoOffIcon from "@/app/assets/images/creator/video-control/bxs-video-off.svg";
-import MicrophoneMuteSolidIcon from "@/app/assets/images/creator/video-control/iconoir_microphone-mute-solid.svg";
-import MatericalSymbolsFullScreenIcon from "@/app/assets/images/creator/video-control/material-symbols-fullscreen.svg";
-import MdiMuteIcon from "@/app/assets/images/creator/video-control/mdi-mute.svg";
-import SendSquareIcon from "@/app/assets/images/creator/video-control/send-square.svg";
-import MessageNotificationIcon from "@/app/assets/images/creator/video-control/mdi-message-notification.svg";
+import BxsVideoOffIcon from "@/assets/images/creator/video-control/bxs-video-off.svg";
+import MicrophoneMuteSolidIcon from "@/assets/images/creator/video-control/iconoir_microphone-mute-solid.svg";
+import MatericalSymbolsFullScreenIcon from "@/assets/images/creator/video-control/material-symbols-fullscreen.svg";
+import MdiMuteIcon from "@/assets/images/creator/video-control/mdi-mute.svg";
+import SendSquareIcon from "@/assets/images/creator/video-control/send-square.svg";
+import MessageNotificationIcon from "@/assets/images/creator/video-control/mdi-message-notification.svg";
 
 type VideoControlProps = {
   toggleChat: () => void;

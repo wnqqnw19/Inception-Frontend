@@ -3,8 +3,8 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
-import ModalCancelIcon from "@/app/assets/images/creator/modal-cancel.svg";
-import CheckMarkIcon from "@/app/assets/images/creator/check-mark.svg";
+import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
+import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
 import music_items from "@/data/music-items";
 import writing_style_items from "@/data/writing-style-items";
 import visual_art_craft_items from "@/data/visual-art-craft-items";

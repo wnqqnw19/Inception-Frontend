@@ -1,7 +1,7 @@
 import Image from "next/image";
-import EngageFansImg from "@/app/assets/images/landing/creator/engage-fans.png";
+import EngageFansImg from "@/assets/images/landing/creator/engage-fans.png";
 
-import CreatorBackImg from "@/app/assets/images/landing/creator/creator-background-img.png";
+import CreatorBackImg from "@/assets/images/landing/creator/creator-background-img.png";
 import CommunitySection from "@/components/sections/community-section";
 import EndlessPossibilitiesSection from "@/components/sections/endless-possibilities-section";
 import JourneySection from "@/components/sections/journey-section";
