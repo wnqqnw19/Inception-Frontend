@@ -1,9 +1,9 @@
-import TheresaImg from "@/app/assets/images/landing/homepage/theresa.png";
-import JocobImg from "@/app/assets/images/landing/homepage/jacob.png";
-import DarleneImg from "@/app/assets/images/landing/homepage/darlene.png";
-import LeslieImg from "@/app/assets/images/landing/homepage/leslie.png";
-import BrooklyImg from "@/app/assets/images/landing/homepage/brooklyn.png";
-import DianneImg from "@/app/assets/images/landing/homepage/dianne.png";
+import TheresaImg from "@/assets/images/landing/homepage/theresa.png";
+import JocobImg from "@/assets/images/landing/homepage/jacob.png";
+import DarleneImg from "@/assets/images/landing/homepage/darlene.png";
+import LeslieImg from "@/assets/images/landing/homepage/leslie.png";
+import BrooklyImg from "@/assets/images/landing/homepage/brooklyn.png";
+import DianneImg from "@/assets/images/landing/homepage/dianne.png";
 
 const top_creators = [
   {

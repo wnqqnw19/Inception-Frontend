@@ -1,9 +1,9 @@
-import AuctionIcon from "@/app/assets/images/landing/homepage/auction.svg";
-import CommunityIcon from "@/app/assets/images/landing/homepage/community.svg";
-import MusicIcon from "@/app/assets/images/landing/homepage/musical-note.svg";
-import MysteryIcon from "@/app/assets/images/landing/homepage/mystery.svg";
-import ShowcaseIcon from "@/app/assets/images/landing/homepage/showcase.svg";
-import GuardIcon from "@/app/assets/images/landing/homepage/guard.svg";
+import AuctionIcon from "@/assets/images/landing/homepage/auction.svg";
+import CommunityIcon from "@/assets/images/landing/homepage/community.svg";
+import MusicIcon from "@/assets/images/landing/homepage/musical-note.svg";
+import MysteryIcon from "@/assets/images/landing/homepage/mystery.svg";
+import ShowcaseIcon from "@/assets/images/landing/homepage/showcase.svg";
+import GuardIcon from "@/assets/images/landing/homepage/guard.svg";
 
 const service_features = [
   {

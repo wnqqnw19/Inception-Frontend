@@ -1,6 +1,6 @@
 import Image from "next/image";
-import OwnMusicImg from "@/app/assets/images/landing/bidder/own-music.png";
-import BuyerBackImg from '@/app/assets/images/landing/bidder/buyer-back.png'
+import OwnMusicImg from "@/assets/images/landing/bidder/own-music.png";
+import BuyerBackImg from '@/assets/images/landing/bidder/buyer-back.png'
 
 import CommunitySection from "@/components/sections/community-section";
 import EndlessPossibilitiesSection from "@/components/sections/endless-possibilities-section";

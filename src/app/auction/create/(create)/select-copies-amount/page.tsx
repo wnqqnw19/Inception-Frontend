@@ -3,8 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import PreNextBtn from "@/components/PrevNextBtn";
-import IncreaseIcon from "@/app/assets/images/creator/increase.svg";
-import DecreaseIcon from "@/app/assets/images/creator/decrease.svg";
+import IncreaseIcon from "@/assets/images/creator/increase.svg";
+import DecreaseIcon from "@/assets/images/creator/decrease.svg";
 
 const SelectCopiesofVideoAmountPage = () => {
   const [quantity, setQuantity] = useState<number>(172);

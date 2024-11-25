@@ -1,7 +1,7 @@
 import { StaticImageData } from "next/image";
-import ComposerImg from "@/app/assets/images/landing/homepage/composer.png";
-import SonwriterImg from "@/app/assets/images/landing/homepage/songwriter.png";
-import BackstageImg from "@/app/assets/images/landing/homepage/backstage.png";
+import ComposerImg from "@/assets/images/landing/homepage/composer.png";
+import SonwriterImg from "@/assets/images/landing/homepage/songwriter.png";
+import BackstageImg from "@/assets/images/landing/homepage/backstage.png";
 
 interface AuctionItem {
   imageSrc: StaticImageData;

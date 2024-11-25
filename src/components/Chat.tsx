@@ -1,9 +1,9 @@
 import Image from "next/image";
-import DownIcon from "@/app/assets/images/bidder/down.svg";
-import KebabMenu from "@/app/assets/images/bidder/kebab.svg";
-import CancelBtn from "@/app/assets/images/bidder/cancel.svg";
-import SendIcon from "@/app/assets/images/bidder/send.svg";
-import Avartar from "@/app/assets/images/bidder/avatar.svg";
+import DownIcon from "@/assets/images/bidder/down.svg";
+import KebabMenu from "@/assets/images/bidder/kebab.svg";
+import CancelBtn from "@/assets/images/bidder/cancel.svg";
+import SendIcon from "@/assets/images/bidder/send.svg";
+import Avartar from "@/assets/images/bidder/avatar.svg";
 
 type ChatProps = {
   toggleChat: () => void;

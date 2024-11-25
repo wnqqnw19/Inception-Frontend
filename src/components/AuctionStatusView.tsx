@@ -1,7 +1,7 @@
 import Image from "next/image";
-import VideoIcon from "@/app/assets/images/creator/video.svg";
-// import Mp3Icon from '@/app/assets/images/creator/mp3.svg'
-import PinIcon from "@/app/assets/images/creator/pin.svg";
+import VideoIcon from "@/assets/images/creator/video.svg";
+// import Mp3Icon from '@/assets/images/creator/mp3.svg'
+import PinIcon from "@/assets/images/creator/pin.svg";
 
 const AuctionStatusView = () => {
   return (

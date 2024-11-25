@@ -1,11 +1,11 @@
-import MusicCopyright from "@/app/assets/images/landing/creator/possibilities/music-copyright.png";
-import ArtCopyright from "@/app/assets/images/landing/creator/possibilities/art-copyright.png";
-import PatentTradmarks from "@/app/assets/images/landing/creator/possibilities/patent-trademarks.png";
-import TalentSearch from "@/app/assets/images/landing/creator/possibilities/talent-search.png";
-import TicketSales from "@/app/assets/images/landing/creator/possibilities/ticket-sales.png";
-import CreateAuction from "@/app/assets/images/landing/creator/possibilities/create-auction.png";
-import Advertising from "@/app/assets/images/landing/creator/possibilities/online-advertising.png";
-import Streaming from "@/app/assets/images/landing/creator/possibilities/streaming.png";
+import MusicCopyright from "@/assets/images/landing/creator/possibilities/music-copyright.png";
+import ArtCopyright from "@/assets/images/landing/creator/possibilities/art-copyright.png";
+import PatentTradmarks from "@/assets/images/landing/creator/possibilities/patent-trademarks.png";
+import TalentSearch from "@/assets/images/landing/creator/possibilities/talent-search.png";
+import TicketSales from "@/assets/images/landing/creator/possibilities/ticket-sales.png";
+import CreateAuction from "@/assets/images/landing/creator/possibilities/create-auction.png";
+import Advertising from "@/assets/images/landing/creator/possibilities/online-advertising.png";
+import Streaming from "@/assets/images/landing/creator/possibilities/streaming.png";
 
 const Possibilities = [
   {

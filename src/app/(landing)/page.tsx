@@ -3,24 +3,24 @@
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 
-import HeroImg from "@/app/assets/images/landing//homepage/hero.png";
-import GuiterBackgroundImg from "@/app/assets/images/landing/homepage/guiter-background.png";
-import MusicFansImg from "@/app/assets/images/landing/homepage/music-fans.png";
-import VideoRunningBtnIcon from "@/app/assets/images/landing/homepage/video-runnig-btn.png";
-import FirstStepIcon from "@/app/assets/images/landing/homepage/first-step.svg";
-import SecondStepIcon from "@/app/assets/images/landing/homepage/second-step.svg";
-import ThirdStepIcon from "@/app/assets/images/landing/homepage/third-step.svg";
-import StepLineIcon from "@/app/assets/images/landing/homepage/step-line.svg";
+import HeroImg from "@/assets/images/landing//homepage/hero.png";
+import GuiterBackgroundImg from "@/assets/images/landing/homepage/guiter-background.png";
+import MusicFansImg from "@/assets/images/landing/homepage/music-fans.png";
+import VideoRunningBtnIcon from "@/assets/images/landing/homepage/video-runnig-btn.png";
+import FirstStepIcon from "@/assets/images/landing/homepage/first-step.svg";
+import SecondStepIcon from "@/assets/images/landing/homepage/second-step.svg";
+import ThirdStepIcon from "@/assets/images/landing/homepage/third-step.svg";
+import StepLineIcon from "@/assets/images/landing/homepage/step-line.svg";
 
 import { homepage_about } from "@/data/landing-pages";
 import top_creators from "@/data/top-creators";
 import auction_card_items from "@/data/auction-card-items";
 import faqItems from "@/data/faq_items";
 import service_features from "@/data/service-features";
-import LiveAuctionBackImg from "@/app/assets/images/landing/homepage/live-auction-back.png";
-import LargeFlowIcon from "@/app/assets/images/landing/homepage/large-flow.svg";
-import SmallFlowIcon from "@/app/assets/images/landing/homepage/small-flow.svg";
-import HomepageServiceImg from '@/app/assets/images/landing/homepage-service.png'
+import LiveAuctionBackImg from "@/assets/images/landing/homepage/live-auction-back.png";
+import LargeFlowIcon from "@/assets/images/landing/homepage/large-flow.svg";
+import SmallFlowIcon from "@/assets/images/landing/homepage/small-flow.svg";
+import HomepageServiceImg from '@/assets/images/landing/homepage-service.png'
 import SectionWithBtnSection from "@/components/sections/section-withbtn";
 import ServiceFeatureCard from "@/components/ui/feature-card";
 import AuctionCardList from "@/components/ui/auction-card-list";

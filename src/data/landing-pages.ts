@@ -2,9 +2,9 @@ import { type HomepageAboutUs } from "@/types";
 import { type BrandStory } from "@/types";
 import { type OurVision } from "@/types";
 
-import MarketingSkechesImg from "@/app/assets/images/landing/homepage/making-skeches.png";
-import BrandStoryImg from "@/app/assets/images/landing/about/brand-story.png";
-import DancingImg from "@/app/assets/images/landing/about/dancing.png";
+import MarketingSkechesImg from "@/assets/images/landing/homepage/making-skeches.png";
+import BrandStoryImg from "@/assets/images/landing/about/brand-story.png";
+import DancingImg from "@/assets/images/landing/about/dancing.png";
 
 export const homepage_about: HomepageAboutUs[] = [
   {

@@ -1,8 +1,8 @@
 import Image from "next/image";
-import Logo from "@/app/assets/images/landing/footer/logo.png";
-import TwitterIcon from "@/app/assets/images/landing/footer/twitter.svg";
-import FacebookIcon from "@/app/assets/images/landing/footer/facebook.svg";
-import InstagramIcon from "@/app/assets/images/landing/footer/instagram.svg";
+import Logo from "@/assets/images/landing/footer/logo.png";
+import TwitterIcon from "@/assets/images/landing/footer/twitter.svg";
+import FacebookIcon from "@/assets/images/landing/footer/facebook.svg";
+import InstagramIcon from "@/assets/images/landing/footer/instagram.svg";
 
 const LandingFooter = () => {
   return (

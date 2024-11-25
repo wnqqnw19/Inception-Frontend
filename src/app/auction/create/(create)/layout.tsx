@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import QuestionMark from "@/app/assets/images/creator/question-mark.svg";
-import Logo from "@/app/assets/images/landing/logo.svg";
-import LogoRound from "@/app/assets/images/creator/logoRound.svg";
+import QuestionMark from "@/assets/images/creator/question-mark.svg";
+import Logo from "@/assets/images/landing/logo.svg";
+import LogoRound from "@/assets/images/creator/logoRound.svg";
 import ProgressBar from "@/components/ProgressBar";
 import { ProgressProvider, useProgress } from "@/context/ProgressProvider";
 

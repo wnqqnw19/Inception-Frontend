@@ -1,9 +1,9 @@
 import Image from "next/image";
-import MeetingImg from "@/app/assets/images/landing/about/meeting.png";
+import MeetingImg from "@/assets/images/landing/about/meeting.png";
 
-import LogoLeftIcon from "@/app/assets/images/landing/about/logo-left.png";
-import LogoRightIcon from "@/app/assets/images/landing/about/logo-right.png";
-import DancingImg from "@/app/assets/images/landing/about/dancing.png";
+import LogoLeftIcon from "@/assets/images/landing/about/logo-left.png";
+import LogoRightIcon from "@/assets/images/landing/about/logo-right.png";
+import DancingImg from "@/assets/images/landing/about/dancing.png";
 
 import FAQAccordition from "@/components/FAQAccordition";
 import faqItems from "@/data/faq_items";

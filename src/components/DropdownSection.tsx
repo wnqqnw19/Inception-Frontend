@@ -2,10 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import FichevronUp from "@/app/assets/images/creator/fichevronup .svg";
-import FichevronDown from "@/app/assets/images/creator/fichevrondown.svg";
-import FichevronRight from "@/app/assets/images/creator/schevronright.svg";
-import CheckMarkIcon from "@/app/assets/images/creator/check-mark.svg";
+import FichevronUp from "@/assets/images/creator/fichevronup .svg";
+import FichevronDown from "@/assets/images/creator/fichevrondown.svg";
+import FichevronRight from "@/assets/images/creator/schevronright.svg";
+import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
 
 type ContentItems = {
   name: string;

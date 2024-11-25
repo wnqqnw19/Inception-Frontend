@@ -1,12 +1,12 @@
 import Image from "next/image";
-import ServicesHeroImg from "@/app/assets/images/landing/services/services-hero.png";
-import AuctionCreationsImg from "@/app/assets/images/landing/services/auction-creation.png";
-import ArtisticRightsGuardImg from "@/app/assets/images/landing/services/artistic-guard.png";
-import MySteryAuctionImg from "@/app/assets/images/landing/services/mystery-auction.png";
-import MusicFusionImg from "@/app/assets/images/landing/services/music-fusion.png";
-import ShowcaseSecretImg from "@/app/assets/images/landing/services/showcase-secrets.png";
-import LogoLeftIcon from "@/app/assets/images/landing/about/logo-left.png";
-import LogoRightIcon from "@/app/assets/images/landing/about/logo-right.png";
+import ServicesHeroImg from "@/assets/images/landing/services/services-hero.png";
+import AuctionCreationsImg from "@/assets/images/landing/services/auction-creation.png";
+import ArtisticRightsGuardImg from "@/assets/images/landing/services/artistic-guard.png";
+import MySteryAuctionImg from "@/assets/images/landing/services/mystery-auction.png";
+import MusicFusionImg from "@/assets/images/landing/services/music-fusion.png";
+import ShowcaseSecretImg from "@/assets/images/landing/services/showcase-secrets.png";
+import LogoLeftIcon from "@/assets/images/landing/about/logo-left.png";
+import LogoRightIcon from "@/assets/images/landing/about/logo-right.png";
 
 const ServicesPage = () => {
   return (
