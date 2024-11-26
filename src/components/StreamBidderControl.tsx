@@ -1,13 +1,4 @@
 import Image from "next/image";
-import PrevIcon from "@/assets/images/bidder/stream-control/previous.svg";
-import NextIcon from "@/assets/images/bidder/stream-control/next.svg";
-import PauseIcon from "@/assets/images/bidder/stream-control/pause.svg";
-import VolumeIcon from "@/assets/images/bidder/stream-control/volume.svg";
-import CaptionClosedIcon from "@/assets/images/bidder/stream-control/closed-caption.svg";
-import SettingIcon from "@/assets/images/bidder/stream-control/setting.svg";
-import MinPlayerIcon from "@/assets/images/bidder/stream-control/miniplayer-.svg";
-import OutlineIcon from "@/assets/images/bidder/stream-control/fullscreen-outline.svg";
-import FullScreenIcon from "@/assets/images/bidder/stream-control/fullscreen.svg";
 
 type ProgressBarProps = {
   progress: number;
@@ -29,21 +20,21 @@ const StreamBidderControl = ({ progress }: ProgressBarProps) => {
           <div className="flex gap-2 sm:gap-5">
             <div className="flex gap-2 sm:gap-5">
               <Image
-                src={PrevIcon}
+                src="/bidder/stream-control/previous.svg"
                 alt="Previous"
                 width={32}
                 height={32}
                 className="cursor-pointer w-4 sm:w-8"
               />
               <Image
-                src={PauseIcon}
+                src="/bidder/stream-control/pause.svg"
                 alt="Pause"
                 width={32}
                 height={32}
                 className="cursor-pointer w-4 sm:w-8"
               />
               <Image
-                src={NextIcon}
+                src="/bidder/stream-control/next.svg"
                 alt="Next"
                 width={32}
                 height={32}
@@ -52,7 +43,7 @@ const StreamBidderControl = ({ progress }: ProgressBarProps) => {
             </div>
             <div className="flex gap-3">
               <Image
-                src={VolumeIcon}
+                src="/bidder/stream-control/volume.svg"
                 alt="Volume"
                 width={32}
                 height={32}
@@ -68,35 +59,35 @@ const StreamBidderControl = ({ progress }: ProgressBarProps) => {
           </div>
           <div className="flex gap-2 sm:gap-5">
             <Image
-              src={CaptionClosedIcon}
+              src="/bidder/stream-control/closed-caption.svg"
               alt="Caption Close"
               width={32}
               height={32}
               className="cursor-pointer w-4 sm:w-8"
             />
             <Image
-              src={SettingIcon}
+              src="/bidder/stream-control/setting.svg"
               alt="Setting"
               width={32}
               height={32}
               className="cursor-pointer w-4 sm:w-8"
             />
             <Image
-              src={MinPlayerIcon}
+              src="/bidder/stream-control/miniplayer.svg"
               alt="Min Screen"
               width={32}
               height={32}
               className="cursor-pointer w-4 sm:w-8"
             />
             <Image
-              src={OutlineIcon}
+              src="/bidder/stream-control/fullscreen-outline.svg"
               alt="Full Screen Outline"
               width={32}
               height={32}
               className="cursor-pointer w-4 sm:w-8"
             />
             <Image
-              src={FullScreenIcon}
+              src="/bidder/stream-control/fullscreen.svg"
               alt="Full Screen"
               width={32}
               height={32}

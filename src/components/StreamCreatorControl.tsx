@@ -1,12 +1,4 @@
 import Image from "next/image";
-import BxsVideoOffIcon from "@/assets/images/creator/video-control/bxs-video-off.svg";
-import MicrophoneMuteSolidIcon from "@/assets/images/creator/video-control/iconoir_microphone-mute-solid.svg";
-import MatericalSymbolsFullScreenIcon from "@/assets/images/creator/video-control/material-symbols-fullscreen.svg";
-import MdiMuteIcon from "@/assets/images/creator/video-control/mdi-mute.svg";
-import SendSquareIcon from "@/assets/images/creator/video-control/send-square.svg";
-import MessageNotificationIcon from "@/assets/images/creator/video-control/mdi-message-notification.svg";
-import NewMessageNotiIcon from "@/assets/images/creator/message-notification.svg";
-import ThreeDotsIcon from "@/assets/images/creator/mdi_mute.svg";
 
 type StreamCreatorControlProps = {
   toggleChat: () => void;
@@ -22,12 +14,8 @@ const StreamCreatorControl: React.FC<StreamCreatorControlProps> = ({
       <div className="hidden sm:flex gap-3 mb-6 absolute bottom-0 right-[22px]">
         <div className="flex justify-between items-center gap-4">
           <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-11 h-11">
-            <Image src={MdiMuteIcon} alt="Video off" width={24} height={24} />
-          </button>
-
-          <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-11 h-11">
             <Image
-              src={BxsVideoOffIcon}
+              src="/creator/video-control/mdi-mute.svg"
               alt="Video off"
               width={24}
               height={24}
@@ -36,7 +24,7 @@ const StreamCreatorControl: React.FC<StreamCreatorControlProps> = ({
 
           <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-11 h-11">
             <Image
-              src={MicrophoneMuteSolidIcon}
+              src="/creator/video-control/bxs-video-off.svg"
               alt="Video off"
               width={24}
               height={24}
@@ -45,7 +33,7 @@ const StreamCreatorControl: React.FC<StreamCreatorControlProps> = ({
 
           <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-11 h-11">
             <Image
-              src={SendSquareIcon}
+              src="/creator/video-control/iconoir_microphone-mute-solid.svg"
               alt="Video off"
               width={24}
               height={24}
@@ -54,7 +42,16 @@ const StreamCreatorControl: React.FC<StreamCreatorControlProps> = ({
 
           <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-11 h-11">
             <Image
-              src={MatericalSymbolsFullScreenIcon}
+              src="/creator/video-control/send-square.svg"
+              alt="Video off"
+              width={24}
+              height={24}
+            />
+          </button>
+
+          <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-11 h-11">
+            <Image
+              src="/creator/video-control/material-symbols-fullscreen.svg"
               alt="Video off"
               width={24}
               height={24}
@@ -63,7 +60,7 @@ const StreamCreatorControl: React.FC<StreamCreatorControlProps> = ({
 
           <button className="flex justify-center items-center rounded-full bg-gradient-to-r from-[#F26423] to-[#FEE403] w-11 h-11">
             <Image
-              src={MessageNotificationIcon}
+              src="/creator/video-control/mdi-message-notification.svg"
               alt="Video off"
               width={24}
               height={24}
@@ -91,7 +88,7 @@ const StreamCreatorControl: React.FC<StreamCreatorControlProps> = ({
       <div className="flex sm:hidden">
         <button className="flex justify-center items-center absolute bottom-3 left-2 rounded-full bg-[#FAFAFA] w-7 h-7">
           <Image
-            src={MatericalSymbolsFullScreenIcon}
+            src="/creator/video-control/material-symbols-fullscreen.svg"
             alt="Video off"
             width={14}
             height={14}
@@ -105,12 +102,8 @@ const StreamCreatorControl: React.FC<StreamCreatorControlProps> = ({
 
         <div className="flex flex-col justify-between items-center gap-2 absolute right-3 bottom-[18px]">
           <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-7 h-7">
-            <Image src={MdiMuteIcon} alt="Video off" width={14} height={14} />
-          </button>
-
-          <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-7 h-7">
             <Image
-              src={BxsVideoOffIcon}
+              src="/creator/video-control/mdi-mute.svg"
               alt="Video off"
               width={14}
               height={14}
@@ -119,7 +112,7 @@ const StreamCreatorControl: React.FC<StreamCreatorControlProps> = ({
 
           <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-7 h-7">
             <Image
-              src={MicrophoneMuteSolidIcon}
+              src="/creator/video-control/bxs-video-off.svg"
               alt="Video off"
               width={14}
               height={14}
@@ -128,14 +121,28 @@ const StreamCreatorControl: React.FC<StreamCreatorControlProps> = ({
 
           <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-7 h-7">
             <Image
-              src={NewMessageNotiIcon}
+              src="/creator/video-control/iconoir_microphone-mute-solid.svg"
+              alt="Video off"
+              width={14}
+              height={14}
+            />
+          </button>
+
+          <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-7 h-7">
+            <Image
+              src="/creator/video-control/message-notification.svg"
               alt="Message Notification"
               width={14}
               height={14}
             />
           </button>
           <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-7 h-7">
-            <Image src={ThreeDotsIcon} alt="Mdi Icon" width={24} height={24} />
+            <Image
+              src="/creator/video-control/mdi_mute.svg"
+              alt="Mdi Icon"
+              width={24}
+              height={24}
+            />
           </button>
         </div>
       </div>
