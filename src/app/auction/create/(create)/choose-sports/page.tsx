@@ -3,14 +3,21 @@
 import DropdownSection from "@/components/DropdownSection";
 import PreNextBtn from "@/components/PrevNextBtn";
 import sports_content_category from "@/data/sports-content-category";
+import { setSubContent } from "@/redux/slices/auctionSlice";
+import { AppDispatch } from "@/redux/store";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
 
 const ChooseSportsPage = () => {
   const [selectedItemTitle, setSelectedItemTitle] = useState<string | null>("");
+  const dispatch = useDispatch<AppDispatch>()
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleItemClick = (item: any) => {
-    console.log("Item Click");
+    const selItem = sports_content_category.find(
+      (iitem) => iitem.title === item.title
+    );
+    const selItemContent = [selItem?.options[item.item].name || ''];
+    dispatch(setSubContent(selItemContent));
     setSelectedItemTitle(item.title);
   };
 

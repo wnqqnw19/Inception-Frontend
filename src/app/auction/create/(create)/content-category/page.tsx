@@ -1,16 +1,14 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import DropdownSection from "@/components/DropdownSection";
-
 import PreNextBtn from "@/components/PrevNextBtn";
 import video_content_category from "@/data/video-content-cetegory";
 import ContentModal from "@/components/modal/ContentModal";
-import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "@/redux/store";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "@/redux/store";
 import { setVideoContent } from "@/redux/slices/auctionSlice";
 import { useRouter } from "next/navigation";
-import VideoContentCategory from "@/components/ui/video-content-category";
 
 // interface VideoContent {
 //   title: string;
@@ -19,12 +17,7 @@ import VideoContentCategory from "@/components/ui/video-content-category";
 
 const ContentCategoryPage = () => {
   const router = useRouter();
-
   const dispatch = useDispatch<AppDispatch>();
-  const videoContent = useSelector<RootState>(
-    (state) => state.auction.videoContent
-  ) as string;
-
   const [isModalVisible, SetModalVisible] = useState(false);
   // const [selectedVideoContent, setSelectedVideoContent] = useState<
   //   VideoContent[]
@@ -34,10 +27,6 @@ const ContentCategoryPage = () => {
   const [selectedItemContent, setSelectedItemContent] = useState<string | null>(
     ""
   );
-
-  useEffect(() => {
-    console.log("videoContent:", videoContent);
-  }, [videoContent]);
 
   const handleNextClick = () => {
     // SetModalVisible(true);
@@ -112,10 +101,10 @@ const ContentCategoryPage = () => {
               <span className="font-bold text-[#F26423]">Music</span> Video
             </p>
           </div> */}
-          <VideoContentCategory
+          {/* <VideoContentCategory
             mtitle={videoContent}
             initialSubtitle={["sports", "dance", "rock"]}
-          />
+          /> */}
         </div>
 
         <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[50px] gap-10">

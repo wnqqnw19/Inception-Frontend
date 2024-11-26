@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface VideoContentCategoryProps {
   mtitle: string;
@@ -9,40 +9,47 @@ const VideoContentCategory = ({
   mtitle,
   initialSubtitle,
 }: VideoContentCategoryProps) => {
-  const [subtitle, setSubTitle] = useState(initialSubtitle);
+  const [subtitle, setSubTitle] = useState<string[]>([]);
+    useEffect(()=> {
+        setSubTitle(initialSubtitle)
+    }, [initialSubtitle])
 
   const handleCancelSelection = (itemToCancel: string) => {
     setSubTitle((prev) => prev.filter((item) => item !== itemToCancel));
   };
 
   return (
-    <div className="border-[1px] border-[#F2642333] flex items-center px-[15px] py-3 gap-[10px] rounded-[4px] relative z-40 w-fit">
-      <p className="text-black font-normal text-[18px] leading-[23px]">
-        Video Content Category:
-      </p>
-      {mtitle && (
-        <div className="bg-[#F26423] px-[6px] py-[2px] rounded-[4px] text-base leading-[21px] font-medium text-white">
-          {mtitle}
+    <div className="flex justify-center">
+      <div className="w-full lg:w-[1140px] pt-6 sm:pt-8">
+        <div className="border-[1px] border-[#F2642333] flex items-center px-[15px] py-3 gap-[10px] rounded-[4px] relative z-40 w-fit">
+          <p className="text-black font-normal text-[18px] leading-[23px]">
+            Video Content Category:
+          </p>
+          {mtitle && (
+            <div className="bg-[#F26423] px-[6px] py-[2px] rounded-[4px] text-base leading-[21px] font-medium text-white">
+              {mtitle}
+            </div>
+          )}
+          {subtitle.map((item, index) => {
+            return (
+              <div
+                key={index}
+                className="flex items-center bg-[#F2642333] px-3 py-[2px] rounded-[26px] gap-[10px]"
+              >
+                <p className="text-[#F26423] text-base leading-[21px] font-medium">
+                  {item}
+                </p>
+                <button
+                  onClick={() => handleCancelSelection(item)}
+                  className="flex justify-center items-center text-[#F26423] p-[2px] rounded-full hover:bg-[#F26423] hover:text-white w-[14px] h-[14px]"
+                >
+                  x
+                </button>
+              </div>
+            );
+          })}
         </div>
-      )}
-      {subtitle.map((item, index) => {
-        return (
-          <div
-            key={index}
-            className="flex items-center bg-[#F2642333] px-3 py-[2px] rounded-[26px] gap-[10px]"
-          >
-            <p className="text-[#F26423] text-base leading-[21px] font-medium">
-              {item}
-            </p>
-            <button
-              onClick={() => handleCancelSelection(item)}
-              className="flex justify-center items-center text-[#F26423] p-[2px] rounded-full hover:bg-[#F26423] hover:text-white w-[14px] h-[14px]"
-            >
-              x
-            </button>
-          </div>
-        );
-      })}
+      </div>
     </div>
   );
 };
