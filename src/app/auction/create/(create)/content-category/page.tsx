@@ -10,6 +10,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { setVideoContent } from "@/redux/slices/auctionSlice";
 import { useRouter } from "next/navigation";
+import VideoContentCategory from "@/components/ui/video-content-category";
 
 interface VideoContent {
   title: string;
@@ -100,7 +101,7 @@ const ContentCategoryPage = () => {
       )}
       <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
         <div className="flex flex-col gap-[10px]">
-          <p className="text-[18px] leading-[23px] font-normal">
+          {/* <p className="text-[18px] leading-[23px] font-normal">
             Your Selections:{" "}
             <span>
               {selectedVideoContent && <> {selectedVideoContent.item.name} </>}
@@ -114,7 +115,11 @@ const ContentCategoryPage = () => {
               2 Auctioned Single/Dual Stream{" "}
               <span className="font-bold text-[#F26423]">Music</span> Video
             </p>
-          </div>
+          </div> */}
+          <VideoContentCategory
+            mtitle="music"
+            initialSubtitle={["sports", "dance", "rock"]}
+          />
         </div>
 
         <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[50px] gap-10">
@@ -134,7 +139,7 @@ const ContentCategoryPage = () => {
                         hashtag: option.hashtag,
                         description: option.description,
                       }))}
-                      initialVisibleItems={4}
+                      initialVisibleItems={6}
                       selectedItemTitle={selectedItemTitle ?? ""}
                       onItemClick={(item) => {
                         handleItemClick(item);

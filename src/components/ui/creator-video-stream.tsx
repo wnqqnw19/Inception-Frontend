@@ -1,5 +1,4 @@
 import Image from "next/image";
-import StreamBackgroundImg from "@/assets/images/bidder/stream-background.png";
 import StreamCreatorControl from "../StreamCreatorControl";
 
 
@@ -15,7 +14,7 @@ const CreatorVideoStream: React.FC<VideoPlayerProps> = ({
   return (
     <div className="w-full relative">
       <Image
-        src={StreamBackgroundImg}
+        src="/stream-background.png"
         alt="Stream Background"
         width={964}
         height={451}
