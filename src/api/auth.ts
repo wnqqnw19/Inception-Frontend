@@ -1,15 +1,34 @@
 import axios from "axios";
 
-const API_BASE_URL = "https://localhost:5000/api";
+const API_BASE_URL = "http://127.0.0.1:5000/api";
 
-export const loginOrRegister = async (address: string) => {
+interface LoginOrRegisterParams {
+  name: string;
+  email: string;
+  idToken: string;
+  profileImage: string;
+  verifierId: string;
+  walletAddress: string;
+}
+export const loginOrRegister = async ({
+  name,
+  email,
+  idToken,
+  profileImage,
+  verifierId,
+  walletAddress,
+}: LoginOrRegisterParams) => {
   try {
-    console.log("address:", address);
-    const response = await axios.post(`${API_BASE_URL}/auth`, {
-      address,
+    const response = await axios.post(`${API_BASE_URL}/auth/login`, {
+      walletAddress,
+      name,
+      email,
+      idToken,
+      profileImage,
+      verifierId,
     });
 
-    console.log("response: ", response.data.user);
+    console.log("response: ", response);
     return response.data.user;
   } catch (error) {
     console.error("API Error:", error);

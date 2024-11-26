@@ -2,16 +2,14 @@
 
 import Image from "next/image";
 import { useState } from "react";
-
 import Chat from "@/components/Chat";
 import BidItem from "@/components/BidItem";
-import VideoPalyer from "@/components/VideoPlayer";
-import Bidder from "@/assets/images/bidder/bidder.png";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import Creator from "@/assets/images/bidder/creator.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
 import CustomBid from "@/components/modal/CustomBid";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
+import StreamBackgroundImg from "@/assets/images/bidder/stream-background.png";
 
 export default function BidderViewpage() {
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
@@ -77,7 +75,22 @@ export default function BidderViewpage() {
           <div className="flex flex-col xl:flex-row justify-between mt-4">
             <div className="flex flex-col">
               <div className="flex flex-col sm:flex-row gap-6 relative">
-                <VideoPalyer src="#"></VideoPalyer>
+                <div className="w-full">
+                  <Image
+                    src={StreamBackgroundImg}
+                    alt="Stream Background"
+                    width={964}
+                    height={451}
+                    className="rounded-2xl"
+                  />
+                </div>
+                <Image
+                  src={Creator}
+                  alt="Creator"
+                  width={173}
+                  height={97}
+                  className="rounded-xl absolute top-[22px] left-[22px] border-[2px] border-[#0CF681]"
+                />
                 <div className="flex sm:hidden justify-between items-center">
                   <p className="text-black text-xl font-medium leading-[26px] max-w-[194px]">
                     Sailor Twift - New Pop Song
@@ -94,23 +107,6 @@ export default function BidderViewpage() {
                     </div>
                   </div>
                 </div>
-
-                <div className="flex flex-row sm:flex-col gap-4">
-                  <Image
-                    src={Creator}
-                    alt="Creator"
-                    width={170}
-                    height={142}
-                    className="rounded-4"
-                  />
-                  <Image
-                    src={Bidder}
-                    alt="Creator"
-                    width={170}
-                    height={142}
-                    className="rounded-4"
-                  />
-                </div>
               </div>
 
               <div className="flex flex-col md:flex-row gap-4 mt-4">
@@ -121,7 +117,11 @@ export default function BidderViewpage() {
             </div>
 
             <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
-              <Chat />
+              <Chat
+                toggleChat={function (): void {
+                  throw new Error("Function not implemented.");
+                }}
+              />
               <button className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]">
                 {" "}
                 <Image
