@@ -12,8 +12,6 @@ const VideoContentCategory = ({
   const [subtitle, setSubTitle] = useState(initialSubtitle);
 
   const handleCancelSelection = (itemToCancel: string) => {
-    console.log("cancel selection:", itemToCancel);
-
     setSubTitle((prev) => prev.filter((item) => item !== itemToCancel));
   };
 
@@ -22,9 +20,11 @@ const VideoContentCategory = ({
       <p className="text-black font-normal text-[18px] leading-[23px]">
         Video Content Category:
       </p>
-      <div className="bg-[#F26423] px-[6px] py-[2px] rounded-[4px] text-base leading-[21px] font-medium text-white">
-        {mtitle}
-      </div>
+      {mtitle && (
+        <div className="bg-[#F26423] px-[6px] py-[2px] rounded-[4px] text-base leading-[21px] font-medium text-white">
+          {mtitle}
+        </div>
+      )}
       {subtitle.map((item, index) => {
         return (
           <div
