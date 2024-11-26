@@ -25,9 +25,20 @@ import ServiceFeatureCard from "@/components/ui/feature-card";
 import AuctionCardList from "@/components/ui/auction-card-list";
 import FAQAccordition from "@/components/FAQAccordition";
 import { useWeb3Auth } from "@web3auth/modal-react-hooks";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { UserContext } from "@/context/UserProviderContext";
+import { useContext, useEffect } from "react";
 
 export default function Home() {
   const { isConnected } = useWeb3Auth();
+  const { user } = useContext(UserContext);
+
+  useEffect(() => {
+    if (user) {
+      toast.success("Login Successfully!");
+    }
+  }, [user]);
 
   const router = useRouter();
 
@@ -35,7 +46,7 @@ export default function Home() {
     if (isConnected) {
       router.push("/auction/create/video-type");
     } else {
-      alert("Kindly register!");
+      toast.info("Please register!");
     }
   };
 
@@ -46,6 +57,12 @@ export default function Home() {
   return (
     <div className="w-full bg-[#FFFEF5] mx-auto mt-[70px] sm:mt-[100px]">
       {" "}
+      <ToastContainer
+        autoClose={2000}
+        closeOnClick
+        hideProgressBar={true}
+        draggable
+      />
       <section className="flex justify-center relative">
         <Image
           src={HeroBackgroundImg}

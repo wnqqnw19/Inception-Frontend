@@ -3,10 +3,12 @@ import { ethers } from "ethers";
 
 const getAccount = async (provider: IProvider): Promise<string> => {
   try {
-    const ethersProvider = new ethers.BrowserProvider(provider);
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const ethersProvider = new ethers.BrowserProvider(provider as any);
     const signer = await ethersProvider.getSigner();
-    const address = await signer.getAddress();
-    return address;
+    const walletAddress = await signer.getAddress();
+    
+    return walletAddress;
   } catch (error) {
     console.error("Error getting account:", error);
     throw error;
