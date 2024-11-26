@@ -9,8 +9,7 @@ import Creator from "@/assets/images/bidder/creator.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
 import CustomBid from "@/components/modal/CustomBid";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
-import StreamBackgroundImg from "@/assets/images/bidder/stream-background.png";
-import StreamBidderControl from "@/components/StreamBidderControl";
+import VideoStream from "@/components/ui/video-stream";
 
 export default function BidderViewpage() {
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
@@ -76,16 +75,7 @@ export default function BidderViewpage() {
           <div className="flex flex-col xl:flex-row justify-between mt-4">
             <div className="flex flex-col">
               <div className="flex flex-col sm:flex-row gap-6 relative">
-                <div className="w-full relative">
-                  <Image
-                    src={StreamBackgroundImg}
-                    alt="Stream Background"
-                    width={964}
-                    height={451}
-                    className="rounded-2xl"
-                  />
-                  <StreamBidderControl progress={15}/>
-                </div>
+                <VideoStream />
                 <Image
                   src={Creator}
                   alt="Creator"
