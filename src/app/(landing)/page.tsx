@@ -72,7 +72,13 @@ export default function Home() {
         <div className="flex flex-col md:flex-row items-center justify-start w-full xl:w-[1320px] h-auto md:h-[810px] py-10 md:py-0 px-3 lg:pl-20 z-30">
           <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[625px] text-center md:text-left">
             <div className="flex flex-col gap-2 md:gap-4">
-              <p className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold text-[#F8F2DA]">
+              <p
+                className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold text-[#F8F2DA] drop-shadow-[0px_4px_10.2px_#000]"
+                style={{
+                  textShadow:
+                    "-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;",
+                }}
+              >
                 Monetize creativity. Engage fans. Bid live.
               </p>
               <p className="text-sm md:text-base leading-5 md:leading-6 font-normal text-[#F8F2DA] max-w-[415px]">
