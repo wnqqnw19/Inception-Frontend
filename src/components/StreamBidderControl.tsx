@@ -24,30 +24,30 @@ const StreamBidderControl = ({ progress }: ProgressBarProps) => {
           ></div>
         </div>
       </div>
-      <div className="py-4">
+      <div className="py-1 sm:py-4">
         <div className="max-w-[932px] px-4 flex justify-between">
-          <div className="flex gap-5">
-            <div className="flex gap-5">
+          <div className="flex gap-2 sm:gap-5">
+            <div className="flex gap-2 sm:gap-5">
               <Image
                 src={PrevIcon}
                 alt="Previous"
                 width={32}
                 height={32}
-                className="cursor-pointer"
+                className="cursor-pointer w-4 sm:w-8"
               />
               <Image
                 src={PauseIcon}
                 alt="Pause"
                 width={32}
                 height={32}
-                className="cursor-pointer"
+                className="cursor-pointer w-4 sm:w-8"
               />
               <Image
                 src={NextIcon}
                 alt="Next"
                 width={32}
                 height={32}
-                className="cursor-pointer"
+                className="cursor-pointer w-4 sm:w-8"
               />
             </div>
             <div className="flex gap-3">
@@ -56,7 +56,7 @@ const StreamBidderControl = ({ progress }: ProgressBarProps) => {
                 alt="Volume"
                 width={32}
                 height={32}
-                className="cursor-pointer"
+                className="cursor-pointer w-4 sm:w-8"
               />
               <div className="flex gap-2 items-center">
                 <span className="w-[6px] h-[6px] rounded-full bg-[#F70000]"></span>
@@ -66,41 +66,41 @@ const StreamBidderControl = ({ progress }: ProgressBarProps) => {
               </div>
             </div>
           </div>
-          <div className="flex gap-5">
+          <div className="flex gap-2 sm:gap-5">
             <Image
               src={CaptionClosedIcon}
               alt="Caption Close"
               width={32}
               height={32}
-              className="cursor-pointer"
+              className="cursor-pointer w-4 sm:w-8"
             />
             <Image
               src={SettingIcon}
               alt="Setting"
               width={32}
               height={32}
-              className="cursor-pointer"
+              className="cursor-pointer w-4 sm:w-8"
             />
             <Image
               src={MinPlayerIcon}
               alt="Min Screen"
               width={32}
               height={32}
-              className="cursor-pointer"
+              className="cursor-pointer w-4 sm:w-8"
             />
             <Image
               src={OutlineIcon}
               alt="Full Screen Outline"
               width={32}
               height={32}
-              className="cursor-pointer"
+              className="cursor-pointer w-4 sm:w-8"
             />
             <Image
               src={FullScreenIcon}
               alt="Full Screen"
               width={32}
               height={32}
-              className="cursor-pointer"
+              className="cursor-pointer w-4 sm:w-8"
             />
           </div>
         </div>
