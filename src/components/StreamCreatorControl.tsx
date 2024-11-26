@@ -5,19 +5,21 @@ import MatericalSymbolsFullScreenIcon from "@/assets/images/creator/video-contro
 import MdiMuteIcon from "@/assets/images/creator/video-control/mdi-mute.svg";
 import SendSquareIcon from "@/assets/images/creator/video-control/send-square.svg";
 import MessageNotificationIcon from "@/assets/images/creator/video-control/mdi-message-notification.svg";
+import NewMessageNotiIcon from "@/assets/images/creator/message-notification.svg";
+import ThreeDotsIcon from "@/assets/images/creator/mdi_mute.svg";
 
-type VideoControlProps = {
+type StreamCreatorControlProps = {
   toggleChat: () => void;
   isChatVisible: boolean;
 };
 
-const VideoControl: React.FC<VideoControlProps> = ({
+const StreamCreatorControl: React.FC<StreamCreatorControlProps> = ({
   toggleChat,
   isChatVisible,
 }) => {
   return (
     <>
-      <div className="hidden sm:flex gap-3 mb-6">
+      <div className="hidden sm:flex gap-3 mb-6 absolute bottom-0 right-[22px]">
         <div className="flex justify-between items-center gap-4">
           <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-11 h-11">
             <Image src={MdiMuteIcon} alt="Video off" width={24} height={24} />
@@ -68,11 +70,11 @@ const VideoControl: React.FC<VideoControlProps> = ({
             />
           </button>
         </div>
-        <div className="bg-[#F70000] px-[18px] py-[9px] rounded-[100px] w-[118px]">
+        <button className="bg-[#F70000] px-[18px] py-[9px] rounded-[100px] w-[118px]">
           <span className="text-xl font-bold leading-[26px] text-white">
             End Live
           </span>
-        </div>
+        </button>
 
         {!isChatVisible && (
           <div
@@ -87,6 +89,14 @@ const VideoControl: React.FC<VideoControlProps> = ({
       </div>
       {/* small size part */}
       <div className="flex sm:hidden">
+        <button className="flex justify-center items-center absolute bottom-3 left-2 rounded-full bg-[#FAFAFA] w-7 h-7">
+          <Image
+            src={MatericalSymbolsFullScreenIcon}
+            alt="Video off"
+            width={14}
+            height={14}
+          />
+        </button>
         <div className="flex items-center absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#F70000] px-[18px] py-[9px] rounded-[100px] w-[93px] h-9">
           <span className="text-sm font-bold leading-[18px] text-white">
             End Live
@@ -118,20 +128,14 @@ const VideoControl: React.FC<VideoControlProps> = ({
 
           <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-7 h-7">
             <Image
-              src={SendSquareIcon}
-              alt="Video off"
+              src={NewMessageNotiIcon}
+              alt="Message Notification"
               width={14}
               height={14}
             />
           </button>
-
           <button className="flex justify-center items-center rounded-full bg-[#FAFAFA] w-7 h-7">
-            <Image
-              src={MatericalSymbolsFullScreenIcon}
-              alt="Video off"
-              width={14}
-              height={14}
-            />
+            <Image src={ThreeDotsIcon} alt="Mdi Icon" width={24} height={24} />
           </button>
         </div>
       </div>
@@ -139,4 +143,4 @@ const VideoControl: React.FC<VideoControlProps> = ({
   );
 };
 
-export default VideoControl;
+export default StreamCreatorControl;

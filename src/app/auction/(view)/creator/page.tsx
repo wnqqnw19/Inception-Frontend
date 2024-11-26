@@ -3,11 +3,10 @@
 import Image from "next/image";
 import { useState } from "react";
 import Chat from "@/components/Chat";
-import VideoPalyer from "@/components/VideoPlayer";
-import Bidder from "@/assets/images/bidder/bidder.png";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import Creator from "@/assets/images/bidder/creator.png";
 import AuctionStatusView from "@/components/AuctionStatusView";
+import CreatorVideoStream from "@/components/ui/creator-video-stream";
 
 export default function BidderViewpage() {
   const [isChatVisible, setIsChatVisible] = useState(true);
@@ -39,45 +38,34 @@ export default function BidderViewpage() {
 
           <div className="flex flex-col lg:flex-row justify-between mt-4">
             <div className="flex flex-col">
-              <div className="flex flex-col sm:flex-row gap-6 relative">
-                <VideoPalyer
-                  src="#"
-                  toggleChat={toggleChatVisibility}
-                  isChatVisible={isChatVisible}
-                ></VideoPalyer>
-                <div className="flex sm:hidden justify-between items-center">
-                  <p className="text-black text-xl font-medium leading-[26px] max-w-[194px]">
-                    Sailor Twift - New Pop Song
-                  </p>
-                  <div className="flex gap-[7px]">
-                    <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
-                      <Image src={MdiEye} alt="Eye" width={16} height={16} />
-                      <p className="text-xs leading-4 font-semibold">3K+</p>
-                    </div>
-                    <div className="bg-[#F70000] border rounded-[100px] w-[70px] h-[30px] text-center">
-                      <p className="text-white font-medium text-xl leading-[26px]">
-                        Live
-                      </p>
-                    </div>
+              <div className="flex sm:hidden justify-between items-start pb-3">
+                <p className="text-black text-xl font-medium leading-[26px] max-w-[194px]">
+                  Sailor Twift <br /> New Pop Song
+                </p>
+                <div className="flex gap-[5px]">
+                  <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
+                    <Image src={MdiEye} alt="Eye" width={16} height={16} />
+                    <p className="text-xs leading-4 font-semibold">3K+</p>
+                  </div>
+                  <div className="bg-[#F70000] border rounded-[100px] w-[60px] h-5 text-center">
+                    <p className="text-white font-medium text-[14px] leading-[18px]">
+                      Live
+                    </p>
                   </div>
                 </div>
-
-                <div className="flex flex-row sm:flex-col gap-4">
-                  <Image
-                    src={Creator}
-                    alt="Creator"
-                    width={170}
-                    height={142}
-                    className="rounded-4"
-                  />
-                  <Image
-                    src={Bidder}
-                    alt="Creator"
-                    width={170}
-                    height={142}
-                    className="rounded-4"
-                  />
-                </div>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-6 relative">
+                <CreatorVideoStream
+                  toggleChat={toggleChatVisibility}
+                  isChatVisible={isChatVisible}
+                />
+                <Image
+                  src={Creator}
+                  alt="Creator"
+                  width={173}
+                  height={97}
+                  className="rounded-xl absolute w-[104px] sm:w-[173px] h-[59px] sm:h-[97px] bottom-2 sm:bottom-[22px] top-2 sm:top-auto left-2 sm:left-[22px] border-[2px] border-[#0CF681]"
+                />
               </div>
 
               <div className="flex flex-col md:flex-row gap-4 mt-4">

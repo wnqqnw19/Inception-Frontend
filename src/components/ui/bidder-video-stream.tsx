@@ -2,7 +2,7 @@ import Image from "next/image";
 import StreamBackgroundImg from "@/assets/images/bidder/stream-background.png";
 import StreamBidderControl from "../StreamBidderControl";
 
-const VideoStream = () => {
+const BidderVideoStream = () => {
   return (
     <div className="w-full relative">
       <Image
@@ -16,4 +16,4 @@ const VideoStream = () => {
     </div>
   );
 };
-export default VideoStream;
+export default BidderVideoStream;

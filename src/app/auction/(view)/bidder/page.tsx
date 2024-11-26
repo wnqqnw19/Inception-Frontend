@@ -9,7 +9,7 @@ import Creator from "@/assets/images/bidder/creator.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
 import CustomBid from "@/components/modal/CustomBid";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
-import VideoStream from "@/components/ui/video-stream";
+import BidderVideoStream from "@/components/ui/bidder-video-stream";
 
 export default function BidderViewpage() {
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
@@ -76,7 +76,7 @@ export default function BidderViewpage() {
             <div className="flex flex-col">
               <div className="flex sm:hidden justify-between items-start pb-3">
                 <p className="text-black text-xl font-medium leading-[26px] max-w-[194px]">
-                  Sailor Twift <br/> New Pop Song
+                  Sailor Twift <br /> New Pop Song
                 </p>
                 <div className="flex gap-[5px]">
                   <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
@@ -91,7 +91,7 @@ export default function BidderViewpage() {
                 </div>
               </div>
               <div className="flex flex-col sm:flex-row gap-6 relative">
-                <VideoStream />
+                <BidderVideoStream />
                 <Image
                   src={Creator}
                   alt="Creator"
