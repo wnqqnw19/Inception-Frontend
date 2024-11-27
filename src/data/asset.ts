@@ -1,0 +1,437 @@
+const assets = [
+  {
+    number: 1,
+    title: "Single/Dual Stream Video Digital Video Collectible",
+    hashtag: true,
+    labels: [
+      {
+        text: "Non-exclusive",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "transferrable, Personal License",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Creator Royalties- Guaranteed Royalties 5% to creator",
+        isBorder: true,
+        text_color: "#7030A0",
+      },
+    ],
+  },
+  {
+    number: 2,
+    title: "Single/Dual Video Copyright Rights",
+    hashtag: false,
+    labels: [
+      {
+        text: "Exclusive",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Full Won't Be Evil Copyright",
+        isBorder: true,
+        text_color: "#7030A0",
+      },
+      {
+        text: "License Back",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "Creator Royalties- Guaranteed Royalties 5% to creator",
+        isBorder: true,
+        text_color: "#7030A0",
+      },
+    ],
+  },
+  {
+    number: 3,
+    title: ".mp3 File",
+    hashtag: true,
+    labels: [
+      {
+        text: "Non-exclusive",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "transferrable, Personal copyright",
+        isBorder: false,
+        text_color: "#000000",
+      },
+    ],
+  },
+  {
+    number: 4,
+    title: ".WAV File(s)(Final stereo files)",
+    hashtag: true,
+    labels: [
+      {
+        text: "Non-exclusive",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Personal copyright",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+    ],
+  },
+  {
+    number: 5,
+    title: "LOGIC File(s)",
+    hashtag: true,
+    labels: [
+      {
+        text: "Non-exclusive",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Custom Copyright",
+        isBorder: true,
+        text_color: "#7030A0",
+      },
+    ],
+  },
+  {
+    number: 6,
+    title: "Copyright Rights to Song",
+    hashtag: false,
+    labels: [
+      {
+        text: "Full Copyright",
+        isBorder: true,
+        text_color: "#7030A0",
+      },
+      {
+        text: "Exclusive License",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Perpetual",
+        isBorder: true,
+        text_color: "#7030A0",
+      },
+      {
+        text: "License Back, No creator royalties",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+    ],
+  },
+  {
+    number: 7,
+    title: "Digital Art",
+    hashtag: false,
+    labels: [
+      {
+        text: 10,
+        isBorder: false,
+        text_color: "#F26423",
+      },
+      {
+        text: "Non-exclusive",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "NFT 2.0 License",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "Creator Royalties",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+    ],
+  },
+  {
+    number: 8,
+    title: "Physical Artwork",
+    hashtag: false,
+    labels: [
+      {
+        text: "Describe the Artwork",
+        isBorder: false,
+        text_color: "#F26423",
+      },
+      {
+        text: "Exclusive, transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Personal Copyright",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "Creator Royalties",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+    ],
+  },
+  {
+    number: 9,
+    title: "Copyright Rights to Digital Art",
+    hashtag: false,
+    labels: [
+      {
+        text: "Full copyright",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "Exclusive License",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "Exclusive, transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Perpetual",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "License Back",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "Creator Royalties",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+    ],
+  },
+  {
+    number: 10,
+    title: "Copyright Rights to Physical Art",
+    hashtag: false,
+    labels: [
+      {
+        text: "Full copyright",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "Exclusive License",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "Exclusive, transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Perpetual",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "License Back",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "Creator Royalties",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+    ],
+  },
+  {
+    number: 11,
+    title: "Writing Sale",
+    hashtag: false,
+    labels: [
+      {
+        text: "Copyright license, transferrable, Custom Copyright",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "5 years",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "License Back",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "No Creator Royalties",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+    ],
+  },
+  {
+    number: 12,
+    title: "Writing License (Book, screenplay)",
+    description: true,
+    hashtag: false,
+    labels: [
+      {
+        text: "Copyright sale, transferrable, Custom Copyright",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "5 years",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "License Back",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "No Creator Royalties",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+    ],
+  },
+  {
+    number: 13,
+    title: "",
+    hashtag: false,
+    labels: [
+      {
+        text: "Patent Sale, Transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Perpetual",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "License Back",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "No creator royalties",
+        isBorder: false,
+        text_color: "#000000",
+      },
+    ],
+  },
+  {
+    number: 14,
+    title: "",
+    hashtag: false,
+    labels: [
+      {
+        text: "Patent Non-Exclusive License, Transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Perpetual",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "No creator royalties",
+        isBorder: false,
+        text_color: "#000000",
+      },
+    ],
+  },
+  {
+    number: 15,
+    title: "",
+    hashtag: false,
+    labels: [
+      {
+        text: "Patent Exclusive License, Transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Perpetual",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "License Back",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "No creator royalties",
+        isBorder: false,
+        text_color: "#000000",
+      },
+    ],
+  },
+  {
+    number: 16,
+    title: "Physical Artwork",
+    hashtag: false,
+    labels: [
+      {
+        text: "Patent Non-Exclusive License, Transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Perpetual",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "No creator royalties",
+        isBorder: false,
+        text_color: "#000000",
+      },
+    ],
+  },
+];
+
+export default assets;
