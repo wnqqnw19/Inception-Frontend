@@ -47,7 +47,8 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
         </button>
 
         <div className="flex justify-between lg:px-10">
-          <div className="flex flex-col gap-8"></div>
+          <div className="flex flex-col gap-8">
+          </div>
           <div className="flex flex-col gap-8">
             {assets.map((asset) => (
               <div
