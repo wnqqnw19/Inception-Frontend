@@ -29,7 +29,8 @@ const assets = [
 
 const PopUpModal = ({ onClose }: onCloseProps) => {
   const handleDoneClick = () => {
-    alert("Clicked Done Button");
+    console.log("Clicked Done Button");
+    onClose();
   };
 
   return (

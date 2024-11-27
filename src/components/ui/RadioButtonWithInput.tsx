@@ -41,7 +41,7 @@ const RadioButtonWithInput = ({
         <>
           {type === "textarea" && (
             <textarea
-              className="w-full p-3 border rounded-md border-gray-300"
+              className="w-full p-3 border rounded-md border-gray-300 outline-orange-300"
               placeholder={placeholder}
             />
           )}
@@ -87,7 +87,7 @@ const RadioButtonWithInput = ({
           {type === "number" && (
             <input
               type="number"
-              className="w-full p-3 border rounded-md border-gray-300 outline-none"
+              className="w-full p-3 border rounded-md border-gray-300 outline-orange-300"
               placeholder="Enter quantity"
             />
           )}

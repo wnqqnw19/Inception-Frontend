@@ -261,7 +261,7 @@ const AuctionItemsPage = () => {
                         <div className="min-w-5 h-5 md:min-w-6 md:h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
                       )}
                       <span className="text-base md:text-xl font-normal leading-5 md:leading-8">
-                        Unsclpable Tickets
+                        Unscalpable Tickets
                       </span>
                     </div>
                   </div>
