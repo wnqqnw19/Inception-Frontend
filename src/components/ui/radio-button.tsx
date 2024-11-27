@@ -1,0 +1,29 @@
+import Image from "next/image";
+import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
+
+type RadioButtonProps = {
+  isSelected: boolean;
+  label: string;
+  onClick: () => void;
+};
+
+const RadioButton = ({ isSelected, label, onClick }: RadioButtonProps) => {
+  return (
+    <div className="flex items-center gap-2" onClick={onClick}>
+      {isSelected ? (
+        <Image
+          src={CheckMarkIcon}
+          alt="Check Mark Icon"
+          width={24}
+          height={24}
+          className="min-w-6"
+        />
+      ) : (
+        <div className="min-w-6 h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+      )}
+      <span className="text-sm font-normal text-gray-700">{label}</span>
+    </div>
+  );
+};
+
+export default RadioButton;
