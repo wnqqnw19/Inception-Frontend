@@ -63,10 +63,13 @@ const AuctionItemsPage = () => {
   );
 
   const handleRadioChange = (index: number) => {
+    console.log(index);
     if (selectedRadioIndices.includes(index)) {
       SetSelectedRadioIndices((prev) => prev.filter((i) => i !== index));
     } else if (selectedRadioIndices.length < 3) {
       SetSelectedRadioIndices((prev) => [...prev, index]);
+    } else {
+      SetSelectedRadioIndices((prev) => [...prev, index])
     }
   };
 
@@ -163,7 +166,19 @@ const AuctionItemsPage = () => {
                           assets={[assets[1]]}
                           handleEdit={handleEdit}
                         />
-                      ) : null)}
+                      ) : (
+                        <button className="w-[134px] h-[38px] ml-8 rounded-[4px] border border-black px-3 py-[7px] flex justify-center items-center">
+                          <Image
+                            src={PlusIcon}
+                            alt="Plus Icon"
+                            width={16}
+                            height={16}
+                          />
+                          <span className="sm:ml-2 text-base leading-[23px] font-medium ">
+                            Add Asset
+                          </span>
+                        </button>
+                      ))}
                     {index == 3 && selectedRadioIndices.includes(index) && (
                       <AssetBox assets={assetResults} handleEdit={handleEdit} />
                     )}
