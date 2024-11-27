@@ -1,19 +1,22 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-interface VideoContent {
-  title: string,
-  item: number
-}
+// interface VideoContent {
+//   title: string,
+//   item: number
+// }
 
 interface AuctionState {
-    videoType: number;
-    videoContent: VideoContent[];
-    isLoading: boolean;
+  videoType: number;
+  // videoContent: VideoContent[];
+  videoContent: string;
+  subContent: string[];
+  isLoading: boolean;
 }
 const initialState: AuctionState = {
-    videoType: 0,
-    videoContent: [],
-    isLoading: true
+  videoType: 0,
+  videoContent: "",
+  subContent: [],
+  isLoading: true,
 };
 
 export const auctionSlice = createSlice({
@@ -21,13 +24,16 @@ export const auctionSlice = createSlice({
   initialState,
   reducers: {
     setVideoType: (state, action) => {
-        state.videoType = action.payload
+      state.videoType = action.payload;
     },
     setVideoContent: (state, action) => {
-      console.log("Hello", action.payload)
-      state.videoContent = action.payload
-    }
+      state.videoContent = action.payload;
+    },
+    setSubContent: (state, action: PayloadAction<string[]>) => {
+      state.subContent = action.payload;
+    },
   },
 });
 
-export const { setVideoType, setVideoContent } = auctionSlice.actions;
+export const { setVideoType, setVideoContent, setSubContent } =
+  auctionSlice.actions;

@@ -1,47 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import DropdownSection from "@/components/DropdownSection";
-
 import PreNextBtn from "@/components/PrevNextBtn";
 import video_content_category from "@/data/video-content-cetegory";
 import ContentModal from "@/components/modal/ContentModal";
-import { useDispatch, useSelector } from "react-redux";
-import { AppDispatch, RootState } from "@/redux/store";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "@/redux/store";
 import { setVideoContent } from "@/redux/slices/auctionSlice";
 import { useRouter } from "next/navigation";
-import VideoContentCategory from "@/components/ui/video-content-category";
 
-interface VideoContent {
-  title: string;
-  item: { name: string; hashtag: string; description: string };
-}
+// interface VideoContent {
+//   title: string;
+//   item: { name: string; hashtag: string; description: string };
+// }
 
 const ContentCategoryPage = () => {
-  const dispatch = useDispatch<AppDispatch>();
   const router = useRouter();
-
-  const videoContent = useSelector<RootState>(
-    (state) => state.auction.videoContent
-  );
-
+  const dispatch = useDispatch<AppDispatch>();
   const [isModalVisible, SetModalVisible] = useState(false);
   // const [selectedVideoContent, setSelectedVideoContent] = useState<
   //   VideoContent[]
   // >([]);
-  const [selectedVideoContent, setSelectedVideoContent] =
-    useState<VideoContent | null>(null);
 
   const [selectedItemTitle, setSelectedItemTitle] = useState<string | null>("");
   const [selectedItemContent, setSelectedItemContent] = useState<string | null>(
     ""
   );
 
-  useEffect(() => {}, [videoContent, selectedVideoContent]);
-
   const handleNextClick = () => {
     // SetModalVisible(true);
-    dispatch(setVideoContent(selectedVideoContent));
     if (selectedItemContent == "Culinary Arts") {
       router.push("/auction/create/culinary-art");
     }
@@ -81,12 +69,9 @@ const ContentCategoryPage = () => {
     const selItem = video_content_category.find(
       (iitem) => iitem.title === item.title
     );
-    const selItemContent = selItem?.options[item.item].name;
+    const selItemContent = selItem?.options[item.item].name || null;
     setSelectedItemContent(selItemContent ?? "");
-
-    console.log("Content Item:", selItem?.options[item.item].name);
-
-    setSelectedVideoContent(item);
+    dispatch(setVideoContent(selItemContent));
     setSelectedItemTitle(item.title);
   };
 
@@ -116,10 +101,10 @@ const ContentCategoryPage = () => {
               <span className="font-bold text-[#F26423]">Music</span> Video
             </p>
           </div> */}
-          <VideoContentCategory
-            mtitle="music"
+          {/* <VideoContentCategory
+            mtitle={videoContent}
             initialSubtitle={["sports", "dance", "rock"]}
-          />
+          /> */}
         </div>
 
         <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[50px] gap-10">

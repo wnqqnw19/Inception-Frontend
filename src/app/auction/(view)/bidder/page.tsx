@@ -9,7 +9,7 @@ import Creator from "@/assets/images/bidder/creator.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
 import CustomBid from "@/components/modal/CustomBid";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
-import BidderVideoStream from "@/components/ui/bidder-video-stream";
+import BidderVideoStream from "@/components/ui/BidderViewStream";
 
 export default function BidderViewpage() {
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);

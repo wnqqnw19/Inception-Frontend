@@ -1,0 +1,94 @@
+import Image from "next/image";
+import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
+import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
+import add_asset_items from "@/data/add-asset-items";
+import { useState } from "react";
+
+type onCloseProps = {
+  onClose: () => void;
+};
+
+const AddAssetsModal = ({ onClose }: onCloseProps) => {
+  const [selectedRadio, setSelectedRadio] = useState<{
+    parentIndex: number | null;
+    childIndex: number | null;
+  }>({ parentIndex: null, childIndex: null });
+
+  const handleRadioSelect = (parentIndex: number, childIndex: number) => {
+    setSelectedRadio({ parentIndex, childIndex });
+  };
+
+  const handleDoneClick = () => {
+    console.log("Clicked Done Button");
+    onClose();
+  };
+
+  return (
+    <div className="w-full flex justify-center items-center relative z-50">
+      <div className="w-full md:w-[415px] px-10 py-10 bg-white rounded-2xl border-[1px]">
+        <button
+          className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
+          onClick={onClose}
+        >
+          <Image
+            src={ModalCancelIcon}
+            alt="Cancel Modal"
+            width={20}
+            height={20}
+          />
+        </button>
+        <div className="flex flex-col justify-start items-start gap-4 mt-2">
+          {add_asset_items.map((item, parentIndex) => (
+            <div
+              className="flex flex-col gap-[10px] items-start"
+              key={parentIndex}
+            >
+              <div className="flex gap-[10px]">
+                <span className="text-base font-semibold leading-[22px] text-[#F26423]">
+                  {item.title}
+                </span>
+              </div>
+
+              {Array.isArray(item.content) &&
+                item.content.map((vContent, childrenIndex) => (
+                  <div
+                    key={childrenIndex}
+                    className="flex items-center gap-2"
+                    onClick={() =>
+                      handleRadioSelect(parentIndex, childrenIndex)
+                    }
+                  >
+                    {selectedRadio.parentIndex === parentIndex &&
+                    selectedRadio.childIndex === childrenIndex ? (
+                      <Image
+                        src={CheckMarkIcon}
+                        alt="Check Mark Icon"
+                        width={24}
+                        height={24}
+                        className="min-w-6"
+                      />
+                    ) : (
+                      <div className="min-w-6 h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                    )}
+                    <span className="text-sm font-normal text-gray-700">
+                      {vContent.name}
+                    </span>
+                  </div>
+                ))}
+            </div>
+          ))}
+        </div>
+        <div className="flex justify-center sm:justify-end mt-3">
+          <button
+            onClick={handleDoneClick}
+            className="w-[89px] h-[39px] bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] cursor-pointer rounded-full px-6 py-[9px]"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default AddAssetsModal;

@@ -1,5 +1,5 @@
 import Image, { StaticImageData } from "next/image";
-import { GradientButton } from "../ui/gradient-button";
+import { GradientButton } from "../ui/GradientButton";
 
 interface SectionWithBtnSectionProps {
   imgSrc: StaticImageData;

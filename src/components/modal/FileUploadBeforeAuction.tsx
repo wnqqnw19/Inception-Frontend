@@ -1,0 +1,153 @@
+"use client";
+import Image from "next/image";
+import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
+import { useState } from "react";
+
+type onCloseProps = {
+  onClose: () => void;
+};
+
+const FileUploadBeforeAuction = ({ onClose }: onCloseProps) => {
+  const [fileName, setFileName] = useState<string | null>(null);
+
+  const handleDoneClick = () => {
+    console.log("Clicked Done Button");
+    onClose();
+  };
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+
+    if (file) {
+      setFileName(file.name);
+    }
+  };
+
+  return (
+    <div className="w-full flex justify-center items-center">
+      <div className="w-fit px-2 md:px-10 py-10 bg-white rounded-2xl border-[1px] relative">
+        <button
+          className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
+          onClick={onClose}
+        >
+          <Image
+            src={ModalCancelIcon}
+            alt="Cancel Modal"
+            width={20}
+            height={20}
+          />
+        </button>
+        <div className="flex justify-center">
+          <p className="text-2xl leading-[38px] font-bold py-10 mx-auto:">
+            File Upload Before Auction
+          </p>
+        </div>
+        <div className="flex flex-col gap-8 items-start w-fit lg:w-[809px] p-8 rounded-2xl border-[1px] border-[#00000033]">
+          <div className="flex flex-col gap-1 w-full">
+            <p className="text-sm sm:text-base leading-6 sm:leading-[26px] font-normal text-[#00000090]">
+              File Upload
+            </p>
+            <div className="border-[1px] border-dashed border-[#00000040] rounded-md p-[50px] text-center flex flex-col items-center justify-center gap-6">
+              <Image
+                src="/creator/upload-cloud.svg"
+                alt="Upload Cloud"
+                width={44}
+                height={44}
+              />
+              <div className="flex flex-col gap-[22px] max-w-[350px]">
+                <div className="flex flex-col gap-[11px]">
+                  <p className="text-black text-[14px] leading-[22px] font-medium">
+                    Select a file or drag and drop here
+                  </p>
+                  <p className="text-[#00000070] text-[14px] leading-[22px] font-medium">
+                    JPG, PNG, GIF, MP4, WEBM, MP3, WAV, OGG, GLB or GLTF, file
+                    size no more than 100MB
+                  </p>
+                </div>
+                <label
+                  htmlFor="file-upload"
+                  className="text-[#F26423] text-[14px] leading-[22px] font-medium px-4 py-1 rounded-md underline"
+                >
+                  Upload a file
+                </label>
+                <input
+                  type="file"
+                  id="file-upload"
+                  className="hidden"
+                  accept=".jpg,.png,.gif,.mp4,.webm,.mp3,.wav,.ogg,.glb,.gltf"
+                  onChange={handleFileChange}
+                />
+                {fileName && (
+                  <p className="mt-4 text-gray-600">
+                    Selected file: {fileName}
+                  </p>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <div className="flex flex-col items-start w-full gap-1">
+            <label
+              htmlFor="Name"
+              className="text-base leading-[26px] font-normal text-[#00000090]"
+            >
+              Name
+            </label>
+            <input
+              type="text"
+              className="w-full p-3 border rounded-md border-gray-300 outline-orange-300"
+              placeholder="Text"
+            />
+          </div>
+
+          <div className="flex flex-col items-start w-full gap-1">
+            <label
+              htmlFor="Name"
+              className="text-base leading-[26px] font-normal text-[#00000090]"
+            >
+              External link
+            </label>
+            <input
+              type="text"
+              className="w-full p-3 border rounded-md border-gray-300 outline-orange-300"
+              placeholder="Text"
+            />
+            <p className="text-base leading-[26px] font-normal text-[#00000090]">
+              {` Inception will include a link to this URL on this item's detail
+              page, so that users can click to learn more about it. You are
+              welcome to link to your own webpage with more details.`}
+            </p>
+          </div>
+
+          <div className="flex flex-col items-start w-full gap-1">
+            <label
+              htmlFor="Name"
+              className="text-base leading-[26px] font-normal text-[#00000090]"
+            >
+              Description
+            </label>
+            <textarea
+              className="w-full h-[92px] p-3 border rounded-md border-gray-300 outline-orange-300"
+              placeholder="Text"
+            />
+            <p className="text-base leading-[26px] font-normal text-[#00000090]">
+              {` The description will be included on the item's detail page
+              underneath its image. Markdown syntax is supported.`}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex justify-center sm:justify-end mt-12">
+          <button
+            onClick={handleDoneClick}
+            className="w-[89px] h-[39px] bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] cursor-pointer rounded-full px-6 py-[9px]"
+          >
+            Done
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default FileUploadBeforeAuction;

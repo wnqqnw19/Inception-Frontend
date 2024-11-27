@@ -6,12 +6,24 @@ import Logo from "@/assets/images/landing/logo.svg";
 import LogoRound from "@/assets/images/creator/logoRound.svg";
 import ProgressBar from "@/components/ProgressBar";
 import { ProgressProvider, useProgress } from "@/context/ProgressProvider";
+import VideoContentCategory from "@/components/ui/VideoContentCategory";
+import { RootState } from "@/redux/store";
+import { useSelector } from "react-redux";
+
 
 export default function AuctionLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const videoContent = useSelector<RootState>(
+    (state) => state.auction.videoContent
+  ) as string;
+
+  const subContent = useSelector<RootState, string[]>(
+    (state) => state.auction.subContent
+  );
+
   return (
     <section className="relative mt-[70px] sm:mt-[100px]">
       <Image
@@ -28,8 +40,8 @@ export default function AuctionLayout({
           />
         </div>
       </header>
-      {/* <ProgressBar progress={20} /> */}
-      <div className="fixed bottom-7 sm:bottom-15 lg:bottom-[130px] right-6 sm:right-14 xl:right-2 2xl:right-14 bg-black w-[50px] sm:w-[64px] h-[50px] sm:h-[64px] rounded-full flex justify-center items-center z-50">
+
+      <div className="fixed bottom-1/4 md:bottom-15 lg:bottom-[130px] right-6 sm:right-14 xl:right-2 2xl:right-14 bg-black w-[50px] sm:w-[64px] h-[50px] sm:h-[64px] rounded-full flex justify-center items-center z-50">
         <Image
           src={QuestionMark}
           alt="Question Mark"
@@ -38,6 +50,10 @@ export default function AuctionLayout({
       </div>
       <ProgressProvider>
         <ProgressBarWrapper />
+        <VideoContentCategory
+          mtitle={videoContent}
+          initialSubtitle={subContent}
+        />
         {children}
       </ProgressProvider>
     </section>
