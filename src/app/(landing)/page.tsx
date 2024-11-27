@@ -13,7 +13,7 @@ import StepLineIcon from "@/assets/images/landing/homepage/step-line.svg";
 import { homepage_about } from "@/data/landing-pages";
 import top_creators from "@/data/top-creators";
 import auction_card_items from "@/data/auction-card-items";
-import faqItems from "@/data/faq_items";
+import faqItems from "@/data/faq-items";
 import service_features from "@/data/service-features";
 import LiveAuctionBackImg from "@/assets/images/landing/homepage/live-auction-back.png";
 import LargeFlowIcon from "@/assets/images/landing/homepage/large-flow.svg";

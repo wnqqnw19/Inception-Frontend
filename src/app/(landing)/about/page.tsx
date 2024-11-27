@@ -6,7 +6,7 @@ import LogoRightIcon from "@/assets/images/landing/about/logo-right.png";
 import DancingImg from "@/assets/images/landing/about/dancing.png";
 
 import FAQAccordition from "@/components/FAQAccordition";
-import faqItems from "@/data/faq_items";
+import faqItems from "@/data/faq-items";
 import ImageRightSection from "@/components/sections/image-right-section";
 
 import { brand_story } from "@/data/landing-pages";
