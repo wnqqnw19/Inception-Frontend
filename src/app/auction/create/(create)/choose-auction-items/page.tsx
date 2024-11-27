@@ -25,19 +25,19 @@ type Asset = {
 const quickAdd = [
   {
     id: 11,
-    text: "Quick Add: Most Common Selections for a Song",
+    text: "Song",
   },
   {
     id: 12,
-    text: "Quick Add: Most Common Selections for Physical Art",
+    text: "Physical Art",
   },
   {
     id: 13,
-    text: "Quick Add: Most Common Selections for Digital Art",
+    text: "Digital Art",
   },
   {
     id: 14,
-    text: "Quick Add: Most Common Selections for an Invention Sale",
+    text: "Invention Sale",
   },
 ];
 
@@ -211,20 +211,14 @@ const AuctionItemsPage = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-5 w-fit px-[15px] py-3 border-[1px] border-[#F2642333] rounded-[4px]">
+                <p>Quick Add</p>
                 {quickAdd.map(({ id, text }) => (
                   <button
                     key={id}
                     onClick={() => handleAddCommonSelection(id)}
-                    className="flex items-center w-[498px] h-[38px] px-3 py-[7px] text-base leading-[23px] font-medium gap-2 border-[1px] border-black rounded-[4px]"
+                    className="flex items-center w-fit px-3 py-[2px] text-xs leading-4 font-medium rounded-[26px] bg-[#F264231F] text-[#F26423]"
                   >
-                    <Image
-                      src="/creator/quick-add.svg"
-                      alt="Quick Add"
-                      width={14}
-                      height={14}
-                      className="ml-1"
-                    />
                     {text}
                   </button>
                 ))}
