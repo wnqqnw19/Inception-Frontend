@@ -2,7 +2,6 @@
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import RadioButtonWithInput from "../ui/RadioButtonWithInput";
-import RadioButton from "../ui/RadioButton";
 
 type onCloseProps = {
   onClose: () => void;
@@ -35,7 +34,7 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
 
   return (
     <div className="w-full flex justify-center items-center">
-      <div className="w-fit px-10 py-10 bg-white rounded-2xl border-[1px] relative">
+      <div className="w-fit px-2 md:px-10 py-10 bg-white rounded-2xl border-[1px] relative">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
           onClick={onClose}
@@ -48,18 +47,29 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
           />
         </button>
 
-        <div className="flex justify-between lg:px-10 gap-8">
-          <div className="flex flex-col gap-8 w-[534px]">
-            <RadioButtonWithInput label="Details" placeholder="Text" type="textarea"/>
-            <RadioButtonWithInput label="Upload artwork for NFT Tickets" placeholder="Text" type="file"/>
-            <RadioButtonWithInput label="Quantity [#]" placeholder="Text" type="number"/>
-            
+        <div className="flex flex-col lg:flex-row justify-between px-1 lg:px-10 gap-8">
+          <div className="flex flex-col gap-8 w-full md:w-[534px] px-2 md:px-0">
+            <RadioButtonWithInput
+              label="Details"
+              placeholder="Text"
+              type="textarea"
+            />
+            <RadioButtonWithInput
+              label="Upload artwork for NFT Tickets"
+              placeholder="Text"
+              type="file"
+            />
+            <RadioButtonWithInput
+              label="Quantity [#]"
+              placeholder="Text"
+              type="number"
+            />
           </div>
           <div className="flex flex-col gap-8">
             {assets.map((asset) => (
               <div
                 key={asset.id}
-                className="flex flex-col items-start gap-[10px] border-[1px] border-[#F2642380] rounded-[16px] w-[389px] h-[119px] py-4 pl-4"
+                className="flex flex-col items-start gap-[10px] border-[1px] border-[#F2642380] rounded-[16px] w-full sm:w-[389px] h-[119px] py-4 pl-4"
               >
                 <div className="flex bg-[#F26423] rounded-[4px] py-[2px] px-[6px] gap-[10px] text-base leading-[21px] font-medium text-white">
                   <p>Asset</p>

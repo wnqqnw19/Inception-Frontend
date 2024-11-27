@@ -129,7 +129,7 @@ const AuctionItemsPage = () => {
         )}
         {isUnscalpableTicketsModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto">
+            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
               <UnscalpableTickets onClose={handleModalClose} />
             </div>
           </div>
