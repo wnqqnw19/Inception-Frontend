@@ -32,11 +32,11 @@ const add_asset_items = [
   },
   {
     title: "Physical Article",
-    content: { name: "Physical Article" },
+    content: [{ name: "Physical Article" }],
   },
   {
     title: "Trademark",
-    content: { name: "Trademark Sale" },
+    content: [{ name: "Trademark Sale" }],
   },
 ];
 

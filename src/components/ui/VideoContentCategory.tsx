@@ -21,9 +21,9 @@ const VideoContentCategory = ({
 
   return (
     <div className="flex justify-center">
-      <div className="w-full lg:w-[1140px] pt-6 sm:pt-8">
+      <div className="w-full lg:w-[1140px] pt-6 sm:pt-8 px-4 sm:px-[19px] lg:px-[46px] xl:px-0">
         <div className="border-[1px] border-[#F2642333] flex items-center px-[15px] py-3 gap-[10px] rounded-[4px] relative z-30 w-fit">
-          <p className="text-black font-normal text-[18px] leading-[23px]">
+          <p className="text-black font-normal text-base sm:text-[18px] leading-5 sm:leading-[23px]">
             Video Content Category:
           </p>
           {mtitle && (

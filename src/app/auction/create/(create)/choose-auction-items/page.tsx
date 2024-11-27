@@ -9,6 +9,7 @@ import assets from "@/data/asset";
 import AssetBox from "@/components/AssetBox";
 import AddAssetsModal from "@/components/modal/AddAssetsModal";
 import UnscalpableTickets from "@/components/modal/UnscalpableTickets";
+import FileUploadBeforeAuction from "@/components/modal/FileUploadBeforeAuction";
 
 type Label = {
   text: string | number;
@@ -91,11 +92,15 @@ const AuctionItemsPage = () => {
 
   const handleModalClose = () => {
     setIsModalVisible(false);
-    SetUnscalpableTicketsModalVisible(false);
+    setUnscalpableTicketsModalVisible(false);
+    setIsFileUploadModalVisible(false);
   };
 
   const [isModalVisible, setIsModalVisible] = useState(false);
-  const [isUnscalpableTicketsModalVisible, SetUnscalpableTicketsModalVisible] =
+  const [isUnscalpableTicketsModalVisible, setUnscalpableTicketsModalVisible] =
+    useState(false);
+
+  const [isFileUploadModalVisible, setIsFileUploadModalVisible] =
     useState(false);
 
   const handleAddCommonSelection = (btnIndex: number) => {
@@ -108,21 +113,24 @@ const AuctionItemsPage = () => {
 
   const handleEdit = () => {};
 
-  const handleAddFileAsset = () => {
+  const handleAddPhysicalDigitalAsset = () => {
     setIsModalVisible(true);
+  };
+  const handleAddFileAsset = () => {
+    setIsFileUploadModalVisible(true);
   };
 
   const handleAddUnscalpableTickets = () => {
     console.log("Handle Add Unsclpable Tickets");
-    SetUnscalpableTicketsModalVisible(true);
+    setUnscalpableTicketsModalVisible(true);
   };
 
   return (
-    <div className="container pt-6 sm:pt-9 md:pt-0 mx-auto z-30 relative">
+    <div className="container pt-6 sm:pt-9 md:pt-0 mx-auto z-30 relative lg:px-10">
       <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
         {isModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto">
+            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
               <AddAssetsModal onClose={handleModalClose} />
             </div>
           </div>
@@ -135,12 +143,20 @@ const AuctionItemsPage = () => {
           </div>
         )}
 
+        {isFileUploadModalVisible && (
+          <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
+              <FileUploadBeforeAuction onClose={handleModalClose} />
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-col justify-center items-center mt-6 md:mt-[35px] lg:mt-[50px] gap-6 md:gap-10">
           <div className="flex flex-col w-full mx-auto">
             <p className="text-lg sm:text-[21px] md:text-[32px] leading-6 sm:leading-[26px] md:leading-[42px] font-medium md:font-bold mb-6 md:mb-10 text-black text-center">
               Choose Items to Auction
             </p>
-            <div className="flex justify-between items-start">
+            <div className="flex flex-col sm:flex-row justify-between items-start gap-5 sm:gap-3">
               <div className="flex flex-col gap-4 md:gap-8">
                 {[1, 2, 3].map((index) => (
                   <div
@@ -185,7 +201,10 @@ const AuctionItemsPage = () => {
                           handleEdit={handleEdit}
                         />
                       ) : (
-                        <button className="w-[134px] h-[38px] ml-8 rounded-[4px] border border-black px-3 py-[7px] flex justify-center items-center">
+                        <button
+                          onClick={() => handleAddPhysicalDigitalAsset()}
+                          className="w-[134px] h-[38px] ml-8 rounded-[4px] border border-black px-3 py-[7px] flex justify-center items-center"
+                        >
                           <Image
                             src={PlusIcon}
                             alt="Plus Icon"
@@ -284,7 +303,7 @@ const AuctionItemsPage = () => {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-5 w-fit px-[15px] py-3 border-[1px] border-[#F2642333] rounded-[4px]">
+              <div className="flex flex-col gap-5 w-[135px] px-[15px] py-3 border-[1px] border-[#F2642333] rounded-[4px]">
                 <p>Quick Add</p>
                 {quickAdd.map(({ id, text }) => (
                   <button
@@ -298,16 +317,24 @@ const AuctionItemsPage = () => {
               </div>
             </div>
 
-            <div className="flex justify-end w-full items-center gap-2">
-              <button
-                onClick={() => console.log("Add assets")}
-                className="w-[140px] md:w-[162px] h-[35px] md:h-[40px] rounded-[4px] border border-black text-sm md:text-[18px] leading-5 md:leading-[26px] font-medium px-3 py-[7px] flex justify-center items-center"
-              >
-                <Image src={PlusIcon} alt="Plus Icon" width={16} height={16} />
-                <span className="sm:ml-2 text-[10px] sm:text-[18px] leading-[26px] font-medium">
-                  Add Asset
-                </span>
-              </button>
+            <div className="flex flex-col sm:flex-row justify-end w-full items-center gap-2">
+              <div className="w-full flex justify-start mt-3 sm:mt-0">
+                {" "}
+                <button
+                  onClick={() => console.log("Add assets")}
+                  className="w-[162px] h-[35px] md:h-[40px] rounded-[4px] border border-black text-sm md:text-[18px] leading-5 md:leading-[26px] font-medium py-[7px] flex justify-center items-center"
+                >
+                  <Image
+                    src={PlusIcon}
+                    alt="Plus Icon"
+                    width={16}
+                    height={16}
+                  />
+                  <span className="sm:ml-2 text-[sm:text-[18px] leading-[26px] font-medium">
+                    Add Asset
+                  </span>
+                </button>
+              </div>
               <PreNextBtn
                 prevRouter="/auction/create/choose-sports"
                 nextRouter="/auction/create/select-copies-amount"

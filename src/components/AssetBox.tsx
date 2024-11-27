@@ -31,7 +31,7 @@ const AssetBox: React.FC<Props> = ({ assets, handleEdit }) => {
               <p className="text-base leading-[26px] font-normal text-black">
                 {asset.title}
               </p>
-              <div className="flex items-center">
+              <div className="flex flex-wrap items-center gap-2">
                 {asset.hashtag && (
                   <span className="text-[#F26423]">#, &nbsp; </span>
                 )}

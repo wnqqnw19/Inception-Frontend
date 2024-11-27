@@ -18,6 +18,11 @@ const AddAssetsModal = ({ onClose }: onCloseProps) => {
     setSelectedRadio({ parentIndex, childIndex });
   };
 
+  const handleDoneClick = () => {
+    console.log("Clicked Done Button");
+    onClose();
+  };
+
   return (
     <div className="w-full flex justify-center items-center relative z-50">
       <div className="w-full md:w-[415px] px-10 py-10 bg-white rounded-2xl border-[1px]">
@@ -72,6 +77,14 @@ const AddAssetsModal = ({ onClose }: onCloseProps) => {
                 ))}
             </div>
           ))}
+        </div>
+        <div className="flex justify-center sm:justify-end mt-3">
+          <button
+            onClick={handleDoneClick}
+            className="w-[89px] h-[39px] bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] cursor-pointer rounded-full px-6 py-[9px]"
+          >
+            Done
+          </button>
         </div>
       </div>
     </div>

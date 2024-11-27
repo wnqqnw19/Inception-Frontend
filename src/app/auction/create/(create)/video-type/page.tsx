@@ -50,14 +50,14 @@ const VideoTypePage = () => {
   return (
     <div className="container pt-9 sm:pt-11 mx-auto z-30 relative">
       <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
-        <div className="flex flex-col gap-[10px]">
+        {/* <div className="flex flex-col gap-[10px]">
           <p className="text-[18px] leading-[23px] font-normal">
             Your Selections:
           </p>{" "}
           <div className="w-[113px] h-[25px] bg-[#F26423] rounded-[4px] px-[6px] py-[2px] text-white font-medium text-base leading-[21px]">
             Multi-Stream
           </div>
-        </div>
+        </div> */}
 
         <div className="flex flex-col justify-center items-center mt-[35px] sm:mt-[50px] gap-10">
           <p className="text-xl sm:text-[32px] leading-[23px] sm:leading-[42px] font-medium sm:font-bold text-black max-w-[620px] text-center">
