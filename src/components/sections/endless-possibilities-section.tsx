@@ -2,7 +2,7 @@ import Image, { StaticImageData } from "next/image";
 
 
 import possibilities from "@/data/possibilities";
-import ServiceFeatureCard from "../ui/feature-card";
+import ServiceFeatureCard from "../ui/FeatureCard";
 
 
 interface EndlessPossibilitiesProps {

@@ -6,7 +6,7 @@ import Chat from "@/components/Chat";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import Creator from "@/assets/images/bidder/creator.png";
 import AuctionStatusView from "@/components/AuctionStatusView";
-import CreatorVideoStream from "@/components/ui/creator-video-stream";
+import CreatorVideoStream from "@/components/ui/CreatorVideoStream";
 
 export default function BidderViewpage() {
   const [isChatVisible, setIsChatVisible] = useState(true);

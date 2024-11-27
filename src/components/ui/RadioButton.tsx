@@ -21,7 +21,7 @@ const RadioButton = ({ isSelected, label, onClick }: RadioButtonProps) => {
       ) : (
         <div className="min-w-6 h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
       )}
-      <span className="text-sm font-normal text-gray-700">{label}</span>
+      <span className="text-xl leading-8 font-normal text-[#000000]">{label}</span>
     </div>
   );
 };

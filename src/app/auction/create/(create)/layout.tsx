@@ -6,7 +6,7 @@ import Logo from "@/assets/images/landing/logo.svg";
 import LogoRound from "@/assets/images/creator/logoRound.svg";
 import ProgressBar from "@/components/ProgressBar";
 import { ProgressProvider, useProgress } from "@/context/ProgressProvider";
-import VideoContentCategory from "@/components/ui/video-content-category";
+import VideoContentCategory from "@/components/ui/VideoContentCategory";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 
