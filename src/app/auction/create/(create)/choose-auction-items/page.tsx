@@ -8,6 +8,7 @@ import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
 import assets from "@/data/asset";
 import AssetBox from "@/components/AssetBox";
 import AddAssetsModal from "@/components/modal/AddAssetsModal";
+import UnscalpableTickets from "@/components/modal/UnscalpableTickets";
 
 type Label = {
   text: string | number;
@@ -69,7 +70,7 @@ const AuctionItemsPage = () => {
     } else if (selectedRadioIndices.length < 3) {
       SetSelectedRadioIndices((prev) => [...prev, index]);
     } else {
-      SetSelectedRadioIndices((prev) => [...prev, index])
+      SetSelectedRadioIndices((prev) => [...prev, index]);
     }
   };
 
@@ -87,7 +88,15 @@ const AuctionItemsPage = () => {
   // };
 
   const [assetResults, setAssetResults] = useState<Asset[]>([]);
-  const [isModalVisible, SetModalVisible] = useState(false);
+
+  const handleModalClose = () => {
+    setIsModalVisible(false);
+    SetUnscalpableTicketsModalVisible(false);
+  };
+
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isUnscalpableTicketsModalVisible, SetUnscalpableTicketsModalVisible] =
+    useState(false);
 
   const handleAddCommonSelection = (btnIndex: number) => {
     const preselectIndices = [1, 2, 3];
@@ -100,15 +109,16 @@ const AuctionItemsPage = () => {
   const handleEdit = () => {};
 
   const handleAddFileAsset = () => {
-    SetModalVisible(true);
+    setIsModalVisible(true);
   };
 
-  const handleModalClose = () => {
-    SetModalVisible(false);
+  const handleAddUnscalpableTickets = () => {
+    console.log("Handle Add Unsclpable Tickets");
+    SetUnscalpableTicketsModalVisible(true);
   };
 
   return (
-    <div className="container pt-6 sm:pt-9 md:pt-11 mx-auto z-30 relative">
+    <div className="container pt-6 sm:pt-9 md:pt-0 mx-auto z-30 relative">
       <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
         {isModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
@@ -117,6 +127,14 @@ const AuctionItemsPage = () => {
             </div>
           </div>
         )}
+        {isUnscalpableTicketsModalVisible && (
+          <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto">
+              <UnscalpableTickets onClose={handleModalClose} />
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-col justify-center items-center mt-6 md:mt-[35px] lg:mt-[50px] gap-6 md:gap-10">
           <div className="flex flex-col w-full mx-auto">
             <p className="text-lg sm:text-[21px] md:text-[32px] leading-6 sm:leading-[26px] md:leading-[42px] font-medium md:font-bold mb-6 md:mb-10 text-black text-center">
@@ -210,6 +228,46 @@ const AuctionItemsPage = () => {
                   {selectedRadioIndices.includes(4) && (
                     <button
                       onClick={() => handleAddFileAsset()}
+                      className="w-[134px] h-[38px] ml-8 rounded-[4px] border border-black px-3 py-[7px] flex justify-center items-center"
+                    >
+                      <Image
+                        src={PlusIcon}
+                        alt="Plus Icon"
+                        width={16}
+                        height={16}
+                      />
+                      <span className="sm:ml-2 text-base leading-[23px] font-medium ">
+                        Add Asset
+                      </span>
+                    </button>
+                  )}
+                </div>
+
+                <div key={5} className="flex flex-col gap-2 md:gap-[10px]">
+                  <div className="flex flex-col md:flex-row md:justify-between items-start md:items-center w-full gap-2 md:gap-0">
+                    <div
+                      className="flex items-center gap-2"
+                      onClick={() => handleRadioChange(5)}
+                    >
+                      {selectedRadioIndices.includes(5) ? (
+                        <Image
+                          src={CheckMarkIcon}
+                          alt="Check Mark Icon"
+                          width={20}
+                          height={20}
+                          className="min-w-5 md:min-w-6"
+                        />
+                      ) : (
+                        <div className="min-w-5 h-5 md:min-w-6 md:h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                      )}
+                      <span className="text-base md:text-xl font-normal leading-5 md:leading-8">
+                        Unsclpable Tickets
+                      </span>
+                    </div>
+                  </div>
+                  {selectedRadioIndices.includes(5) && (
+                    <button
+                      onClick={() => handleAddUnscalpableTickets()}
                       className="w-[134px] h-[38px] ml-8 rounded-[4px] border border-black px-3 py-[7px] flex justify-center items-center"
                     >
                       <Image
