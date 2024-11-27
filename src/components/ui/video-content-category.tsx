@@ -10,9 +10,10 @@ const VideoContentCategory = ({
   initialSubtitle,
 }: VideoContentCategoryProps) => {
   const [subtitle, setSubTitle] = useState<string[]>([]);
-    useEffect(()=> {
-        setSubTitle(initialSubtitle)
-    }, [initialSubtitle])
+
+  useEffect(() => {
+    setSubTitle(initialSubtitle);
+  }, [initialSubtitle]);
 
   const handleCancelSelection = (itemToCancel: string) => {
     setSubTitle((prev) => prev.filter((item) => item !== itemToCancel));
@@ -21,7 +22,7 @@ const VideoContentCategory = ({
   return (
     <div className="flex justify-center">
       <div className="w-full lg:w-[1140px] pt-6 sm:pt-8">
-        <div className="border-[1px] border-[#F2642333] flex items-center px-[15px] py-3 gap-[10px] rounded-[4px] relative z-40 w-fit">
+        <div className="border-[1px] border-[#F2642333] flex items-center px-[15px] py-3 gap-[10px] rounded-[4px] relative z-30 w-fit">
           <p className="text-black font-normal text-[18px] leading-[23px]">
             Video Content Category:
           </p>

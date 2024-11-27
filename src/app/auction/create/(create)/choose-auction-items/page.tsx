@@ -7,6 +7,7 @@ import PlusIcon from "@/assets/images/creator/plus.svg";
 import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
 import assets from "@/data/asset";
 import AssetBox from "@/components/AssetBox";
+import AddAssetsModal from "@/components/modal/AddAssetsModal";
 
 type Label = {
   text: string | number;
@@ -83,6 +84,7 @@ const AuctionItemsPage = () => {
   // };
 
   const [assetResults, setAssetResults] = useState<Asset[]>([]);
+  const [isModalVisible, SetModalVisible] = useState(false);
 
   const handleAddCommonSelection = (btnIndex: number) => {
     const preselectIndices = [1, 2, 3];
@@ -94,9 +96,24 @@ const AuctionItemsPage = () => {
 
   const handleEdit = () => {};
 
+  const handleAddFileAsset = () => {
+    SetModalVisible(true);
+  };
+
+  const handleModalClose = () => {
+    SetModalVisible(false);
+  };
+
   return (
     <div className="container pt-6 sm:pt-9 md:pt-11 mx-auto z-30 relative">
       <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
+        {isModalVisible && (
+          <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto">
+              <AddAssetsModal onClose={handleModalClose} />
+            </div>
+          </div>
+        )}
         <div className="flex flex-col justify-center items-center mt-6 md:mt-[35px] lg:mt-[50px] gap-6 md:gap-10">
           <div className="flex flex-col w-full mx-auto">
             <p className="text-lg sm:text-[21px] md:text-[32px] leading-6 sm:leading-[26px] md:leading-[42px] font-medium md:font-bold mb-6 md:mb-10 text-black text-center">
@@ -177,7 +194,7 @@ const AuctionItemsPage = () => {
                   </div>
                   {selectedRadioIndices.includes(4) && (
                     <button
-                      onClick={() => console.log("add assets")}
+                      onClick={() => handleAddFileAsset()}
                       className="w-[134px] h-[38px] ml-8 rounded-[4px] border border-black px-3 py-[7px] flex justify-center items-center"
                     >
                       <Image
