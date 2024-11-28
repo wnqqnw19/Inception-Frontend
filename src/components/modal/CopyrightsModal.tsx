@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
-import RadioButtonWithTextarea from "../ui/RadioButtonWithTextarea";
+import RadioButtonWithTextarea from "../ui/radio/RadioButtonWithTextarea";
 import { useState } from "react";
 
 type onCloseProps = {

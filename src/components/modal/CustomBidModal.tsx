@@ -2,7 +2,7 @@ import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/bidder/modal-cancel.svg";
 import DocumentIcon from "@/assets/images/bidder/document.svg";
 
-interface CustomBidProps {
+interface CustomBidModalProps {
   onClose: () => void;
 }
 
@@ -19,7 +19,7 @@ const BidOption = ({ label, price }: { label: string; price: string }) => (
 );
 
 // Main Component
-const CustomBid: React.FC<CustomBidProps> = ({ onClose }) => {
+const CustomBidModal: React.FC<CustomBidModalProps> = ({ onClose }) => {
   return (
     <div className="w-full h-full flex justify-center items-center">
       <div className="flex flex-col justify-center items-center bg-white rounded-2xl border relative">
@@ -88,4 +88,4 @@ const CustomBid: React.FC<CustomBidProps> = ({ onClose }) => {
   );
 };
 
-export default CustomBid;
+export default CustomBidModal;

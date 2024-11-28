@@ -1,23 +1,23 @@
 "use client";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
-import RadioButton from "../ui/RadioButton";
 import { useState } from "react";
+import SingleSelectRadioButton from "../ui/radio/SingleSelectRadioButton";
 
 type onCloseProps = {
   onClose: () => void;
 };
+const termOptions = ["Perpetual", "# Years"];
 
 const TermsModal = ({ onClose }: onCloseProps) => {
-  const [selectedOption, setSelectedOption] = useState<
-    "Perpetual" | "Years" | null
-  >(null);
-
-  const handleRadioSelect = (option: "Perpetual" | "Years") => {
-    setSelectedOption(option);
-  };
   const handleDoneClick = () => {
     onClose();
+  };
+
+  const [selectedTerm, setSelectedTerm] = useState<string | null>(null);
+
+  const handleSelectedTerm = (option: string) => {
+    setSelectedTerm(option);
   };
 
   return (
@@ -37,7 +37,9 @@ const TermsModal = ({ onClose }: onCloseProps) => {
         <div className="flex flex-col gap-10">
           <div className="flex flex-col items-center justify-center">
             <p className="text-2xl leading-[38px] font-bold">Term</p>
-            <p className="text-base leading-[23px] font-normal">Select Any One</p>
+            <p className="text-base leading-[23px] font-normal">
+              Select Any One
+            </p>
           </div>
           <div className="flex flex-col min-w-[300px] w-full lg:w-[809px] border-[#01010133] border-[1px] justify-between p-8 gap-8 rounded-2xl">
             <div className="flex flex-col gap-4">
@@ -45,15 +47,10 @@ const TermsModal = ({ onClose }: onCloseProps) => {
                 Term
               </p>
               <div className="flex flex-col gap-3">
-                <RadioButton
-                  label="Perpetual"
-                  isSelected={selectedOption === "Perpetual"}
-                  onClick={() => handleRadioSelect("Perpetual")}
-                />
-                <RadioButton
-                  label="# Years"
-                  isSelected={selectedOption === "Years"}
-                  onClick={() => handleRadioSelect("Years")}
+                <SingleSelectRadioButton
+                  options={termOptions}
+                  selectedOption={selectedTerm}
+                  onChange={handleSelectedTerm}
                 />
               </div>
             </div>

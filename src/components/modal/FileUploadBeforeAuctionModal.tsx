@@ -7,7 +7,7 @@ type onCloseProps = {
   onClose: () => void;
 };
 
-const FileUploadBeforeAuction = ({ onClose }: onCloseProps) => {
+const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
   const [fileName, setFileName] = useState<string | null>(null);
 
   const handleDoneClick = () => {
@@ -150,4 +150,4 @@ const FileUploadBeforeAuction = ({ onClose }: onCloseProps) => {
   );
 };
 
-export default FileUploadBeforeAuction;
+export default FileUploadBeforeAuctionModal;

@@ -1,14 +1,14 @@
 "use client";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
-import RadioButton from "../ui/RadioButton";
+import RadioButton from "../ui/radio/RadioButton";
 import { useState } from "react";
 
 type onCloseProps = {
   onClose: () => void;
 };
 
-const Royalties = ({ onClose }: onCloseProps) => {
+const RoyaltiesModal = ({ onClose }: onCloseProps) => {
   const [selectedRadioOption, setSeletedRadioOption] = useState<
     "Yes" | "No" | null
   >(null);
@@ -30,9 +30,7 @@ const Royalties = ({ onClose }: onCloseProps) => {
     setPercentage: React.Dispatch<React.SetStateAction<number | "">>
   ) => {
     const value = parseFloat(e.target.value);
-    console.log(value);
     if (isNaN(value) || value < 0) {
-      console.log("is non");
       setPercentage("");
     } else if (value > 100) {
       setPercentage(100);
@@ -158,4 +156,4 @@ const Royalties = ({ onClose }: onCloseProps) => {
   );
 };
 
-export default Royalties;
+export default RoyaltiesModal;
