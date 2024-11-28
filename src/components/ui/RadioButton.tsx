@@ -4,12 +4,27 @@ import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
 type RadioButtonProps = {
   isSelected: boolean;
   label: string;
+  className?: string;
   onClick: () => void;
 };
 
-const RadioButton = ({ isSelected, label, onClick }: RadioButtonProps) => {
+const RadioButton = ({
+  isSelected,
+  label,
+  className,
+  onClick,
+}: RadioButtonProps) => {
   return (
-    <div className="flex items-center gap-2" onClick={onClick}>
+    <div
+      className={`flex items-center gap-2 cursor-pointer ${className || ""}`}
+      onClick={onClick}
+      role="radio"
+      aria-checked={isSelected}
+      tabIndex={0}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === "") onclick;
+      }}
+    >
       {isSelected ? (
         <Image
           src={CheckMarkIcon}

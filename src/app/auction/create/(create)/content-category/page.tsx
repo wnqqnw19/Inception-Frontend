@@ -20,11 +20,12 @@ const ContentCategoryPage = () => {
   );
 
   const handleNextClick = () => {
-    if (selectedItemContent == "Culinary Arts") {
+    if (selectedItemContent?.includes("Culinary Arts")) {
       router.push("/auction/create/culinary-art");
-    }
-    if (selectedItemContent == "Sports") {
+    } else if (selectedItemContent == "Sports") {
       router.push("/auction/create/choose-sports");
+    } else {
+      router.push("/auction/create/choose-items");
     }
   };
 
@@ -32,7 +33,6 @@ const ContentCategoryPage = () => {
     SetModalVisible(false);
   };
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   // const handleItemClick = (item: any) => {
   //   let newSelectedVideoContent: VideoContent[] = [];
   //   const isExisting = selectedVideoContent.some(
@@ -54,7 +54,6 @@ const ContentCategoryPage = () => {
   //   setSelectedVideoContent(newSelectedVideoContent);
   // };
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleItemClick = (item: any) => {
     const selItem = video_content_category.find(
       (iitem) => iitem.title === item.title
@@ -132,7 +131,7 @@ const ContentCategoryPage = () => {
             <div className="flex justify-end w-full">
               <PreNextBtn
                 prevRouter="/auction/create/video-type"
-                nextRouter="/auction/"
+                nextRouter="/auction/create/choose-items"
                 onNext={handleNextClick}
               />
             </div>

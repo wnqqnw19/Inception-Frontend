@@ -10,6 +10,7 @@ import AssetBox from "@/components/AssetBox";
 import AddAssetsModal from "@/components/modal/AddAssetsModal";
 import UnscalpableTickets from "@/components/modal/UnscalpableTickets";
 import FileUploadBeforeAuction from "@/components/modal/FileUploadBeforeAuction";
+import Royalties from "@/components/modal/Royalties";
 
 type Label = {
   text: string | number;
@@ -65,7 +66,6 @@ const AuctionItemsPage = () => {
   );
 
   const handleRadioChange = (index: number) => {
-    console.log(index);
     if (selectedRadioIndices.includes(index)) {
       SetSelectedRadioIndices((prev) => prev.filter((i) => i !== index));
     } else if (selectedRadioIndices.length < 3) {
@@ -91,10 +91,14 @@ const AuctionItemsPage = () => {
   const [assetResults, setAssetResults] = useState<Asset[]>([]);
 
   const handleModalClose = () => {
+    setisRoyaltiesModalVisible(false);
+
     setIsModalVisible(false);
     setUnscalpableTicketsModalVisible(false);
     setIsFileUploadModalVisible(false);
   };
+
+  const [isRoyaltiesModalVisible, setisRoyaltiesModalVisible] = useState(false);
 
   const [isModalVisible, setIsModalVisible] = useState(false);
   const [isUnscalpableTicketsModalVisible, setUnscalpableTicketsModalVisible] =
@@ -121,13 +125,20 @@ const AuctionItemsPage = () => {
   };
 
   const handleAddUnscalpableTickets = () => {
-    console.log("Handle Add Unsclpable Tickets");
-    setUnscalpableTicketsModalVisible(true);
+    // setUnscalpableTicketsModalVisible(true);
+    setisRoyaltiesModalVisible(true);
   };
 
   return (
     <div className="container pt-6 sm:pt-9 md:pt-0 mx-auto z-30 relative lg:px-10">
       <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
+        {isRoyaltiesModalVisible && (
+          <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
+              <Royalties onClose={handleModalClose} />
+            </div>
+          </div>
+        )}
         {isModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
             <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">

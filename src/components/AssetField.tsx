@@ -21,6 +21,10 @@ const AssetField: React.FC<AssetFieldProps> = ({
     setIsEditing(false);
   };
 
+  const handleClickRoyalties = () => {
+    alert("handle click royalties!");
+  };
+
   return (
     <div
       className={`w-fit px-2 ${
@@ -34,7 +38,7 @@ const AssetField: React.FC<AssetFieldProps> = ({
       } ${isBorder && "border-[1px] rounded-[34px]"}`}
       onClick={() => {
         if (color == "#7030A0") {
-          alert("Pop-Up is displayed!");
+          handleClickRoyalties();
         } else if (color == "#1375BD") {
           setIsEditing(true);
         }
