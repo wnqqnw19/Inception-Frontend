@@ -2,7 +2,7 @@ import Image from "next/image";
 
 const AssetSetBiddingPerference = () => {
   return (
-    <div className="flex border border-[#F2642380] rounded-2xl w-[429px] p-4">
+    <div className="flex border border-[#F2642380] rounded-2xl w-full sm:w-[429px] h-fit p-4">
       <div className="flex flex-col gap-[10px] w-full">
         <div className="flex flex-col justify-between w-full gap-[10px]">
           <div className="flex justify-between">

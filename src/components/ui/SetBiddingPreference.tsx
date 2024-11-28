@@ -16,7 +16,7 @@ const SetBiddingPreference = () => {
   };
 
   return (
-    <div className="flex flex-col w-[679px] h-[465px] border border-[#01010133] rounded-2xl p-8 gap-8">
+    <div className="flex flex-col w-full lg:w-[679px] h-fit border border-[#01010133] rounded-2xl p-8 gap-8">
       <div className="flex flex-col gap-[14px]">
         <RadioButton
           label="Auction"
@@ -84,47 +84,51 @@ const SetBiddingPreference = () => {
       </div>
       <div className="flex flex-col gap-[6px]">
         {/* Wallet #1 */}
-        <div className="flex flex-col sm:flex-row justify-between items-center w-full">
-          <div className="flex justify-between items-center gap-2">
-            <span className="text-16 w-[72px]">Wallet #1</span>
-            <input
-              type="text"
-              className="input-wallet"
-              placeholder="0x8eB05D7C779A4dB7d72943577FEd7a83D3E56Df9"
-            />
-          </div>
-          <div className="flex justify-between items-center gap-2">
-            <span className="text-16">Percentage</span>
-            <input
-              type="number"
-              className="input-percentage"
-              min="0"
-              max="100"
-              step="1"
-            />
-            <span className="text-16">%</span>
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center w-full">
+          <div className="flex flex-col md:flex-row gap-1">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+              <span className="text-16 w-[84px] md:w-[72px]">Wallet #1</span>
+              <input
+                type="text"
+                className="input-wallet"
+                placeholder="0x8eB05D7C779A4dB7d72943577FEd7a83D3E56Df9"
+              />
+            </div>
+            <div className="flex md:justify-between items-center gap-2">
+              <span className="text-16">Percentage</span>
+              <input
+                type="number"
+                className="input-percentage"
+                min="0"
+                max="100"
+                step="1"
+              />
+              <span className="text-16">%</span>
+            </div>
           </div>
         </div>
         {/* Wallet #2 */}
-        <div className="flex flex-col sm:flex-row justify-between items-center w-full">
-          <div className="flex justify-between items-center gap-2">
-            <span className="text-16 w-[72px]">Wallet #2</span>
-            <input
-              type="text"
-              className="input-wallet"
-              placeholder="0x8eB05D7C779A4dB7d72943577FEd7a83D3E56Df9"
-            />
-          </div>
-          <div className="flex justify-between items-center gap-2">
-            <span className="text-16">Percentage</span>
-            <input
-              type="number"
-              className="input-percentage"
-              min="0"
-              max="100"
-              step="1"
-            />
-            <span className="text-16">%</span>
+        <div className="flex flex-col sm:flex-row justify-between sm:items-center w-full">
+          <div className="flex flex-col md:flex-row gap-1">
+            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+              <span className="text-16 w-[84px] md:w-[72px]">Wallet #2</span>
+              <input
+                type="text"
+                className="input-wallet"
+                placeholder="0x8eB05D7C779A4dB7d72943577FEd7a83D3E56Df9"
+              />
+            </div>
+            <div className="flex md:justify-between items-center gap-2">
+              <span className="text-16">Percentage</span>
+              <input
+                type="number"
+                className="input-percentage"
+                min="0"
+                max="100"
+                step="1"
+              />
+              <span className="text-16">%</span>
+            </div>
           </div>
         </div>
       </div>

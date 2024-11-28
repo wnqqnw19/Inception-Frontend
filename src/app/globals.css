@@ -31,8 +31,12 @@ body {
 .text-18 {
   @apply text-base sm:text-[18px] leading-6 sm:leading-[26px] font-medium;
 }
-.text-medium {
+.text-20 {
   @apply text-base sm:text-xl leading-6 sm:leading-8 font-normal text-[#000000];
+}
+
+.text-orange-20 {
+  @apply text-base sm:text-xl leading-6 sm:leading-8 font-normal text-[#F26423];
 }
 
 .input-style {
@@ -40,7 +44,7 @@ body {
 }
 
 .input-wallet {
-  @apply w-[344px] h-[29px] border rounded-md border-[#01010133] placeholder:text-sm outline-orange-300 indent-3;
+  @apply w-full sm:w-[344px] h-[29px] border rounded-md border-[#01010133] placeholder:text-sm outline-orange-300 indent-3;
 }
 
 .input-percentage {

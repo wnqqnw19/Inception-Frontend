@@ -19,7 +19,7 @@ const LiveAuctionListPage = () => {
             </div>
             <div className="page-border-box">
               <div className="flex flex-col gap-1">
-                <label htmlFor="age" className="text-medium">
+                <label htmlFor="age" className="text-20">
                   How old are you?
                 </label>
                 <input
@@ -29,7 +29,7 @@ const LiveAuctionListPage = () => {
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label htmlFor="age" className="text-medium">
+                <label htmlFor="age" className="text-20">
                   Where are you from?
                 </label>
                 <input
@@ -39,7 +39,7 @@ const LiveAuctionListPage = () => {
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label htmlFor="age" className="text-medium">
+                <label htmlFor="age" className="text-20">
                   What is your profession?
                 </label>
                 <input
@@ -49,7 +49,7 @@ const LiveAuctionListPage = () => {
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label htmlFor="age" className="text-medium">
+                <label htmlFor="age" className="text-20">
                   What's your unique talent?
                 </label>
                 <input
@@ -59,7 +59,7 @@ const LiveAuctionListPage = () => {
                 />
               </div>
               <div className="flex flex-col gap-1">
-                <label htmlFor="age" className="text-medium">
+                <label htmlFor="age" className="text-20">
                   What are you auctioning?
                 </label>
                 <input
