@@ -20,6 +20,25 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+.text-page-title {
+  @apply text-lg sm:text-2xl md:text-4xl leading-[31px] sm:leading-[35px] md:leading-[43px] font-medium md:font-bold text-[#010101];
+}
+
+.text-description {
+  @apply text-sm sm:text-base leading-[24px] sm:leading-[26px] font-normal;
+}
+.text-medium {
+  @apply text-base sm:text-xl leading-6 sm:leading-8 font-normal text-[#000000];
+}
+
+.input-style {
+  @apply w-full p-3 border rounded-md border-gray-300 outline-orange-300;
+}
+
+.page-border-box {
+  @apply flex flex-col rounded-xl sm:rounded-2xl border border-[#cbd0d7] p-4 sm:p-8 mb-4 gap-8;
+}
+
 /* Gradient and Transparent Button */
 .btn-gradient-border {
   @apply relative z-[1] rounded-full;
@@ -27,10 +46,8 @@ body {
 
 .btn-gradient-border:before {
   @apply pointer-events-none absolute inset-0 -z-[1] rounded-full bg-gradient-to-l from-[#F26423] to-[#FEE403] p-[2px];
-  content: '';
-  -webkit-mask:
-     linear-gradient(#fff 0 0) content-box,
-     linear-gradient(#fff 0 0);
+  content: "";
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
@@ -46,16 +63,14 @@ body {
 
 .box-gradient-border:before {
   @apply pointer-events-none absolute inset-0 -z-[1] rounded-[15px] bg-gradient-to-l from-transparent to-transparent p-px;
-  content: '';
-  -webkit-mask:
-     linear-gradient(#fff 0 0) content-box,
-     linear-gradient(#fff 0 0);
+  content: "";
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
 
 .box-gradient-border:before:hover {
-  @apply from-[#FEE403] to-[#F26423]
+  @apply from-[#FEE403] to-[#F26423];
 }
 
 .box-select-gradient-border {
@@ -64,14 +79,12 @@ body {
 
 .box-select-gradient-border:before {
   @apply pointer-events-none absolute inset-0 -z-[1] rounded-[15px] bg-gradient-to-l from-transparent to-transparent p-px;
-  content: '';
-  -webkit-mask:
-     linear-gradient(#fff 0 0) content-box,
-     linear-gradient(#fff 0 0);
+  content: "";
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
 }
 
 .box-select-gradient-border {
-  @apply to-[#FEE403] from-[#F26423]
+  @apply to-[#FEE403] from-[#F26423];
 }
