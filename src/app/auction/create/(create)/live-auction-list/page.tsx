@@ -2,7 +2,7 @@
 
 import PreNextBtn from "@/components/PrevNextBtn";
 
-const CulinaryArtStylePage = () => {
+const LiveAuctionListPage = () => {
   return (
     <div className="container pt-6 sm:pt-9 md:pt-11 mx-auto relative z-40">
       <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
@@ -83,4 +83,4 @@ const CulinaryArtStylePage = () => {
   );
 };
 
-export default CulinaryArtStylePage;
+export default LiveAuctionListPage;
