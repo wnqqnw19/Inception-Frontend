@@ -2,6 +2,7 @@
 
 import PreNextBtn from "@/components/PrevNextBtn";
 import AssetSetBiddingPerference from "@/components/ui/AssetSetBiddingPerference";
+import SetBiddingPreference from "@/components/ui/SetBiddingPreference";
 
 const SetBiddingPreferencePage = () => {
   return (
@@ -13,8 +14,9 @@ const SetBiddingPreferencePage = () => {
           </p>
 
           <div className="flex flex-col w-[1140px] h-[1800px] rounded-xl sm:rounded-2xl border border-[#cbd0d7]">
-            <div className="flex flex-col gap-8">
+            <div className="flex gap-8">
               <AssetSetBiddingPerference />
+              <SetBiddingPreference />
             </div>
           </div>
 

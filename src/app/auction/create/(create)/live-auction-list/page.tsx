@@ -12,7 +12,7 @@ const LiveAuctionListPage = () => {
               <p className="text-page-title text-center">
                 Inception Live Auction List Item
               </p>
-              <p className="text-description max-w-[570px] text-center">
+              <p className="text-16 max-w-[570px] text-center">
                 Hype your auction for the public to see on our homepage live
                 feed. Answer some or all of these questions: (OPTIONAL)
               </p>

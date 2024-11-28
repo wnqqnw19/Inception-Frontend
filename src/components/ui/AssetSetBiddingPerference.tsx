@@ -17,7 +17,7 @@ const AssetSetBiddingPerference = () => {
               height={16}
             />
           </div>
-          <div className="flex flex-col text-description">
+          <div className="flex flex-col text-16">
             <p>172 Fixed Fee </p> <p>Single/Dual Stream Video </p>{" "}
             <p>Digital Video Collectibles </p>{" "}
             <p>Non-exclusive, transferrable</p>{" "}
