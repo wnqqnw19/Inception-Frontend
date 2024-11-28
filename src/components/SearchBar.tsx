@@ -1,19 +1,14 @@
 "use client";
 
-import SearchBarIcon from "@/assets/images/creator/search-bar.svg";
+import { useState, useEffect, useImperativeHandle, forwardRef } from "react";
 import Image from "next/image";
-import {
-  useState,
-  useEffect,
-  useImperativeHandle,
-  Ref,
-  forwardRef,
-} from "react";
 import debounce from "lodash/debounce";
+import SearchBarIcon from "@/assets/images/creator/search-bar.svg";
+
 interface SearchBarProps {
   data: { genre: string; hashtag: string }[];
   onSearchResults: (
-    results: { genre: React.ReactNode; hashtag: string }[]
+    results: Record<string, string>[]
   ) => void;
 }
 
@@ -43,16 +38,14 @@ const SearchBar = forwardRef<SearchBarRef, SearchBarProps>(
     };
 
     const debouncedSearch = debounce((term: string) => {
-      const results = data
-        .filter((item) =>
-          item.genre.toLowerCase().includes(searchTerm.toLowerCase())
-        )
+      const results: any[] = data
+        .filter((item) => item.genre.toLowerCase().includes(term.toLowerCase()))
         .map((item) => ({
-          genre: highlightMatch(item.genre, searchTerm),
+          genre: highlightMatch(item.genre, term),
           hashtag: item.hashtag,
         }));
 
-      onSearchResults(results);
+      onSearchResults([...results]);
     }, 300);
 
     useEffect(() => {
@@ -60,7 +53,7 @@ const SearchBar = forwardRef<SearchBarRef, SearchBarProps>(
       return () => debouncedSearch.cancel();
     }, [searchTerm, data]);
 
-    useImperativeHandle(ref, () =>( {
+    useImperativeHandle(ref, () => ({
       resetSearchTerm: () => setSearchTerm(""),
     }));
 
@@ -72,7 +65,7 @@ const SearchBar = forwardRef<SearchBarRef, SearchBarProps>(
         <input
           type="text"
           placeholder="Search..."
-          className="peer block w-full rounded-md border-[#00000020] border-[1px] py-2 pl-[44px] text-sm outline-2 placeholder:text-gray-500 bg-[#F264230A]"
+          className="peer block w-full rounded-md outline-orange-300 border-[#00000020] border-[1px] py-2 pl-[44px] text-sm outline-2 placeholder:text-gray-500 bg-[#F264230A]"
           onChange={(e) => {
             setSearchTerm(e.target.value);
           }}

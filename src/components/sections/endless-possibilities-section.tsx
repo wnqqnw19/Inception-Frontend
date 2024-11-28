@@ -1,14 +1,10 @@
 import Image, { StaticImageData } from "next/image";
-
-
 import possibilities from "@/data/possibilities";
 import ServiceFeatureCard from "../ui/FeatureCard";
-
-
 interface EndlessPossibilitiesProps {
   imgSrc: StaticImageData;
 }
-const EndlessPossibilitiesSection = ({imgSrc}: EndlessPossibilitiesProps) => {
+const EndlessPossibilitiesSection = ({ imgSrc }: EndlessPossibilitiesProps) => {
   return (
     <div className="relative w-full flex justify-center bg-black">
       <Image

@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "@/redux/store";
+import { setSubContent } from "@/redux/slices/auctionSlice";
 
 interface VideoContentCategoryProps {
   mtitle: string;
@@ -10,13 +13,17 @@ const VideoContentCategory = ({
   initialSubtitle,
 }: VideoContentCategoryProps) => {
   const [subtitle, setSubTitle] = useState<string[]>([]);
+  const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
     setSubTitle(initialSubtitle);
   }, [initialSubtitle]);
 
   const handleCancelSelection = (itemToCancel: string) => {
-    setSubTitle((prev) => prev.filter((item) => item !== itemToCancel));
+    const filteredList = subtitle.filter(
+      (item: string) => item !== itemToCancel
+    );
+    dispatch(setSubContent(filteredList));
   };
 
   return (

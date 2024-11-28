@@ -1,16 +1,16 @@
 import AssetField from "./AssetField";
 
 type Label = {
-    text: string | number;
-    isBorder: boolean;
-    text_color: string;
-  };
-  
+  text: string | number;
+  isBorder: boolean;
+  text_color: string;
+};
+
 type Asset = {
-    number: number | string;
-    title: string;
-    hashtag: boolean;
-    labels: Label[];
+  number: number | string;
+  title: string;
+  hashtag: boolean;
+  labels: Label[];
 };
 
 type Props = {

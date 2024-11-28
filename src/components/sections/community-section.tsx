@@ -34,7 +34,7 @@ const CommunitySection = () => {
               Our Community
             </p>
             <p className="text-base leading-6 font-normal text-[#010101]">
-             {` Joining our community means becoming part of a vibrant tapestry of
+              {` Joining our community means becoming part of a vibrant tapestry of
               individuals who are eager to learn, grow, and support one another.
               Whether you're an enthusiast looking to delve deeper into your
               favorite hobby, an aspiring professional seeking guidance, or

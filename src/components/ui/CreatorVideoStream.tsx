@@ -1,7 +1,6 @@
 import Image from "next/image";
 import StreamCreatorControl from "../StreamCreatorControl";
 
-
 type VideoPlayerProps = {
   toggleChat: () => void;
   isChatVisible: boolean;
@@ -20,7 +19,10 @@ const CreatorVideoStream: React.FC<VideoPlayerProps> = ({
         height={451}
         className="rounded-2xl h-[200px] sm:h-[451px]"
       />
-      <StreamCreatorControl toggleChat={toggleChat} isChatVisible={isChatVisible} />
+      <StreamCreatorControl
+        toggleChat={toggleChat}
+        isChatVisible={isChatVisible}
+      />
     </div>
   );
 };

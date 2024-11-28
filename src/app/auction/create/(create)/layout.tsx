@@ -13,7 +13,7 @@ import { useSelector } from "react-redux";
 
 export default function AuctionLayout({
   children,
-}: {
+}: {  
   children: React.ReactNode;
 }) {
   const videoContent = useSelector<RootState>(
@@ -23,7 +23,7 @@ export default function AuctionLayout({
   const subContent = useSelector<RootState, string[]>(
     (state) => state.auction.subContent
   );
-
+  
   return (
     <section className="relative mt-[70px] sm:mt-[100px]">
       <Image

@@ -10,26 +10,16 @@ import { AppDispatch } from "@/redux/store";
 import { setVideoContent } from "@/redux/slices/auctionSlice";
 import { useRouter } from "next/navigation";
 
-// interface VideoContent {
-//   title: string;
-//   item: { name: string; hashtag: string; description: string };
-// }
-
 const ContentCategoryPage = () => {
   const router = useRouter();
   const dispatch = useDispatch<AppDispatch>();
   const [isModalVisible, SetModalVisible] = useState(false);
-  // const [selectedVideoContent, setSelectedVideoContent] = useState<
-  //   VideoContent[]
-  // >([]);
-
   const [selectedItemTitle, setSelectedItemTitle] = useState<string | null>("");
   const [selectedItemContent, setSelectedItemContent] = useState<string | null>(
     ""
   );
 
   const handleNextClick = () => {
-    // SetModalVisible(true);
     if (selectedItemContent == "Culinary Arts") {
       router.push("/auction/create/culinary-art");
     }
