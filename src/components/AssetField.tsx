@@ -7,8 +7,6 @@ interface AssetFieldProps {
   onEdit: (value: string) => void;
 }
 
-
-
 const AssetField: React.FC<AssetFieldProps> = ({
   text,
   color,

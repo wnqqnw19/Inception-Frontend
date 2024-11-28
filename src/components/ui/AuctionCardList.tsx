@@ -29,11 +29,9 @@ const AuctionCartItem = ({
             {description}
           </p>
         </div>
-        {/* <div className="bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px rounded-full w-full"> */}
-          <button className="btn-gradient-border text-white w-full h-[46px] rounded-full text-sm md:text-base font-semibold">
-            Place Bid
-          </button>
-        {/* </div> */}
+        <button className="btn-gradient-border text-white w-full h-[46px] rounded-full text-sm md:text-base font-semibold">
+          Place Bid
+        </button>
       </div>
     </div>
   </div>

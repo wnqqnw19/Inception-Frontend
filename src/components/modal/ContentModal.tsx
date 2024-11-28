@@ -30,8 +30,7 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
   const router = useRouter();
   const [pageNumber, setPageNumber] = useState(1);
   const searchBarRef = useRef<SearchBarRef>(null);
-  const [filteredGenres, setFilteredGenres] =
-    useState<{ genre: React.ReactNode; hashtag: string }[]>(music_items);
+  const [filteredGenres, setFilteredGenres] = useState<any[]>(music_items);
 
   const [selectedRadioIndex, setSelectedRadioIndex] =
     useState<SelectedRadioIndex>({});
@@ -76,9 +75,7 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
     }
   };
 
-  const handleSearchResults = (
-    results: { genre: React.ReactNode; hashtag: string }[]
-  ) => {
+  const handleSearchResults = (results: Record<string, string>[]) => {
     setFilteredGenres(results);
   };
 

@@ -1,5 +1,4 @@
 import Image, { StaticImageData } from "next/image";
-
 interface ImageRightSectionProps {
   title: string;
   topContent: string;
@@ -15,7 +14,9 @@ const ImageRightSection = ({
 }: ImageRightSectionProps) => {
   return (
     <section className="flex justify-center">
-      <div className={`flex flex-col md:flex-row items-center justify-center max-w-[1440px] h-auto md:h-[810px] bg-white py-10 md:py-0 gap-2 xl:gap-6`}>
+      <div
+        className={`flex flex-col md:flex-row items-center justify-center max-w-[1440px] h-auto md:h-[810px] bg-white py-10 md:py-0 gap-2 xl:gap-6`}
+      >
         <div className="flex flex-col gap-6 md:gap-10 max-w-full md:max-w-[559px] text-center md:text-left px-4">
           <div className="flex flex-col gap-2 md:gap-[14px]">
             <div className="flex flex-col gap-4  md:max-w-[470px] lg:max-w-[516px]">

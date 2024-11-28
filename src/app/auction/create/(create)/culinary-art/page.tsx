@@ -7,9 +7,7 @@ import { useState } from "react";
 
 const CulinaryArtStylePage = () => {
   const [selectedItemTitle, setSelectedItemTitle] = useState<string | null>("");
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleItemClick = (item: any) => {
-    console.log(item);
     setSelectedItemTitle(item.title);
   };
 

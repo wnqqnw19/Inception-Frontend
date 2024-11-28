@@ -4,7 +4,7 @@ interface GradientButtonProps {
   className?: string;
 }
 
-export function GradientButton({ content}: GradientButtonProps) {
+export function GradientButton({ content }: GradientButtonProps) {
   return (
     <div className="flex flex-col md:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
       <button
