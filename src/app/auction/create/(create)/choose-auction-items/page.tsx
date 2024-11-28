@@ -10,7 +10,7 @@ import AssetBox from "@/components/AssetBox";
 import AddAssetsModal from "@/components/modal/AddAssetsModal";
 import UnscalpableTickets from "@/components/modal/UnscalpableTickets";
 import FileUploadBeforeAuction from "@/components/modal/FileUploadBeforeAuction";
-import CopyrightsModal from "@/components/modal/CopyrightsModal";
+import TermsModal from "@/components/modal/TermsModal";
 
 type Label = {
   text: string | number;
@@ -134,8 +134,8 @@ const AuctionItemsPage = () => {
       <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
         {isRoyaltiesModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
-              <CopyrightsModal onClose={handleModalClose} />
+            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
+              <TermsModal onClose={handleModalClose} />
             </div>
           </div>
         )}

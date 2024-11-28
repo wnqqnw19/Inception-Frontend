@@ -50,7 +50,7 @@ const CopyrightsModal = ({ onClose }: onCloseProps) => {
 
   return (
     <div className="w-full flex justify-center items-center">
-      <div className="w-fit px-2 md:px-10 py-10 bg-white rounded-2xl border-[1px] relative">
+      <div className="w-fit px-3 sm:px-6 md:px-16 xl:px-[117px] bg-white rounded-2xl border-[1px] relative">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
           onClick={onClose}
@@ -68,7 +68,7 @@ const CopyrightsModal = ({ onClose }: onCloseProps) => {
               Copyright rights
             </p>
           </div>
-          <div className="flex flex-col min-w-[300px] w-full lg:w-[809px] border-[#01010133] border-[1px] justify-between p-8 gap-8 rounded-2xl">
+          <div className="flex flex-col min-w-[300px] w-full lg:w-[809px] border-[#01010133] border-[1px] justify-between p-4 sm:p-8 gap-8 rounded-2xl">
             {copyrightOptions.map((option, index) => (
               <RadioButtonWithTextarea
                 key={index}
