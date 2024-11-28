@@ -7,7 +7,7 @@ import BidItem from "@/components/BidItem";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import Creator from "@/assets/images/bidder/creator.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
-import CustomBid from "@/components/modal/CustomBid";
+import CustomBidModal from "@/components/modal/CustomBidModal";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import BidderVideoStream from "@/components/ui/BidderViewStream";
 
@@ -48,7 +48,7 @@ export default function BidderViewpage() {
       {isCustomBidModalOpen && (
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative">
-            <CustomBid onClose={handleCloseCustomBidModal} />
+            <CustomBidModal onClose={handleCloseCustomBidModal} />
           </div>
         </div>
       )}

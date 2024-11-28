@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
-import RadioButtonWithInput from "../ui/RadioButtonWithInput";
+import RadioButtonWithInput from "../ui/radio/RadioButtonWithInput";
 
 type onCloseProps = {
   onClose: () => void;
@@ -27,7 +27,7 @@ const assets = [
   },
 ];
 
-const PopUpModal = ({ onClose }: onCloseProps) => {
+const UnscalpableTicketsModal = ({ onClose }: onCloseProps) => {
   const handleDoneClick = () => {
     console.log("Clicked Done Button");
     onClose();
@@ -35,7 +35,7 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
 
   return (
     <div className="w-full flex justify-center items-center">
-      <div className="w-fit px-2 md:px-10 py-10 bg-white rounded-2xl border-[1px] relative">
+      <div className="w-fit px-3 sm:px-6 md:px-16 xl:px-[117px] py-10 bg-white rounded-2xl border-[1px] relative">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
           onClick={onClose}
@@ -101,4 +101,4 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
   );
 };
 
-export default PopUpModal;
+export default UnscalpableTicketsModal;

@@ -8,9 +8,10 @@ import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
 import assets from "@/data/asset";
 import AssetBox from "@/components/AssetBox";
 import AddAssetsModal from "@/components/modal/AddAssetsModal";
-import UnscalpableTickets from "@/components/modal/UnscalpableTickets";
-import FileUploadBeforeAuction from "@/components/modal/FileUploadBeforeAuction";
-import Royalties from "@/components/modal/Royalties";
+import UnscalpableTicketsModal from "@/components/modal/UnscalpableTicketsModal";
+import FileUploadBeforeAuctionModal from "@/components/modal/FileUploadBeforeAuctionModal";
+import TypeOfLicenseModal from "@/components/modal/TypeOfLicenseModal";
+import TermsModal from "@/components/modal/TermsModal";
 
 type Label = {
   text: string | number;
@@ -134,8 +135,8 @@ const AuctionItemsPage = () => {
       <div className="max-w-full md:max-w-[1140px] mx-auto px-4 lg:px-0">
         {isRoyaltiesModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
-              <Royalties onClose={handleModalClose} />
+            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
+              <TypeOfLicenseModal onClose={handleModalClose} />
             </div>
           </div>
         )}
@@ -149,7 +150,7 @@ const AuctionItemsPage = () => {
         {isUnscalpableTicketsModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
             <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
-              <UnscalpableTickets onClose={handleModalClose} />
+              <UnscalpableTicketsModal onClose={handleModalClose} />
             </div>
           </div>
         )}
@@ -157,7 +158,7 @@ const AuctionItemsPage = () => {
         {isFileUploadModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
             <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
-              <FileUploadBeforeAuction onClose={handleModalClose} />
+              <FileUploadBeforeAuctionModal onClose={handleModalClose} />
             </div>
           </div>
         )}

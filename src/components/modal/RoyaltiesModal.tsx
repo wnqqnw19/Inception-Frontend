@@ -1,14 +1,14 @@
 "use client";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
-import RadioButton from "../ui/RadioButton";
+import RadioButton from "../ui/radio/RadioButton";
 import { useState } from "react";
 
 type onCloseProps = {
   onClose: () => void;
 };
 
-const Royalties = ({ onClose }: onCloseProps) => {
+const RoyaltiesModal = ({ onClose }: onCloseProps) => {
   const [selectedRadioOption, setSeletedRadioOption] = useState<
     "Yes" | "No" | null
   >(null);
@@ -30,9 +30,7 @@ const Royalties = ({ onClose }: onCloseProps) => {
     setPercentage: React.Dispatch<React.SetStateAction<number | "">>
   ) => {
     const value = parseFloat(e.target.value);
-    console.log(value);
     if (isNaN(value) || value < 0) {
-      console.log("is non");
       setPercentage("");
     } else if (value > 100) {
       setPercentage(100);
@@ -43,7 +41,7 @@ const Royalties = ({ onClose }: onCloseProps) => {
 
   return (
     <div className="w-full flex justify-center items-center">
-      <div className="w-fit px-2 md:px-10 py-10 bg-white rounded-2xl border-[1px] relative">
+      <div className="w-fit px-3 sm:px-6 md:px-16 xl:px-[117px] py-10 bg-white rounded-2xl border-[1px] relative">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
           onClick={onClose}
@@ -158,4 +156,4 @@ const Royalties = ({ onClose }: onCloseProps) => {
   );
 };
 
-export default Royalties;
+export default RoyaltiesModal;
