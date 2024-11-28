@@ -5,7 +5,7 @@ import PreNextBtn from "@/components/PrevNextBtn";
 import SearchBar, { SearchBarRef } from "@/components/SearchBar";
 import music_items from "@/data/music-items";
 
-import RadioButtonWithHashtag from "@/components/ui/RadioButtonWithHashtag";
+
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
 import { setSubContent } from "@/redux/slices/auctionSlice";
@@ -13,6 +13,7 @@ import writing_style_items from "@/data/writing-style-items";
 import visual_art_craft_items from "@/data/visual-art-craft-items";
 import paint_draw_items from "@/data/paint-draw-items";
 import patentable_items from "@/data/patentable-items";
+import RadioButtonWithHashtag from "@/components/ui/radio/RadioButtonWithHashtag";
 
 const genreData = [
   { data: music_items, columns: 2 },

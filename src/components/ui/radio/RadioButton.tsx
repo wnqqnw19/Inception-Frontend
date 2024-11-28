@@ -4,6 +4,8 @@ import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
 type RadioButtonProps = {
   isSelected: boolean;
   label: string;
+  hashtag?: string;
+  description?: string;
   className?: string;
   onClick: () => void;
 };
@@ -12,6 +14,8 @@ const RadioButton = ({
   isSelected,
   label,
   className,
+  hashtag,
+  description,
   onClick,
 }: RadioButtonProps) => {
   return (
@@ -36,9 +40,13 @@ const RadioButton = ({
       ) : (
         <div className="min-w-6 h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
       )}
-      <span className="text-base sm:text-xl leading-6 sm:leading-8 font-normal text-[#000000]">
-        {label}
-      </span>
+      <div className="flex flex-col sm:flex-row items-center gap-2">
+        <div className="flex items-center gap-2">
+          <span className="text-20">{label}</span>
+          {hashtag && <p className="text-orange-20">{hashtag}</p>}
+        </div>
+        {description && <p className="text-20">{description}</p>}
+      </div>
     </div>
   );
 };

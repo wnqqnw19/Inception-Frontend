@@ -342,7 +342,7 @@ const AuctionItemsPage = () => {
                     width={16}
                     height={16}
                   />
-                  <span className="sm:ml-2 text-[sm:text-[18px] leading-[26px] font-medium">
+                  <span className="sm:ml-2 text-18">
                     Add Asset
                   </span>
                 </button>
