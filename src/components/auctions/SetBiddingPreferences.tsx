@@ -1,7 +1,7 @@
 "use client";
 
-import AssetSetBiddingPerference from "@/components/ui/AssetSetBiddingPerference";
 import SetBiddingPreference from "@/components/ui/SetBiddingPreference";
+import SelectedAssetToAuctionItem from "../ui/SelectedAssetToAuctionItem";
 
 const SetBiddingPreferencesSection = () => {
   return (
@@ -12,7 +12,7 @@ const SetBiddingPreferencesSection = () => {
 
       <div className="flex flex-col w-full xl:w-[1140px] h-auto rounded-xl sm:rounded-2xl lg:px-[50px] xl:px-0">
         <div className="flex flex-col xl:flex-row gap-8">
-          <AssetSetBiddingPerference />
+          <SelectedAssetToAuctionItem />
           <SetBiddingPreference />
         </div>
       </div>

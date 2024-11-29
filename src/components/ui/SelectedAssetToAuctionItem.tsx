@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const AssetSetBiddingPerference = () => {
+const SelectedAssetToAuctionItem = () => {
   return (
     <div className="flex border border-[#F2642380] rounded-2xl w-full sm:w-[429px] h-fit p-4">
       <div className="flex flex-col gap-[10px] w-full">
@@ -30,4 +30,4 @@ const AssetSetBiddingPerference = () => {
   );
 };
 
-export default AssetSetBiddingPerference;
+export default SelectedAssetToAuctionItem;
