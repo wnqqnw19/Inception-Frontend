@@ -49,9 +49,9 @@ const ChooseItemsSection = () => {
       case "Painting":
         setItemData(paint_draw_items);
         break;
-        case "Performance Arts":
-          setItemData(performance_arts);
-          break;
+      case "Performance Arts":
+        setItemData(performance_arts);
+        break;
       case "Inventing (Patentable)":
         setItemData(patentable_items);
         break;
@@ -108,9 +108,10 @@ const ChooseItemsSection = () => {
         hideProgressBar={true}
         draggable
       />
-      <p className="text-36 mb-6 md:mb-10 text-black text-center">
-        Choose Your {videoContent}
-      </p>
+      <div className="flex flex-col text-center mb-6 md:mb-10 gap-2">
+        <p className="text-36  text-black">Choose Your {videoContent}</p>
+        <p className="text-16">Add Up to 3</p>
+      </div>
       <div className="border rounded-xl sm:rounded-2xl px-4 sm:px-8 pb-6 sm:pb-8 border-[#cbd0d7] mb-4">
         <div>
           <SearchBar
