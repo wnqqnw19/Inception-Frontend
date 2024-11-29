@@ -1,6 +1,11 @@
 import Image from "next/image";
 
-const AssetSetBiddingPerference = () => {
+interface SelectedAssetToAuctionItemProps {
+  assetNumber: string;
+}
+const SelectedAssetToAuctionItem: React.FC<SelectedAssetToAuctionItemProps> = ({
+  assetNumber,
+}) => {
   return (
     <div className="flex border border-[#F2642380] rounded-2xl w-full sm:w-[429px] h-fit p-4">
       <div className="flex flex-col gap-[10px] w-full">
@@ -8,7 +13,7 @@ const AssetSetBiddingPerference = () => {
           <div className="flex justify-between">
             <span className="asset-text-box">
               <p>Asset</p>
-              <p>#1</p>
+              <p>#{assetNumber}</p>
             </span>
             <Image
               src="/creator/asset-close.svg"
@@ -30,4 +35,4 @@ const AssetSetBiddingPerference = () => {
   );
 };
 
-export default AssetSetBiddingPerference;
+export default SelectedAssetToAuctionItem;

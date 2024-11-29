@@ -89,6 +89,8 @@ const RadioButtonWithInput = ({
               type="number"
               className="w-full p-3 border rounded-md border-gray-300 outline-orange-300"
               placeholder="Enter quantity"
+              min="0"
+              step="1"
             />
           )}
         </>

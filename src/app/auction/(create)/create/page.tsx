@@ -18,6 +18,7 @@ import LiveAuctionListItemSection from "@/components/auctions/LiveAuctionListIte
 import { useRouter } from "next/navigation";
 import SelectCopiesAmountSection from "@/components/auctions/SelectCopiesAmount";
 import OwnerShipSection from "@/components/auctions/Ownership";
+import GroupAuctionItemsSection from "@/components/ui/GroupAuctionItems";
 
 const CreateAuctionPage = () => {
   const router = useRouter();
@@ -54,6 +55,10 @@ const CreateAuctionPage = () => {
     );
 
     baseSections.push(
+      <GroupAuctionItemsSection key="GroupAuctionItemsSection" />
+    );
+
+    baseSections.push(
       <SetBiddingPreferencesSection key="SetBiddingPreferencesSection" />
     );
 
@@ -61,11 +66,11 @@ const CreateAuctionPage = () => {
       <LiveAuctionListItemSection key="LiveAuctionListItemSection" />
     );
 
-    baseSections.push(
-      <SelectCopiesAmountSection key="SelectCopiesAmountSection" />
-    );
+    // baseSections.push(
+    //   <SelectCopiesAmountSection key="SelectCopiesAmountSection" />
+    // );
 
-    baseSections.push(<OwnerShipSection key="OwnerShipSection" />);
+    // baseSections.push(<OwnerShipSection key="OwnerShipSection" />);
 
     return baseSections;
   };
@@ -75,14 +80,14 @@ const CreateAuctionPage = () => {
   const handleClickPreviousBtn = () => {
     if (currentSection > 0) {
       setCurrentSection((prev) => prev - 1);
-      setProgress((prev) => prev - 10);
+      setProgress((prev) => prev - 15);
     }
   };
 
   const handleClickNextBtn = () => {
     if (currentSection < sections.length - 1) {
       setCurrentSection((prev) => prev + 1);
-      setProgress((prev) => prev + 10);
+      setProgress((prev) => prev + 15);
     } else {
       router.push("/auction/creator");
     }
@@ -93,10 +98,12 @@ const CreateAuctionPage = () => {
       <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
         {/* ProgressBar and Video Content Category Part */}
         <ProgressBar progress={progress} />
-        <VideoContentCategory
-          mtitle={videoContent}
-          initialSubtitle={subContent}
-        />
+        {currentSection !== 0 && (
+          <VideoContentCategory
+            mtitle={videoContent}
+            initialSubtitle={subContent}
+          />
+        )}
         {/* Main Part */}
         <div className="my-10">{sections[currentSection]}</div>
         {/* Previous and Next Button */}
