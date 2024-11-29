@@ -35,6 +35,18 @@ body {
   @apply text-base sm:text-xl leading-6 sm:leading-8 font-normal text-[#000000];
 }
 
+.text-24 {
+  @apply text-xl sm:text-2xl md:text-2xl leading-[30px] sm:leading-[38px] font-normal;
+}
+
+.text-32 {
+  @apply text-xl sm:text-[32px] leading-[30px] sm:leading-[42px] font-medium sm:font-bold;
+}
+
+.text-36 {
+  @apply text-2xl md:text-3xl lg:text-4xl leading-[31px] md:leading-[37px] lg:leading-[43px] font-medium md:font-bold;
+}
+
 .text-orange-20 {
   @apply text-base sm:text-xl leading-6 sm:leading-8 font-normal text-[#F26423];
 }
@@ -57,6 +69,19 @@ body {
 
 .asset-text-box {
   @apply flex justify-center items-center bg-[#F26423] px-[6px] py-[2px] gap-1 rounded-[4px] w-[78px] h-[25px] text-white text-base leading-[21px] font-medium;
+}
+
+/* Previous and Next Button */
+.previous-button {
+  @apply flex justify-center items-center bg-white text-black px-2 sm:px-8 py-1 sm:py-[10px] rounded-[100px] w-[98px] sm:w-[180px] h-[34px] sm:h-[54px] gap-1 sm:gap-2;
+}
+
+.next-button {
+  @apply flex items-center justify-center bg-gradient-to-b from-[#F26423] to-[#FEE403] text-[#FAFAFA] gap-2 px-2 sm:px-8 py-1 sm:py-[10px] text-[13px] sm:text-xl leading-4 sm:leading-[26px] font-medium sm:font-bold rounded-[100px] w-[94px] sm:w-[142px] h-[34px] sm:h-[54px];
+}
+
+.gradient-text {
+  @apply bg-gradient-to-b from-[#F26423] to-[#FEE403] inline-block text-transparent bg-clip-text text-[13px] sm:text-xl leading-4 sm:leading-[26px] font-medium sm:font-bold;
 }
 
 /* Gradient and Transparent Button */

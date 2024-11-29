@@ -17,7 +17,7 @@ type DropdownSectionProps = {
   title: string;
   hashtag: string;
   items: ContentItems[];
-  selectedItemTitle: string;
+  selectedItemTitle: any;
   initialVisibleItems?: number;
   onItemClick: (item: { title: string; item: number }) => void;
 };
@@ -30,6 +30,7 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
   initialVisibleItems = 3,
   onItemClick,
 }) => {
+  console.log(selectedItemTitle)
   const [isExplanded, SetIsExpanded] = useState(false);
   const [isShownChevron, SetIsShownChevron] = useState(true);
   const [selectedRadioIndex, SetSelectedRadioIndex] = useState<number | null>(
@@ -98,7 +99,7 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
               onClick={() => handleRadioSelect(index, title)}
             >
               <div className="flex gap-2 items-center relative">
-                {selectedRadioIndex === index && selectedItemTitle == title ? (
+                {selectedRadioIndex === index && selectedItemTitle == title? (
                   <Image
                     src={CheckMarkIcon}
                     alt="Check Mark Icon"

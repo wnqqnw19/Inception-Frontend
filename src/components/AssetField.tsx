@@ -4,6 +4,7 @@ interface AssetFieldProps {
   text: string | number;
   color: string;
   isBorder: boolean;
+  onShowRoyaltiesModal: () => void;
   onEdit: (value: string) => void;
 }
 
@@ -11,6 +12,7 @@ const AssetField: React.FC<AssetFieldProps> = ({
   text,
   color,
   isBorder,
+  onShowRoyaltiesModal,
   onEdit,
 }: AssetFieldProps) => {
   const [isEditing, setIsEditing] = useState(false);
@@ -22,7 +24,7 @@ const AssetField: React.FC<AssetFieldProps> = ({
   };
 
   const handleClickRoyalties = () => {
-    alert("handle click royalties!");
+    onShowRoyaltiesModal();
   };
 
   return (
