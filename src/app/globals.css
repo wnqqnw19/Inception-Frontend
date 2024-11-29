@@ -68,7 +68,7 @@ body {
 }
 
 .asset-text-box {
-  @apply flex justify-center items-center bg-[#F26423] px-[6px] py-[2px] gap-1 rounded-[4px] w-[78px] h-[25px] text-white text-base leading-[21px] font-medium;
+  @apply flex justify-center items-center bg-[#F26423] px-[6px] py-[2px] gap-1 rounded-[4px] w-[80px] h-[25px] text-white text-base leading-[21px] font-medium;
 }
 
 /* Previous and Next Button */

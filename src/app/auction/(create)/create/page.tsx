@@ -80,14 +80,14 @@ const CreateAuctionPage = () => {
   const handleClickPreviousBtn = () => {
     if (currentSection > 0) {
       setCurrentSection((prev) => prev - 1);
-      setProgress((prev) => prev - 17);
+      setProgress((prev) => prev - 15);
     }
   };
 
   const handleClickNextBtn = () => {
     if (currentSection < sections.length - 1) {
       setCurrentSection((prev) => prev + 1);
-      setProgress((prev) => prev + 17);
+      setProgress((prev) => prev + 15);
     } else {
       router.push("/auction/creator");
     }

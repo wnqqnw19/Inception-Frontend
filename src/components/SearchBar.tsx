@@ -5,10 +5,15 @@ import Image from "next/image";
 import debounce from "lodash/debounce";
 import SearchBarIcon from "@/assets/images/creator/search-bar.svg";
 
+type ItemDataProps = {
+  genre: string;
+  hashtag: string;
+};
+
 interface SearchBarProps {
   data: { genre: string; hashtag: string }[];
   onSearchResults: (
-    results: Record<string, string>[]
+    results: ItemDataProps[]
   ) => void;
 }
 

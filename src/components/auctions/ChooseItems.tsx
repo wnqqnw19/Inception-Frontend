@@ -13,6 +13,7 @@ import SearchBar, { SearchBarRef } from "@/components/SearchBar";
 import RadioButtonWithHashtag from "@/components/ui/radio/RadioButtonWithHashtag";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import performance_arts from "@/data/performance-arts";
 
 const genreData = [
   { data: music_items, columns: 2 },
@@ -29,24 +30,29 @@ const ChooseItemsSection = () => {
     (state) => state.auction.videoContent
   );
   const [ItemData, setItemData] = useState<ItemDataProps[]>([]);
+  const [filteredGenres, setFilteredGenres] = useState<ItemDataProps[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    console.log({ videoContent });
     if (!videoContent) return;
-    switch (true) {
-      case videoContent.includes("Music"):
+    switch (videoContent) {
+      case "Music":
         setItemData(music_items);
         break;
-      case videoContent.includes("Writing"):
+      case "Writing (Screenplay, book, short story, movie, play)":
         setItemData(writing_style_items);
         break;
-      case videoContent.includes("Visual Arts"):
+      case "Visual Arts/Crafts":
         setItemData(visual_art_craft_items);
         break;
-      case videoContent.includes("Painting"):
+      case "Painting":
         setItemData(paint_draw_items);
         break;
-      case videoContent.includes("Inventing"):
+        case "Performance Arts":
+          setItemData(performance_arts);
+          break;
+      case "Inventing (Patentable)":
         setItemData(patentable_items);
         break;
       default:
@@ -55,6 +61,10 @@ const ChooseItemsSection = () => {
     setLoading(false);
   }, [videoContent]);
 
+  useEffect(() => {
+    setFilteredGenres(ItemData);
+  }, [ItemData, filteredGenres]);
+
   const subContent = useSelector<RootState, any[]>(
     (state) => state.auction.subContent
   );
@@ -62,13 +72,10 @@ const ChooseItemsSection = () => {
 
   const searchBarRef = useRef<SearchBarRef>(null);
 
-  const [filteredGenres, setFilteredGenres] =
-    useState<Record<string, string>[]>(ItemData);
-
   const currentGenres = genreData[0];
   const columns = currentGenres.columns;
 
-  const handleSearchResults = (results: Record<string, string>[]) => {
+  const handleSearchResults = (results: ItemDataProps[]) => {
     setFilteredGenres(results);
   };
 
