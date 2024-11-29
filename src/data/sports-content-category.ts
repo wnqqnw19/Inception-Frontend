@@ -10,33 +10,41 @@ const sports_content_category = [
       options: [
         { name: "American Football (NFL)", hashtag: "#AmericanFootball, #Football",  description: ""  },
         { name: "Soccer (Football outside of North America)", hashtag: "#Soccer, #Football",  description: ""  },
-        { name: "Basketball", hashtag: "" },
+        { name: "Basketball", hashtag: "#Basketball" },
       ],
     },
     {
       title: "Individual and Dual Sports",
       options: [
-        { name: "Tennis", hashtag: "",  description: ""  },
-        { name: "Golf", hashtag: "",  description: ""  },
-        { name: "Table Tennis", hashtag: "",  description: ""  },
-        { name: "Badminton", hashtag: "",  description: ""  },
+        { name: "Tennis", hashtag: "#Tennis",  description: ""  },
+        { name: "Golf", hashtag: "#Golf",  description: ""  },
+        { name: "Table Tennis", hashtag: "#TableTennis",  description: ""  },
+        { name: "Badminton", hashtag: "#Badminton",  description: ""  },
       ],
     },
     {
       title: "Racing Sports",
-      options: [],
+      options: [
+        { name: "Racing Sports", hashtag: "#Racing Sports", description: "" },
+      ],
     },
     {
       title: "Extreme and Adventure Sports",
-      options: [],
+      options: [
+        { name: "Extreme and Adventure Sports", hashtag: "#ExtremeAdventureSports", description: "" },
+      ],
     },
     {
       title: "Combat Sports",
-      options: [],
+            options: [
+        { name: "Combat Sports", hashtag: "#CombatSports", description: "" },
+      ],
     },
     {
       title: "Mind Sports",
-      options: [],
+            options: [
+        { name: "Mind Sports", hashtag: "#MindSports", description: "" },
+      ],
     },
   ];
   

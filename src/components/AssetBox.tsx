@@ -1,4 +1,6 @@
+import { useState } from "react";
 import AssetField from "./AssetField";
+import RoyaltiesModal from "./modal/RoyaltiesModal";
 
 type Label = {
   text: string | number;
@@ -19,6 +21,12 @@ type Props = {
 };
 
 const AssetBox: React.FC<Props> = ({ assets, handleEdit }) => {
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+  };
+
   return (
     <div className="flex flex-col">
       {assets.map((asset, aindex) => {
@@ -42,6 +50,7 @@ const AssetBox: React.FC<Props> = ({ assets, handleEdit }) => {
                       color={iitem.text_color}
                       isBorder={iitem.isBorder}
                       onEdit={handleEdit}
+                      onShowRoyaltiesModal={() => setIsModalOpen(true)}
                     />
                   </div>
                 ))}
@@ -50,6 +59,14 @@ const AssetBox: React.FC<Props> = ({ assets, handleEdit }) => {
           </div>
         );
       })}
+
+      {isModalOpen && (
+        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
+            <RoyaltiesModal onClose={handleCloseModal} />
+          </div>
+        </div>
+      )}
     </div>
   );
 };

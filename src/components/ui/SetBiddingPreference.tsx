@@ -1,7 +1,7 @@
+import { useState } from "react";
 import Image from "next/image";
 import PlusIcon from "@/assets/images/creator/plus.svg";
 import RadioButton from "./radio/RadioButton";
-import { useState } from "react";
 
 const SetBiddingPreference = () => {
   const [isSelectedAuctionRadio, setIsSelectedAuctionRadio] = useState(false);
@@ -91,7 +91,7 @@ const SetBiddingPreference = () => {
               <input
                 type="text"
                 className="input-wallet"
-                placeholder="0x8eB05D7C779A4dB7d72943577FEd7a83D3E56Df9"
+                placeholder=""
               />
             </div>
             <div className="flex md:justify-between items-center gap-2">
@@ -115,7 +115,7 @@ const SetBiddingPreference = () => {
               <input
                 type="text"
                 className="input-wallet"
-                placeholder="0x8eB05D7C779A4dB7d72943577FEd7a83D3E56Df9"
+                placeholder=""
               />
             </div>
             <div className="flex md:justify-between items-center gap-2">

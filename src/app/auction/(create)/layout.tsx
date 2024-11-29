@@ -4,9 +4,9 @@ import Image from "next/image";
 import QuestionMark from "@/assets/images/creator/question-mark.svg";
 import Logo from "@/assets/images/landing/logo.svg";
 import LogoRound from "@/assets/images/creator/logoRound.svg";
-import ProgressBar from "@/components/ProgressBar";
-import { ProgressProvider, useProgress } from "@/context/ProgressProvider";
-import VideoContentCategory from "@/components/ui/VideoContentCategory";
+// import ProgressBar from "@/components/ProgressBar";
+// import { ProgressProvider, useProgress } from "@/context/ProgressProvider";
+// import VideoContentCategory from "@/components/ui/VideoContentCategory";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 
@@ -48,18 +48,18 @@ export default function AuctionLayout({
           className="w-[30px] sm:w-[34px] h-[30px] sm:h-[34px]"
         />
       </div>
-      <ProgressProvider>
-        <ProgressBarWrapper />
-        <VideoContentCategory
+      {/* <ProgressProvider> */}
+        {/* <ProgressBarWrapper /> */}
+        {/* <VideoContentCategory
           mtitle={videoContent}
           initialSubtitle={subContent}
-        />
+        /> */}
         {children}
-      </ProgressProvider>
+      {/* </ProgressProvider> */}
     </section>
   );
 }
-const ProgressBarWrapper = () => {
-  const { progress } = useProgress();
-  return <ProgressBar progress={progress} />;
-};
+// const ProgressBarWrapper = () => {
+//   const { progress } = useProgress();
+//   return <ProgressBar progress={progress} />;
+// };

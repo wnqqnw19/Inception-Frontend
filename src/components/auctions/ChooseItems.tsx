@@ -1,0 +1,137 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import music_items from "@/data/music-items";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@/redux/store";
+import { setSubContent } from "@/redux/slices/auctionSlice";
+import writing_style_items from "@/data/writing-style-items";
+import visual_art_craft_items from "@/data/visual-art-craft-items";
+import paint_draw_items from "@/data/paint-draw-items";
+import patentable_items from "@/data/patentable-items";
+import SearchBar, { SearchBarRef } from "@/components/SearchBar";
+import RadioButtonWithHashtag from "@/components/ui/radio/RadioButtonWithHashtag";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+const genreData = [
+  { data: music_items, columns: 2 },
+  { data: patentable_items, columns: 1 },
+];
+
+type ItemDataProps = {
+  genre: string;
+  hashtag: string;
+};
+
+const ChooseItemsSection = () => {
+  const videoContent = useSelector<RootState, string>(
+    (state) => state.auction.videoContent
+  );
+  const [ItemData, setItemData] = useState<ItemDataProps[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (!videoContent) return;
+    switch (true) {
+      case videoContent.includes("Music"):
+        setItemData(music_items);
+        break;
+      case videoContent.includes("Writing"):
+        setItemData(writing_style_items);
+        break;
+      case videoContent.includes("Visual Arts"):
+        setItemData(visual_art_craft_items);
+        break;
+      case videoContent.includes("Painting"):
+        setItemData(paint_draw_items);
+        break;
+      case videoContent.includes("Inventing"):
+        setItemData(patentable_items);
+        break;
+      default:
+        console.warn("Unknown video content:", videoContent);
+    }
+    setLoading(false);
+  }, [videoContent]);
+
+  const subContent = useSelector<RootState, any[]>(
+    (state) => state.auction.subContent
+  );
+  const dispatch = useDispatch<AppDispatch>();
+
+  const searchBarRef = useRef<SearchBarRef>(null);
+
+  const [filteredGenres, setFilteredGenres] =
+    useState<Record<string, string>[]>(ItemData);
+
+  const currentGenres = genreData[0];
+  const columns = currentGenres.columns;
+
+  const handleSearchResults = (results: Record<string, string>[]) => {
+    setFilteredGenres(results);
+  };
+
+  const handleRadioSelect = (itemName: string) => {
+    const originalSubContent = [...subContent];
+
+    const itemIndexNumber = originalSubContent.indexOf(itemName);
+    if (itemIndexNumber !== -1) {
+      originalSubContent.splice(itemIndexNumber, 1);
+    } else {
+      if (originalSubContent.length >= 3) {
+        toast.error("You can select up to 3 items only.");
+        return;
+      }
+      originalSubContent.unshift(itemName);
+    }
+
+    dispatch(setSubContent([...originalSubContent]));
+  };
+
+  if (loading) {
+    return <div className="text-center">Loading...</div>;
+  }
+
+  return (
+    <div className="flex flex-col w-full sm:w-[400px] md:w-[610px] lg:w-[808px] mx-auto">
+      <ToastContainer
+        autoClose={5000}
+        closeOnClick
+        hideProgressBar={true}
+        draggable
+      />
+      <p className="text-36 mb-6 md:mb-10 text-black text-center">
+        Choose Your {videoContent}
+      </p>
+      <div className="border rounded-xl sm:rounded-2xl px-4 sm:px-8 pb-6 sm:pb-8 border-[#cbd0d7] mb-4">
+        <div>
+          <SearchBar
+            ref={searchBarRef}
+            data={currentGenres.data}
+            onSearchResults={handleSearchResults}
+          />
+          <div
+            className={`mt-10 grid gap-4 ${
+              columns === 1 ? "grid-cols-2" : `grid-cols-1 md:grid-cols-2`
+            }`}
+          >
+            {filteredGenres.map((item, index) => (
+              <RadioButtonWithHashtag
+                label={item.genre}
+                hashtag={item.hashtag}
+                onClick={() => handleRadioSelect(item.genre)}
+                isSelected={
+                  subContent.some((e) => e === item.genre) ? true : false
+                }
+                key={index}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ChooseItemsSection;
