@@ -11,6 +11,7 @@ import VisualArtIcon from "@/assets/images/creator/content/content-visual-art.sv
 import PerformanceArtIcon from "@/assets/images/creator/content/content-performance.svg";
 import SportsIcon from "@/assets/images/creator/content/content-sports.svg";
 import CulinaryIcon from "@/assets/images/creator/content/content-culinary-art.svg";
+import PaintingIcon from "@/assets/images/creator/content/content-painting.svg";
 
 interface VideoContentCategoryProps {
   mtitle: string;
@@ -90,6 +91,28 @@ const VideoContentCategory = ({
           )}
 
           {subtitle.map((item, index) => {
+            // Check if the item includes "Painting" and render it with the icon
+            if (item.includes("Painting")) {
+              return (
+                <div
+                  key={index}
+                  className="flex bg-[#F26423] gap-1 px-[6px] py-[2px] rounded-[4px] text-base leading-[21px] font-medium text-white"
+                >
+                  {" "}
+                  <Image
+                    src={PaintingIcon}
+                    alt="Painting"
+                    width={16}
+                    height={16}
+                  />
+                  <p className="text-white text-base leading-[21px] font-medium">
+                    {item}
+                  </p>
+                </div>
+              );
+            }
+
+            // Default rendering for other items
             return (
               <div
                 key={index}

@@ -15,7 +15,7 @@ const visual_art_craft_items = [
   { genre: "Graffiti", hashtag: "#Graffiti" },
   { genre: "Crafting - Woodworking", hashtag: "#Woodworking" },
   { genre: "Digital Art - Digital Painting", hashtag: "#DigitalPainting" },
-  { genre: "Land Art", hashtag: "#" },
+  { genre: "Land Art", hashtag: "#Land Art" },
   {
     genre: "Crafting - Textile Arts (Weaving, Knitting, Embroidery, etc.)",
     hashtag: "#Textile Arts",
@@ -23,7 +23,7 @@ const visual_art_craft_items = [
   { genre: "Digital Art - Digital Drawing", hashtag: "#Digital Drawing" },
   { genre: "Environmental Art", hashtag: "#Environmental Art" },
   { genre: "Crafting - Glassblowing", hashtag: "#Glassblowing" },
-  { genre: "Conceptual Art", hashtag: "#" },
+  { genre: "Conceptual Art", hashtag: "#Conceptual Art" },
   { genre: "Crafting - Jewelry Making", hashtag: "#Jewelry Making" },
   { genre: "Digital Art - Digital Sculpting", hashtag: "#Digital Sculpting" },
   { genre: "Graphic Design", hashtag: "#Graphic Design" },

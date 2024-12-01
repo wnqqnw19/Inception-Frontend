@@ -82,6 +82,11 @@ const ChooseItemsSection = () => {
   const handleRadioSelect = (itemName: string) => {
     const originalSubContent = [...subContent];
 
+    if (subContent.includes("Painting") && itemName !== "Painting") {
+      toast.error("You cannot select other items once 'Painting' is selected.");
+      return;
+    }
+
     const itemIndexNumber = originalSubContent.indexOf(itemName);
     if (itemIndexNumber !== -1) {
       originalSubContent.splice(itemIndexNumber, 1);
