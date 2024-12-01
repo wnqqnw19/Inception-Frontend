@@ -19,6 +19,8 @@ import { useRouter } from "next/navigation";
 import SelectCopiesAmountSection from "@/components/auctions/SelectCopiesAmount";
 import OwnerShipSection from "@/components/auctions/Ownership";
 import GroupAuctionItemsSection from "@/components/ui/GroupAuctionItems";
+
+import { ToastContainer, toast } from "react-toastify";
 interface ChooseItemsToAuctionMethods {
   saveSelectedAssets: () => void;
 }
@@ -128,16 +130,20 @@ const CreateAuctionPage = () => {
           const feeValid = setBiddingPreferenceSectionRef.current.validateFee();
 
           if (!startingBidValid) {
+            toast.error("The Staring Bid is invalid");
             canProceed = false;
           }
           if (!minWinningBidValid) {
+            toast.error("The Minimum Winning Bid is invalid");
             canProceed = false;
           }
           if (!feeValid) {
+            toast.error("The Fee is invalid");
             canProceed = false;
           }
 
           if (!walletValid) {
+            toast.error("The Wallets is invalid");
             canProceed = false;
           }
         } else {
@@ -145,7 +151,7 @@ const CreateAuctionPage = () => {
         }
       }
 
-      if (canProceed) {
+      if (true) {
         setCurrentSection((prev) => prev + 1);
       }
     } else {
@@ -155,6 +161,12 @@ const CreateAuctionPage = () => {
 
   return (
     <div className="container pt-9 sm:pt-11 mx-auto z-30 relative">
+      <ToastContainer
+        autoClose={3000}
+        closeOnClick
+        hideProgressBar={true}
+        draggable
+      />
       <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
         {/* ProgressBar and Video Content Category Part */}
         <ProgressBar progress={progress} />

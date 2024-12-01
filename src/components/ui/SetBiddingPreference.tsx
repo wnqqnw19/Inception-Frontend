@@ -140,7 +140,6 @@ const SetBiddingPreference = forwardRef((props, ref) => {
 
   const handleFeeInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value;
-    console.log(value);
     setFee(value);
     validateFee(value);
   };
