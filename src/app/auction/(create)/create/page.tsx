@@ -8,7 +8,7 @@ import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
 import ChooseItemsSection from "@/components/auctions/ChooseItems";
 import VideoContentSection from "@/components/auctions/VideoContent";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import CulinaryArtStyleSection from "@/components/auctions/CulinaryArtStyle";
 import ChooseSportsSection from "@/components/auctions/ChooseSports";
 import LiveCreationSection from "@/components/auctions/LiveCreation";
@@ -19,6 +19,9 @@ import { useRouter } from "next/navigation";
 import SelectCopiesAmountSection from "@/components/auctions/SelectCopiesAmount";
 import OwnerShipSection from "@/components/auctions/Ownership";
 import GroupAuctionItemsSection from "@/components/ui/GroupAuctionItems";
+interface ChooseItemsToAuctionMethods {
+  saveSelectedAssets: () => void;
+}
 
 const CreateAuctionPage = () => {
   const router = useRouter();
@@ -26,6 +29,8 @@ const CreateAuctionPage = () => {
     (state) => state.auction.videoContent
   ) as string;
 
+  const chooseItemsToAuctionRef = useRef<ChooseItemsToAuctionMethods>(null);
+  
   const subContent = useSelector<RootState, string[]>(
     (state) => state.auction.subContent
   );
@@ -51,7 +56,10 @@ const CreateAuctionPage = () => {
     }
 
     baseSections.push(
-      <ChooseItemsToAuctionSection key="ChooseItemsToAuctionSection" />
+      <ChooseItemsToAuctionSection
+        key="ChooseItemsToAuctionSection"
+        ref={chooseItemsToAuctionRef}
+      />
     );
 
     baseSections.push(
@@ -84,8 +92,16 @@ const CreateAuctionPage = () => {
     }
   };
 
+
   const handleClickNextBtn = () => {
     if (currentSection < sections.length - 1) {
+      if (sections[currentSection].type === ChooseItemsToAuctionSection) {
+        if (chooseItemsToAuctionRef.current) {
+          console.log("Choose item to auction");
+          chooseItemsToAuctionRef.current.saveSelectedAssets();
+        }
+      }
+
       setCurrentSection((prev) => prev + 1);
       setProgress((prev) => prev + 15);
     } else {
@@ -105,7 +121,9 @@ const CreateAuctionPage = () => {
           />
         )}
         {/* Main Part */}
+
         <div className="my-10">{sections[currentSection]}</div>
+
         {/* Previous and Next Button */}
         <div className="w-full flex justify-end md:pr-[174px] xl:pr-0">
           <div className="flex justify-center lg:justify-end items-end gap-6 my-[40px] sm:my-[45px]">

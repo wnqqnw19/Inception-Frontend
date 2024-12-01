@@ -1,15 +1,27 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
+type Asset = {
+  number: number | string;
+  title: string;
+  hashtag: boolean;
+  labels: {
+    text: string | number;
+    isBorder: boolean;
+    text_color: string;
+  }[];
+};
 interface AuctionState {
   videoType: number;
   videoContent: string;
   subContent: any[];
   isLoading: boolean;
+  selectedAssets: Asset[];
 }
 const initialState: AuctionState = {
   videoType: 0,
   videoContent: "",
   subContent: [],
+  selectedAssets: [],
   isLoading: true,
 };
 
@@ -27,6 +39,9 @@ export const auctionSlice = createSlice({
       const temp = action.payload;
       state.subContent = [...temp];
     },
+    setSelectedAssets: (state, action: PayloadAction<Asset[]>) => {
+      state.selectedAssets = action.payload;
+    },
   },
 });
 
@@ -34,4 +49,5 @@ export const {
   setVideoType,
   setVideoContent,
   setSubContent,
+  setSelectedAssets,
 } = auctionSlice.actions;

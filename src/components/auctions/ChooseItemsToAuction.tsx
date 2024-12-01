@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { forwardRef, useImperativeHandle, useRef, useState } from "react";
 import Image from "next/image";
 import PlusIcon from "@/assets/images/creator/plus.svg";
 import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
@@ -9,6 +9,10 @@ import AssetBox from "@/components/AssetBox";
 import AddAssetsModal from "@/components/modal/AddAssetsModal";
 import UnscalpableTicketsModal from "@/components/modal/UnscalpableTicketsModal";
 import FileUploadBeforeAuctionModal from "@/components/modal/FileUploadBeforeAuctionModal";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "@/redux/store";
+import { setSelectedAssets } from "@/redux/slices/auctionSlice";
+import { Asset } from "next/font/google";
 
 type Label = {
   text: string | number;
@@ -58,95 +62,180 @@ function getAssetsByIndex(index: number) {
   }
 }
 
-const ChooseItemsToAuctionSection = () => {
-  const [selectedRadioIndices, SetSelectedRadioIndices] = useState<number[]>(
-    []
-  );
+interface ChooseItemsToAuctionMethods {
+  saveSelectedAssets: () => void;
+}
 
-  const handleRadioChange = (index: number) => {
-    if (selectedRadioIndices.includes(index)) {
-      SetSelectedRadioIndices((prev) => prev.filter((i) => i !== index));
-    } else if (selectedRadioIndices.length < 3) {
-      SetSelectedRadioIndices((prev) => [...prev, index]);
-    } else {
-      SetSelectedRadioIndices((prev) => [...prev, index]);
-    }
-  };
+const ChooseItemsToAuctionSection = forwardRef<ChooseItemsToAuctionMethods>(
+  (props, ref) => {
+    const [selectedRadioIndices, SetSelectedRadioIndices] = useState<number[]>(
+      []
+    );
 
-  const [assetResults, setAssetResults] = useState<Asset[]>([]);
+    const dispatch = useDispatch<AppDispatch>();
 
-  const handleModalClose = () => {
-    setIsModalVisible(false);
-    setUnscalpableTicketsModalVisible(false);
-    setIsFileUploadModalVisible(false);
-  };
+    const handleRadioChange = (index: number) => {
+      if (selectedRadioIndices.includes(index)) {
+        SetSelectedRadioIndices((prev) => prev.filter((i) => i !== index));
+      } else if (selectedRadioIndices.length < 3) {
+        SetSelectedRadioIndices((prev) => [...prev, index]);
+      } else {
+        SetSelectedRadioIndices((prev) => [...prev, index]);
+      }
+    };
 
-  const [isModalVisible, setIsModalVisible] = useState(false);
-  const [isUnscalpableTicketsModalVisible, setUnscalpableTicketsModalVisible] =
-    useState(false);
+    const [assetResults, setAssetResults] = useState<Asset[]>([]);
 
-  const [isFileUploadModalVisible, setIsFileUploadModalVisible] =
-    useState(false);
+    const handleModalClose = () => {
+      setIsModalVisible(false);
+      setUnscalpableTicketsModalVisible(false);
+      setIsFileUploadModalVisible(false);
+    };
 
-  const handleAddCommonSelection = (btnIndex: number) => {
-    const preselectIndices = [1, 2, 3];
-    SetSelectedRadioIndices(preselectIndices);
+    const [isModalVisible, setIsModalVisible] = useState(false);
+    const [
+      isUnscalpableTicketsModalVisible,
+      setUnscalpableTicketsModalVisible,
+    ] = useState(false);
 
-    const result = getAssetsByIndex(btnIndex);
-    setAssetResults(result);
-  };
+    const [isFileUploadModalVisible, setIsFileUploadModalVisible] =
+      useState(false);
 
-  const handleEdit = () => {};
+    const handleAddCommonSelection = (btnIndex: number) => {
+      const preselectIndices = [1, 2, 3];
+      SetSelectedRadioIndices(preselectIndices);
 
-  const handleAddPhysicalDigitalAsset = () => {
-    setIsModalVisible(true);
-  };
-  const handleAddFileAsset = () => {
-    setIsFileUploadModalVisible(true);
-  };
+      const result = getAssetsByIndex(btnIndex);
+      setAssetResults(result);
+    };
 
-  const handleAddUnscalpableTickets = () => {
-    setUnscalpableTicketsModalVisible(true);
-  };
+    const handleEdit = () => {};
 
-  return (
-    <div className="flex flex-col w-full mx-auto">
-      {isModalVisible && (
-        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
-            <AddAssetsModal onClose={handleModalClose} />
+    const handleAddPhysicalDigitalAsset = () => {
+      setIsModalVisible(true);
+    };
+    const handleAddFileAsset = () => {
+      setIsFileUploadModalVisible(true);
+    };
+
+    const handleAddUnscalpableTickets = () => {
+      setUnscalpableTicketsModalVisible(true);
+    };
+
+    useImperativeHandle(ref, () => ({
+      saveSelectedAssets() {
+        const selectedAssets: Asset[] = selectedRadioIndices
+          .map((index) => {
+            if (index === 1) {
+              return assets[0];
+            }
+            if (index === 2) {
+              return assets[1];
+            }
+            if (index === 3) {
+              return assetResults;
+            } else {
+              return [];
+            }
+          })
+          .flat();
+
+        dispatch(setSelectedAssets(selectedAssets));
+      },
+    }));
+
+    return (
+      <div className="flex flex-col w-full mx-auto">
+        {isModalVisible && (
+          <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
+              <AddAssetsModal onClose={handleModalClose} />
+            </div>
           </div>
-        </div>
-      )}
-      {isUnscalpableTicketsModalVisible && (
-        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
-            <UnscalpableTicketsModal onClose={handleModalClose} />
+        )}
+        {isUnscalpableTicketsModalVisible && (
+          <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
+              <UnscalpableTicketsModal onClose={handleModalClose} />
+            </div>
           </div>
-        </div>
-      )}
+        )}
 
-      {isFileUploadModalVisible && (
-        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
-            <FileUploadBeforeAuctionModal onClose={handleModalClose} />
+        {isFileUploadModalVisible && (
+          <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
+              <FileUploadBeforeAuctionModal onClose={handleModalClose} />
+            </div>
           </div>
-        </div>
-      )}
-      
-      <p className="text-lg sm:text-[21px] md:text-[32px] leading-6 sm:leading-[26px] md:leading-[42px] font-medium md:font-bold mb-6 md:mb-10 text-black text-center">
-        Choose Items to Auction
-      </p>
-      <div className="flex flex-col sm:flex-row justify-between items-start gap-5 sm:gap-3">
-        <div className="flex flex-col gap-4 md:gap-8">
-          {[1, 2, 3].map((index) => (
-            <div key={index} className="flex flex-col gap-2 md:gap-[10px]">
+        )}
+
+        <p className="text-lg sm:text-[21px] md:text-[32px] leading-6 sm:leading-[26px] md:leading-[42px] font-medium md:font-bold mb-6 md:mb-10 text-black text-center">
+          Choose Items to Auction
+        </p>
+        <div className="flex flex-col sm:flex-row justify-between items-start gap-5 sm:gap-3">
+          <div className="flex flex-col gap-4 md:gap-8">
+            {[1, 2, 3].map((index) => (
+              <div key={index} className="flex flex-col gap-2 md:gap-[10px]">
+                <div className="flex flex-col md:flex-row md:justify-between items-start md:items-center w-full gap-2 md:gap-0">
+                  <div
+                    className="flex items-center gap-2"
+                    onClick={() => handleRadioChange(index)}
+                  >
+                    {selectedRadioIndices.includes(index) ? (
+                      <Image
+                        src={CheckMarkIcon}
+                        alt="Check Mark Icon"
+                        width={20}
+                        height={20}
+                        className="min-w-5 md:min-w-6"
+                      />
+                    ) : (
+                      <div className="min-w-5 h-5 md:min-w-6 md:h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                    )}
+                    <span className="text-base md:text-xl font-normal leading-5 md:leading-8">
+                      {index == 1
+                        ? " Digital video collectibles from the live stream"
+                        : index == 2
+                        ? "Copyright rights for the live stream video"
+                        : "Asset(s) (physical or digital) created during the live stream"}
+                    </span>
+                  </div>
+                </div>
+
+                {selectedRadioIndices.includes(index) &&
+                  (index === 1 ? (
+                    <AssetBox assets={[assets[0]]} handleEdit={handleEdit} />
+                  ) : index === 2 ? (
+                    <AssetBox assets={[assets[1]]} handleEdit={handleEdit} />
+                  ) : (
+                    <button
+                      onClick={() => handleAddPhysicalDigitalAsset()}
+                      className="w-[134px] h-[38px] ml-8 rounded-[4px] border border-black px-3 py-[7px] flex justify-center items-center"
+                    >
+                      <Image
+                        src={PlusIcon}
+                        alt="Plus Icon"
+                        width={16}
+                        height={16}
+                      />
+                      <span className="sm:ml-2 text-base leading-[23px] font-medium ">
+                        Add Asset
+                      </span>
+                    </button>
+                  ))}
+                {index == 3 && selectedRadioIndices.includes(index) && (
+                  <AssetBox assets={assetResults} handleEdit={handleEdit} />
+                )}
+              </div>
+            ))}
+
+            <div key={4} className="flex flex-col gap-2 md:gap-[10px]">
               <div className="flex flex-col md:flex-row md:justify-between items-start md:items-center w-full gap-2 md:gap-0">
                 <div
                   className="flex items-center gap-2"
-                  onClick={() => handleRadioChange(index)}
+                  onClick={() => handleRadioChange(4)}
                 >
-                  {selectedRadioIndices.includes(index) ? (
+                  {selectedRadioIndices.includes(4) ? (
                     <Image
                       src={CheckMarkIcon}
                       alt="Check Mark Icon"
@@ -158,141 +247,98 @@ const ChooseItemsToAuctionSection = () => {
                     <div className="min-w-5 h-5 md:min-w-6 md:h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
                   )}
                   <span className="text-base md:text-xl font-normal leading-5 md:leading-8">
-                    {index == 1
-                      ? " Digital video collectibles from the live stream"
-                      : index == 2
-                      ? "Copyright rights for the live stream video"
-                      : "Asset(s) (physical or digital) created during the live stream"}
+                    File upload (before auction, like OpenSea)
                   </span>
                 </div>
               </div>
-
-              {selectedRadioIndices.includes(index) &&
-                (index === 1 ? (
-                  <AssetBox assets={[assets[0]]} handleEdit={handleEdit} />
-                ) : index === 2 ? (
-                  <AssetBox assets={[assets[1]]} handleEdit={handleEdit} />
-                ) : (
-                  <button
-                    onClick={() => handleAddPhysicalDigitalAsset()}
-                    className="w-[134px] h-[38px] ml-8 rounded-[4px] border border-black px-3 py-[7px] flex justify-center items-center"
-                  >
-                    <Image
-                      src={PlusIcon}
-                      alt="Plus Icon"
-                      width={16}
-                      height={16}
-                    />
-                    <span className="sm:ml-2 text-base leading-[23px] font-medium ">
-                      Add Asset
-                    </span>
-                  </button>
-                ))}
-              {index == 3 && selectedRadioIndices.includes(index) && (
-                <AssetBox assets={assetResults} handleEdit={handleEdit} />
+              {selectedRadioIndices.includes(4) && (
+                <button
+                  onClick={() => handleAddFileAsset()}
+                  className="w-[134px] h-[38px] ml-8 rounded-[4px] border border-black px-3 py-[7px] flex justify-center items-center"
+                >
+                  <Image
+                    src={PlusIcon}
+                    alt="Plus Icon"
+                    width={16}
+                    height={16}
+                  />
+                  <span className="sm:ml-2 text-base leading-[23px] font-medium ">
+                    Add Asset
+                  </span>
+                </button>
               )}
             </div>
-          ))}
 
-          <div key={4} className="flex flex-col gap-2 md:gap-[10px]">
-            <div className="flex flex-col md:flex-row md:justify-between items-start md:items-center w-full gap-2 md:gap-0">
-              <div
-                className="flex items-center gap-2"
-                onClick={() => handleRadioChange(4)}
-              >
-                {selectedRadioIndices.includes(4) ? (
-                  <Image
-                    src={CheckMarkIcon}
-                    alt="Check Mark Icon"
-                    width={20}
-                    height={20}
-                    className="min-w-5 md:min-w-6"
-                  />
-                ) : (
-                  <div className="min-w-5 h-5 md:min-w-6 md:h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
-                )}
-                <span className="text-base md:text-xl font-normal leading-5 md:leading-8">
-                  File upload (before auction, like OpenSea)
-                </span>
+            <div key={5} className="flex flex-col gap-2 md:gap-[10px]">
+              <div className="flex flex-col md:flex-row md:justify-between items-start md:items-center w-full gap-2 md:gap-0">
+                <div
+                  className="flex items-center gap-2"
+                  onClick={() => handleRadioChange(5)}
+                >
+                  {selectedRadioIndices.includes(5) ? (
+                    <Image
+                      src={CheckMarkIcon}
+                      alt="Check Mark Icon"
+                      width={20}
+                      height={20}
+                      className="min-w-5 md:min-w-6"
+                    />
+                  ) : (
+                    <div className="min-w-5 h-5 md:min-w-6 md:h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
+                  )}
+                  <span className="text-base md:text-xl font-normal leading-5 md:leading-8">
+                    Unscalpable Tickets
+                  </span>
+                </div>
               </div>
+              {selectedRadioIndices.includes(5) && (
+                <button
+                  onClick={() => handleAddUnscalpableTickets()}
+                  className="w-[134px] h-[38px] ml-8 rounded-[4px] border border-black px-3 py-[7px] flex justify-center items-center"
+                >
+                  <Image
+                    src={PlusIcon}
+                    alt="Plus Icon"
+                    width={16}
+                    height={16}
+                  />
+                  <span className="sm:ml-2 text-base leading-[23px] font-medium ">
+                    Add Asset
+                  </span>
+                </button>
+              )}
             </div>
-            {selectedRadioIndices.includes(4) && (
-              <button
-                onClick={() => handleAddFileAsset()}
-                className="w-[134px] h-[38px] ml-8 rounded-[4px] border border-black px-3 py-[7px] flex justify-center items-center"
-              >
-                <Image src={PlusIcon} alt="Plus Icon" width={16} height={16} />
-                <span className="sm:ml-2 text-base leading-[23px] font-medium ">
-                  Add Asset
-                </span>
-              </button>
-            )}
           </div>
 
-          <div key={5} className="flex flex-col gap-2 md:gap-[10px]">
-            <div className="flex flex-col md:flex-row md:justify-between items-start md:items-center w-full gap-2 md:gap-0">
-              <div
-                className="flex items-center gap-2"
-                onClick={() => handleRadioChange(5)}
-              >
-                {selectedRadioIndices.includes(5) ? (
-                  <Image
-                    src={CheckMarkIcon}
-                    alt="Check Mark Icon"
-                    width={20}
-                    height={20}
-                    className="min-w-5 md:min-w-6"
-                  />
-                ) : (
-                  <div className="min-w-5 h-5 md:min-w-6 md:h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
-                )}
-                <span className="text-base md:text-xl font-normal leading-5 md:leading-8">
-                  Unscalpable Tickets
-                </span>
-              </div>
-            </div>
-            {selectedRadioIndices.includes(5) && (
+          <div className="flex flex-col gap-5 w-[135px] px-[15px] py-3 border-[1px] border-[#F2642333] rounded-[4px]">
+            <p>Quick Add</p>
+            {quickAdd.map(({ id, text }) => (
               <button
-                onClick={() => handleAddUnscalpableTickets()}
-                className="w-[134px] h-[38px] ml-8 rounded-[4px] border border-black px-3 py-[7px] flex justify-center items-center"
+                key={id}
+                onClick={() => handleAddCommonSelection(id)}
+                className="flex items-center w-fit px-3 py-[2px] text-xs leading-4 font-medium rounded-[26px] bg-[#F264231F] text-[#F26423]"
               >
-                <Image src={PlusIcon} alt="Plus Icon" width={16} height={16} />
-                <span className="sm:ml-2 text-base leading-[23px] font-medium ">
-                  Add Asset
-                </span>
+                {text}
               </button>
-            )}
+            ))}
           </div>
         </div>
 
-        <div className="flex flex-col gap-5 w-[135px] px-[15px] py-3 border-[1px] border-[#F2642333] rounded-[4px]">
-          <p>Quick Add</p>
-          {quickAdd.map(({ id, text }) => (
+        <div className="flex flex-col sm:flex-row justify-end w-full items-center gap-2">
+          <div className="w-full flex justify-start mt-3 sm:mt-5">
+            {" "}
             <button
-              key={id}
-              onClick={() => handleAddCommonSelection(id)}
-              className="flex items-center w-fit px-3 py-[2px] text-xs leading-4 font-medium rounded-[26px] bg-[#F264231F] text-[#F26423]"
+              onClick={() => console.log("Add assets")}
+              className="w-[162px] h-[35px] md:h-[40px] rounded-[4px] border border-black text-sm md:text-[18px] leading-5 md:leading-[26px] font-medium py-[7px] flex justify-center items-center"
             >
-              {text}
+              <Image src={PlusIcon} alt="Plus Icon" width={16} height={16} />
+              <span className="sm:ml-2 text-18">Add Asset</span>
             </button>
-          ))}
+          </div>
         </div>
       </div>
-
-      <div className="flex flex-col sm:flex-row justify-end w-full items-center gap-2">
-        <div className="w-full flex justify-start mt-3 sm:mt-5">
-          {" "}
-          <button
-            onClick={() => console.log("Add assets")}
-            className="w-[162px] h-[35px] md:h-[40px] rounded-[4px] border border-black text-sm md:text-[18px] leading-5 md:leading-[26px] font-medium py-[7px] flex justify-center items-center"
-          >
-            <Image src={PlusIcon} alt="Plus Icon" width={16} height={16} />
-            <span className="sm:ml-2 text-18">Add Asset</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
+    );
+  }
+);
 
 export default ChooseItemsToAuctionSection;
