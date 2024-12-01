@@ -2,6 +2,7 @@
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import RadioButtonWithInput from "../ui/radio/RadioButtonWithInput";
+import { useState } from "react";
 
 type onCloseProps = {
   onClose: () => void;
@@ -33,6 +34,16 @@ const UnscalpableTicketsModal = ({ onClose }: onCloseProps) => {
     onClose();
   };
 
+  const [fileName, setFileName] = useState<string | null>(null);
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+
+    if (file) {
+      setFileName(file.name);
+    }
+  };
+
   return (
     <div className="w-full flex justify-center items-center">
       <div className="w-fit px-3 sm:px-6 md:px-16 xl:px-[117px] py-10 bg-white rounded-2xl border-[1px] relative">
@@ -47,48 +58,74 @@ const UnscalpableTicketsModal = ({ onClose }: onCloseProps) => {
             height={20}
           />
         </button>
+        <div className="flex justify-center">
+          <p className="text-2xl leading-[38px] font-bold py-10 mx-auto:">
+           Unscalpable Tickets
+          </p>
+        </div>
+        <div className="flex flex-col gap-8 items-start w-fit lg:w-[809px] px-8 pb-8 rounded-2xl">
+          
 
-        <div className="flex flex-col lg:flex-row justify-between px-1 lg:px-10 gap-8">
-          <div className="flex flex-col gap-8 w-full md:w-[534px] px-2 md:px-0">
-            <RadioButtonWithInput
-              label="Details"
-              placeholder="Text"
-              type="textarea"
-            />
-            <RadioButtonWithInput
-              label="Upload artwork for NFT Tickets"
-              placeholder="Text"
-              type="file"
-            />
-            <RadioButtonWithInput
-              label="Quantity [#]"
-              placeholder="Text"
-              type="number"
-            />
-          </div>
-          <div className="flex flex-col gap-8">
-            {assets.map((asset) => (
-              <div
-                key={asset.id}
-                className="flex flex-col items-start gap-[10px] border-[1px] border-[#F2642380] rounded-[16px] w-full sm:w-[389px] h-[119px] py-4 pl-4"
-              >
-                <div className="flex bg-[#F26423] rounded-[4px] py-[2px] px-[6px] gap-[10px] text-base leading-[21px] font-medium text-white">
-                  <p>Asset</p>
-                  <p>#{asset.id}</p>
-                </div>
-                <p
-                  className={`text-base leading-[26px] font-normal ${
-                    asset.id === 1 ? "max-w-[305px]" : "max-w-[360px]"
-                  } text-[#00000095]`}
-                >
-                  {asset.description}
-                </p>
+        <div className="flex items-center gap-2">
+                <span className="text-20">Details</span>
               </div>
-            ))}
-          </div>
+              <textarea
+                className="w-full p-3 border rounded-md border-gray-300 outline-orange-300 h-[92px]"
+                placeholder="Text"
+              />
+
+               <div className="flex items-center gap-2">
+                <span className="text-20">Upload artwork for NFT Tickets</span>
+              </div>
+              <div className="w-full border-2 border-gray-300 rounded-md p-6 text-center flex flex-col items-center justify-center gap-6">
+                <Image
+                  src="/creator/upload-cloud.svg"
+                  alt="Upload Cloud"
+                  width={44}
+                  height={44}
+                />
+                <div className="flex flex-col gap-[22px]">
+                  <div className="flex flex-col gap-[11px]">
+                    <p className="text-black text-[14px] leading-[22px] font-medium">
+                      Select a file or drag and drop here
+                    </p>
+                    <p className="text-[#00000070] text-[14px] leading-[22px] font-medium">
+                      JPG, PNG, GIF, MP4, WEBM, MP3, WAV, OGG, GLB or GLTF, file
+                      size no more than 100MB
+                    </p>
+                  </div>
+                  <label
+                    htmlFor="file-upload"
+                    className="text-[#F26423] text-[14px] leading-[22px] font-medium px-4 py-1 rounded-md underline"
+                  >
+                    Upload a file
+                  </label>
+                  <input
+                    type="file"
+                    id="file-upload"
+                    className="hidden"
+                    onChange={handleFileChange}
+                    accept=".jpg,.png,.gif,.mp4,.webm,.mp3,.wav,.ogg,.glb,.gltf"
+                  />
+                  <p className="mt-4 text-gray-600">
+                    Selected file: {fileName}
+                  </p>
+                </div>
+              </div>
+              
+              <div className="flex items-center gap-2">
+                <span className="text-20">Quantity[#]</span>
+              </div>
+              <input
+                type="number"
+                className="w-full p-3 border rounded-md border-gray-300 outline-orange-300"
+                placeholder="Enter quantity"
+                min="0"
+                step="1"
+              />
         </div>
 
-        <div className="flex justify-end mt-12">
+        <div className="flex justify-center sm:justify-end mt-12">
           <button
             onClick={handleDoneClick}
             className="w-[89px] h-[39px] bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] cursor-pointer rounded-full px-6 py-[9px]"

@@ -133,6 +133,7 @@ const ChooseItemsToAuctionSection = () => {
           </div>
         </div>
       )}
+      
       <p className="text-lg sm:text-[21px] md:text-[32px] leading-6 sm:leading-[26px] md:leading-[42px] font-medium md:font-bold mb-6 md:mb-10 text-black text-center">
         Choose Items to Auction
       </p>
