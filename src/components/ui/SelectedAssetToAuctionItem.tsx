@@ -10,7 +10,7 @@ interface SelectedAssetToAuctionItemProps {
   assetNumber: string;
   title: string;
   labels: Label[];
-  onClose: () => void;
+  onClose?: () => void;
 }
 const SelectedAssetToAuctionItem: React.FC<SelectedAssetToAuctionItemProps> = ({
   assetNumber,

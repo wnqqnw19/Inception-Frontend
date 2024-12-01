@@ -23,19 +23,29 @@ interface ChooseItemsToAuctionMethods {
   saveSelectedAssets: () => void;
 }
 
+interface SetBiddingPreferenceSectionRefMethods {
+  validateWallets: () => boolean;
+  validateStaringBid: () => boolean;
+  validateMinWinningBid: () => boolean;
+  validateFee: () => boolean;
+}
+
 const CreateAuctionPage = () => {
   const router = useRouter();
+
   const videoContent = useSelector<RootState>(
     (state) => state.auction.videoContent
   ) as string;
 
   const chooseItemsToAuctionRef = useRef<ChooseItemsToAuctionMethods>(null);
-  
+  const setBiddingPreferenceSectionRef =
+    useRef<SetBiddingPreferenceSectionRefMethods>(null);
+
   const subContent = useSelector<RootState, string[]>(
     (state) => state.auction.subContent
   );
   const [currentSection, setCurrentSection] = useState(0);
-  const [progress, setProgress] = useState(10);
+  // const [progress, setProgress] = useState(10);
 
   const getSections = () => {
     const baseSections = [
@@ -67,7 +77,10 @@ const CreateAuctionPage = () => {
     );
 
     baseSections.push(
-      <SetBiddingPreferencesSection key="SetBiddingPreferencesSection" />
+      <SetBiddingPreferencesSection
+        key="SetBiddingPreferencesSection"
+        ref={setBiddingPreferenceSectionRef}
+      />
     );
 
     baseSections.push(
@@ -85,25 +98,56 @@ const CreateAuctionPage = () => {
 
   const sections = getSections();
 
+  const progress = Math.round(((currentSection + 1) / sections.length) * 100);
+
   const handleClickPreviousBtn = () => {
     if (currentSection > 0) {
       setCurrentSection((prev) => prev - 1);
-      setProgress((prev) => prev - 15);
     }
   };
 
-
   const handleClickNextBtn = () => {
     if (currentSection < sections.length - 1) {
+      let canProceed = true;
+
       if (sections[currentSection].type === ChooseItemsToAuctionSection) {
         if (chooseItemsToAuctionRef.current) {
-          console.log("Choose item to auction");
           chooseItemsToAuctionRef.current.saveSelectedAssets();
         }
       }
 
-      setCurrentSection((prev) => prev + 1);
-      setProgress((prev) => prev + 15);
+      if (sections[currentSection].type === SetBiddingPreferencesSection) {
+        if (setBiddingPreferenceSectionRef.current) {
+          const walletValid =
+            setBiddingPreferenceSectionRef.current.validateWallets();
+          const startingBidValid =
+            setBiddingPreferenceSectionRef.current.validateStaringBid();
+          const minWinningBidValid =
+            setBiddingPreferenceSectionRef.current.validateMinWinningBid();
+
+          const feeValid = setBiddingPreferenceSectionRef.current.validateFee();
+
+          if (!startingBidValid) {
+            canProceed = false;
+          }
+          if (!minWinningBidValid) {
+            canProceed = false;
+          }
+          if (!feeValid) {
+            canProceed = false;
+          }
+
+          if (!walletValid) {
+            canProceed = false;
+          }
+        } else {
+          canProceed = false;
+        }
+      }
+
+      if (canProceed) {
+        setCurrentSection((prev) => prev + 1);
+      }
     } else {
       router.push("/auction/creator");
     }
@@ -144,18 +188,32 @@ const CreateAuctionPage = () => {
                 </button>
               </div>
             )}
-            {/* {currentSection < sections.length - 1 && ( */}
-            <button className="next-button" onClick={handleClickNextBtn}>
-              Next
-              <Image
-                src="/creator/next-arrow.svg"
-                alt="Previous Icon"
-                width={24}
-                height={24}
-                className="w-5 sm:w-6"
-              />
-            </button>
-            {/* )} */}
+            {currentSection < sections.length - 1 ? (
+              <button className="next-button" onClick={handleClickNextBtn}>
+                Next
+                <Image
+                  src="/creator/next-arrow.svg"
+                  alt="Previous Icon"
+                  width={24}
+                  height={24}
+                  className="w-5 sm:w-6"
+                />
+              </button>
+            ) : (
+              <button
+                className="next-button"
+                onClick={() => router.push("/auction/creator")}
+              >
+                Finish
+                <Image
+                  src="/creator/next-arrow.svg"
+                  alt="Previous Icon"
+                  width={24}
+                  height={24}
+                  className="w-5 sm:w-6"
+                />
+              </button>
+            )}
           </div>
         </div>
       </div>
