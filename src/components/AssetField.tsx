@@ -1,12 +1,13 @@
 import { updateAssetLabel } from "@/redux/slices/auctionSlice";
+import { RootState } from "@/redux/store";
 import { useState } from "react";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 
 interface AssetFieldProps {
   text: string | number;
   color: string;
   isBorder: boolean;
-  assetId: number | string;
+  assetId: number;
   labelIndex: number;
   onShowRoyaltiesModal: () => void;
 }
@@ -19,7 +20,6 @@ const AssetField: React.FC<AssetFieldProps> = ({
   labelIndex,
   onShowRoyaltiesModal,
 }: AssetFieldProps) => {
-
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState<string>(text.toString());
 
@@ -29,6 +29,10 @@ const AssetField: React.FC<AssetFieldProps> = ({
     dispatch(updateAssetLabel({ assetId, labelIndex, newText: value }));
     setIsEditing(false);
   };
+
+  const royalties = useSelector(
+    (state: RootState) => state.auction.royalties[assetId]
+  );
 
   const handleClickRoyalties = () => {
     onShowRoyaltiesModal();
@@ -46,7 +50,7 @@ const AssetField: React.FC<AssetFieldProps> = ({
           : "text-black"
       } ${isBorder && "border-[1px] rounded-[34px]"}`}
       onClick={() => {
-        if (color == "#7030A0") {
+        if (color == "#7030A0" && value.includes("Royalties")) {
           handleClickRoyalties();
         } else if (color == "#e9182a") {
           setIsEditing(true);
@@ -65,12 +69,21 @@ const AssetField: React.FC<AssetFieldProps> = ({
       ) : (
         <span
           className={` ${
-            color == "#000000"
+            color === "#000000"
               ? "text-base font-normal leading-[26px]"
               : "text-xs leading-4 font-medium"
           }`}
         >
-          {value}
+          {color === "#7030A0" && royalties?.selectedRadioOption === "No" && (
+            <span className="ml-2 text-xs leading-4 font-medium">No </span>
+          )}
+          {value}{" "}
+          {color === "#7030A0" && royalties?.selectedRadioOption === "Yes" && (
+            <span className="text-xs leading-4 font-medium">
+              :&nbsp;Guaranteed Royalties: {royalties.guaranteedPercentage || 0}
+              %, Standard: {royalties.standardPercentage || 0}% to creator
+            </span>
+          )}
         </span>
       )}
     </div>

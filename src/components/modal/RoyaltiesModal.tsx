@@ -3,12 +3,17 @@ import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import RadioButton from "../ui/radio/RadioButton";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { updateRoyalties } from "@/redux/slices/auctionSlice";
 
 type onCloseProps = {
   onClose: () => void;
+  assetId: number;
 };
 
-const RoyaltiesModal = ({ onClose }: onCloseProps) => {
+const RoyaltiesModal = ({ onClose, assetId }: onCloseProps) => {
+  const dispatch = useDispatch();
+
   const [selectedRadioOption, setSeletedRadioOption] = useState<
     "Yes" | "No" | null
   >(null);
@@ -18,6 +23,17 @@ const RoyaltiesModal = ({ onClose }: onCloseProps) => {
   const [standardPercentage, setStandardPercentage] = useState<number | "">("");
 
   const handleDoneClick = () => {
+    dispatch(
+      updateRoyalties({
+        assetId,
+        royalties: {
+          guaranteedPercentage,
+          standardPercentage,
+          selectedRadioOption,
+        },
+      })
+    );
+
     onClose();
   };
 

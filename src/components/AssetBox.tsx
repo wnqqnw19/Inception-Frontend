@@ -9,7 +9,7 @@ type Label = {
 };
 
 type Asset = {
-  number: number | string;
+  number: number;
   title: string;
   hashtag: boolean;
   labels: Label[];
@@ -21,6 +21,12 @@ type Props = {
 
 const AssetBox: React.FC<Props> = ({ assets }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedAssetId, setSelectedAssetId] = useState<number>(0);
+
+  const handleShowModal = (assetId: number) => {
+    setSelectedAssetId(assetId);
+    setIsModalOpen(true);
+  };
 
   const handleCloseModal = () => {
     setIsModalOpen(false);
@@ -31,7 +37,7 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
       {assets.map((asset, aindex) => {
         return (
           <div key={aindex}>
-            <div className="flex flex-col w-full my-1 rounded-2xl border border-[#F2642350] bg-[#F2642315] px-4 py-4 md:py-[17px] gap-2 md:gap-[10px]">
+            <div className="flex flex-col w-full lg:w-[809px] my-1 rounded-2xl border border-[#F2642350] bg-[#F2642315] px-4 py-4 md:py-[17px] gap-2 md:gap-[10px]">
               <div className="flex justify-center items-center w-fit px-1 h-[24px] md:h-[25px] bg-[#F26423] rounded-[4px] text-white text-center text-sm md:text-base leading-5 md:leading-[21px]">
                 Assets #{asset.number}
               </div>
@@ -50,7 +56,7 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                       isBorder={iitem.isBorder}
                       assetId={asset.number}
                       labelIndex={idx}
-                      onShowRoyaltiesModal={() => setIsModalOpen(true)}
+                      onShowRoyaltiesModal={() => handleShowModal(asset.number)}
                     />
                   </div>
                 ))}
@@ -63,7 +69,10 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
       {isModalOpen && (
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
-            <RoyaltiesModal onClose={handleCloseModal} />
+            <RoyaltiesModal
+              onClose={handleCloseModal}
+              assetId={selectedAssetId}
+            />
           </div>
         </div>
       )}

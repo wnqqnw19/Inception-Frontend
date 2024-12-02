@@ -20,7 +20,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Creator Royalties- Guaranteed Royalties 5% to creator",
+        text: "Creator Royalties",
         isBorder: true,
         text_color: "#7030A0",
       },
@@ -52,7 +52,7 @@ const assets = [
         text_color: "#1375BD",
       },
       {
-        text: "Creator Royalties- Guaranteed Royalties 5% to creator",
+        text: "Creator Royalties",
         isBorder: true,
         text_color: "#7030A0",
       },
@@ -145,9 +145,14 @@ const assets = [
         text_color: "#7030A0",
       },
       {
-        text: "License Back, No creator royalties",
+        text: "License Back",
         isBorder: true,
         text_color: "#1375BD",
+      },
+      {
+        text: " No creator royalties",
+        isBorder: true,
+        text_color: "#7030A0",
       },
     ],
   },
@@ -179,7 +184,7 @@ const assets = [
       {
         text: "Creator Royalties",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
     ],
   },
@@ -206,7 +211,7 @@ const assets = [
       {
         text: "Creator Royalties",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
     ],
   },
@@ -243,7 +248,7 @@ const assets = [
       {
         text: "Creator Royalties",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
     ],
   },
@@ -280,7 +285,7 @@ const assets = [
       {
         text: "Creator Royalties",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
     ],
   },
@@ -307,7 +312,7 @@ const assets = [
       {
         text: "No Creator Royalties",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
     ],
   },
@@ -335,7 +340,7 @@ const assets = [
       {
         text: "No Creator Royalties",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
     ],
   },
