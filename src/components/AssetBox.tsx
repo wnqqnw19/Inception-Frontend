@@ -22,9 +22,11 @@ type Props = {
 const AssetBox: React.FC<Props> = ({ assets }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedAssetId, setSelectedAssetId] = useState<number>(0);
+  const [labelIdx, setLabelIdx] = useState<number>(0);
 
-  const handleShowModal = (assetId: number) => {
+  const handleShowModal = (assetId: number, idx: number) => {
     setSelectedAssetId(assetId);
+    setLabelIdx(idx);
     setIsModalOpen(true);
   };
 
@@ -56,7 +58,9 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                       isBorder={iitem.isBorder}
                       assetId={asset.number}
                       labelIndex={idx}
-                      onShowRoyaltiesModal={() => handleShowModal(asset.number)}
+                      onShowRoyaltiesModal={() =>
+                        handleShowModal(asset.number, idx)
+                      }
                     />
                   </div>
                 ))}
@@ -72,6 +76,7 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
             <RoyaltiesModal
               onClose={handleCloseModal}
               assetId={selectedAssetId}
+              labelIndex={labelIdx}
             />
           </div>
         </div>

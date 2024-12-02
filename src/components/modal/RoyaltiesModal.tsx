@@ -2,16 +2,17 @@
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import RadioButton from "../ui/radio/RadioButton";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { updateRoyalties } from "@/redux/slices/auctionSlice";
 
 type onCloseProps = {
   onClose: () => void;
   assetId: number;
+  labelIndex: number;
 };
 
-const RoyaltiesModal = ({ onClose, assetId }: onCloseProps) => {
+const RoyaltiesModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
   const dispatch = useDispatch();
 
   const [selectedRadioOption, setSeletedRadioOption] = useState<
@@ -21,6 +22,8 @@ const RoyaltiesModal = ({ onClose, assetId }: onCloseProps) => {
     ""
   );
   const [standardPercentage, setStandardPercentage] = useState<number | "">("");
+
+  const [newText, setNewText] = useState("");
 
   const [errors, setErrors] = useState({
     guaranteedPercentage: "",
@@ -35,18 +38,39 @@ const RoyaltiesModal = ({ onClose, assetId }: onCloseProps) => {
   };
 
   const handleDoneClick = () => {
-    const guaranteedError = validatePercentage(guaranteedPercentage);
-    const standardError = validatePercentage(standardPercentage);
+    if (selectedRadioOption === "Yes") {
+      const guaranteedError = validatePercentage(guaranteedPercentage);
+      const standardError = validatePercentage(standardPercentage);
 
-    setErrors({
-      guaranteedPercentage: guaranteedError,
-      standardPercentage: standardError,
-    });
+      setErrors({
+        guaranteedPercentage: guaranteedError,
+        standardPercentage: standardError,
+      });
 
-    if (!guaranteedError && !standardError) {
+      const newText = `Creator Royalties – Guaranteed Royalties ${guaranteedPercentage} % to creator`;
+
+      if (!guaranteedError && !standardError) {
+        dispatch(
+          updateRoyalties({
+            assetId,
+            labelIndex,
+            newText: newText,
+            royalties: {
+              guaranteedPercentage,
+              standardPercentage,
+              selectedRadioOption,
+            },
+          })
+        );
+        onClose();
+      }
+    } else {
+      const newText = "No Creator Royalties";
       dispatch(
         updateRoyalties({
           assetId,
+          labelIndex,
+          newText: newText,
           royalties: {
             guaranteedPercentage,
             standardPercentage,
@@ -94,6 +118,7 @@ const RoyaltiesModal = ({ onClose, assetId }: onCloseProps) => {
             height={20}
           />
         </button>
+
         <div className="flex flex-col gap-10">
           <div className="flex justify-center">
             <p className="text-2xl leading-[38px] font-bold">Royalties</p>
@@ -148,6 +173,7 @@ const RoyaltiesModal = ({ onClose, assetId }: onCloseProps) => {
                           <li className="text-[#010101]">Inception fee: 3%</li>
                         </div>
                       </div>
+
                       <div className="flex flex-col gap-[14px]">
                         <p className="text-xl leading-9 font-normal text-[#010101]">
                           Standard Royalties
@@ -190,6 +216,7 @@ const RoyaltiesModal = ({ onClose, assetId }: onCloseProps) => {
                   </div>
                 )}
               </div>
+
               <div>
                 {" "}
                 <RadioButton

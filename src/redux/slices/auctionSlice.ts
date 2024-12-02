@@ -74,6 +74,8 @@ export const auctionSlice = createSlice({
       state,
       action: PayloadAction<{
         assetId: number | string;
+        labelIndex: number;
+        newText: string;
         royalties: {
           guaranteedPercentage: number | "";
           standardPercentage: number | "";
@@ -81,9 +83,17 @@ export const auctionSlice = createSlice({
         };
       }>
     ) => {
-      const { assetId, royalties } = action.payload;
+      const { assetId, royalties, labelIndex, newText } = action.payload;
 
       state.royalties[assetId] = royalties;
+
+      const asset = state.selectedAssets.find(
+        (asset) => asset.number === assetId
+      );
+
+      if (asset && asset.labels[labelIndex]) {
+        asset.labels[labelIndex].text = newText;
+      }
     },
   },
 });

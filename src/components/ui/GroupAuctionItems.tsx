@@ -21,6 +21,7 @@ const GroupAuctionItemsSection: React.FC<GroupAuctionItemsSectionProps> = ({
 
   const [isVisible, setIsVisible] = useState<boolean[]>([]);
   const [optionsCount, setOptionCount] = useState(0);
+  
   useEffect(() => {
     setIsVisible(assets.map(() => true));
     setOptionCount(assets.length);
