@@ -10,6 +10,7 @@ interface AssetFieldProps {
   assetId: number;
   labelIndex: number;
   onShowRoyaltiesModal: () => void;
+  onShowPerpetualModal: () => void;
 }
 
 const AssetField: React.FC<AssetFieldProps> = ({
@@ -19,6 +20,7 @@ const AssetField: React.FC<AssetFieldProps> = ({
   assetId,
   labelIndex,
   onShowRoyaltiesModal,
+  onShowPerpetualModal,
 }: AssetFieldProps) => {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState<string>(text.toString());
@@ -38,20 +40,25 @@ const AssetField: React.FC<AssetFieldProps> = ({
     onShowRoyaltiesModal();
   };
 
+  const handleClickPerpetual = () => {
+    onShowPerpetualModal();
+  };
   return (
     <div
       className={`w-fit px-2 ${
         color == "#1375BD"
-          ? "text-[#1375BD] border-[#1375BD33]"
+          ? "text-[#1375BD] border-[#1375BD33] cursor-pointer"
           : color == "#e9182a"
           ? "text-[#e9182a]"
           : color == "#7030A0"
-          ? "text-[#7030A0] border-[#7030A033]"
+          ? "text-[#7030A0] border-[#7030A033] cursor-pointer"
           : "text-black"
       } ${isBorder && "border-[1px] rounded-[34px]"}`}
       onClick={() => {
         if (color == "#7030A0" && value.includes("Royalties")) {
           handleClickRoyalties();
+        } else if (color == "#1375BD" && value.includes("Perpetual")) {
+          handleClickPerpetual();
         } else if (color == "#e9182a") {
           setIsEditing(true);
         }

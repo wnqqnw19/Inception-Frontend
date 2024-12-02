@@ -196,7 +196,7 @@ const assets = [
       {
         text: "Describe the Artwork",
         isBorder: false,
-        text_color: "#F26423",
+        text_color: "#e9182a",
       },
       {
         text: "Exclusive, transferrable",

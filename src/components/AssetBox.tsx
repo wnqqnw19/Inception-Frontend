@@ -1,6 +1,7 @@
 import { useState } from "react";
 import AssetField from "./AssetField";
 import RoyaltiesModal from "./modal/RoyaltiesModal";
+import TermsModal from "./modal/TermsModal";
 
 type Label = {
   text: string | number;
@@ -21,7 +22,9 @@ type Props = {
 
 const AssetBox: React.FC<Props> = ({ assets }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [isPerpetualModalOpen, setIsPerpetualModalOpen] = useState(false);
   const [selectedAssetId, setSelectedAssetId] = useState<number>(0);
+
   const [labelIdx, setLabelIdx] = useState<number>(0);
 
   const handleShowModal = (assetId: number, idx: number) => {
@@ -30,8 +33,15 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
     setIsModalOpen(true);
   };
 
+  const handleShowPerpetualModal = (assetId: number, idx: number) => {
+    setSelectedAssetId(assetId);
+    setLabelIdx(idx);
+    setIsPerpetualModalOpen(true);
+  };
+
   const handleCloseModal = () => {
     setIsModalOpen(false);
+    setIsPerpetualModalOpen(false);
   };
 
   return (
@@ -61,6 +71,9 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                       onShowRoyaltiesModal={() =>
                         handleShowModal(asset.number, idx)
                       }
+                      onShowPerpetualModal={() =>
+                        handleShowPerpetualModal(asset.number, idx)
+                      }
                     />
                   </div>
                 ))}
@@ -74,6 +87,17 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
             <RoyaltiesModal
+              onClose={handleCloseModal}
+              assetId={selectedAssetId}
+              labelIndex={labelIdx}
+            />
+          </div>
+        </div>
+      )}
+      {isPerpetualModalOpen && (
+        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
+            <TermsModal
               onClose={handleCloseModal}
               assetId={selectedAssetId}
               labelIndex={labelIdx}

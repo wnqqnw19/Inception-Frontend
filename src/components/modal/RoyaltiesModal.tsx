@@ -2,7 +2,7 @@
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import RadioButton from "../ui/radio/RadioButton";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { updateRoyalties } from "@/redux/slices/auctionSlice";
 
@@ -22,8 +22,6 @@ const RoyaltiesModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
     ""
   );
   const [standardPercentage, setStandardPercentage] = useState<number | "">("");
-
-  const [newText, setNewText] = useState("");
 
   const [errors, setErrors] = useState({
     guaranteedPercentage: "",

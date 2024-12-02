@@ -23,6 +23,11 @@ interface AuctionState {
       selectedRadioOption: "Yes" | "No" | null;
     };
   };
+  termsModalData: {
+    selectedTerm: string | null;
+    performanceRequirements: string;
+    optionToRenew: string;
+  };
 }
 
 const initialState: AuctionState = {
@@ -32,6 +37,11 @@ const initialState: AuctionState = {
   selectedAssets: [],
   royalties: {},
   isLoading: true,
+  termsModalData: {
+    selectedTerm: null,
+    performanceRequirements: "",
+    optionToRenew: "",
+  },
 };
 
 export const auctionSlice = createSlice({
@@ -95,6 +105,17 @@ export const auctionSlice = createSlice({
         asset.labels[labelIndex].text = newText;
       }
     },
+
+    updateTermsModalData: (
+      state,
+      action: PayloadAction<{
+        selectedTerm: string | null;
+        performanceRequirements: string;
+        optionToRenew: string;
+      }>
+    ) => {
+      state.termsModalData = { ...action.payload };
+    },
   },
 });
 
@@ -105,4 +126,5 @@ export const {
   setSelectedAssets,
   updateAssetLabel,
   updateRoyalties,
+  updateTermsModalData,
 } = auctionSlice.actions;

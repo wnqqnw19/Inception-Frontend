@@ -1,23 +1,47 @@
 "use client";
 import Image from "next/image";
-import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import { useState } from "react";
+import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import SingleSelectRadioButton from "../ui/radio/SingleSelectRadioButton";
+import { useDispatch, useSelector } from "react-redux";
+import { updateTermsModalData } from "@/redux/slices/auctionSlice";
 
 type onCloseProps = {
   onClose: () => void;
+  assetId: number;
+  labelIndex: number;
 };
 const termOptions = ["Perpetual", "# Years"];
 
-const TermsModal = ({ onClose }: onCloseProps) => {
-  const handleDoneClick = () => {
-    onClose();
-  };
+const TermsModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
+  const dispatch = useDispatch();
+  const termsModalData = useSelector(
+    (state: any) => state.auction.termsModalData
+  );
 
-  const [selectedTerm, setSelectedTerm] = useState<string | null>(null);
+  const [selectedTerm, setSelectedTerm] = useState<string | null>(
+    termsModalData.selectedTerm
+  );
+  const [performanceRequirements, setPerformanceRequirements] =
+    useState<string>(termsModalData.performanceRequirements);
+    
+  const [optionToRenew, setOptionToRenew] = useState<string>(
+    termsModalData.optionToRenew
+  );
 
   const handleSelectedTerm = (option: string) => {
     setSelectedTerm(option);
+  };
+
+  const handleDoneClick = () => {
+    dispatch(
+      updateTermsModalData({
+        selectedTerm,
+        performanceRequirements,
+        optionToRenew,
+      })
+    );
+    onClose();
   };
 
   return (
@@ -62,6 +86,8 @@ const TermsModal = ({ onClose }: onCloseProps) => {
               <textarea
                 className="w-full p-3 border rounded-md border-gray-300 outline-orange-300 h-[92px]"
                 placeholder="Text"
+                value={performanceRequirements}
+                onChange={(e) => setPerformanceRequirements(e.target.value)}
               />
             </div>
 
@@ -72,6 +98,8 @@ const TermsModal = ({ onClose }: onCloseProps) => {
               <textarea
                 className="w-full p-3 border rounded-md border-gray-300 outline-orange-300 h-[92px]"
                 placeholder="Text"
+                value={optionToRenew}
+                onChange={(e) => setOptionToRenew(e.target.value)}
               />
             </div>
           </div>
