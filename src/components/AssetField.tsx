@@ -1,5 +1,6 @@
 import { updateAssetLabel } from "@/redux/slices/auctionSlice";
 import { RootState } from "@/redux/store";
+import { type } from "os";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -11,6 +12,7 @@ interface AssetFieldProps {
   labelIndex: number;
   onShowRoyaltiesModal: () => void;
   onShowPerpetualModal: () => void;
+  onShowTypeOfLicenseModal: () => void;
 }
 
 const AssetField: React.FC<AssetFieldProps> = ({
@@ -21,6 +23,7 @@ const AssetField: React.FC<AssetFieldProps> = ({
   labelIndex,
   onShowRoyaltiesModal,
   onShowPerpetualModal,
+  onShowTypeOfLicenseModal,
 }: AssetFieldProps) => {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState<string>(text.toString());
@@ -40,15 +43,25 @@ const AssetField: React.FC<AssetFieldProps> = ({
     (state: RootState) => state.auction.termsData[assetId]
   );
 
+  const typeoflicense = useSelector(
+    (state: RootState) => state.auction.typeOfLicense[assetId]
+  );
+
   const handleClickRoyalties = () => {
     onShowRoyaltiesModal();
   };
 
   const handleClickPerpetual = () => {
-    console.log("click perpetual");
     onShowPerpetualModal();
     setValue(terms.selectedTerm as string);
   };
+
+  const handleClickTypeOfLicense = () => {
+    onShowTypeOfLicenseModal();
+    // setValue(typeOfLicense[assetId]?.type || "");
+    setValue(typeoflicense?.type || "");
+  };
+
   return (
     <div
       className={`w-fit px-2 ${
@@ -69,6 +82,8 @@ const AssetField: React.FC<AssetFieldProps> = ({
           value.includes("Perpetual")
         ) {
           handleClickPerpetual();
+        } else if (color == "#1375BD" && value.includes("License")) {
+          handleClickTypeOfLicense();
         } else if (color == "#e9182a") {
           setIsEditing(true);
         }
@@ -85,19 +100,11 @@ const AssetField: React.FC<AssetFieldProps> = ({
         />
       ) : (
         <>
-          {/* {color === "#7030A0" && royalties?.selectedRadioOption === "No" && (
-            <span className="ml-2 text-xs leading-4 font-medium">No </span>
+          {color == "#e9182a" && (
+            <span className="text-base font-normal leading-[26px]">
+              {value}
+            </span>
           )}
-          {value}{" "}
-          {color === "#7030A0" &&
-            royalties?.selectedRadioOption === "Yes" &&
-            value.includes("Royalties") && (
-              <span className="text-xs leading-4 font-medium">
-                :&nbsp;Guaranteed Royalties:{" "}
-                {royalties.guaranteedPercentage || 0}
-                %, Standard: {royalties.standardPercentage || 0}% to creator
-              </span>
-            )} */}
           {color === "#000000" && (
             <span className="text-base font-normal leading-[26px]">
               {value}
@@ -127,6 +134,14 @@ const AssetField: React.FC<AssetFieldProps> = ({
                 : value}
             </span>
           )}
+          {/* {color === "#1375BD" && (
+            <span className="text-xs leading-4 font-medium">
+              {value.includes("License") ||
+              value.includes("Personal Use License")
+                ? typeoflicense.type
+                : value}
+            </span>
+          )} */}
         </>
       )}
     </div>

@@ -30,6 +30,12 @@ interface AuctionState {
       optionToRenew: string;
     };
   };
+
+  typeOfLicense: {
+    [assetId: string]: {
+      type: string;
+    };
+  };
 }
 
 const initialState: AuctionState = {
@@ -38,6 +44,7 @@ const initialState: AuctionState = {
   subContent: [],
   selectedAssets: [],
   royalties: {},
+  typeOfLicense: {},
   isLoading: true,
   termsData: {},
 };
@@ -130,6 +137,30 @@ export const auctionSlice = createSlice({
         asset.labels[labelIndex].text = newText;
       }
     },
+
+    updateTypeOfLicense: (
+      state,
+      action: PayloadAction<{
+        assetId: number | string;
+        labelIndex: number;
+        newText: string;
+        typeOfLicense: {
+          type: string;
+        };
+      }>
+    ) => {
+      const { assetId, typeOfLicense, labelIndex, newText } = action.payload;
+
+      state.typeOfLicense[assetId] = typeOfLicense;
+
+      const asset = state.selectedAssets.find(
+        (asset) => asset.number === assetId
+      );
+
+      if (asset && asset.labels[labelIndex]) {
+        asset.labels[labelIndex].text = newText;
+      }
+    },
   },
 });
 
@@ -141,4 +172,5 @@ export const {
   updateAssetLabel,
   updateRoyalties,
   updateTermsModalData,
+  updateTypeOfLicense,
 } = auctionSlice.actions;

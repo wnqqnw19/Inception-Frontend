@@ -2,6 +2,7 @@ import { useState } from "react";
 import AssetField from "./AssetField";
 import RoyaltiesModal from "./modal/RoyaltiesModal";
 import TermsModal from "./modal/TermsModal";
+import TypeOfLicenseModal from "./modal/TypeOfLicenseModal";
 
 type Label = {
   text: string | number;
@@ -24,6 +25,8 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isPerpetualModalOpen, setIsPerpetualModalOpen] = useState(false);
   const [selectedAssetId, setSelectedAssetId] = useState<number>(0);
+  const [isTypeOfLicenseModalOpen, setIsTypeOfLicenselModalOpen] =
+    useState(false);
 
   const [labelIdx, setLabelIdx] = useState<number>(0);
 
@@ -39,9 +42,16 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
     setIsPerpetualModalOpen(true);
   };
 
+  const handleShowTypeOfLicenseModal = (assetId: number, idx: number) => {
+    setSelectedAssetId(assetId);
+    setLabelIdx(idx);
+    setIsTypeOfLicenselModalOpen(true);
+  };
+
   const handleCloseModal = () => {
     setIsModalOpen(false);
     setIsPerpetualModalOpen(false);
+    setIsTypeOfLicenselModalOpen(false);
   };
 
   return (
@@ -74,6 +84,9 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                       onShowPerpetualModal={() =>
                         handleShowPerpetualModal(asset.number, idx)
                       }
+                      onShowTypeOfLicenseModal={() =>
+                        handleShowTypeOfLicenseModal(asset.number, idx)
+                      }
                     />
                   </div>
                 ))}
@@ -98,6 +111,18 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
             <TermsModal
+              onClose={handleCloseModal}
+              assetId={selectedAssetId}
+              labelIndex={labelIdx}
+            />
+          </div>
+        </div>
+      )}
+
+      {isTypeOfLicenseModalOpen && (
+        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
+            <TypeOfLicenseModal
               onClose={handleCloseModal}
               assetId={selectedAssetId}
               labelIndex={labelIdx}
