@@ -16,12 +16,21 @@ interface AuctionState {
   subContent: any[];
   isLoading: boolean;
   selectedAssets: Asset[];
+  royalties: {
+    [assetId: string]: {
+      guaranteedPercentage: number | "";
+      standardPercentage: number | "";
+      selectedRadioOption: "Yes" | "No" | null;
+    };
+  };
 }
+
 const initialState: AuctionState = {
   videoType: 0,
   videoContent: "",
   subContent: [],
   selectedAssets: [],
+  royalties: {},
   isLoading: true,
 };
 
@@ -60,6 +69,22 @@ export const auctionSlice = createSlice({
         asset.labels[labelIndex].text = newText;
       }
     },
+
+    updateRoyalties: (
+      state,
+      action: PayloadAction<{
+        assetId: number | string;
+        royalties: {
+          guaranteedPercentage: number | "";
+          standardPercentage: number | "";
+          selectedRadioOption: "Yes" | "No" | null;
+        };
+      }>
+    ) => {
+      const { assetId, royalties } = action.payload;
+
+      state.royalties[assetId] = royalties;
+    },
   },
 });
 
@@ -69,4 +94,5 @@ export const {
   setSubContent,
   setSelectedAssets,
   updateAssetLabel,
+  updateRoyalties,
 } = auctionSlice.actions;

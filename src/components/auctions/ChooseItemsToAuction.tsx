@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useRef,
-  useState,
-} from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import PlusIcon from "@/assets/images/creator/plus.svg";
 import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
@@ -75,8 +69,7 @@ interface ChooseItemsToAuctionSectionProps {
 
 const ChooseItemsToAuctionSection: React.FC<
   ChooseItemsToAuctionSectionProps
-> = ({   handleNextBtn,
-  handlePrevBtn, }) => {
+> = ({ handleNextBtn, handlePrevBtn }) => {
   const [selectedRadioIndices, SetSelectedRadioIndices] = useState<number[]>(
     []
   );
@@ -130,11 +123,11 @@ const ChooseItemsToAuctionSection: React.FC<
 
   const handleClickPreviousBtn = () => {
     handlePrevBtn();
-   };
- 
-   const handleClickNextBtn = () => {
-     handleNextBtn();
-   };
+  };
+
+  const handleClickNextBtn = () => {
+    handleNextBtn();
+  };
 
   useEffect(() => {
     const selectedAssets: Asset[] = selectedRadioIndices
