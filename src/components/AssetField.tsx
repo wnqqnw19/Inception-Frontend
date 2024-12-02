@@ -78,12 +78,15 @@ const AssetField: React.FC<AssetFieldProps> = ({
             <span className="ml-2 text-xs leading-4 font-medium">No </span>
           )}
           {value}{" "}
-          {color === "#7030A0" && royalties?.selectedRadioOption === "Yes" && (
-            <span className="text-xs leading-4 font-medium">
-              :&nbsp;Guaranteed Royalties: {royalties.guaranteedPercentage || 0}
-              %, Standard: {royalties.standardPercentage || 0}% to creator
-            </span>
-          )}
+          {color === "#7030A0" &&
+            royalties?.selectedRadioOption === "Yes" &&
+            value.includes("Royalties") && (
+              <span className="text-xs leading-4 font-medium">
+                :&nbsp;Guaranteed Royalties:{" "}
+                {royalties.guaranteedPercentage || 0}
+                %, Standard: {royalties.standardPercentage || 0}% to creator
+              </span>
+            )}
         </span>
       )}
     </div>

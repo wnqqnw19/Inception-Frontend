@@ -22,11 +22,12 @@ type Label = {
 };
 
 type Asset = {
-  number: number | string;
+  number: number;
   title: string;
   hashtag: boolean;
   labels: Label[];
 };
+
 
 const quickAdd = [
   {
@@ -87,7 +88,7 @@ const ChooseItemsToAuctionSection: React.FC<
   };
 
   const [assetResults, setAssetResults] = useState<Asset[]>([]);
-  const [selectedAssetsData, setSelectedAssetsData] = useState<Asset[]>([]);
+  // const [selectedAssetsData, setSelectedAssetsData] = useState<Asset[]>([]);
 
   const handleModalClose = () => {
     setIsModalVisible(false);
