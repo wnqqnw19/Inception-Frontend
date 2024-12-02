@@ -295,7 +295,7 @@ const assets = [
     hashtag: false,
     labels: [
       {
-        text: "Copyright license, transferrable, Custom Copyright",
+        text: "Copyright License, transferrable, Custom Copyright",
         isBorder: false,
         text_color: "#000000",
       },
@@ -346,11 +346,11 @@ const assets = [
   },
   {
     number: 13,
-    title: "",
+    title: "Patent Sale",
     hashtag: false,
     labels: [
       {
-        text: "Patent Sale, Transferrable",
+        text: "Transferrable",
         isBorder: false,
         text_color: "#000000",
       },
@@ -373,11 +373,11 @@ const assets = [
   },
   {
     number: 14,
-    title: "",
+    title: "Patent License",
     hashtag: false,
     labels: [
       {
-        text: "Patent Non-Exclusive License, Transferrable",
+        text: "Non-Exclusive License, Transferrable",
         isBorder: false,
         text_color: "#000000",
       },
@@ -395,7 +395,7 @@ const assets = [
   },
   {
     number: 15,
-    title: "",
+    title: "Patent Exclusive License",
     hashtag: false,
     labels: [
       {
@@ -437,6 +437,33 @@ const assets = [
       },
       {
         text: "No creator Royalties",
+        isBorder: false,
+        text_color: "#000000",
+      },
+    ],
+  },
+  {
+    number: 17,
+    title: "TradTrademark Sale",
+    hashtag: false,
+    labels: [
+      {
+        text: "Exclusive",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "Transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "License",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "Creator Royalties",
         isBorder: false,
         text_color: "#000000",
       },

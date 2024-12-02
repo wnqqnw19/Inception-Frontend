@@ -4,11 +4,11 @@ import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
 import add_asset_items from "@/data/add-asset-items";
 import { useState } from "react";
 
-type onCloseProps = {
+type AddAssetsModalProps = {
   onClose: () => void;
+  onSelection: (selectedTitle: string) => void;
 };
-
-const AddAssetsModal = ({ onClose }: onCloseProps) => {
+const AddAssetsModal = ({ onClose, onSelection }: AddAssetsModalProps) => {
   const [selectedRadio, setSelectedRadio] = useState<{
     parentIndex: number | null;
     childIndex: number | null;
@@ -19,6 +19,17 @@ const AddAssetsModal = ({ onClose }: onCloseProps) => {
   };
 
   const handleDoneClick = () => {
+    if (
+      selectedRadio.parentIndex !== null &&
+      selectedRadio.childIndex !== null
+    ) {
+      const selectedTitle =
+        add_asset_items[selectedRadio.parentIndex].content[
+          selectedRadio.childIndex
+        ].name;
+
+      onSelection(selectedTitle);
+    }
     onClose();
   };
 

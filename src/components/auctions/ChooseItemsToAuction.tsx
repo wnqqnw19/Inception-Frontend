@@ -28,7 +28,6 @@ type Asset = {
   labels: Label[];
 };
 
-
 const quickAdd = [
   {
     id: 11,
@@ -63,6 +62,55 @@ function getAssetsByIndex(index: number) {
       return [assets[4]];
   }
 }
+
+function getAssetsByTitle(title: string) {
+  if (title.includes("Mp3 file")) {
+    return [assets[2]];
+  }
+  if (title.includes("Wav file")) {
+    return [assets[3]];
+  }
+  if (title.includes("Copyright rights (including files)")) {
+    return [assets[5]];
+  }
+  if (title.includes("Apple LOGIC File")) {
+    return [assets[4]];
+  }
+  if (title.includes("Digital Art")) {
+    return [assets[6]];
+  }
+  if (title.includes("Physical Art")) {
+    return [assets[7]];
+  }
+  if (title.includes("Copyright Rights to Digital Art")) {
+    return [assets[8]];
+  }
+  if (title.includes("Copyright Rights to Physical Art")) {
+    return [assets[9]];
+  }
+  if (title.includes("Patent Sale")) {
+    return [assets[12]];
+  }
+  if (title.includes("Patent License")) {
+    return [assets[13]];
+  }
+  if (title.includes("Patent Exclusive License")) {
+    return [assets[14]];
+  }
+  if (title.includes("Physical Article")) {
+    return [assets[15]];
+  }
+  if (title.includes("Copyright rights (including docs)")) {
+    return [assets[10], assets[11]];
+  }
+  if (title.includes("Trademark Sale")) {
+    return [assets[16]];
+  }
+
+  // Default case: Return assets[5] as an array
+  return [assets[5]];
+}
+
 interface ChooseItemsToAuctionSectionProps {
   handleNextBtn: () => void;
   handlePrevBtn: () => void;
@@ -149,13 +197,22 @@ const ChooseItemsToAuctionSection: React.FC<
     dispatch(setSelectedAssets(selectedAssets));
   }, [selectedRadioIndices]);
 
+  const handleModalSelection = (selectedTitle: string) => {
+    const addAssetResults = getAssetsByTitle(selectedTitle);
+    setAssetResults((prevAssets) => [...prevAssets, ...addAssetResults]);
+    setIsModalVisible(false);
+  };
+
   return (
     <>
       <div className="flex flex-col w-full mx-auto">
         {isModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
             <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
-              <AddAssetsModal onClose={handleModalClose} />
+              <AddAssetsModal
+                onClose={handleModalClose}
+                onSelection={handleModalSelection}
+              />
             </div>
           </div>
         )}
@@ -330,7 +387,7 @@ const ChooseItemsToAuctionSection: React.FC<
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row justify-end w-full items-center gap-2">
+        {/* <div className="flex flex-col sm:flex-row justify-end w-full items-center gap-2">
           <div className="w-full flex justify-start mt-3 sm:mt-5">
             {" "}
             <button
@@ -341,7 +398,7 @@ const ChooseItemsToAuctionSection: React.FC<
               <span className="sm:ml-2 text-18">Add Asset</span>
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
 
       <PreviousNextBtn
