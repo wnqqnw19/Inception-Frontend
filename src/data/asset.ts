@@ -444,28 +444,23 @@ const assets = [
   },
   {
     number: 17,
-    title: "TradTrademark Sale",
+    title: "Trademark Sale",
     hashtag: false,
     labels: [
       {
-        text: "Exclusive",
-        isBorder: true,
-        text_color: "#1375BD",
-      },
-      {
-        text: "Transferrable",
+        text: "Exclusive License, Transferrable",
         isBorder: false,
         text_color: "#000000",
       },
       {
-        text: "License",
+        text: "5 years",
         isBorder: true,
         text_color: "#1375BD",
       },
       {
         text: "Creator Royalties",
         isBorder: false,
-        text_color: "#000000",
+        text_color: "#7030A0",
       },
     ],
   },

@@ -66,6 +66,15 @@ export const auctionSlice = createSlice({
     setSelectedAssets: (state, action: PayloadAction<Asset[]>) => {
       state.selectedAssets = action.payload;
     },
+
+    appendSelectedAssets: (state, action: PayloadAction<Asset[]>) => {
+      state.selectedAssets = [...state.selectedAssets, ...action.payload];
+    },
+    removeAsset: (state, action: PayloadAction<number>) => {
+      state.selectedAssets = state.selectedAssets.filter(
+        (asset) => asset.number !== action.payload
+      );
+    },
     updateAssetLabel: (
       state,
       action: PayloadAction<{
@@ -170,6 +179,8 @@ export const {
   setSubContent,
   setSelectedAssets,
   updateAssetLabel,
+  appendSelectedAssets,
+  removeAsset,
   updateRoyalties,
   updateTermsModalData,
   updateTypeOfLicense,

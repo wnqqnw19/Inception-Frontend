@@ -11,7 +11,10 @@ import UnscalpableTicketsModal from "@/components/modal/UnscalpableTicketsModal"
 import FileUploadBeforeAuctionModal from "@/components/modal/FileUploadBeforeAuctionModal";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
-import { setSelectedAssets } from "@/redux/slices/auctionSlice";
+import {
+  appendSelectedAssets,
+  setSelectedAssets,
+} from "@/redux/slices/auctionSlice";
 import { Asset } from "next/font/google";
 import PreviousNextBtn from "../PreviousNextBtn";
 
@@ -107,8 +110,7 @@ function getAssetsByTitle(title: string) {
     return [assets[16]];
   }
 
-  // Default case: Return assets[5] as an array
-  return [assets[5]];
+  return [];
 }
 
 interface ChooseItemsToAuctionSectionProps {
@@ -136,7 +138,6 @@ const ChooseItemsToAuctionSection: React.FC<
   };
 
   const [assetResults, setAssetResults] = useState<Asset[]>([]);
-  // const [selectedAssetsData, setSelectedAssetsData] = useState<Asset[]>([]);
 
   const handleModalClose = () => {
     setIsModalVisible(false);
@@ -157,6 +158,16 @@ const ChooseItemsToAuctionSection: React.FC<
 
     const result = getAssetsByIndex(btnIndex);
     setAssetResults(result);
+  };
+
+  const handleModalSelection = (selectedTitle: string) => {
+    const addAssetResults = getAssetsByTitle(selectedTitle);
+
+    setAssetResults((prevAssets) => [...prevAssets, ...addAssetResults]);
+
+    dispatch(appendSelectedAssets(addAssetResults));
+
+    setIsModalVisible(false);
   };
 
   const handleAddPhysicalDigitalAsset = () => {
@@ -196,12 +207,6 @@ const ChooseItemsToAuctionSection: React.FC<
       .flat();
     dispatch(setSelectedAssets(selectedAssets));
   }, [selectedRadioIndices]);
-
-  const handleModalSelection = (selectedTitle: string) => {
-    const addAssetResults = getAssetsByTitle(selectedTitle);
-    setAssetResults((prevAssets) => [...prevAssets, ...addAssetResults]);
-    setIsModalVisible(false);
-  };
 
   return (
     <>
