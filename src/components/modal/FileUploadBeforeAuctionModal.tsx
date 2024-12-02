@@ -9,9 +9,30 @@ type onCloseProps = {
 
 const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
   const [fileName, setFileName] = useState<string | null>(null);
+  const [name, setName] = useState<string>("");
+  const [link, setLink] = useState<string>("");
+  const [description, setDescription] = useState<string>("");
+  const [errors, setErrors] = useState({
+    file: "",
+    name: "",
+    link: "",
+    description: "",
+  });
 
   const handleDoneClick = () => {
-    onClose();
+    const newErrors = {
+      file: fileName ? "" : "Please upload a file.",
+      name: name.trim() ? "" : "Name is required.",
+      link: link.trim() ? "" : "External link is required.",
+      description: description.trim() ? "" : "Description is required.",
+    };
+
+    setErrors(newErrors);
+
+    const isValid = Object.values(newErrors).every((error) => !error);
+    if (isValid) {
+      onClose();
+    }
   };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -19,6 +40,7 @@ const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
 
     if (file) {
       setFileName(file.name);
+      setErrors((prevErrors) => ({ ...prevErrors, file: "" }));
     }
   };
 
@@ -37,7 +59,7 @@ const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
           />
         </button>
         <div className="flex justify-center">
-          <p className="text-2xl leading-[38px] font-bold py-10 mx-auto:">
+          <p className="text-2xl leading-[38px] font-bold py-10 mx-auto">
             File Upload Before Auction
           </p>
         </div>
@@ -81,6 +103,9 @@ const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
                     Selected file: {fileName}
                   </p>
                 )}
+                {errors.file && (
+                  <p className="mt-2 text-red-500 text-sm">{errors.file}</p>
+                )}
               </div>
             </div>
           </div>
@@ -96,7 +121,12 @@ const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
               type="text"
               className="w-full p-3 border rounded-md border-gray-300 outline-orange-300"
               placeholder="Text"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
             />
+            {errors.name && (
+              <p className="mt-2 text-red-500 text-sm">{errors.name}</p>
+            )}
           </div>
 
           <div className="flex flex-col items-start w-full gap-1">
@@ -110,9 +140,14 @@ const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
               type="text"
               className="w-full p-3 border rounded-md border-gray-300 outline-orange-300"
               placeholder="Text"
+              value={link}
+              onChange={(e) => setLink(e.target.value)}
             />
+            {errors.link && (
+              <p className="mt-2 text-red-500 text-sm">{errors.link}</p>
+            )}
             <p className="text-base leading-[26px] font-normal text-[#00000090]">
-              {` Inception will include a link to this URL on this item's detail
+              {`Inception will include a link to this URL on this item's detail
               page, so that users can click to learn more about it. You are
               welcome to link to your own webpage with more details.`}
             </p>
@@ -128,9 +163,14 @@ const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
             <textarea
               className="w-full h-[92px] p-3 border rounded-md border-gray-300 outline-orange-300"
               placeholder="Text"
+              value={description}
+              onChange={(e) => setDescription(e.target.value)}
             />
+            {errors.description && (
+              <p className="mt-2 text-red-500 text-sm">{errors.description}</p>
+            )}
             <p className="text-base leading-[26px] font-normal text-[#00000090]">
-              {` The description will be included on the item's detail page
+              {`The description will be included on the item's detail page
               underneath its image. Markdown syntax is supported.`}
             </p>
           </div>

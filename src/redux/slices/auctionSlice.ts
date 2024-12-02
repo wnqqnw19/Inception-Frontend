@@ -16,13 +16,37 @@ interface AuctionState {
   subContent: any[];
   isLoading: boolean;
   selectedAssets: Asset[];
+  royalties: {
+    [assetId: string]: {
+      guaranteedPercentage: number | "";
+      standardPercentage: number | "";
+      selectedRadioOption: "Yes" | "No" | null;
+    };
+  };
+  termsData: {
+    [assetId: string]: {
+      selectedTerm: string | null;
+      performanceRequirements: string;
+      optionToRenew: string;
+    };
+  };
+
+  typeOfLicense: {
+    [assetId: string]: {
+      type: string;
+    };
+  };
 }
+
 const initialState: AuctionState = {
   videoType: 0,
   videoContent: "",
   subContent: [],
   selectedAssets: [],
+  royalties: {},
+  typeOfLicense: {},
   isLoading: true,
+  termsData: {},
 };
 
 export const auctionSlice = createSlice({
@@ -42,6 +66,15 @@ export const auctionSlice = createSlice({
     setSelectedAssets: (state, action: PayloadAction<Asset[]>) => {
       state.selectedAssets = action.payload;
     },
+
+    appendSelectedAssets: (state, action: PayloadAction<Asset[]>) => {
+      state.selectedAssets = [...state.selectedAssets, ...action.payload];
+    },
+    removeAsset: (state, action: PayloadAction<number>) => {
+      state.selectedAssets = state.selectedAssets.filter(
+        (asset) => asset.number !== action.payload
+      );
+    },
     updateAssetLabel: (
       state,
       action: PayloadAction<{
@@ -60,6 +93,83 @@ export const auctionSlice = createSlice({
         asset.labels[labelIndex].text = newText;
       }
     },
+
+    updateRoyalties: (
+      state,
+      action: PayloadAction<{
+        assetId: number | string;
+        labelIndex: number;
+        newText: string;
+        royalties: {
+          guaranteedPercentage: number | "";
+          standardPercentage: number | "";
+          selectedRadioOption: "Yes" | "No" | null;
+        };
+      }>
+    ) => {
+      const { assetId, royalties, labelIndex, newText } = action.payload;
+
+      state.royalties[assetId] = royalties;
+
+      const asset = state.selectedAssets.find(
+        (asset) => asset.number === assetId
+      );
+
+      if (asset && asset.labels[labelIndex]) {
+        asset.labels[labelIndex].text = newText;
+      }
+    },
+
+    updateTermsModalData: (
+      state,
+      action: PayloadAction<{
+        assetId: number | string;
+        labelIndex: number;
+        newText: string;
+        TermsData: {
+          selectedTerm: string | null;
+          performanceRequirements: string;
+          optionToRenew: string;
+        };
+      }>
+    ) => {
+      // state.termsModalData = { ...action.payload };
+      const { assetId, labelIndex, TermsData, newText } = action.payload;
+
+      state.termsData[assetId] = TermsData;
+
+      const asset = state.selectedAssets.find(
+        (asset) => asset.number === assetId
+      );
+
+      if (asset && asset.labels[labelIndex]) {
+        asset.labels[labelIndex].text = newText;
+      }
+    },
+
+    updateTypeOfLicense: (
+      state,
+      action: PayloadAction<{
+        assetId: number | string;
+        labelIndex: number;
+        newText: string;
+        typeOfLicense: {
+          type: string;
+        };
+      }>
+    ) => {
+      const { assetId, typeOfLicense, labelIndex, newText } = action.payload;
+
+      state.typeOfLicense[assetId] = typeOfLicense;
+
+      const asset = state.selectedAssets.find(
+        (asset) => asset.number === assetId
+      );
+
+      if (asset && asset.labels[labelIndex]) {
+        asset.labels[labelIndex].text = newText;
+      }
+    },
   },
 });
 
@@ -69,4 +179,9 @@ export const {
   setSubContent,
   setSelectedAssets,
   updateAssetLabel,
+  appendSelectedAssets,
+  removeAsset,
+  updateRoyalties,
+  updateTermsModalData,
+  updateTypeOfLicense,
 } = auctionSlice.actions;

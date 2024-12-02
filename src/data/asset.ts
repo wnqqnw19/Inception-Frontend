@@ -20,7 +20,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Creator Royalties- Guaranteed Royalties 5% to creator",
+        text: "Creator Royalties",
         isBorder: true,
         text_color: "#7030A0",
       },
@@ -52,7 +52,7 @@ const assets = [
         text_color: "#1375BD",
       },
       {
-        text: "Creator Royalties- Guaranteed Royalties 5% to creator",
+        text: "Creator Royalties",
         isBorder: true,
         text_color: "#7030A0",
       },
@@ -140,14 +140,19 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
-        isBorder: true,
-        text_color: "#7030A0",
-      },
-      {
-        text: "License Back, No creator royalties",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
+      },
+      {
+        text: "License Back",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: " No creator Royalties",
+        isBorder: true,
+        text_color: "#7030A0",
       },
     ],
   },
@@ -179,7 +184,7 @@ const assets = [
       {
         text: "Creator Royalties",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
     ],
   },
@@ -191,7 +196,7 @@ const assets = [
       {
         text: "Describe the Artwork",
         isBorder: false,
-        text_color: "#F26423",
+        text_color: "#e9182a",
       },
       {
         text: "Exclusive, transferrable",
@@ -206,7 +211,7 @@ const assets = [
       {
         text: "Creator Royalties",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
     ],
   },
@@ -231,7 +236,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -243,7 +248,7 @@ const assets = [
       {
         text: "Creator Royalties",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
     ],
   },
@@ -268,7 +273,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -280,7 +285,7 @@ const assets = [
       {
         text: "Creator Royalties",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
     ],
   },
@@ -290,7 +295,7 @@ const assets = [
     hashtag: false,
     labels: [
       {
-        text: "Copyright license, transferrable, Custom Copyright",
+        text: "Copyright License, transferrable, Custom Copyright",
         isBorder: false,
         text_color: "#000000",
       },
@@ -307,7 +312,7 @@ const assets = [
       {
         text: "No Creator Royalties",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
     ],
   },
@@ -335,22 +340,22 @@ const assets = [
       {
         text: "No Creator Royalties",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
     ],
   },
   {
     number: 13,
-    title: "",
+    title: "Patent Sale",
     hashtag: false,
     labels: [
       {
-        text: "Patent Sale, Transferrable",
+        text: "Transferrable",
         isBorder: false,
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -360,7 +365,7 @@ const assets = [
         text_color: "#1375BD",
       },
       {
-        text: "No creator royalties",
+        text: "No creator Royalties",
         isBorder: false,
         text_color: "#000000",
       },
@@ -368,21 +373,21 @@ const assets = [
   },
   {
     number: 14,
-    title: "",
+    title: "Patent License",
     hashtag: false,
     labels: [
       {
-        text: "Patent Non-Exclusive License, Transferrable",
+        text: "Non-Exclusive License, Transferrable",
         isBorder: false,
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
       },
       {
-        text: "No creator royalties",
+        text: "No creator Royalties",
         isBorder: false,
         text_color: "#000000",
       },
@@ -390,7 +395,7 @@ const assets = [
   },
   {
     number: 15,
-    title: "",
+    title: "Patent Exclusive License",
     hashtag: false,
     labels: [
       {
@@ -399,7 +404,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -409,7 +414,7 @@ const assets = [
         text_color: "#1375BD",
       },
       {
-        text: "No creator royalties",
+        text: "No creator Royalties",
         isBorder: false,
         text_color: "#000000",
       },
@@ -426,14 +431,36 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
       },
       {
-        text: "No creator royalties",
+        text: "No creator Royalties",
         isBorder: false,
         text_color: "#000000",
+      },
+    ],
+  },
+  {
+    number: 17,
+    title: "Trademark Sale",
+    hashtag: false,
+    labels: [
+      {
+        text: "Exclusive License, Transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "5 years",
+        isBorder: true,
+        text_color: "#1375BD",
+      },
+      {
+        text: "Creator Royalties",
+        isBorder: false,
+        text_color: "#7030A0",
       },
     ],
   },

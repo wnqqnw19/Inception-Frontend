@@ -21,6 +21,7 @@ const GroupAuctionItemsSection: React.FC<GroupAuctionItemsSectionProps> = ({
 
   const [isVisible, setIsVisible] = useState<boolean[]>([]);
   const [optionsCount, setOptionCount] = useState(0);
+
   useEffect(() => {
     setIsVisible(assets.map(() => true));
     setOptionCount(assets.length);
@@ -36,17 +37,19 @@ const GroupAuctionItemsSection: React.FC<GroupAuctionItemsSectionProps> = ({
 
   const handleClickPreviousBtn = () => {
     handlePrevBtn();
-   };
- 
-   const handleClickNextBtn = () => {
-     handleNextBtn();
-   };
+  };
+
+  const handleClickNextBtn = () => {
+    handleNextBtn();
+  };
+
+  const visibleItemsCount = isVisible.filter((visible) => visible).length;
 
   return (
     <>
       <div className="flex flex-col justify-center items-center gap-6 md:gap-10">
         <p className="text-page-title text-center mb-4 md:mb-6">
-          Group Auction Items
+          {visibleItemsCount > 0 ? "Group Auction Items" : "No Items To Group"}
         </p>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full xl:w-[1140px] h-auto rounded-xl sm:rounded-2xl lg:px-[50px] xl:px-0">

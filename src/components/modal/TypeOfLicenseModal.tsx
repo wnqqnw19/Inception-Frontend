@@ -3,9 +3,13 @@ import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import { useEffect, useState } from "react";
 import SingleSelectRadioButton from "../ui/radio/SingleSelectRadioButton";
+import { useDispatch, useSelector } from "react-redux";
+import { updateTypeOfLicense } from "@/redux/slices/auctionSlice";
 
 type onCloseProps = {
   onClose: () => void;
+  assetId: number;
+  labelIndex: number;
 };
 
 const license = [
@@ -15,19 +19,36 @@ const license = [
   "Won't Be Evil",
 ];
 
-const TypeOfLicenseModal = ({ onClose }: onCloseProps) => {
-  const [selectedLicense, setselectedLicense] = useState<string | null>(null);
+const TypeOfLicenseModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
+  const dispatch = useDispatch();
+  const typeoflicense = useSelector(
+    (state: any) => state.auction.typeOfLicense
+  );
+
+  const [selectedLicense, setSelectedLicense] = useState<string>(
+    typeoflicense[assetId]?.type || ""
+  );
 
   const handleDoneClick = () => {
-    onClose();
+    onClose(); 
   };
 
   useEffect(() => {
-    console.log("Selected Type of License:", selectedLicense);
-  }, [selectedLicense]);
+    if (selectedLicense) {
+      console.log("Selected Type of License:", selectedLicense);
+      dispatch(
+        updateTypeOfLicense({
+          assetId,
+          labelIndex,
+          newText: selectedLicense,
+          typeOfLicense: { type: selectedLicense },
+        })
+      );
+    }
+  }, [selectedLicense, dispatch, assetId, labelIndex]);
 
   const handleLicensesChange = (option: string) => {
-    setselectedLicense(option);
+    setSelectedLicense(option);
   };
 
   return (

@@ -5,7 +5,7 @@ const add_asset_items = [
       { name: "Mp3 file" },
       { name: "Wav file" },
       { name: "Copyright rights (including files)" },
-      { name: "LOGIC File" },
+      { name: "Apple LOGIC File" },
     ],
   },
   {

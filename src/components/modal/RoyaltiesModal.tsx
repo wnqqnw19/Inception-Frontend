@@ -3,12 +3,18 @@ import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import RadioButton from "../ui/radio/RadioButton";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { updateRoyalties } from "@/redux/slices/auctionSlice";
 
 type onCloseProps = {
   onClose: () => void;
+  assetId: number;
+  labelIndex: number;
 };
 
-const RoyaltiesModal = ({ onClose }: onCloseProps) => {
+const RoyaltiesModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
+  const dispatch = useDispatch();
+
   const [selectedRadioOption, setSeletedRadioOption] = useState<
     "Yes" | "No" | null
   >(null);
@@ -17,25 +23,82 @@ const RoyaltiesModal = ({ onClose }: onCloseProps) => {
   );
   const [standardPercentage, setStandardPercentage] = useState<number | "">("");
 
+  const [errors, setErrors] = useState({
+    guaranteedPercentage: "",
+    standardPercentage: "",
+  });
+
+  const validatePercentage = (value: number | ""): string => {
+    if (value === "") return "This field is required.";
+    if (value < 0) return "Percentage cannot be negative.";
+    if (value > 100) return "Percentage cannot exceed 100.";
+    return "";
+  };
+
   const handleDoneClick = () => {
-    onClose();
+    if (selectedRadioOption === "Yes") {
+      const guaranteedError = validatePercentage(guaranteedPercentage);
+      const standardError = validatePercentage(standardPercentage);
+
+      setErrors({
+        guaranteedPercentage: guaranteedError,
+        standardPercentage: standardError,
+      });
+
+      const newText = `Creator Royalties – Guaranteed Royalties ${guaranteedPercentage} % to creator`;
+
+      if (!guaranteedError && !standardError) {
+        dispatch(
+          updateRoyalties({
+            assetId,
+            labelIndex,
+            newText: newText,
+            royalties: {
+              guaranteedPercentage,
+              standardPercentage,
+              selectedRadioOption,
+            },
+          })
+        );
+        onClose();
+      }
+    } else {
+      const newText = "No Creator Royalties";
+      dispatch(
+        updateRoyalties({
+          assetId,
+          labelIndex,
+          newText: newText,
+          royalties: {
+            guaranteedPercentage,
+            standardPercentage,
+            selectedRadioOption,
+          },
+        })
+      );
+      onClose();
+    }
   };
 
   const handleRadioSelect = (option: "Yes" | "No") => {
     setSeletedRadioOption(option);
+    setErrors({ guaranteedPercentage: "", standardPercentage: "" });
   };
 
-  const handlePercentage = (
+  const handlePercentageChange = (
     e: React.ChangeEvent<HTMLInputElement>,
-    setPercentage: React.Dispatch<React.SetStateAction<number | "">>
+    setPercentage: React.Dispatch<React.SetStateAction<number | "">>,
+    fieldName: "guaranteedPercentage" | "standardPercentage"
   ) => {
     const value = parseFloat(e.target.value);
-    if (isNaN(value) || value < 0) {
+    const error = validatePercentage(value);
+
+    if (isNaN(value)) {
       setPercentage("");
-    } else if (value > 100) {
-      setPercentage(100);
+      setErrors((prev) => ({ ...prev, [fieldName]: "Invalid number." }));
     } else {
       setPercentage(value);
+      setErrors((prev) => ({ ...prev, [fieldName]: error }));
     }
   };
 
@@ -53,6 +116,7 @@ const RoyaltiesModal = ({ onClose }: onCloseProps) => {
             height={20}
           />
         </button>
+
         <div className="flex flex-col gap-10">
           <div className="flex justify-center">
             <p className="text-2xl leading-[38px] font-bold">Royalties</p>
@@ -84,7 +148,11 @@ const RoyaltiesModal = ({ onClose }: onCloseProps) => {
                                 value={guaranteedPercentage}
                                 className="w-[129px] p-3 border rounded-md border-gray-300 outline-orange-300"
                                 onChange={(e) =>
-                                  handlePercentage(e, setGuaranteedPercentage)
+                                  handlePercentageChange(
+                                    e,
+                                    setGuaranteedPercentage,
+                                    "guaranteedPercentage"
+                                  )
                                 }
                                 min="1"
                                 max="100"
@@ -94,10 +162,16 @@ const RoyaltiesModal = ({ onClose }: onCloseProps) => {
                                 %
                               </p>
                             </div>
+                            {errors.guaranteedPercentage && (
+                              <span className="text-red-500 text-sm">
+                                {errors.guaranteedPercentage}
+                              </span>
+                            )}
                           </div>
                           <li className="text-[#010101]">Inception fee: 3%</li>
                         </div>
                       </div>
+
                       <div className="flex flex-col gap-[14px]">
                         <p className="text-xl leading-9 font-normal text-[#010101]">
                           Standard Royalties
@@ -113,7 +187,11 @@ const RoyaltiesModal = ({ onClose }: onCloseProps) => {
                                 value={standardPercentage}
                                 className="w-[129px] p-3 border rounded-md border-gray-300 outline-orange-300"
                                 onChange={(e) =>
-                                  handlePercentage(e, setStandardPercentage)
+                                  handlePercentageChange(
+                                    e,
+                                    setStandardPercentage,
+                                    "standardPercentage"
+                                  )
                                 }
                                 min="0"
                                 max="100"
@@ -123,6 +201,11 @@ const RoyaltiesModal = ({ onClose }: onCloseProps) => {
                                 %
                               </p>
                             </div>
+                            {errors.standardPercentage && (
+                              <span className="text-red-500 text-sm">
+                                {errors.standardPercentage}
+                              </span>
+                            )}
                           </div>
                           <li className="text-[#010101]">Inception fee: 2%</li>
                         </div>
@@ -131,6 +214,7 @@ const RoyaltiesModal = ({ onClose }: onCloseProps) => {
                   </div>
                 )}
               </div>
+
               <div>
                 {" "}
                 <RadioButton
