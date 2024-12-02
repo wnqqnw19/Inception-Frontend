@@ -36,12 +36,18 @@ const AssetField: React.FC<AssetFieldProps> = ({
     (state: RootState) => state.auction.royalties[assetId]
   );
 
+  const terms = useSelector(
+    (state: RootState) => state.auction.termsData[assetId]
+  );
+
   const handleClickRoyalties = () => {
     onShowRoyaltiesModal();
   };
 
   const handleClickPerpetual = () => {
+    console.log("click perpetual");
     onShowPerpetualModal();
+    setValue(terms.selectedTerm as string);
   };
   return (
     <div
@@ -57,7 +63,11 @@ const AssetField: React.FC<AssetFieldProps> = ({
       onClick={() => {
         if (color == "#7030A0" && value.includes("Royalties")) {
           handleClickRoyalties();
-        } else if (color == "#1375BD" && value.includes("Perpetual")) {
+        } else if (
+          (color == "#1375BD" && value.includes("Select Term")) ||
+          value.includes("Years") ||
+          value.includes("Perpetual")
+        ) {
           handleClickPerpetual();
         } else if (color == "#e9182a") {
           setIsEditing(true);
@@ -74,14 +84,8 @@ const AssetField: React.FC<AssetFieldProps> = ({
           autoFocus
         />
       ) : (
-        <span
-          className={` ${
-            color === "#000000"
-              ? "text-base font-normal leading-[26px]"
-              : "text-xs leading-4 font-medium"
-          }`}
-        >
-          {color === "#7030A0" && royalties?.selectedRadioOption === "No" && (
+        <>
+          {/* {color === "#7030A0" && royalties?.selectedRadioOption === "No" && (
             <span className="ml-2 text-xs leading-4 font-medium">No </span>
           )}
           {value}{" "}
@@ -93,8 +97,37 @@ const AssetField: React.FC<AssetFieldProps> = ({
                 {royalties.guaranteedPercentage || 0}
                 %, Standard: {royalties.standardPercentage || 0}% to creator
               </span>
-            )}
-        </span>
+            )} */}
+          {color === "#000000" && (
+            <span className="text-base font-normal leading-[26px]">
+              {value}
+            </span>
+          )}
+          {color === "#7030A0" && (
+            <span className="text-xs leading-4 font-medium">
+              {royalties?.selectedRadioOption === "No" && (
+                <span className="ml-2 text-xs leading-4 font-medium">No </span>
+              )}
+              {value}
+              {royalties?.selectedRadioOption === "Yes" &&
+                value.includes("Royalties") && (
+                  <span className="text-xs leading-4 font-medium">
+                    :&nbsp;Guaranteed Royalties:{" "}
+                    {royalties.guaranteedPercentage || 0}
+                    %, Standard: {royalties.standardPercentage || 0}% to creator
+                  </span>
+                )}
+            </span>
+          )}
+          {color == "#1375BD" && (
+            <span className="text-xs leading-4 font-medium">
+              {" "}
+              {value.includes("Perpetual") || value.includes("Years")
+                ? terms.selectedTerm
+                : value}
+            </span>
+          )}
+        </>
       )}
     </div>
   );

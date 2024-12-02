@@ -16,15 +16,15 @@ const termOptions = ["Perpetual", "# Years"];
 const TermsModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
   const dispatch = useDispatch();
   const termsModalData = useSelector(
-    (state: any) => state.auction.termsModalData
+    (state: any) => state.auction.termsData
   );
 
-  const [selectedTerm, setSelectedTerm] = useState<string | null>(
+  const [selectedTerm, setSelectedTerm] = useState<string>(
     termsModalData.selectedTerm
   );
   const [performanceRequirements, setPerformanceRequirements] =
     useState<string>(termsModalData.performanceRequirements);
-    
+
   const [optionToRenew, setOptionToRenew] = useState<string>(
     termsModalData.optionToRenew
   );
@@ -36,9 +36,14 @@ const TermsModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
   const handleDoneClick = () => {
     dispatch(
       updateTermsModalData({
-        selectedTerm,
-        performanceRequirements,
-        optionToRenew,
+        assetId,
+        labelIndex,
+        newText: selectedTerm,
+        TermsData: {
+          selectedTerm,
+          performanceRequirements,
+          optionToRenew,
+        },
       })
     );
     onClose();

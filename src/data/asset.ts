@@ -140,9 +140,9 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
-        text_color: "#7030A0",
+        text_color: "#1375BD",
       },
       {
         text: "License Back",
@@ -150,7 +150,7 @@ const assets = [
         text_color: "#1375BD",
       },
       {
-        text: " No creator royalties",
+        text: " No creator Royalties",
         isBorder: true,
         text_color: "#7030A0",
       },
@@ -236,7 +236,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -273,7 +273,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -355,7 +355,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -365,7 +365,7 @@ const assets = [
         text_color: "#1375BD",
       },
       {
-        text: "No creator royalties",
+        text: "No creator Royalties",
         isBorder: false,
         text_color: "#000000",
       },
@@ -382,12 +382,12 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
       },
       {
-        text: "No creator royalties",
+        text: "No creator Royalties",
         isBorder: false,
         text_color: "#000000",
       },
@@ -404,7 +404,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -414,7 +414,7 @@ const assets = [
         text_color: "#1375BD",
       },
       {
-        text: "No creator royalties",
+        text: "No creator Royalties",
         isBorder: false,
         text_color: "#000000",
       },
@@ -431,12 +431,12 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Perpetual",
+        text: "Select Term",
         isBorder: true,
         text_color: "#1375BD",
       },
       {
-        text: "No creator royalties",
+        text: "No creator Royalties",
         isBorder: false,
         text_color: "#000000",
       },

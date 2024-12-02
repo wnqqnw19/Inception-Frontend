@@ -23,10 +23,12 @@ interface AuctionState {
       selectedRadioOption: "Yes" | "No" | null;
     };
   };
-  termsModalData: {
-    selectedTerm: string | null;
-    performanceRequirements: string;
-    optionToRenew: string;
+  termsData: {
+    [assetId: string]: {
+      selectedTerm: string | null;
+      performanceRequirements: string;
+      optionToRenew: string;
+    };
   };
 }
 
@@ -37,11 +39,7 @@ const initialState: AuctionState = {
   selectedAssets: [],
   royalties: {},
   isLoading: true,
-  termsModalData: {
-    selectedTerm: null,
-    performanceRequirements: "",
-    optionToRenew: "",
-  },
+  termsData: {},
 };
 
 export const auctionSlice = createSlice({
@@ -109,12 +107,28 @@ export const auctionSlice = createSlice({
     updateTermsModalData: (
       state,
       action: PayloadAction<{
-        selectedTerm: string | null;
-        performanceRequirements: string;
-        optionToRenew: string;
+        assetId: number | string;
+        labelIndex: number;
+        newText: string;
+        TermsData: {
+          selectedTerm: string | null;
+          performanceRequirements: string;
+          optionToRenew: string;
+        };
       }>
     ) => {
-      state.termsModalData = { ...action.payload };
+      // state.termsModalData = { ...action.payload };
+      const { assetId, labelIndex, TermsData, newText } = action.payload;
+
+      state.termsData[assetId] = TermsData;
+
+      const asset = state.selectedAssets.find(
+        (asset) => asset.number === assetId
+      );
+
+      if (asset && asset.labels[labelIndex]) {
+        asset.labels[labelIndex].text = newText;
+      }
     },
   },
 });
