@@ -4,8 +4,17 @@ import { useSelector } from "react-redux";
 import SelectedAssetToAuctionItem from "../ui/SelectedAssetToAuctionItem";
 import AssetGroupRadioButton from "./radio/AssetGroupRadioButton";
 import { useEffect, useState } from "react";
+import PreviousNextBtn from "../PreviousNextBtn";
 
-const GroupAuctionItemsSection = () => {
+interface GroupAuctionItemsSectionProps {
+  handleNextBtn: () => void;
+  handlePrevBtn: () => void;
+}
+
+const GroupAuctionItemsSection: React.FC<GroupAuctionItemsSectionProps> = ({
+  handleNextBtn,
+  handlePrevBtn,
+}) => {
   const assets = useSelector(
     (state: any) => state.auction?.selectedAssets || []
   );
@@ -25,32 +34,47 @@ const GroupAuctionItemsSection = () => {
     });
   };
 
-  return (
-    <div className="flex flex-col justify-center items-center gap-6 md:gap-10">
-      <p className="text-page-title text-center mb-4 md:mb-6">
-        Group Auction Items
-      </p>
+  const handleClickPreviousBtn = () => {
+    handlePrevBtn();
+   };
+ 
+   const handleClickNextBtn = () => {
+     handleNextBtn();
+   };
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full xl:w-[1140px] h-auto rounded-xl sm:rounded-2xl lg:px-[50px] xl:px-0">
-        {assets.map(
-          (asset: any, index: number) =>
-            isVisible[index] && (
-              <div
-                key={index}
-                className="flex flex-row md:flex-col xl:flex-row gap-8"
-              >
-                <AssetGroupRadioButton optionsCount={optionsCount} />
-                <SelectedAssetToAuctionItem
-                  assetNumber={String(asset.number)}
-                  title={asset.title}
-                  labels={asset.labels}
-                  onClose={() => handleClose(index)}
-                />
-              </div>
-            )
-        )}
+  return (
+    <>
+      <div className="flex flex-col justify-center items-center gap-6 md:gap-10">
+        <p className="text-page-title text-center mb-4 md:mb-6">
+          Group Auction Items
+        </p>
+
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 w-full xl:w-[1140px] h-auto rounded-xl sm:rounded-2xl lg:px-[50px] xl:px-0">
+          {assets.map(
+            (asset: any, index: number) =>
+              isVisible[index] && (
+                <div
+                  key={index}
+                  className="flex flex-row md:flex-col xl:flex-row gap-8"
+                >
+                  <AssetGroupRadioButton optionsCount={optionsCount} />
+                  <SelectedAssetToAuctionItem
+                    assetNumber={String(asset.number)}
+                    title={asset.title}
+                    labels={asset.labels}
+                    onClose={() => handleClose(index)}
+                  />
+                </div>
+              )
+          )}
+        </div>
       </div>
-    </div>
+
+      <PreviousNextBtn
+        handleClickPreviousBtn={handleClickPreviousBtn}
+        handleClickNextBtn={handleClickNextBtn}
+      />
+    </>
   );
 };
 

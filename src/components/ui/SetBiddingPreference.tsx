@@ -1,16 +1,13 @@
 import {
   forwardRef,
-  use,
   useEffect,
   useImperativeHandle,
   useState,
 } from "react";
 import Image from "next/image";
 import PlusIcon from "@/assets/images/creator/plus.svg";
-import RadioButton from "./radio/RadioButton";
 
 const SetBiddingPreference = forwardRef((props, ref) => {
-  // const [wallets, setWallets] = useState<number[]>([1, 2]);
   const [wallets, setWallets] = useState<
     { address: string; percentage: number }[]
   >([
@@ -156,12 +153,6 @@ const SetBiddingPreference = forwardRef((props, ref) => {
   return (
     <div className="flex flex-col w-full lg:w-[679px] h-fit border border-[#01010133] rounded-2xl p-8 gap-8">
       <div className="flex flex-col gap-[14px]">
-        {/* <RadioButton
-          label="Auction"
-          isSelected={isSelectedAuctionRadio}
-          onClick={handleClickAuctionRadio}
-        />
-        {isSelectedAuctionRadio && ( */}
         <span className="text-20">Auction</span>
         <div className="flex">
           <div className="w-9"></div>

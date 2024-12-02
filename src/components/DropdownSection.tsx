@@ -30,7 +30,6 @@ const DropdownSection: React.FC<DropdownSectionProps> = ({
   initialVisibleItems = 3,
   onItemClick,
 }) => {
-  console.log(selectedItemTitle)
   const [isExplanded, SetIsExpanded] = useState(false);
   const [isShownChevron, SetIsShownChevron] = useState(true);
   const [selectedRadioIndex, SetSelectedRadioIndex] = useState<number | null>(

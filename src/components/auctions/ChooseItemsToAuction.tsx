@@ -1,6 +1,12 @@
 "use client";
 
-import { forwardRef, useImperativeHandle, useRef, useState } from "react";
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 import Image from "next/image";
 import PlusIcon from "@/assets/images/creator/plus.svg";
 import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
@@ -13,6 +19,7 @@ import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { setSelectedAssets } from "@/redux/slices/auctionSlice";
 import { Asset } from "next/font/google";
+import PreviousNextBtn from "../PreviousNextBtn";
 
 type Label = {
   text: string | number;
@@ -61,90 +68,95 @@ function getAssetsByIndex(index: number) {
       return [assets[4]];
   }
 }
-
-interface ChooseItemsToAuctionMethods {
-  saveSelectedAssets: () => void;
+interface ChooseItemsToAuctionSectionProps {
+  handleNextBtn: () => void;
+  handlePrevBtn: () => void;
 }
 
-const ChooseItemsToAuctionSection = forwardRef<ChooseItemsToAuctionMethods>(
-  (props, ref) => {
-    const [selectedRadioIndices, SetSelectedRadioIndices] = useState<number[]>(
-      []
-    );
+const ChooseItemsToAuctionSection: React.FC<
+  ChooseItemsToAuctionSectionProps
+> = ({   handleNextBtn,
+  handlePrevBtn, }) => {
+  const [selectedRadioIndices, SetSelectedRadioIndices] = useState<number[]>(
+    []
+  );
 
-    const dispatch = useDispatch<AppDispatch>();
+  const dispatch = useDispatch<AppDispatch>();
 
-    const handleRadioChange = (index: number) => {
-      if (selectedRadioIndices.includes(index)) {
-        SetSelectedRadioIndices((prev) => prev.filter((i) => i !== index));
-      } else if (selectedRadioIndices.length < 3) {
-        SetSelectedRadioIndices((prev) => [...prev, index]);
-      } else {
-        SetSelectedRadioIndices((prev) => [...prev, index]);
-      }
-    };
+  const handleRadioChange = (index: number) => {
+    if (selectedRadioIndices.includes(index)) {
+      SetSelectedRadioIndices((prev) => prev.filter((i) => i !== index));
+    } else if (selectedRadioIndices.length < 3) {
+      SetSelectedRadioIndices((prev) => [...prev, index]);
+    } else {
+      SetSelectedRadioIndices((prev) => [...prev, index]);
+    }
+  };
 
-    const [assetResults, setAssetResults] = useState<Asset[]>([]);
+  const [assetResults, setAssetResults] = useState<Asset[]>([]);
+  const [selectedAssetsData, setSelectedAssetsData] = useState<Asset[]>([]);
 
-    const handleModalClose = () => {
-      setIsModalVisible(false);
-      setUnscalpableTicketsModalVisible(false);
-      setIsFileUploadModalVisible(false);
-    };
+  const handleModalClose = () => {
+    setIsModalVisible(false);
+    setUnscalpableTicketsModalVisible(false);
+    setIsFileUploadModalVisible(false);
+  };
 
-    const [isModalVisible, setIsModalVisible] = useState(false);
-    const [
-      isUnscalpableTicketsModalVisible,
-      setUnscalpableTicketsModalVisible,
-    ] = useState(false);
+  const [isModalVisible, setIsModalVisible] = useState(false);
+  const [isUnscalpableTicketsModalVisible, setUnscalpableTicketsModalVisible] =
+    useState(false);
 
-    const [isFileUploadModalVisible, setIsFileUploadModalVisible] =
-      useState(false);
+  const [isFileUploadModalVisible, setIsFileUploadModalVisible] =
+    useState(false);
 
-    const handleAddCommonSelection = (btnIndex: number) => {
-      const preselectIndices = [1, 2, 3];
-      SetSelectedRadioIndices(preselectIndices);
+  const handleAddCommonSelection = (btnIndex: number) => {
+    const preselectIndices = [1, 2, 3];
+    SetSelectedRadioIndices(preselectIndices);
 
-      const result = getAssetsByIndex(btnIndex);
-      setAssetResults(result);
-    };
+    const result = getAssetsByIndex(btnIndex);
+    setAssetResults(result);
+  };
 
-    const handleEdit = () => {};
+  const handleAddPhysicalDigitalAsset = () => {
+    setIsModalVisible(true);
+  };
+  const handleAddFileAsset = () => {
+    setIsFileUploadModalVisible(true);
+  };
 
-    const handleAddPhysicalDigitalAsset = () => {
-      setIsModalVisible(true);
-    };
-    const handleAddFileAsset = () => {
-      setIsFileUploadModalVisible(true);
-    };
+  const handleAddUnscalpableTickets = () => {
+    setUnscalpableTicketsModalVisible(true);
+  };
 
-    const handleAddUnscalpableTickets = () => {
-      setUnscalpableTicketsModalVisible(true);
-    };
+  const handleClickPreviousBtn = () => {
+    handlePrevBtn();
+   };
+ 
+   const handleClickNextBtn = () => {
+     handleNextBtn();
+   };
 
-    useImperativeHandle(ref, () => ({
-      saveSelectedAssets() {
-        const selectedAssets: Asset[] = selectedRadioIndices
-          .map((index) => {
-            if (index === 1) {
-              return assets[0];
-            }
-            if (index === 2) {
-              return assets[1];
-            }
-            if (index === 3) {
-              return assetResults;
-            } else {
-              return [];
-            }
-          })
-          .flat();
+  useEffect(() => {
+    const selectedAssets: Asset[] = selectedRadioIndices
+      .map((index) => {
+        if (index === 1) {
+          return assets[0];
+        }
+        if (index === 2) {
+          return assets[1];
+        }
+        if (index === 3) {
+          return assetResults;
+        } else {
+          return [];
+        }
+      })
+      .flat();
+    dispatch(setSelectedAssets(selectedAssets));
+  }, [selectedRadioIndices]);
 
-        dispatch(setSelectedAssets(selectedAssets));
-      },
-    }));
-
-    return (
+  return (
+    <>
       <div className="flex flex-col w-full mx-auto">
         {isModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
@@ -204,9 +216,9 @@ const ChooseItemsToAuctionSection = forwardRef<ChooseItemsToAuctionMethods>(
 
                 {selectedRadioIndices.includes(index) &&
                   (index === 1 ? (
-                    <AssetBox assets={[assets[0]]} handleEdit={handleEdit} />
+                    <AssetBox assets={[assets[0]]} />
                   ) : index === 2 ? (
-                    <AssetBox assets={[assets[1]]} handleEdit={handleEdit} />
+                    <AssetBox assets={[assets[1]]} />
                   ) : (
                     <button
                       onClick={() => handleAddPhysicalDigitalAsset()}
@@ -224,7 +236,7 @@ const ChooseItemsToAuctionSection = forwardRef<ChooseItemsToAuctionMethods>(
                     </button>
                   ))}
                 {index == 3 && selectedRadioIndices.includes(index) && (
-                  <AssetBox assets={assetResults} handleEdit={handleEdit} />
+                  <AssetBox assets={assetResults} />
                 )}
               </div>
             ))}
@@ -337,8 +349,12 @@ const ChooseItemsToAuctionSection = forwardRef<ChooseItemsToAuctionMethods>(
           </div>
         </div>
       </div>
-    );
-  }
-);
 
+      <PreviousNextBtn
+        handleClickPreviousBtn={handleClickPreviousBtn}
+        handleClickNextBtn={handleClickNextBtn}
+      />
+    </>
+  );
+};
 export default ChooseItemsToAuctionSection;

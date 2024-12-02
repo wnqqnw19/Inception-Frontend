@@ -5,6 +5,11 @@ const assets = [
     hashtag: true,
     labels: [
       {
+        text: "#",
+        isBorder: false,
+        text_color: "#e9182a",
+      },
+      {
         text: "Non-exclusive",
         isBorder: true,
         text_color: "#1375BD",

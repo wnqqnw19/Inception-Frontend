@@ -42,6 +42,24 @@ export const auctionSlice = createSlice({
     setSelectedAssets: (state, action: PayloadAction<Asset[]>) => {
       state.selectedAssets = action.payload;
     },
+    updateAssetLabel: (
+      state,
+      action: PayloadAction<{
+        assetId: number | string;
+        labelIndex: number;
+        newText: string;
+      }>
+    ) => {
+      const { assetId, labelIndex, newText } = action.payload;
+
+      const asset = state.selectedAssets.find(
+        (asset) => asset.number === assetId
+      );
+
+      if (asset && asset.labels[labelIndex]) {
+        asset.labels[labelIndex].text = newText;
+      }
+    },
   },
 });
 
@@ -50,4 +68,5 @@ export const {
   setVideoContent,
   setSubContent,
   setSelectedAssets,
+  updateAssetLabel,
 } = auctionSlice.actions;

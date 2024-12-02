@@ -31,9 +31,6 @@ const OwnershipDropdown: React.FC<OwnershipDropdownProps> = ({
 
   const handleSelect = (item: string) => {
     setSelectedOption(item);
-
-    console.log(selectedOption);
-
     if (onSelect) {
       onSelect(item);
     }
