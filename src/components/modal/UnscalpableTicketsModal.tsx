@@ -30,7 +30,6 @@ const assets = [
 
 const UnscalpableTicketsModal = ({ onClose }: onCloseProps) => {
   const handleDoneClick = () => {
-    console.log("Clicked Done Button");
     onClose();
   };
 

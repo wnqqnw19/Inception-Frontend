@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import music_items from "@/data/music-items";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
@@ -14,6 +15,7 @@ import RadioButtonWithHashtag from "@/components/ui/radio/RadioButtonWithHashtag
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import performance_arts from "@/data/performance-arts";
+import PreviousNextBtn from "../PreviousNextBtn";
 
 const genreData = [
   { data: music_items, columns: 2 },
@@ -25,7 +27,15 @@ type ItemDataProps = {
   hashtag: string;
 };
 
-const ChooseItemsSection = () => {
+interface ChooseItemsSectionProps {
+  handleNextBtn: () => void;
+  handlePrevBtn: () => void;
+}
+
+const ChooseItemsSection: React.FC<ChooseItemsSectionProps> = ({
+  handleNextBtn,
+  handlePrevBtn,
+}) => {
   const videoContent = useSelector<RootState, string>(
     (state) => state.auction.videoContent
   );
@@ -34,7 +44,6 @@ const ChooseItemsSection = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    console.log({ videoContent });
     if (!videoContent) return;
     switch (videoContent) {
       case "Music":
@@ -105,45 +114,60 @@ const ChooseItemsSection = () => {
     return <div className="text-center">Loading...</div>;
   }
 
+  const handleClickPreviousBtn = () => {
+   handlePrevBtn();
+  };
+
+  const handleClickNextBtn = () => {
+    handleNextBtn();
+  };
+
   return (
-    <div className="flex flex-col w-full sm:w-[400px] md:w-[610px] lg:w-[808px] mx-auto">
-      <ToastContainer
-        autoClose={5000}
-        closeOnClick
-        hideProgressBar={true}
-        draggable
-      />
-      <div className="flex flex-col text-center mb-6 md:mb-10 gap-2">
-        <p className="text-36  text-black">Choose Your {videoContent}</p>
-        <p className="text-16">Add Up to 3</p>
-      </div>
-      <div className="border rounded-xl sm:rounded-2xl px-4 sm:px-8 pb-6 sm:pb-8 border-[#cbd0d7] mb-4">
-        <div>
-          <SearchBar
-            ref={searchBarRef}
-            data={currentGenres.data}
-            onSearchResults={handleSearchResults}
-          />
-          <div
-            className={`mt-10 grid gap-4 ${
-              columns === 1 ? "grid-cols-2" : `grid-cols-1 md:grid-cols-2`
-            }`}
-          >
-            {filteredGenres.map((item, index) => (
-              <RadioButtonWithHashtag
-                label={item.genre}
-                hashtag={item.hashtag}
-                onClick={() => handleRadioSelect(item.genre)}
-                isSelected={
-                  subContent.some((e) => e === item.genre) ? true : false
-                }
-                key={index}
-              />
-            ))}
+    <>
+      <div className="flex flex-col w-full sm:w-[400px] md:w-[610px] lg:w-[808px] mx-auto">
+        <ToastContainer
+          autoClose={5000}
+          closeOnClick
+          hideProgressBar={true}
+          draggable
+        />
+        <div className="flex flex-col text-center mb-6 md:mb-10 gap-2">
+          <p className="text-36  text-black">Choose Your {videoContent}</p>
+          <p className="text-16">Add Up to 3</p>
+        </div>
+        <div className="border rounded-xl sm:rounded-2xl px-4 sm:px-8 pb-6 sm:pb-8 border-[#cbd0d7] mb-4">
+          <div>
+            <SearchBar
+              ref={searchBarRef}
+              data={currentGenres.data}
+              onSearchResults={handleSearchResults}
+            />
+            <div
+              className={`mt-10 grid gap-4 ${
+                columns === 1 ? "grid-cols-2" : `grid-cols-1 md:grid-cols-2`
+              }`}
+            >
+              {filteredGenres.map((item, index) => (
+                <RadioButtonWithHashtag
+                  label={item.genre}
+                  hashtag={item.hashtag}
+                  onClick={() => handleRadioSelect(item.genre)}
+                  isSelected={
+                    subContent.some((e) => e === item.genre) ? true : false
+                  }
+                  key={index}
+                />
+              ))}
+            </div>
           </div>
         </div>
       </div>
-    </div>
+
+      <PreviousNextBtn
+        handleClickPreviousBtn={handleClickPreviousBtn}
+        handleClickNextBtn={handleClickNextBtn}
+      />
+    </>
   );
 };
 

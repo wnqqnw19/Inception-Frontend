@@ -8,7 +8,6 @@ const API_BASE_URL = "http://127.0.0.1:5000/api/auth";
 
 const AuthButton = () => {
   const { isConnected, provider, connect, logout, userInfo } = useWeb3Auth();
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { user, setUser } = useContext(UserContext);
 
   const name = userInfo?.name ?? "";
@@ -21,8 +20,6 @@ const AuthButton = () => {
     const fetchAddress = async () => {
       if (provider) {
         try {
-          console.log(userInfo);
-          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const ethersProvider = new ethers.BrowserProvider(provider as any);
           const signer = await ethersProvider.getSigner();
           const walletAddress = await signer.getAddress();
@@ -36,7 +33,6 @@ const AuthButton = () => {
               verifierId,
               walletAddress,
             });
-            console.log(userData);
             const {
               data: { nonce },
             } = await axios.post(`${API_BASE_URL}/request-nonce`, {
@@ -60,7 +56,6 @@ const AuthButton = () => {
           if (error instanceof Error) {
             console.log("Error fetching wallet address:", error.message);
 
-            // eslint-disable-next-line @typescript-eslint/no-explicit-any
             if ((error as any).code === 5222) {
               console.error("Invalid session. Clearing session...");
               await logout();

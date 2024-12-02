@@ -28,7 +28,6 @@ export const loginOrRegister = async ({
       verifierId,
     });
 
-    console.log("response: ", response);
     return response.data.user;
   } catch (error) {
     console.error("API Error:", error);

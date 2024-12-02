@@ -1,25 +1,32 @@
+import { updateAssetLabel } from "@/redux/slices/auctionSlice";
 import { useState } from "react";
+import { useDispatch } from "react-redux";
 
 interface AssetFieldProps {
   text: string | number;
   color: string;
   isBorder: boolean;
+  assetId: number | string;
+  labelIndex: number;
   onShowRoyaltiesModal: () => void;
-  onEdit: (value: string) => void;
 }
 
 const AssetField: React.FC<AssetFieldProps> = ({
   text,
   color,
   isBorder,
+  assetId,
+  labelIndex,
   onShowRoyaltiesModal,
-  onEdit,
 }: AssetFieldProps) => {
+
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState<string>(text.toString());
 
+  const dispatch = useDispatch();
+
   const handleSave = () => {
-    onEdit(value);
+    dispatch(updateAssetLabel({ assetId, labelIndex, newText: value }));
     setIsEditing(false);
   };
 
@@ -32,8 +39,8 @@ const AssetField: React.FC<AssetFieldProps> = ({
       className={`w-fit px-2 ${
         color == "#1375BD"
           ? "text-[#1375BD] border-[#1375BD33]"
-          : color == "#F26423"
-          ? "text-[#F26423]"
+          : color == "#e9182a"
+          ? "text-[#e9182a]"
           : color == "#7030A0"
           ? "text-[#7030A0] border-[#7030A033]"
           : "text-black"
@@ -41,7 +48,7 @@ const AssetField: React.FC<AssetFieldProps> = ({
       onClick={() => {
         if (color == "#7030A0") {
           handleClickRoyalties();
-        } else if (color == "#1375BD") {
+        } else if (color == "#e9182a") {
           setIsEditing(true);
         }
       }}

@@ -11,7 +11,6 @@ const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
   const [fileName, setFileName] = useState<string | null>(null);
 
   const handleDoneClick = () => {
-    console.log("Clicked Done Button");
     onClose();
   };
 

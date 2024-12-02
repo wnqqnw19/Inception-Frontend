@@ -17,10 +17,9 @@ type Asset = {
 
 type Props = {
   assets: Asset[];
-  handleEdit: () => void;
 };
 
-const AssetBox: React.FC<Props> = ({ assets, handleEdit }) => {
+const AssetBox: React.FC<Props> = ({ assets }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const handleCloseModal = () => {
@@ -40,16 +39,17 @@ const AssetBox: React.FC<Props> = ({ assets, handleEdit }) => {
                 {asset.title}
               </p>
               <div className="flex flex-wrap items-center gap-2">
-                {asset.hashtag && (
+                {/* {asset.hashtag && (
                   <span className="text-[#F26423]">#, &nbsp; </span>
-                )}
+                )} */}
                 {asset.labels.map((iitem, idx) => (
                   <div key={idx}>
                     <AssetField
                       text={iitem.text}
                       color={iitem.text_color}
                       isBorder={iitem.isBorder}
-                      onEdit={handleEdit}
+                      assetId={asset.number}
+                      labelIndex={idx}
                       onShowRoyaltiesModal={() => setIsModalOpen(true)}
                     />
                   </div>
