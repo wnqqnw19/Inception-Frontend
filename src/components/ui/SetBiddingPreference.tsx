@@ -179,7 +179,7 @@ const SetBiddingPreference = forwardRef(
                 </div>
               </div>
               {errors.startingBid && (
-                <p className="text-red-500 text-sm">{errors.startingBid}</p>
+                <p className="text-red-500 text-sm text-end">{errors.startingBid}</p>
               )}
               <div className=" flex gap-[13px]">
                 <li className="text-16">Minimum Winning Bid: </li>
@@ -197,7 +197,7 @@ const SetBiddingPreference = forwardRef(
                 </div>
               </div>
               {errors.minWinningBid && (
-                <p className="text-red-500 text-sm">{errors.minWinningBid}</p>
+                <p className="text-red-500 text-sm text-end">{errors.minWinningBid}</p>
               )}
               <li className="text-16">Can be 0</li>
             </div>
@@ -223,7 +223,7 @@ const SetBiddingPreference = forwardRef(
                 </div>
               </div>
               {errors.fee && (
-                <p className="text-red-500 text-sm">{errors.fee}</p>
+                <p className="text-red-500 text-sm text-end">{errors.fee}</p>
               )}
               <li className="text-16">Can be 0</li>
             </div>
