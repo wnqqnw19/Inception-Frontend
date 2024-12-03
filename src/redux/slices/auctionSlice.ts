@@ -10,6 +10,17 @@ type Asset = {
     text_color: string;
   }[];
 };
+
+interface BiddingPreferences {
+  fee: string;
+  startingBid: string;
+  minWinnigBid: string;
+  wallets: {
+    address: string;
+    percentage: number;
+  }[];
+}
+
 interface AuctionState {
   videoType: number;
   videoContent: string;
@@ -36,6 +47,10 @@ interface AuctionState {
       type: string;
     };
   };
+
+  biddingPreferences: {
+    [groupId: number]: BiddingPreferences;
+  };
 }
 
 const initialState: AuctionState = {
@@ -47,6 +62,7 @@ const initialState: AuctionState = {
   typeOfLicense: {},
   isLoading: true,
   termsData: {},
+  biddingPreferences: {},
 };
 
 export const auctionSlice = createSlice({
@@ -97,7 +113,6 @@ export const auctionSlice = createSlice({
     },
 
     // Adds or updates a custom label for an a asset
-
     updateCustomLabel: (
       state,
       action: PayloadAction<{
@@ -196,6 +211,22 @@ export const auctionSlice = createSlice({
         asset.labels[labelIndex].text = newText;
       }
     },
+
+    addBiddingPreferences: (
+      state,
+      action: PayloadAction<{
+        groupId: number;
+        preferences: BiddingPreferences;
+      }>
+    ) => {
+      const { groupId, preferences } = action.payload;
+
+      if (!state.biddingPreferences) {
+        state.biddingPreferences = {};
+      }
+
+      state.biddingPreferences[groupId] = preferences;
+    },
   },
 });
 
@@ -211,4 +242,5 @@ export const {
   updateTermsModalData,
   updateTypeOfLicense,
   updateCustomLabel,
+  addBiddingPreferences
 } = auctionSlice.actions;

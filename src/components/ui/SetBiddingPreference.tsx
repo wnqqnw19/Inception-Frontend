@@ -147,6 +147,13 @@ const SetBiddingPreference = forwardRef(
       validateMinWinningBid,
       validateFee,
       validateWallets,
+
+      getValues: () => ({
+        fee,
+        startingBid,
+        minWinningBid,
+        wallets,
+      }),
     }));
 
     return (
