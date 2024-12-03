@@ -26,10 +26,12 @@ interface LiveAuctionListItemSectionProps {
 }
 
 const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
-  handlePrevBtn
+  handlePrevBtn,
 }) => {
+  const [loading, setLoading] = useState(false);
+
   const [formData, setFormData] = useState<FormData>({
-    age: 0,
+    age: 18,
     location: "",
     profession: "",
     talent: "",
@@ -79,24 +81,44 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     }));
   };
 
-  const handleSubmit = (): boolean => {
+  const handleSubmit = async (): Promise<boolean> => {
     if (validateInput()) {
-      return true;
+      try {
+        setLoading(true);
+        const response = await fetch("/api/auction", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        });
+
+        if (response.ok) {
+          return true;
+        } else {
+          console.error("Failed to submit form data.");
+          return false;
+        }
+      } catch (error) {
+        console.error("Error submitting form data:", error);
+        return false;
+      } finally {
+        setLoading(false);
+      }
     } else {
       console.error("Validation errors", errors);
       return false;
     }
   };
 
-  const handleClickPreviousBtn = () => {
-    handlePrevBtn()
+  const handleClickFinishBtn = async () => {
+    if (await handleSubmit()) {
+      router.push("/auction/creator");
+    }
   };
 
-  const handleClickFinishBtn = () => {
-    // if (handleSubmit()) {
-    //  router.push("/auction/creator");
-    // }
-    router.push("/auction/creator");
+  const handleClickPreviousBtn = () => {
+    handlePrevBtn();
   };
 
   return (
@@ -218,7 +240,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
             </button>
           </div>
           <button className="next-button" onClick={handleClickFinishBtn}>
-            Finish
+            {loading ? "Submitting..." : "Finish"}
             <Image
               src="/creator/next-arrow.svg"
               alt="Previous Icon"
