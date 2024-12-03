@@ -14,7 +14,7 @@ type Asset = {
 interface BiddingPreferences {
   fee: string;
   startingBid: string;
-  minWinningBid: string;
+  minWinnigBid: string;
   wallets: {
     address: string;
     percentage: number;
@@ -212,7 +212,7 @@ export const auctionSlice = createSlice({
       }
     },
 
-    addBiddingPrefernces: (
+    addBiddingPreferences: (
       state,
       action: PayloadAction<{
         groupId: number;
@@ -242,5 +242,5 @@ export const {
   updateTermsModalData,
   updateTypeOfLicense,
   updateCustomLabel,
-  addBiddingPrefernces
+  addBiddingPreferences
 } = auctionSlice.actions;

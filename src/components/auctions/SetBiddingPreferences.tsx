@@ -2,10 +2,11 @@
 
 import SetBiddingPreference from "@/components/ui/SetBiddingPreference";
 import SelectedAssetToAuctionItem from "../ui/SelectedAssetToAuctionItem";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import PreviousNextBtn from "../PreviousNextBtn";
+import { addBiddingPreferences } from "@/redux/slices/auctionSlice";
 
 interface SetBiddingPreferencesSectionProps {
   handleNextBtn: () => void;
@@ -30,6 +31,8 @@ interface MergedGroup {
 const SetBiddingPreferencesSection: React.FC<
   SetBiddingPreferencesSectionProps
 > = ({ handleNextBtn, handlePrevBtn }) => {
+  const dispatch = useDispatch();
+
   const assets = useSelector(
     (state: any) => state.auction?.selectedAssets || []
   );
@@ -67,33 +70,65 @@ const SetBiddingPreferencesSection: React.FC<
 
   const handleClickNextBtn = () => {
     let isValid = true;
-    setBiddingPreferenceSectionRef.current.map((ref) => {
+
+    const groupPreferences: {
+      groupId: number;
+      preferences: {
+        fee: string;
+        startingBid: string;
+        minWinnigBid: string;
+        wallets: { address: string; percentage: number }[];
+      };
+    }[] = [];
+
+    setBiddingPreferenceSectionRef.current.map((ref, index) => {
       if (ref) {
+        console.log(ref);
         const startingBidValid = ref.validateStartingBid();
         const minWinningBidValid = ref.validateMinWinningBid();
 
         const feeValid = ref.validateFee();
         const walletValid = ref.validateWallets();
 
-        if (!startingBidValid) {
-          toast.error(`The Starting Bid is invalid`);
+        // if (!startingBidValid) {
+        //   toast.error(`The Starting Bid is invalid`);
+        //   isValid = false;
+        // }
+        // if (!minWinningBidValid) {
+        //   toast.error(`The Minimum Winning Bid is invalid`);
+        //   isValid = false;
+        // }
+        // if (!feeValid) {
+        //   toast.error(`The Fee is invalid`);
+        //   isValid = false;
+        // }
+        // if (!walletValid) {
+        //   toast.error(`The Wallets are invalid`);
+        //   isValid = false;
+        // }
+        if (
+          !startingBidValid ||
+          !minWinningBidValid ||
+          !feeValid ||
+          !walletValid
+        ) {
           isValid = false;
         }
-        if (!minWinningBidValid) {
-          toast.error(`The Minimum Winning Bid is invalid`);
-          isValid = false;
-        }
-        if (!feeValid) {
-          toast.error(`The Fee is invalid`);
-          isValid = false;
-        }
-        if (!walletValid) {
-          toast.error(`The Wallets are invalid`);
-          isValid = false;
-        }
+
+        const values = ref.getValues();
+
+        groupPreferences.push({
+          groupId: index,
+          preferences: values,
+        });
       }
     });
+
     if (isValid) {
+      groupPreferences.forEach(({ groupId, preferences }) => {
+        dispatch(addBiddingPreferences({ groupId, preferences }));
+      });
+
       handleNextBtn();
     }
   };
