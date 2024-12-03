@@ -4,7 +4,6 @@ import SetBiddingPreference from "@/components/ui/SetBiddingPreference";
 import SelectedAssetToAuctionItem from "../ui/SelectedAssetToAuctionItem";
 import { useSelector } from "react-redux";
 import { forwardRef, useRef } from "react";
-import Image from "next/image";
 import { toast } from "react-toastify";
 import PreviousNextBtn from "../PreviousNextBtn";
 
@@ -14,7 +13,7 @@ interface SetBiddingPreferencesSectionProps {
 }
 interface SetBiddingPreferenceSectionRefMethods {
   validateWallets: () => boolean;
-  validateStaringBid: () => boolean;
+  validateStartingBid: () => boolean;
   validateMinWinningBid: () => boolean;
   validateFee: () => boolean;
 }
@@ -34,32 +33,38 @@ const SetBiddingPreferencesSection: React.FC<
   };
 
   const handleClickNextBtn = () => {
+    let isValid = true;
+
     if (setBiddingPreferenceSectionRef.current) {
-      const walletValid =
-        setBiddingPreferenceSectionRef.current.validateWallets();
       const startingBidValid =
-        setBiddingPreferenceSectionRef.current.validateStaringBid();
+        setBiddingPreferenceSectionRef.current.validateStartingBid();
       const minWinningBidValid =
         setBiddingPreferenceSectionRef.current.validateMinWinningBid();
 
       const feeValid = setBiddingPreferenceSectionRef.current.validateFee();
+      const walletValid =
+        setBiddingPreferenceSectionRef.current.validateWallets();
 
-      if (!startingBidValid) {
-        toast.error("The Staring Bid is invalid");
-      }
-      if (!minWinningBidValid) {
-        toast.error("The Minimum Winning Bid is invalid");
-      }
-      if (!feeValid) {
-        toast.error("The Fee is invalid");
-      }
-
-      if (!walletValid) {
-        toast.error("The Wallets is invalid");
-      }
-    } else {
+      // if (!startingBidValid) {
+      //   toast.error(`Asset ${index + 1}: The Starting Bid is invalid`);
+      //   isValid = false;
+      // }
+      // if (!minWinningBidValid) {
+      //   toast.error(`Asset ${index + 1}: The Minimum Winning Bid is invalid`);
+      //   isValid = false;
+      // }
+      // if (!feeValid) {
+      //   toast.error(`Asset ${index + 1}: The Fee is invalid`);
+      //   isValid = false;
+      // }
+      // if (!walletValid) {
+      //   toast.error(`Asset ${index + 1}: The Wallets are invalid`);
+      //   isValid = false;
+      // }
     }
-    handleNextBtn();
+    if (isValid) {
+      handleNextBtn();
+    }
   };
 
   return (
