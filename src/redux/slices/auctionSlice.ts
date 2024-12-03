@@ -75,6 +75,8 @@ export const auctionSlice = createSlice({
         (asset) => asset.number !== action.payload
       );
     },
+
+    // Update a specific lable text for an asset
     updateAssetLabel: (
       state,
       action: PayloadAction<{
@@ -91,6 +93,30 @@ export const auctionSlice = createSlice({
 
       if (asset && asset.labels[labelIndex]) {
         asset.labels[labelIndex].text = newText;
+      }
+    },
+
+    // Adds or updates a custom label for an a asset
+
+    updateCustomLabel: (
+      state,
+      action: PayloadAction<{
+        assetId: number | string;
+        label: {
+          text: string | number;
+          isBorder: boolean;
+          text_color: string;
+        };
+      }>
+    ) => {
+      const { assetId, label } = action.payload;
+
+      const asset = state.selectedAssets.find(
+        (asset) => asset.number === assetId
+      );
+
+      if (asset) {
+        asset.labels = [label, ...asset.labels];
       }
     },
 
@@ -184,4 +210,5 @@ export const {
   updateRoyalties,
   updateTermsModalData,
   updateTypeOfLicense,
+  updateCustomLabel,
 } = auctionSlice.actions;

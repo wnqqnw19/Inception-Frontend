@@ -1,4 +1,7 @@
-import { updateAssetLabel } from "@/redux/slices/auctionSlice";
+import {
+  updateAssetLabel,
+  updateCustomLabel,
+} from "@/redux/slices/auctionSlice";
 import { RootState } from "@/redux/store";
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -32,22 +35,34 @@ const AssetField: React.FC<AssetFieldProps> = ({
   const [isSharpEditing, setIsSharpEditing] = useState(false);
 
   const [value, setValue] = useState<string>(text.toString());
-  const [sharpValue, setSharpValue] = useState<string>();
+  const [sharpValue, setSharpValue] = useState<string | number>("");
 
   const [nonExclusiveInputShow, setNonExclusiveInputShow] = useState(
     value.includes("Non-exclusive")
   );
   const dispatch = useDispatch();
 
-  const handleSave = () => {
+  const handleSharpSave = () => {
     if (SharpRef.current) {
-      SharpRef.current = false; // Reset after handling
-
+      SharpRef.current = false;
       return;
     }
+    dispatch(
+      updateCustomLabel({
+        assetId,
+        label: {
+          text: sharpValue,
+          isBorder: false,
+          text_color: "e9182a",
+        },
+      })
+    );
+    setIsSharpEditing(false);
+  };
+
+  const handleSave = () => {
     dispatch(updateAssetLabel({ assetId, labelIndex, newText: value }));
     setIsEditing(false);
-    setIsSharpEditing(false);
   };
 
   const royalties = useSelector(
@@ -81,15 +96,12 @@ const AssetField: React.FC<AssetFieldProps> = ({
   };
 
   const handleToggleExclusive = () => {
-    console.log("Hello: ", { value }, { nonExclusiveInputShow });
     const newValue = value === "Exclusive" ? "Non-Exclusive" : "Exclusive";
     setValue(newValue);
     setNonExclusiveInputShow(newValue === "Non-Exclusive");
     dispatch(updateAssetLabel({ assetId, labelIndex, newText: value }));
   };
-  useEffect(() => {
-    console.log({ isEditing });
-  }, [isEditing]);
+
   return (
     <div className="flex flex-row gap-2">
       {nonExclusiveInputShow && (
@@ -105,7 +117,7 @@ const AssetField: React.FC<AssetFieldProps> = ({
             <input
               type="text"
               value={sharpValue}
-              onBlur={handleSave}
+              onBlur={handleSharpSave}
               onChange={(e) => setSharpValue(e.target.value)}
               className="border p-1 rounded outline-none"
               autoFocus
