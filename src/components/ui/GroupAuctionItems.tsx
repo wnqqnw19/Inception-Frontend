@@ -1,10 +1,13 @@
 "use client";
 
 import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+
 import SelectedAssetToAuctionItem from "../ui/SelectedAssetToAuctionItem";
 import AssetGroupRadioButton from "./radio/AssetGroupRadioButton";
 import { useEffect, useState } from "react";
 import PreviousNextBtn from "../PreviousNextBtn";
+import { setAssetGroup } from "@/redux/slices/groupSlice";
 
 interface GroupAuctionItemsSectionProps {
   handleNextBtn: () => void;
@@ -15,6 +18,8 @@ const GroupAuctionItemsSection: React.FC<GroupAuctionItemsSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
+  const dispatch = useDispatch();
+
   const assets = useSelector(
     (state: any) => state.auction?.selectedAssets || []
   );
@@ -45,6 +50,10 @@ const GroupAuctionItemsSection: React.FC<GroupAuctionItemsSectionProps> = ({
 
   const visibleItemsCount = isVisible.filter((visible) => visible).length;
 
+  const handleGroupChange = (assetId: string, groupId: number) => {
+    dispatch(setAssetGroup({ assetId, groupId }));
+  };
+
   return (
     <>
       <div className="flex flex-col justify-center items-center gap-6 md:gap-10">
@@ -60,12 +69,15 @@ const GroupAuctionItemsSection: React.FC<GroupAuctionItemsSectionProps> = ({
                   key={index}
                   className="flex flex-row md:flex-col xl:flex-row gap-8"
                 >
-                  <AssetGroupRadioButton optionsCount={optionsCount} />
+                  <AssetGroupRadioButton
+                    optionsCount={optionsCount}
+                    onClick={(groupId) => handleGroupChange(String(asset.number), groupId)}
+                  />
                   <SelectedAssetToAuctionItem
                     assetNumber={String(asset.number)}
                     title={asset.title}
                     labels={asset.labels}
-                    onClose={() => handleClose(index)}
+                    onClose={() => true}
                   />
                 </div>
               )

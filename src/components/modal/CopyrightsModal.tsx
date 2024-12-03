@@ -6,6 +6,8 @@ import { useState } from "react";
 
 type onCloseProps = {
   onClose: () => void;
+  assetId: number;
+  labelIndex: number;
 };
 
 const copyrightOptions = [
@@ -38,7 +40,8 @@ const copyrightOptions = [
     placeholder: "Except for:",
   },
 ];
-const CopyrightsModal = ({ onClose }: onCloseProps) => {
+
+const CopyrightsModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
   const [selectionOption, setSelectionOption] = useState<number | null>(null);
 
   const handleSelection = (index: number) => {
@@ -50,7 +53,7 @@ const CopyrightsModal = ({ onClose }: onCloseProps) => {
 
   return (
     <div className="w-full flex justify-center items-center">
-      <div className="w-fit px-3 sm:px-6 md:px-16 xl:px-[117px] bg-white rounded-2xl border-[1px] relative">
+      <div className="w-fit px-3 sm:px-6 md:px-16 xl:px-[117px] py-3 sm:py-16 bg-white rounded-2xl border-[1px] relative">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
           onClick={onClose}

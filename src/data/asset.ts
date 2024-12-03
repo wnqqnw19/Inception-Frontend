@@ -4,11 +4,11 @@ const assets = [
     title: "Single/Dual Stream Video Digital Video Collectible",
     hashtag: true,
     labels: [
-      {
-        text: "#",
-        isBorder: false,
-        text_color: "#e9182a",
-      },
+      // {
+      //   text: "#",
+      //   isBorder: false,
+      //   text_color: "#e9182a",
+      // },
       {
         text: "Non-exclusive",
         isBorder: true,
@@ -64,6 +64,11 @@ const assets = [
     hashtag: true,
     labels: [
       {
+        text: "#",
+        isBorder: false,
+        text_color: "#e9182a",
+      },
+      {
         text: "Non-exclusive",
         isBorder: true,
         text_color: "#1375BD",
@@ -80,6 +85,11 @@ const assets = [
     title: ".WAV File(s)(Final stereo files)",
     hashtag: true,
     labels: [
+      {
+        text: "#",
+        isBorder: false,
+        text_color: "#e9182a",
+      },
       {
         text: "Non-exclusive",
         isBorder: true,
@@ -102,6 +112,11 @@ const assets = [
     title: "LOGIC File(s)",
     hashtag: true,
     labels: [
+      {
+        text: "#",
+        isBorder: false,
+        text_color: "#e9182a",
+      },
       {
         text: "Non-exclusive",
         isBorder: true,
@@ -140,9 +155,9 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Select Term",
+        text: "Perpetual",
         isBorder: true,
-        text_color: "#1375BD",
+        text_color: "#7030A0",
       },
       {
         text: "License Back",
@@ -162,9 +177,9 @@ const assets = [
     hashtag: false,
     labels: [
       {
-        text: 10,
+        text: "#10",
         isBorder: false,
-        text_color: "#F26423",
+        text_color: "#e9182a",
       },
       {
         text: "Non-exclusive",
@@ -236,7 +251,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Select Term",
+        text: "Perpetual",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -273,7 +288,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Select Term",
+        text: "Perpetual",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -355,7 +370,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Select Term",
+        text: "Perpetual",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -377,12 +392,17 @@ const assets = [
     hashtag: false,
     labels: [
       {
+        text: "#",
+        isBorder: false,
+        text_color: "#e9182a",
+      },
+      {
         text: "Non-Exclusive License, Transferrable",
         isBorder: false,
         text_color: "#000000",
       },
       {
-        text: "Select Term",
+        text: "Perpetual",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -404,7 +424,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Select Term",
+        text: "Perpetual",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -431,7 +451,7 @@ const assets = [
         text_color: "#000000",
       },
       {
-        text: "Select Term",
+        text: "Perpetual",
         isBorder: true,
         text_color: "#1375BD",
       },

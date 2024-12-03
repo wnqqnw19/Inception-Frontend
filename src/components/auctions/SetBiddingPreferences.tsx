@@ -3,8 +3,7 @@
 import SetBiddingPreference from "@/components/ui/SetBiddingPreference";
 import SelectedAssetToAuctionItem from "../ui/SelectedAssetToAuctionItem";
 import { useSelector } from "react-redux";
-import { forwardRef, useRef } from "react";
-import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import PreviousNextBtn from "../PreviousNextBtn";
 
@@ -12,11 +11,20 @@ interface SetBiddingPreferencesSectionProps {
   handleNextBtn: () => void;
   handlePrevBtn: () => void;
 }
-interface SetBiddingPreferenceSectionRefMethods {
-  validateWallets: () => boolean;
-  validateStaringBid: () => boolean;
-  validateMinWinningBid: () => boolean;
-  validateFee: () => boolean;
+interface SelectedAsset {
+  number: number;
+  title: string;
+  hashtag: boolean;
+  labels: {
+    text: string;
+    isBorder: boolean;
+    text_color: string;
+  }[];
+}
+
+interface MergedGroup {
+  groupId: number;
+  assets: SelectedAsset[];
 }
 
 const SetBiddingPreferencesSection: React.FC<
@@ -25,41 +33,69 @@ const SetBiddingPreferencesSection: React.FC<
   const assets = useSelector(
     (state: any) => state.auction?.selectedAssets || []
   );
+  const [mergedGroups, setMergedGroups] = useState<MergedGroup[]>([]);
+  const groupedAssets = useSelector(
+    (state: any) => state.groupAsset?.groupedAssets
+  );
 
-  const setBiddingPreferenceSectionRef =
-    useRef<SetBiddingPreferenceSectionRefMethods>(null);
+  const setBiddingPreferenceSectionRef = useRef<Array<any>>([]);
 
   const handleClickPreviousBtn = () => {
     handlePrevBtn();
   };
 
+  useEffect(() => {
+    const mergedGroup: MergedGroup[] = groupedAssets.reduce(
+      (acc: any, grouped: any) => {
+        const asset = assets.find(
+          (item: any) => item.number === parseInt(grouped.assetId)
+        );
+        if (asset) {
+          let group = acc.find((g: any) => g.groupId === grouped.groupId);
+          if (!group) {
+            group = { groupId: grouped.groupId, assets: [] };
+            acc.push(group);
+          }
+          group.assets.push(asset);
+        }
+        return acc;
+      },
+      [] as MergedGroup[]
+    );
+    setMergedGroups(mergedGroup);
+  }, [assets, groupedAssets]);
+
   const handleClickNextBtn = () => {
-    if (setBiddingPreferenceSectionRef.current) {
-      const walletValid =
-        setBiddingPreferenceSectionRef.current.validateWallets();
-      const startingBidValid =
-        setBiddingPreferenceSectionRef.current.validateStaringBid();
-      const minWinningBidValid =
-        setBiddingPreferenceSectionRef.current.validateMinWinningBid();
+    let isValid = true;
+    setBiddingPreferenceSectionRef.current.map((ref) => {
+      if (ref) {
+        const startingBidValid = ref.validateStartingBid();
+        const minWinningBidValid = ref.validateMinWinningBid();
 
-      const feeValid = setBiddingPreferenceSectionRef.current.validateFee();
+        const feeValid = ref.validateFee();
+        const walletValid = ref.validateWallets();
 
-      if (!startingBidValid) {
-        toast.error("The Staring Bid is invalid");
+        if (!startingBidValid) {
+          toast.error(`The Starting Bid is invalid`);
+          isValid = false;
+        }
+        if (!minWinningBidValid) {
+          toast.error(`The Minimum Winning Bid is invalid`);
+          isValid = false;
+        }
+        if (!feeValid) {
+          toast.error(`The Fee is invalid`);
+          isValid = false;
+        }
+        if (!walletValid) {
+          toast.error(`The Wallets are invalid`);
+          isValid = false;
+        }
       }
-      if (!minWinningBidValid) {
-        toast.error("The Minimum Winning Bid is invalid");
-      }
-      if (!feeValid) {
-        toast.error("The Fee is invalid");
-      }
-
-      if (!walletValid) {
-        toast.error("The Wallets is invalid");
-      }
-    } else {
+    });
+    if (isValid) {
+      handleNextBtn();
     }
-    handleNextBtn();
   };
 
   return (
@@ -70,17 +106,27 @@ const SetBiddingPreferencesSection: React.FC<
         </p>
 
         <div className="flex flex-col w-full xl:w-[1140px] h-auto rounded-xl sm:rounded-2xl lg:px-[50px] xl:px-0">
-          {assets.map((asset: any, index: number) => (
+          {mergedGroups.map((item: MergedGroup, index: number) => (
             <div
               key={index}
               className="flex flex-col xl:flex-row gap-2 sm:gap-5 my-3"
             >
-              <SelectedAssetToAuctionItem
-                assetNumber={String(asset.number)}
-                title={asset.title}
-                labels={asset.labels}
+              <div className="flex flex-col gap-2">
+                {item.assets.map((asset: SelectedAsset, subindex: number) => (
+                  <SelectedAssetToAuctionItem
+                    key={subindex}
+                    assetNumber={String(asset.number)}
+                    title={asset.title}
+                    labels={asset.labels}
+                  />
+                ))}
+              </div>
+              <SetBiddingPreference
+                ref={(el) => {
+                  setBiddingPreferenceSectionRef.current[index] = el;
+                }}
+                groupId={index}
               />
-              <SetBiddingPreference ref={setBiddingPreferenceSectionRef} />
             </div>
           ))}
         </div>

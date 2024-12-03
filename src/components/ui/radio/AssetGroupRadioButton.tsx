@@ -30,7 +30,7 @@ const AssetGroupRadioButton: React.FC<AssetGroupRadioButtonProps> = ({
     <div className={`relative w-[103px] h-fit  ${className || ""}`}>
       {/* Selected option */}
       <div
-        className="flex items-center gap-2 cursor-pointer bg-[#010101] text-white px-4 py-2 rounded-[4px] h-[32px] justify-between"
+        className="flex items-center gap-2 cursor-pointer w-[87px] bg-[#010101] text-white px-4 py-2 rounded-[4px] h-[32px] justify-between"
         onClick={() => setIsOpen(!isOpen)}
         role="button"
         tabIndex={0}

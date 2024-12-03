@@ -1,313 +1,286 @@
-import {
-  forwardRef,
-  useEffect,
-  useImperativeHandle,
-  useState,
-} from "react";
+import { forwardRef, useImperativeHandle, useState } from "react";
 import Image from "next/image";
 import PlusIcon from "@/assets/images/creator/plus.svg";
 
-const SetBiddingPreference = forwardRef((props, ref) => {
-  const [wallets, setWallets] = useState<
-    { address: string; percentage: number }[]
-  >([
-    { address: "", percentage: 0 },
-    { address: "", percentage: 0 },
-  ]);
+interface SetBiddingPreferenceProps {
+  groupId: number;
+}
 
-  const [error, setError] = useState("");
-  const [feeError, setFeeError] = useState("");
-  const [staringBidError, setStargingBidError] = useState("");
-  const [minWinningBidError, setMinWinningBidError] = useState("");
+const SetBiddingPreference = forwardRef(
+  ({ groupId }: SetBiddingPreferenceProps, ref) => {
+    const [fee, setFee] = useState("");
+    const [startingBid, setStartingBid] = useState("");
+    const [minWinningBid, setMinWinningBid] = useState("");
 
-  const [fee, setFee] = useState<string>("");
-  const [staringBidVal, setStaringBidVal] = useState("");
-  const [minWinningBidVal, setMinWinningBidVal] = useState("");
+    const [wallets, setWallets] = useState([
+      { address: "", percentage: 0 },
+      { address: "", percentage: 0 },
+    ]);
 
-  const handleInputChange = (
-    index: number,
-    field: "address" | "percentage",
-    value: string | number
-  ) => {
-    setWallets((prevWallets) =>
-      prevWallets.map((wallet, i) =>
-        i === index ? { ...wallet, [field]: value } : wallet
-      )
-    );
-  };
+    const [errors, setErrors] = useState({
+      wallets: "",
+      fee: "",
+      startingBid: "",
+      minWinningBid: "",
+    });
 
-  const addWallet = () => {
-    setWallets((preWallets) => [...preWallets, { address: "", percentage: 0 }]);
-  };
-
-  const validateWallets = () => {
-    let totalPercentage = 0;
-
-    for (const wallet of wallets) {
-      if (!wallet.address.trim()) {
-        setError("All wallet addresses must be filled.");
+    const validateStartingBid = () => {
+      if (!startingBid) {
+        setErrors((prev) => ({
+          ...prev,
+          startingBid: "Starting Bid cannot be empty.",
+        }));
         return false;
       }
-      if (wallet.percentage < 0 || wallet.percentage > 100) {
-        setError("Percentages must be between 0 and 100.");
+      const numericValue = parseFloat(startingBid);
+      if (isNaN(numericValue) || numericValue <= 0) {
+        setErrors((prev) => ({
+          ...prev,
+          startingBid: "Starting Bid must be a positive number.",
+        }));
         return false;
       }
-      totalPercentage += wallet.percentage;
-    }
+      setErrors((prev) => ({ ...prev, startingBid: "" }));
+      return true;
+    };
 
-    if (totalPercentage > 100) {
-      setError("Total percentage cannot exceed 100%.");
-      return false;
-    }
+    const validateMinWinningBid = () => {
+      if (!minWinningBid) {
+        setErrors((prev) => ({
+          ...prev,
+          minWinningBid: "Minimum Winning Bid cannot be empty.",
+        }));
+        return false;
+      }
+      const numericValue = parseFloat(minWinningBid);
+      if (isNaN(numericValue) || numericValue <= 0) {
+        setErrors((prev) => ({
+          ...prev,
+          minWinningBid: "Minimum Winning Bid must be a positive number.",
+        }));
+        return false;
+      }
+      if (numericValue > parseFloat(startingBid)) {
+        setErrors((prev) => ({
+          ...prev,
+          minWinningBid: "Minimum Winning Bid cannot exceed Starting Bid.",
+        }));
+        return false;
+      }
+      setErrors((prev) => ({ ...prev, minWinningBid: "" }));
+      return true;
+    };
 
-    setError("");
-    return true;
-  };
+    const validateFee = () => {
+      if (!fee) {
+        setErrors((prev) => ({ ...prev, fee: "Fee cannot be empty." }));
+        return false;
+      }
+      const numericValue = parseFloat(fee);
+      if (isNaN(numericValue) || numericValue < 0) {
+        setErrors((prev) => ({
+          ...prev,
+          fee: "Fee must be a non-negative number.",
+        }));
+        return false;
+      }
+      setErrors((prev) => ({ ...prev, fee: "" }));
+      return true;
+    };
 
-  // Staring Bid Value
-  const validateStaringBid = (value: string | number) => {
-    if (value === null || value === undefined || value === "") {
-      setStargingBidError("The Starting Bid cannot be empty.");
-      return false;
-    }
+    const handleInputChange = (index: number, field: string, value: string) => {
+      setWallets((prevWallets) =>
+        prevWallets.map((wallet, i) =>
+          i === index ? { ...wallet, [field]: value } : wallet
+        )
+      );
+    };
 
-    const numericValue = parseFloat(value as string);
+    const validateWallets = () => {
+      let totalPercentage = 0;
+      for (const wallet of wallets) {
+        if (!wallet.address.trim()) {
+          setErrors((prev) => ({
+            ...prev,
+            wallets: "All wallet addresses must be filled.",
+          }));
+          return false;
+        }
+        if (!/^0x[a-fA-F0-9]{40}$/.test(wallet.address)) {
+          setErrors((prev) => ({
+            ...prev,
+            wallets: "Invalid wallet address format.",
+          }));
+          return false;
+        }
+        if (wallet.percentage < 0 || wallet.percentage > 100) {
+          setErrors((prev) => ({
+            ...prev,
+            wallets: "Percentages must be between 0 and 100.",
+          }));
+          return false;
+        }
+        totalPercentage += wallet.percentage;
+      }
 
-    if (isNaN(numericValue) || numericValue < 0) {
-      setStargingBidError("The fee must be a non-negative number");
-      console.log("The fee must be a non-negative number");
-      return false;
-    }
+      if (totalPercentage > 100) {
+        setErrors((prev) => ({
+          ...prev,
+          wallets: "Total percentage cannot exceed 100%.",
+        }));
+        return false;
+      }
 
-    setStargingBidError("");
-    return true;
-  };
+      setErrors((prev) => ({ ...prev, wallets: "" }));
+      return true;
+    };
 
-  const handleStartingBidInputChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const value = e.target.value;
-    setStaringBidVal(value);
-    validateStaringBid(value);
-  };
+    const addWallet = () => {
+      setWallets((prevWallets) => [
+        ...prevWallets,
+        { address: "", percentage: 0 },
+      ]);
+    };
 
-  // Minimum Winning Bid
-  const validateMinWinningBid = (value: string | number) => {
-    if (value === null || value === undefined || value === "") {
-      setMinWinningBidError("The Minimum winning Bid cannot be empty.");
-      return false;
-    }
+    useImperativeHandle(ref, () => ({
+      validateStartingBid,
+      validateMinWinningBid,
+      validateFee,
+      validateWallets,
+    }));
 
-    const numericValue = parseFloat(value as string);
-
-    if (isNaN(numericValue) || numericValue < 0) {
-      setMinWinningBidError("The fee must be a non-negative number");
-      return false;
-    }
-
-    setMinWinningBidError("");
-    return true;
-  };
-
-  const handleMinWinningBidInputChange = (
-    e: React.ChangeEvent<HTMLInputElement>
-  ) => {
-    const value = e.target.value;
-    setMinWinningBidVal(value);
-    validateMinWinningBid(value);
-  };
-
-  // Fee
-  const validateFee = (value: string | number | null) => {
-    if (value === null || value === undefined || value === "") {
-      setFeeError("The fee cannot be empty.");
-      return false;
-    }
-
-    const numericValue = parseFloat(value as string);
-
-    if (isNaN(numericValue) || numericValue < 0) {
-      setFeeError("The fee must be a non-negative number");
-      return false;
-    }
-
-    setFeeError("");
-    return true;
-  };
-
-  const handleFeeInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const value = e.target.value;
-    setFee(value);
-    validateFee(value);
-  };
-
-  useEffect(() => {}, [fee, staringBidVal, minWinningBidVal, wallets]);
-
-  useImperativeHandle(ref, () => ({
-    validateWallets,
-    validateStaringBid,
-    validateMinWinningBid,
-    validateFee,
-  }));
-
-  return (
-    <div className="flex flex-col w-full lg:w-[679px] h-fit border border-[#01010133] rounded-2xl p-8 gap-8">
-      <div className="flex flex-col gap-[14px]">
-        <span className="text-20">Auction</span>
-        <div className="flex">
-          <div className="w-9"></div>
-          <div className="flex flex-col gap-[10x]">
-            <div className="flex justify-between">
-              <li className="text-16">Starting Bid:</li>
-              <div className="flex gap-1">
-                <input
-                  type="number"
-                  className="w-[112px] h-[29px] border rounded-md border-[#01010133] outline-orange-300 indent-3"
-                  min="0"
-                  step="0.001"
-                  value={staringBidVal}
-                  onChange={handleStartingBidInputChange}
-                />
-                <p className="text-16">ETH</p>
+    return (
+      <div className="flex flex-col w-full lg:w-[679px] h-fit border border-[#01010133] rounded-2xl p-8 gap-8">
+        <div className="flex flex-col gap-[14px]">
+          <span className="text-20">Auction</span>
+          <div className="flex">
+            <div className="w-9"></div>
+            <div className="flex flex-col gap-[10x]">
+              <div className="flex justify-between">
+                <li className="text-16">Starting Bid:</li>
+                <div className="flex gap-1">
+                  <input
+                    type="number"
+                    className="w-[112px] h-[29px] border rounded-md border-[#01010133] outline-orange-300 indent-3"
+                    min="0"
+                    step="0.001"
+                    value={startingBid}
+                    onChange={(e) => setStartingBid(e.target.value)}
+                    onBlur={validateStartingBid}
+                  />
+                  <p className="text-16">ETH</p>
+                </div>
               </div>
-            </div>
-            {staringBidError && (
-              <p className="text-red-500 text-sm ml-[22px]">
-                {staringBidError}
-              </p>
-            )}
-            <div className=" flex gap-[13px]">
-              <li className="text-16">Minimum Winning Bid: </li>
-              <div className="flex gap-1">
-                <input
-                  type="number"
-                  className="w-[112px] h-[29px] border rounded-md border-[#01010133] outline-orange-300 indent-3"
-                  min="0"
-                  step="0.001"
-                  value={minWinningBidVal}
-                  onChange={handleMinWinningBidInputChange}
-                />
-                <p className="text-16">ETH</p>
+              {errors.startingBid && (
+                <p className="text-red-500 text-sm">{errors.startingBid}</p>
+              )}
+              <div className=" flex gap-[13px]">
+                <li className="text-16">Minimum Winning Bid: </li>
+                <div className="flex gap-1">
+                  <input
+                    type="number"
+                    className="w-[112px] h-[29px] border rounded-md border-[#01010133] outline-orange-300 indent-3"
+                    min="0"
+                    step="0.001"
+                    value={minWinningBid}
+                    onChange={(e) => setMinWinningBid(e.target.value)}
+                    onBlur={validateMinWinningBid}
+                  />
+                  <p className="text-16">ETH</p>
+                </div>
               </div>
+              {errors.minWinningBid && (
+                <p className="text-red-500 text-sm">{errors.minWinningBid}</p>
+              )}
+              <li className="text-16">Can be 0</li>
             </div>
-            {minWinningBidError && (
-              <p className="text-red-500 text-sm ml-[22px]">
-                {minWinningBidError}
-              </p>
-            )}
-            <li className="text-16">Can be 0</li>
           </div>
+
+          <span className="text-20">Fixed Fee</span>
+          <div className="flex">
+            <div className="w-9"></div>
+            <div className="flex flex-col gap-[10x]">
+              <div className="flex gap-3">
+                <li className="text-16">Set fee:</li>
+                <div className="flex gap-1">
+                  <input
+                    type="number"
+                    className="w-[112px] h-[29px] border rounded-md border-[#01010133] outline-orange-300 indent-3"
+                    min="0"
+                    step="0.001"
+                    value={fee}
+                    onChange={(e) => setFee(e.target.value)}
+                    onBlur={validateFee}
+                  />
+                  <p className="text-16">ETH</p>
+                </div>
+              </div>
+              {errors.fee && (
+                <p className="text-red-500 text-sm">{errors.fee}</p>
+              )}
+              <li className="text-16">Can be 0</li>
+            </div>
+          </div>
+          {/* )} */}
         </div>
-        {/* )} */}
-        {/* <RadioButton
-          label="Fixed Fee"
-          isSelected={isSelectedFeeRadio}
-          onClick={handleClickFixRadio}
-        />
-        {isSelectedFeeRadio && ( */}
-        <span className="text-20">Fixed Fee</span>
-        <div className="flex">
-          <div className="w-9"></div>
-          <div className="flex flex-col gap-[10x]">
-            <div className="flex gap-3">
-              <li className="text-16">Set fee:</li>
-              <div className="flex gap-1">
-                <input
-                  type="number"
-                  className="w-[112px] h-[29px] border rounded-md border-[#01010133] outline-orange-300 indent-3"
-                  min="0"
-                  step="0.001"
-                  value={fee}
-                  onChange={handleFeeInputChange}
-                />
-                <p className="text-16">ETH</p>
+        <div className="flex flex-col gap-[6px]">
+          {/* Wallet #1 */}
+          {wallets.map((wallet, index) => (
+            <div
+              key={index}
+              className="flex flex-col sm:flex-row justify-between sm:items-center w-full"
+            >
+              <div className="flex flex-col md:flex-row gap-1">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                  <span className="text-16 w-[84px] md:w-[75px]">
+                    Wallet #{index + 1}
+                  </span>
+                  <input
+                    type="text"
+                    className="input-wallet"
+                    placeholder="Wallet Address"
+                    value={wallet.address}
+                    onChange={(e) =>
+                      handleInputChange(index, "address", e.target.value)
+                    }
+                    onBlur={validateWallets}
+                  />
+                </div>
+                <div className="flex md:justify-between items-center gap-2">
+                  <span className="text-16">Percentage</span>
+                  <input
+                    type="number"
+                    className="input-percentage"
+                    min="0"
+                    max="100"
+                    step="1"
+                    value={wallet.percentage}
+                    onChange={(e) =>
+                      handleInputChange(index, "percentage", e.target.value)
+                    }
+                    onBlur={validateWallets}
+                  />
+                  <span className="text-16">%</span>
+                </div>
               </div>
             </div>
-            {feeError && (
-              <p className="text-red-500 text-sm ml-[22px]">{feeError}</p>
-            )}
-            <li className="text-16">Can be 0</li>
-          </div>
+          ))}
         </div>
-        {/* )} */}
-      </div>
-      <div className="flex flex-col gap-[6px]">
-        {/* Wallet #1 */}
-        {wallets.map((wallet, index) => (
-          <div
-            key={index}
-            className="flex flex-col sm:flex-row justify-between sm:items-center w-full"
+        {errors.wallets && (
+          <p className="text-red-500 text-sm">{errors.wallets}</p>
+        )}
+        <div>
+          <button
+            onClick={addWallet}
+            className="w-[140px] h-[40px] rounded-[4px] border border-[#010101] flex justify-center items-center gap-2"
           >
-            <div className="flex flex-col md:flex-row gap-1">
-              <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                <span className="text-16 w-[84px] md:w-[75px]">
-                  Wallet #{index + 1}
-                </span>
-                <input
-                  type="text"
-                  className="input-wallet"
-                  placeholder="Wallet Address"
-                  value={wallet.address}
-                  onChange={(e) =>
-                    handleInputChange(index, "address", e.target.value)
-                  }
-                />
-              </div>
-              <div className="flex md:justify-between items-center gap-2">
-                <span className="text-16">Percentage</span>
-                <input
-                  type="number"
-                  className="input-percentage"
-                  min="0"
-                  max="100"
-                  step="1"
-                  value={wallet.percentage}
-                  onChange={(e) =>
-                    handleInputChange(
-                      index,
-                      "percentage",
-                      Number(e.target.value)
-                    )
-                  }
-                />
-                <span className="text-16">%</span>
-              </div>
-            </div>
-          </div>
-        ))}
-        {/* Wallet #2 */}
-        {/* <div className="flex flex-col sm:flex-row justify-between sm:items-center w-full">
-          <div className="flex flex-col md:flex-row gap-1">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-              <span className="text-16 w-[84px] md:w-[72px]">Wallet #2</span>
-              <input type="text" className="input-wallet" placeholder="" />
-            </div>
-            <div className="flex md:justify-between items-center gap-2">
-              <span className="text-16">Percentage</span>
-              <input
-                type="number"
-                className="input-percentage"
-                min="0"
-                max="100"
-                step="1"
-              />
-              <span className="text-16">%</span>
-            </div>
-          </div>
-        </div> */}
+            <Image src={PlusIcon} alt="Plus Icon" width={20} height={20} />
+            <span className="text-18">Add Wallet</span>
+          </button>
+        </div>
       </div>
-      {error && <p className="text-red-500">{error}</p>}
-      <div>
-        <button
-          onClick={addWallet}
-          className="w-[140px] h-[40px] rounded-[4px] border border-[#010101] flex justify-center items-center gap-2"
-        >
-          <Image src={PlusIcon} alt="Plus Icon" width={20} height={20} />
-          <span className="text-18">Add Wallet</span>
-        </button>
-      </div>
-    </div>
-  );
-});
+    );
+  }
+);
 
 export default SetBiddingPreference;

@@ -26,7 +26,7 @@ interface LiveAuctionListItemSectionProps {
 }
 
 const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
-  handleNextBtn, handlePrevBtn
+  handlePrevBtn
 }) => {
   const [formData, setFormData] = useState<FormData>({
     age: 0,

@@ -16,6 +16,8 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import performance_arts from "@/data/performance-arts";
 import PreviousNextBtn from "../PreviousNextBtn";
+import dance_items from "@/data/dance-items";
+import art_items from "@/data/art-items";
 
 const genreData = [
   { data: music_items, columns: 2 },
@@ -49,6 +51,9 @@ const ChooseItemsSection: React.FC<ChooseItemsSectionProps> = ({
       case "Music":
         setItemData(music_items);
         break;
+      case "Art":
+        setItemData(art_items);
+        break;
       case "Writing (Screenplay, book, short story, movie, play)":
         setItemData(writing_style_items);
         break;
@@ -57,6 +62,9 @@ const ChooseItemsSection: React.FC<ChooseItemsSectionProps> = ({
         break;
       case "Painting":
         setItemData(paint_draw_items);
+        break;
+      case "Dance":
+        setItemData(dance_items);
         break;
       case "Performance Arts":
         setItemData(performance_arts);
@@ -115,7 +123,7 @@ const ChooseItemsSection: React.FC<ChooseItemsSectionProps> = ({
   }
 
   const handleClickPreviousBtn = () => {
-   handlePrevBtn();
+    handlePrevBtn();
   };
 
   const handleClickNextBtn = () => {

@@ -6,6 +6,7 @@ import TypeOfLicenseModal from "./modal/TypeOfLicenseModal";
 import Image from "next/image";
 import { removeAsset } from "@/redux/slices/auctionSlice";
 import { useDispatch } from "react-redux";
+import CopyrightsModal from "./modal/CopyrightsModal";
 
 type Label = {
   text: string | number;
@@ -30,6 +31,7 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
   const [selectedAssetId, setSelectedAssetId] = useState<number>(0);
   const [isTypeOfLicenseModalOpen, setIsTypeOfLicenselModalOpen] =
     useState(false);
+  const [isCopyrightModalOpen, setIsCopyrightModalOpen] = useState(false);
 
   const dispatch = useDispatch();
 
@@ -54,10 +56,17 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
     setIsTypeOfLicenselModalOpen(true);
   };
 
+  const handleShowCopyright = (assetId: number, idx: number) => {
+    setSelectedAssetId(assetId);
+    setLabelIdx(idx);
+    setIsCopyrightModalOpen(true);
+  };
+
   const handleCloseModal = () => {
     setIsModalOpen(false);
     setIsPerpetualModalOpen(false);
     setIsTypeOfLicenselModalOpen(false);
+    setIsCopyrightModalOpen(false);
   };
 
   useEffect(() => {
@@ -113,6 +122,9 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                         onShowTypeOfLicenseModal={() =>
                           handleShowTypeOfLicenseModal(asset.number, idx)
                         }
+                        onShowCopyrightModal={() =>
+                          handleShowCopyright(asset.number, idx)
+                        }
                       />
                     </div>
                   ))}
@@ -149,6 +161,18 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
             <TypeOfLicenseModal
+              onClose={handleCloseModal}
+              assetId={selectedAssetId}
+              labelIndex={labelIdx}
+            />
+          </div>
+        </div>
+      )}
+
+      {isCopyrightModalOpen && (
+        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
+            <CopyrightsModal
               onClose={handleCloseModal}
               assetId={selectedAssetId}
               labelIndex={labelIdx}
