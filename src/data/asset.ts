@@ -4,11 +4,11 @@ const assets = [
     title: "Single/Dual Stream Video Digital Video Collectible",
     hashtag: true,
     labels: [
-      {
-        text: "#",
-        isBorder: false,
-        text_color: "#e9182a",
-      },
+      // {
+      //   text: "#",
+      //   isBorder: false,
+      //   text_color: "#e9182a",
+      // },
       {
         text: "Non-exclusive",
         isBorder: true,

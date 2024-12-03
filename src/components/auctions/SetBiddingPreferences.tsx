@@ -3,7 +3,7 @@
 import SetBiddingPreference from "@/components/ui/SetBiddingPreference";
 import SelectedAssetToAuctionItem from "../ui/SelectedAssetToAuctionItem";
 import { useSelector } from "react-redux";
-import { forwardRef, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import PreviousNextBtn from "../PreviousNextBtn";
 
@@ -11,13 +11,6 @@ interface SetBiddingPreferencesSectionProps {
   handleNextBtn: () => void;
   handlePrevBtn: () => void;
 }
-interface SetBiddingPreferenceSectionRefMethods {
-  validateWallets: () => boolean;
-  validateStartingBid: () => boolean;
-  validateMinWinningBid: () => boolean;
-  validateFee: () => boolean;
-}
-
 interface SelectedAsset {
   number: number;
   title: string;
@@ -27,11 +20,6 @@ interface SelectedAsset {
     isBorder: boolean;
     text_color: string;
   }[];
-}
-
-interface GroupedAsset {
-  assetId: string;
-  groupId: number;
 }
 
 interface MergedGroup {
@@ -45,14 +33,12 @@ const SetBiddingPreferencesSection: React.FC<
   const assets = useSelector(
     (state: any) => state.auction?.selectedAssets || []
   );
-  const [sortedIds, setSortedIds] = useState<number[]>([]);
   const [mergedGroups, setMergedGroups] = useState<MergedGroup[]>([]);
   const groupedAssets = useSelector(
     (state: any) => state.groupAsset?.groupedAssets
   );
 
-  const setBiddingPreferenceSectionRef =
-    useRef<SetBiddingPreferenceSectionRefMethods>(null);
+  const setBiddingPreferenceSectionRef = useRef<Array<any>>([]);
 
   const handleClickPreviousBtn = () => {
     handlePrevBtn();
@@ -77,39 +63,36 @@ const SetBiddingPreferencesSection: React.FC<
       [] as MergedGroup[]
     );
     setMergedGroups(mergedGroup);
-    console.log({ mergedGroups });
   }, [assets, groupedAssets]);
 
   const handleClickNextBtn = () => {
     let isValid = true;
+    setBiddingPreferenceSectionRef.current.map((ref) => {
+      if (ref) {
+        const startingBidValid = ref.validateStartingBid();
+        const minWinningBidValid = ref.validateMinWinningBid();
 
-    if (setBiddingPreferenceSectionRef.current) {
-      const startingBidValid =
-        setBiddingPreferenceSectionRef.current.validateStartingBid();
-      const minWinningBidValid =
-        setBiddingPreferenceSectionRef.current.validateMinWinningBid();
+        const feeValid = ref.validateFee();
+        const walletValid = ref.validateWallets();
 
-      const feeValid = setBiddingPreferenceSectionRef.current.validateFee();
-      const walletValid =
-        setBiddingPreferenceSectionRef.current.validateWallets();
-
-      // if (!startingBidValid) {
-      //   toast.error(`Asset ${index + 1}: The Starting Bid is invalid`);
-      //   isValid = false;
-      // }
-      // if (!minWinningBidValid) {
-      //   toast.error(`Asset ${index + 1}: The Minimum Winning Bid is invalid`);
-      //   isValid = false;
-      // }
-      // if (!feeValid) {
-      //   toast.error(`Asset ${index + 1}: The Fee is invalid`);
-      //   isValid = false;
-      // }
-      // if (!walletValid) {
-      //   toast.error(`Asset ${index + 1}: The Wallets are invalid`);
-      //   isValid = false;
-      // }
-    }
+        if (!startingBidValid) {
+          toast.error(`The Starting Bid is invalid`);
+          isValid = false;
+        }
+        if (!minWinningBidValid) {
+          toast.error(`The Minimum Winning Bid is invalid`);
+          isValid = false;
+        }
+        if (!feeValid) {
+          toast.error(`The Fee is invalid`);
+          isValid = false;
+        }
+        if (!walletValid) {
+          toast.error(`The Wallets are invalid`);
+          isValid = false;
+        }
+      }
+    });
     if (isValid) {
       handleNextBtn();
     }
@@ -138,7 +121,12 @@ const SetBiddingPreferencesSection: React.FC<
                   />
                 ))}
               </div>
-              <SetBiddingPreference ref={setBiddingPreferenceSectionRef} />
+              <SetBiddingPreference
+                ref={(el) => {
+                  setBiddingPreferenceSectionRef.current[index] = el;
+                }}
+                groupId={index}
+              />
             </div>
           ))}
         </div>
