@@ -32,6 +32,7 @@ export const groupedAssetsSlice = createSlice({
       } else {
         state.groupedAssets.push({ assetId, groupId });
       }
+      state.groupedAssets.sort((a, b)=> a.groupId - b.groupId )
     },
   },
 });

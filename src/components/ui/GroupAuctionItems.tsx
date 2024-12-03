@@ -77,7 +77,7 @@ const GroupAuctionItemsSection: React.FC<GroupAuctionItemsSectionProps> = ({
                     assetNumber={String(asset.number)}
                     title={asset.title}
                     labels={asset.labels}
-                    onClose={() => handleClose(index)}
+                    onClose={() => true}
                   />
                 </div>
               )

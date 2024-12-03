@@ -58,8 +58,12 @@ const AssetField: React.FC<AssetFieldProps> = ({
 
   const handleClickTypeOfLicense = () => {
     onShowTypeOfLicenseModal();
-    // setValue(typeOfLicense[assetId]?.type || "");
     setValue(typeoflicense?.type || "");
+  };
+
+  const handleToggleExclusive = () => {
+    setValue((prev) => (prev === "Exclusive" ? "Non-Exclusive" : "Exclusive"));
+    dispatch(updateAssetLabel({ assetId, labelIndex, newText: value }));
   };
 
   return (
@@ -77,13 +81,17 @@ const AssetField: React.FC<AssetFieldProps> = ({
         if (color == "#7030A0" && value.includes("Royalties")) {
           handleClickRoyalties();
         } else if (
-          (color == "#1375BD" && value.includes("Select Term")) ||
-          value.includes("Years") ||
+          (color == "#7030A0" && value.includes("Years")) ||
           value.includes("Perpetual")
         ) {
           handleClickPerpetual();
-        } else if (color == "#1375BD" && value.includes("License")) {
+        } else if (color == "#7030A0" && value.includes("License")) {
           handleClickTypeOfLicense();
+        } else if (
+          color == "#1375BD" &&
+          (value === "Exclusive" || value === "Non-exclusive")
+        ) {
+          handleToggleExclusive();
         } else if (color == "#e9182a") {
           setIsEditing(true);
         }

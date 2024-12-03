@@ -3,7 +3,7 @@
 import SetBiddingPreference from "@/components/ui/SetBiddingPreference";
 import SelectedAssetToAuctionItem from "../ui/SelectedAssetToAuctionItem";
 import { useSelector } from "react-redux";
-import { forwardRef, useRef } from "react";
+import { forwardRef, useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import PreviousNextBtn from "../PreviousNextBtn";
 
@@ -18,11 +18,37 @@ interface SetBiddingPreferenceSectionRefMethods {
   validateFee: () => boolean;
 }
 
+interface SelectedAsset {
+  number: number;
+  title: string;
+  hashtag: boolean;
+  labels: {
+    text: string;
+    isBorder: boolean;
+    text_color: string;
+  }[];
+}
+
+interface GroupedAsset {
+  assetId: string;
+  groupId: number;
+}
+
+interface MergedGroup {
+  groupId: number;
+  assets: SelectedAsset[];
+}
+
 const SetBiddingPreferencesSection: React.FC<
   SetBiddingPreferencesSectionProps
 > = ({ handleNextBtn, handlePrevBtn }) => {
   const assets = useSelector(
     (state: any) => state.auction?.selectedAssets || []
+  );
+  const [sortedIds, setSortedIds] = useState<number[]>([]);
+  const [mergedGroups, setMergedGroups] = useState<MergedGroup[]>([]);
+  const groupedAssets = useSelector(
+    (state: any) => state.groupAsset?.groupedAssets
   );
 
   const setBiddingPreferenceSectionRef =
@@ -31,6 +57,28 @@ const SetBiddingPreferencesSection: React.FC<
   const handleClickPreviousBtn = () => {
     handlePrevBtn();
   };
+
+  useEffect(() => {
+    const mergedGroup: MergedGroup[] = groupedAssets.reduce(
+      (acc: any, grouped: any) => {
+        const asset = assets.find(
+          (item: any) => item.number === parseInt(grouped.assetId)
+        );
+        if (asset) {
+          let group = acc.find((g: any) => g.groupId === grouped.groupId);
+          if (!group) {
+            group = { groupId: grouped.groupId, assets: [] };
+            acc.push(group);
+          }
+          group.assets.push(asset);
+        }
+        return acc;
+      },
+      [] as MergedGroup[]
+    );
+    setMergedGroups(mergedGroup);
+    console.log({ mergedGroups });
+  }, [assets, groupedAssets]);
 
   const handleClickNextBtn = () => {
     let isValid = true;
@@ -75,16 +123,21 @@ const SetBiddingPreferencesSection: React.FC<
         </p>
 
         <div className="flex flex-col w-full xl:w-[1140px] h-auto rounded-xl sm:rounded-2xl lg:px-[50px] xl:px-0">
-          {assets.map((asset: any, index: number) => (
+          {mergedGroups.map((item: MergedGroup, index: number) => (
             <div
               key={index}
               className="flex flex-col xl:flex-row gap-2 sm:gap-5 my-3"
             >
-              <SelectedAssetToAuctionItem
-                assetNumber={String(asset.number)}
-                title={asset.title}
-                labels={asset.labels}
-              />
+              <div className="flex flex-col gap-2">
+                {item.assets.map((asset: SelectedAsset, subindex: number) => (
+                  <SelectedAssetToAuctionItem
+                    key={subindex}
+                    assetNumber={String(asset.number)}
+                    title={asset.title}
+                    labels={asset.labels}
+                  />
+                ))}
+              </div>
               <SetBiddingPreference ref={setBiddingPreferenceSectionRef} />
             </div>
           ))}
