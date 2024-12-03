@@ -96,9 +96,12 @@ const AssetField: React.FC<AssetFieldProps> = ({
   };
 
   const handleToggleExclusive = () => {
-    const newValue = value === "Exclusive" ? "Non-Exclusive" : "Exclusive";
+    const newValue =
+      value === "Exclusive Limited Edition (No futuer Sales)"
+        ? "Non-Exclusive Limited Batch (Future sales allowed)"
+        : "Exclusive Limited Edition (No futuer Sales)";
     setValue(newValue);
-    setNonExclusiveInputShow(newValue === "Non-Exclusive");
+    setNonExclusiveInputShow(newValue === "Non-Exclusive Limited Batch (Future sales allowed)");
     dispatch(updateAssetLabel({ assetId, labelIndex, newText: value }));
   };
 
