@@ -83,7 +83,8 @@ const AssetField: React.FC<AssetFieldProps> = ({
 
   const handleClickPerpetual = () => {
     onShowPerpetualModal();
-    setValue(terms.selectedTerm as string);
+    // setValue(terms.selectedTerm as string);
+    console.log(value)
   };
 
   const handleClickCopyright = () => {
@@ -101,7 +102,9 @@ const AssetField: React.FC<AssetFieldProps> = ({
         ? "Non-Exclusive Limited Batch (Future sales allowed)"
         : "Exclusive Limited Edition (No futuer Sales)";
     setValue(newValue);
-    setNonExclusiveInputShow(newValue === "Non-Exclusive Limited Batch (Future sales allowed)");
+    setNonExclusiveInputShow(
+      newValue === "Non-Exclusive Limited Batch (Future sales allowed)"
+    );
     dispatch(updateAssetLabel({ assetId, labelIndex, newText: value }));
   };
 
@@ -114,7 +117,7 @@ const AssetField: React.FC<AssetFieldProps> = ({
               setIsSharpEditing(true);
             }}
           >
-            #
+            # Digital Video Collectible:
           </span>{" "}
           {isSharpEditing ? (
             <input
@@ -123,6 +126,7 @@ const AssetField: React.FC<AssetFieldProps> = ({
               onBlur={handleSharpSave}
               onChange={(e) => setSharpValue(e.target.value)}
               className="border p-1 rounded outline-none"
+              placeholder="Enter number of collectibles"
               autoFocus
             />
           ) : (
@@ -203,6 +207,7 @@ const AssetField: React.FC<AssetFieldProps> = ({
                   )}
               </span>
             )}
+            {/* {color == "#7030A0" && value.includes("Perpetual") && <>{value}</>} */}
             {color == "#1375BD" && (
               <span className="text-xs leading-4 font-medium">{value}</span>
             )}
