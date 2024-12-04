@@ -33,7 +33,7 @@ const DescribeAsset = ({ text, assetId }: DescribeAssetProps) => {
     <div className="flex flex-row px-1">
       <div className="px-2 text-[#e9182a] max-w-[350px]">
         <span className="text-16" onClick={() => setIsEditing(true)}>
-          {isExistingValue ? "# Description:" : "Describe:"}
+          {isExistingValue ? "# Description:" : `${text}`}
         </span>{" "}
         {isEditing ? (
           <input
@@ -42,7 +42,6 @@ const DescribeAsset = ({ text, assetId }: DescribeAssetProps) => {
             onBlur={handleSave}
             onChange={(e) => setValue(e.target.value)}
             className="border p-1 rounded outline-none w-[230px]"
-            placeholder="Enter number of collectibles"
             autoFocus
           />
         ) : (
