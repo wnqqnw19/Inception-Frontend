@@ -4,6 +4,8 @@ import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
+const API_BASE_URL = "http://127.0.0.1:5000/api";
+
 type FormData = {
   age: number;
   location: string;
@@ -85,7 +87,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     if (validateInput()) {
       try {
         setLoading(true);
-        const response = await fetch("/api/auction", {
+        const response = await fetch(`${API_BASE_URL}/auction/list-items`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -94,6 +96,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
         });
 
         if (response.ok) {
+          console.log(response)
           return true;
         } else {
           console.error("Failed to submit form data.");
@@ -106,7 +109,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
         setLoading(false);
       }
     } else {
-      console.error("Validation errors", errors);
+      console.log("Validation errors", errors);
       return false;
     }
   };

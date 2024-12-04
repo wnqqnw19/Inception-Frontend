@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import AssetField from "./AssetField";
-import RoyaltiesModal from "./modal/RoyaltiesModal";
-import TermsModal from "./modal/TermsModal";
-import TypeOfLicenseModal from "./modal/TypeOfLicenseModal";
+import RoyaltiesModal from "../modal/RoyaltiesModal";
+import TermsModal from "../modal/TermsModal";
+import TypeOfLicenseModal from "../modal/TypeOfLicenseModal";
 import Image from "next/image";
 import { removeAsset } from "@/redux/slices/auctionSlice";
 import { useDispatch } from "react-redux";
-import CopyrightsModal from "./modal/CopyrightsModal";
+import CopyrightsModal from "../modal/CopyrightsModal";
+import ExclusiveOption from "./ExclusiveOption";
 
 type Label = {
   text: string | number;
@@ -105,29 +106,20 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                   {asset.title}
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
-                  {asset.labels.map((iitem, idx) => (
-                    <div key={idx}>
-                      <AssetField
-                        text={iitem.text}
-                        color={iitem.text_color}
-                        isBorder={iitem.isBorder}
-                        assetId={asset.number}
-                        labelIndex={idx}
-                        onShowRoyaltiesModal={() =>
-                          handleShowModal(asset.number, idx)
-                        }
-                        onShowPerpetualModal={() =>
-                          handleShowPerpetualModal(asset.number, idx)
-                        }
-                        onShowTypeOfLicenseModal={() =>
-                          handleShowTypeOfLicenseModal(asset.number, idx)
-                        }
-                        onShowCopyrightModal={() =>
-                          handleShowCopyright(asset.number, idx)
-                        }
-                      />
-                    </div>
-                  ))}
+                  {asset.labels
+                    .filter(
+                      (label) =>
+                        label.text_color === "#1375BD" &&
+                        label.text.toString().includes("Exclusive")
+                    )
+                    .map((label) => {
+                      console.log(label.text_color);
+                      return (
+                        <div key={label.text}>
+                          <ExclusiveOption assetId={asset.number} text={label.text} />
+                        </div>
+                      );
+                    })}
                 </div>
               </div>
             </div>

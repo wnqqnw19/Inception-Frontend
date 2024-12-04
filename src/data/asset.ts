@@ -5,7 +5,7 @@ const assets = [
     hashtag: true,
     labels: [
       {
-        text: "Non-exclusive",
+        text: "Non-Exclusive Limited Batch (Future sales allowed)",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -27,7 +27,7 @@ const assets = [
     hashtag: false,
     labels: [
       {
-        text: "Exclusive",
+        text: "Exclusive Limited Edition (No futuer Sales)",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -98,7 +98,7 @@ const assets = [
     hashtag: true,
     labels: [
       {
-        text: "Non-exclusive",
+        text: "Non-Exclusive Limited Batch (Future sales allowed)",
         isBorder: true,
         text_color: "#1375BD",
       },
@@ -157,7 +157,12 @@ const assets = [
     hashtag: false,
     labels: [
       {
-        text: "Non-exclusive",
+        text: "#10",
+        isBorder: false,
+        text_color: "#e9182a",
+      },
+      {
+        text: "Non-Exclusive Limited Batch (Future sales allowed)",
         isBorder: true,
         text_color: "#1375BD",
       },
