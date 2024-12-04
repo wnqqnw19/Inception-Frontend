@@ -15,6 +15,11 @@ const assets = [
         text_color: "#000000",
       },
       {
+        text: "Perpetual",
+        isBorder: true,
+        text_color: "#7030A0",
+      },
+      {
         text: "Creator Royalties",
         isBorder: true,
         text_color: "#7030A0",

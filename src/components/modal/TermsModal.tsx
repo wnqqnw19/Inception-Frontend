@@ -10,14 +10,18 @@ type onCloseProps = {
   onClose: () => void;
   assetId: number;
   labelIndex: number;
+  selectedTxt: (text: string) => void;
 };
 const termOptions = ["Perpetual", "# Years"];
 
-const TermsModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
+const TermsModal = ({
+  onClose,
+  assetId,
+  labelIndex,
+  selectedTxt,
+}: onCloseProps) => {
   const dispatch = useDispatch();
-  const termsModalData = useSelector(
-    (state: any) => state.auction.termsData
-  );
+  const termsModalData = useSelector((state: any) => state.auction.termsData);
 
   const [selectedTerm, setSelectedTerm] = useState<string>(
     termsModalData.selectedTerm
@@ -34,6 +38,8 @@ const TermsModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
   };
 
   const handleDoneClick = () => {
+    selectedTxt(selectedTerm);
+
     dispatch(
       updateTermsModalData({
         assetId,
