@@ -10,6 +10,7 @@ import CopyrightsModal from "../modal/CopyrightsModal";
 import ExclusiveOption from "./ExclusiveOption";
 import TermSelection from "./TermSelection";
 import CreatorRoyaltieOption from "./CreatorRoyaltieOption";
+import LicenseOption from "./LicenseOption";
 
 type Label = {
   text: string | number;
@@ -145,6 +146,23 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                     .map((label) => (
                       <div key={label.text}>
                         <TermSelection
+                          assetId={asset.number}
+                          text={label.text}
+                          labelIndex={label.originalIndex}
+                        />
+                      </div>
+                    ))}
+
+                  {asset.labels
+                    .map((label, idx) => ({ ...label, originalIndex: idx })) // Add original index
+                    .filter(
+                      (label) =>
+                        label.text_color === "#1375BD" &&
+                        label.text.toString().includes("License Back")
+                    )
+                    .map((label) => (
+                      <div key={label.text}>
+                        <LicenseOption
                           assetId={asset.number}
                           text={label.text}
                           labelIndex={label.originalIndex}

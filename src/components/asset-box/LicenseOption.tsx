@@ -35,7 +35,7 @@ const LicenseOption = ({ assetId, text, labelIndex }: LicenseOptionProps) => {
               onClose={handleCloseModal}
               assetId={assetId}
               labelIndex={labelIndex}
-            //   selectedTxt={setTextValue}
+              setLicenseText={setTextValue}
             />
           </div>
         </div>
