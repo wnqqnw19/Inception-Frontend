@@ -9,6 +9,7 @@ import { useDispatch } from "react-redux";
 import CopyrightsModal from "../modal/CopyrightsModal";
 import ExclusiveOption from "./ExclusiveOption";
 import TermSelection from "./TermSelection";
+import CreatorRoyaltieOption from "./CreatorRoyaltieOption";
 
 type Label = {
   text: string | number;
@@ -128,10 +129,7 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                     .filter((label) => label.text_color === "#000000")
                     .map((label, idx) => {
                       return (
-                        <span
-                          key={idx}
-                          className="text-16"
-                        >
+                        <span key={idx} className="text-16">
                           {label.text}
                         </span>
                       );
@@ -147,6 +145,23 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                     .map((label) => (
                       <div key={label.text}>
                         <TermSelection
+                          assetId={asset.number}
+                          text={label.text}
+                          labelIndex={label.originalIndex}
+                        />
+                      </div>
+                    ))}
+
+                  {asset.labels
+                    .map((label, idx) => ({ ...label, originalIndex: idx })) // Add original index
+                    .filter(
+                      (label) =>
+                        label.text_color === "#7030A0" &&
+                        label.text.toString().includes("Royalties")
+                    )
+                    .map((label) => (
+                      <div key={label.text}>
+                        <CreatorRoyaltieOption
                           assetId={asset.number}
                           text={label.text}
                           labelIndex={label.originalIndex}
