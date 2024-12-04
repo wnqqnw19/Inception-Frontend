@@ -1,13 +1,17 @@
-"use client";
+import { use, useState } from "react";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
-import RadioButtonWithTextarea from "../ui/radio/RadioButtonWithTextarea";
-import { useState } from "react";
+import CheckboxWithTextarea from "../CheckboxWithTextarea";
+import { toast, ToastContainer } from "react-toastify";
+import { useDispatch } from "react-redux";
+import { updateCopyrightTitle } from "@/redux/slices/auctionSlice";
 
 type onCloseProps = {
-  onClose: () => void;
   assetId: number;
   labelIndex: number;
+  copyright: string | number;
+  onClose: () => void;
+  setCopyrightText: (text: string) => void;
 };
 
 const copyrightOptions = [
@@ -41,18 +45,85 @@ const copyrightOptions = [
   },
 ];
 
-const CopyrightsModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
-  const [selectionOption, setSelectionOption] = useState<number | null>(null);
+const CopyrightsModal = ({
+  onClose,
+  assetId,
+  labelIndex,
+  copyright,
+  setCopyrightText,
+}: onCloseProps) => {
+  const dispatch = useDispatch();
 
-  const handleSelection = (index: number) => {
-    setSelectionOption(index);
+  const [checkedOptions, setCheckedOptions] = useState<boolean[]>(
+    new Array(copyrightOptions.length).fill(false)
+  );
+  const [textareaValues, setTextareaValues] = useState<string[]>(
+    new Array(copyrightOptions.length).fill("")
+  );
+
+  const handleCheckboxChange = (index: number) => {
+    const updatedCheckedOptions = [...checkedOptions];
+    updatedCheckedOptions[index] = !updatedCheckedOptions[index];
+    setCheckedOptions(updatedCheckedOptions);
   };
+
+  const handleTextareaChange = (index: number, value: string) => {
+    const updatedTextareaValues = [...textareaValues];
+    updatedTextareaValues[index] = value;
+    setTextareaValues(updatedTextareaValues);
+  };
+
   const handleDoneClick = () => {
+    const selectedOptions = checkedOptions.filter((isChecked) => isChecked);
+    if (selectedOptions.length === 0) {
+      toast.error("No copyright selected!");
+      return;
+    }
+
+    const hasExceptions = textareaValues.some(
+      (value, index) => checkedOptions[index] && value.trim() !== ""
+    );
+
+    if (selectedOptions.length === copyrightOptions.length && !hasExceptions) {
+      setCopyrightText("#Full copyright");
+      dispatch(
+        updateCopyrightTitle({
+          assetId,
+          labelIndex,
+          newText: "#Full copyright",
+          copyright: { title: copyright },
+        })
+      );
+    } else {
+      setCopyrightText("Custom copyright");
+      dispatch(
+        updateCopyrightTitle({
+          assetId,
+          labelIndex,
+          newText: "Custom copyright",
+          copyright: { title: copyright },
+        })
+      );
+    }
+
+    // Dispatch updates for selected options
+    // textareaValues.forEach((value, index) => {
+    //   if (checkedOptions[index]) {
+    //     dispatch(updateCopyrightTextarea({ assetId, index, value }));
+    //   }
+    // });
+
     onClose();
   };
 
   return (
     <div className="w-full flex justify-center items-center">
+      <ToastContainer
+        autoClose={2000}
+        closeOnClick
+        hideProgressBar={true}
+        draggable
+      />
       <div className="w-fit px-3 sm:px-6 md:px-16 xl:px-[117px] py-3 sm:py-16 bg-white rounded-2xl border-[1px] relative">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
@@ -73,12 +144,14 @@ const CopyrightsModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
           </div>
           <div className="flex flex-col min-w-[300px] w-full lg:w-[809px] border-[#01010133] border-[1px] justify-between p-4 sm:p-8 gap-8 rounded-2xl">
             {copyrightOptions.map((option, index) => (
-              <RadioButtonWithTextarea
+              <CheckboxWithTextarea
                 key={index}
                 label={option.label}
                 placeholder={option.placeholder}
-                isSelected={selectionOption === index}
-                onSelect={() => handleSelection(index)}
+                isChecked={checkedOptions[index]}
+                onCheck={() => handleCheckboxChange(index)}
+                textareaValue={textareaValues[index]}
+                onTextareaChange={(value) => handleTextareaChange(index, value)}
               />
             ))}
           </div>

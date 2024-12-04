@@ -39,7 +39,8 @@ const CopyrightOption = ({
               onClose={handleCloseModal}
               assetId={assetId}
               labelIndex={labelIndex}
-            //   setLicenseText={setTextValue}
+              copyright={textValue}
+              setCopyrightText={setTextValue}
             />
           </div>
         </div>

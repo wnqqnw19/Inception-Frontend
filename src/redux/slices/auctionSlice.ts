@@ -50,7 +50,18 @@ interface AuctionState {
   biddingPreferences: {
     [groupId: number]: BiddingPreferences;
   };
+
+  copyrightTitle: {
+    [assetId: string]: {
+      title: string | number;
+    };
+  };
 }
+
+// interface CopyrightState {
+//   checkboxes: boolean[];
+//   textareas: string[];
+// }
 
 const initialState: AuctionState = {
   videoType: 0,
@@ -62,6 +73,7 @@ const initialState: AuctionState = {
   isLoading: true,
   termsData: {},
   biddingPreferences: {},
+  copyrightTitle: {},
 };
 
 export const auctionSlice = createSlice({
@@ -224,6 +236,30 @@ export const auctionSlice = createSlice({
 
       state.biddingPreferences[groupId] = preferences;
     },
+    // copyright management
+    updateCopyrightTitle: (
+      state,
+      action: PayloadAction<{
+        assetId: number | string;
+        labelIndex: number;
+        newText: string;
+        copyright: {
+          title: string | number;
+        };
+      }>
+    ) => {
+      const { assetId, labelIndex, newText, copyright } = action.payload;
+
+      state.copyrightTitle[assetId] = copyright;
+
+      const asset = state.selectedAssets.find(
+        (asset) => asset.number === assetId
+      );
+
+      if (asset && asset.labels[labelIndex]) {
+        asset.labels[labelIndex].text = newText;
+      }
+    },
   },
 });
 
@@ -239,5 +275,6 @@ export const {
   updateTermsModalData,
   updateTypeOfLicense,
   updateCustomLabel,
-  addBiddingPreferences
+  addBiddingPreferences,
+  updateCopyrightTitle,
 } = auctionSlice.actions;
