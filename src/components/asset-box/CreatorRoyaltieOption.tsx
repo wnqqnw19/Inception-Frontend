@@ -39,7 +39,7 @@ const CreatorRoyaltieOption = ({
               onClose={handleCloseModal}
               assetId={assetId}
               labelIndex={labelIndex}
-              //   selectedTxt={setTextValue}
+              setRoyaltiesText={setTextValue}
             />
           </div>
         </div>

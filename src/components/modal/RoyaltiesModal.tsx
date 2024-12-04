@@ -9,14 +9,16 @@ type onCloseProps = {
   onClose: () => void;
   assetId: number;
   labelIndex: number;
+  setRoyaltiesText: (text: string) => void;
 };
 
-const RoyaltiesModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
+const RoyaltiesModal = ({
+  onClose,
+  assetId,
+  labelIndex,
+  setRoyaltiesText,
+}: onCloseProps) => {
   const dispatch = useDispatch();
-
-  // const [selectedRadioOption, setSeletedRadioOption] = useState<
-  //   "Yes" | "No" | null
-  // >(null);
   const [guaranteedPercentage, setGuaranteedPercentage] = useState<number | "">(
     ""
   );
@@ -25,6 +27,7 @@ const RoyaltiesModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
   const [isGuaranteedChecked, setIsGuaranteedChecked] = useState(false);
   const [isStandardChecked, setIsStandardChecked] = useState(false);
 
+  const [newText, setNewText] = useState("");
   const [errors, setErrors] = useState({
     guaranteedPercentage: "",
     standardPercentage: "",
@@ -38,15 +41,36 @@ const RoyaltiesModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
   };
 
   const handleDoneClick = () => {
-    const guaranteedError = validatePercentage(guaranteedPercentage);
-    const standardError = validatePercentage(standardPercentage);
+    const guaranteedError = isGuaranteedChecked
+      ? validatePercentage(guaranteedPercentage)
+      : "";
+    const standardError = isStandardChecked
+      ? validatePercentage(standardPercentage)
+      : "";
 
     setErrors({
       guaranteedPercentage: guaranteedError,
       standardPercentage: standardError,
     });
 
-    const newText = `Creator Royalties – Guaranteed Royalties ${guaranteedPercentage} % to creator`;
+    const newGuaranteedText = ` Guaranteed Creator Royalties: ${guaranteedPercentage} % to creator`;
+    const newStandardText = ` Standard Creator Royalties: ${standardPercentage} % to creator`;
+    const bothRoyaltiesText = `Guaranteed Creator Royalties: ${guaranteedPercentage} %,  Standard Creator Royalties: ${standardPercentage} % to creator`;
+
+    if (isGuaranteedChecked) {
+      setNewText(newGuaranteedText);
+      setRoyaltiesText(newGuaranteedText);
+    }
+
+    if (isStandardChecked) {
+      setNewText(newStandardText);
+      setRoyaltiesText(newStandardText);
+    }
+
+    if (isGuaranteedChecked && isStandardChecked) {
+      setNewText(bothRoyaltiesText);
+      setRoyaltiesText(bothRoyaltiesText);
+    }
 
     if (!guaranteedError && !standardError) {
       dispatch(
