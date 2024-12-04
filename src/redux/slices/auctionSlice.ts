@@ -54,6 +54,7 @@ interface AuctionState {
   copyrightTitle: {
     [assetId: string]: {
       title: string | number;
+      textareas: string[];
     };
   };
 }
@@ -245,6 +246,7 @@ export const auctionSlice = createSlice({
         newText: string;
         copyright: {
           title: string | number;
+          textareas: string[];
         };
       }>
     ) => {

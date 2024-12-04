@@ -86,32 +86,36 @@ const CopyrightsModal = ({
 
     if (selectedOptions.length === copyrightOptions.length && !hasExceptions) {
       setCopyrightText("#Full copyright");
-      dispatch(
-        updateCopyrightTitle({
-          assetId,
-          labelIndex,
-          newText: "#Full copyright",
-          copyright: { title: copyright },
-        })
-      );
+
+      textareaValues.forEach((value, index) => {
+        if (checkedOptions[index]) {
+          dispatch(
+            updateCopyrightTitle({
+              assetId,
+              labelIndex,
+              newText: "#Full copyright",
+              copyright: { title: copyright, textareas: [...value] },
+            })
+          );
+        }
+      });
     } else {
       setCopyrightText("Custom copyright");
-      dispatch(
-        updateCopyrightTitle({
-          assetId,
-          labelIndex,
-          newText: "Custom copyright",
-          copyright: { title: copyright },
-        })
-      );
+      textareaValues.forEach((value, index) => {
+        if (checkedOptions[index]) {
+          dispatch(
+            updateCopyrightTitle({
+              assetId,
+              labelIndex,
+              newText: "Custom copyright",
+              copyright: { title: copyright, textareas: [...value] },
+            })
+          );
+        }
+      });
     }
 
     // Dispatch updates for selected options
-    // textareaValues.forEach((value, index) => {
-    //   if (checkedOptions[index]) {
-    //     dispatch(updateCopyrightTextarea({ assetId, index, value }));
-    //   }
-    // });
 
     onClose();
   };
