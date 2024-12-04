@@ -8,6 +8,7 @@ import { removeAsset } from "@/redux/slices/auctionSlice";
 import { useDispatch } from "react-redux";
 import CopyrightsModal from "../modal/CopyrightsModal";
 import ExclusiveOption from "./ExclusiveOption";
+import TermSelection from "./TermSelection";
 
 type Label = {
   text: string | number;
@@ -112,21 +113,41 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                         label.text_color === "#1375BD" &&
                         label.text.toString().includes("Exclusive")
                     )
-                    .map((label) => {
+                    .map((label, idx) => {
                       console.log(label.text_color);
                       return (
                         <div key={label.text}>
-                          <ExclusiveOption assetId={asset.number} text={label.text} />
+                          <ExclusiveOption
+                            assetId={asset.number}
+                            text={label.text}
+                          />
                         </div>
                       );
                     })}
+
+                  {asset.labels
+                    .map((label, idx) => ({ ...label, originalIndex: idx })) // Add original index
+                    .filter(
+                      (label) =>
+                        label.text_color === "#7030A0" &&
+                        label.text.toString().includes("Perpetual")
+                    )
+                    .map((label) => (
+                      <div key={label.text}>
+                        <TermSelection
+                          assetId={asset.number}
+                          text={label.text}
+                          labelIndex={label.originalIndex} 
+                        />
+                      </div>
+                    ))}
                 </div>
               </div>
             </div>
           )
       )}
 
-      {isModalOpen && (
+      {/* {isModalOpen && (
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
             <RoyaltiesModal
@@ -148,7 +169,6 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
           </div>
         </div>
       )}
-
       {isTypeOfLicenseModalOpen && (
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
@@ -160,7 +180,6 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
           </div>
         </div>
       )}
-
       {isCopyrightModalOpen && (
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
@@ -171,7 +190,7 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
             />
           </div>
         </div>
-      )}
+      )} */}
     </div>
   );
 };
