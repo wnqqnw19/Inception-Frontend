@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import DropdownSection from "@/components/DropdownSection";
 import video_content_category from "@/data/video-content-cetegory";
 import { useDispatch } from "react-redux";
@@ -19,22 +19,32 @@ const VideoContentSection: React.FC<VideoContentSectionProps> = ({
 }) => {
   const dispatch = useDispatch<AppDispatch>();
   const [selectedItemTitle, setSelectedItemTitle] = useState<string | null>("");
+  const [selectedItemContent, setSelectedItemContent] = useState<string | null>(
+    ""
+  );
 
   const handleItemClick = (item: any) => {
     const selItem = video_content_category.find(
       (iitem) => iitem.title === item.title
     );
+
     const selItemContent = selItem?.options[item.item].name || null;
+    setSelectedItemContent(selItemContent);
+
     dispatch(setVideoContent(selItemContent));
     setSelectedItemTitle(item.title);
   };
 
+  useEffect(() => {
+    console.log("selectedItemContent:", selectedItemContent);
+  }, [selectedItemContent]);
+
   const handleClickPreviousBtn = () => {
-    handlePrevBtn()
+    handlePrevBtn();
   };
 
   const handleClickNextBtn = () => {
-    handleNextBtn()
+    handleNextBtn();
   };
 
   return (

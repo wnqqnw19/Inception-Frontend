@@ -5,7 +5,7 @@ import Image from "next/image";
 import PlusIcon from "@/assets/images/creator/plus.svg";
 import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
 import assets from "@/data/asset";
-import AssetBox from "@/components/AssetBox";
+import AssetBox from "@/components/asset-box/AssetBox";
 import AddAssetsModal from "@/components/modal/AddAssetsModal";
 import UnscalpableTicketsModal from "@/components/modal/UnscalpableTicketsModal";
 import FileUploadBeforeAuctionModal from "@/components/modal/FileUploadBeforeAuctionModal";
