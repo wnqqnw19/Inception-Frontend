@@ -7,6 +7,7 @@ import TermSelection from "./TermSelection";
 import CreatorRoyaltieOption from "./CreatorRoyaltieOption";
 import LicenseOption from "./LicenseOption";
 import CopyrightOption from "./CopyrightOption";
+import DescribeAsset from "./DescribeAsset";
 
 type Label = {
   text: string | number;
@@ -66,6 +67,19 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                   {asset.title}
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
+                  {asset.labels
+                    .filter((label) => label.text_color === "#e9182a")
+                    .map((label) => {
+                      return (
+                        <div key={label.text}>
+                          <DescribeAsset
+                            assetId={asset.number}
+                            text={label.text}
+                          />
+                        </div>
+                      );
+                    })}
+
                   {asset.labels
                     .filter(
                       (label) =>
