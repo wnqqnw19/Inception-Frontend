@@ -1,7 +1,6 @@
 "use client";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
-import RadioButton from "../ui/radio/RadioButton";
 import { useState } from "react";
 import { useDispatch } from "react-redux";
 import { updateRoyalties } from "@/redux/slices/auctionSlice";
@@ -10,19 +9,25 @@ type onCloseProps = {
   onClose: () => void;
   assetId: number;
   labelIndex: number;
+  setRoyaltiesText: (text: string) => void;
 };
 
-const RoyaltiesModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
+const RoyaltiesModal = ({
+  onClose,
+  assetId,
+  labelIndex,
+  setRoyaltiesText,
+}: onCloseProps) => {
   const dispatch = useDispatch();
-
-  const [selectedRadioOption, setSeletedRadioOption] = useState<
-    "Yes" | "No" | null
-  >(null);
   const [guaranteedPercentage, setGuaranteedPercentage] = useState<number | "">(
     ""
   );
-  const [standardPercentage, setStandardPercentage] = useState<number | "">("");
+  const [standardPercentage, setStandardPercentage] = useState<number | "">(20);
 
+  const [isGuaranteedChecked, setIsGuaranteedChecked] = useState(false);
+  const [isStandardChecked, setIsStandardChecked] = useState(false);
+
+  const [newText, setNewText] = useState("");
   const [errors, setErrors] = useState({
     guaranteedPercentage: "",
     standardPercentage: "",
@@ -36,34 +41,38 @@ const RoyaltiesModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
   };
 
   const handleDoneClick = () => {
-    if (selectedRadioOption === "Yes") {
-      const guaranteedError = validatePercentage(guaranteedPercentage);
-      const standardError = validatePercentage(standardPercentage);
+    const guaranteedError = isGuaranteedChecked
+      ? validatePercentage(guaranteedPercentage)
+      : "";
+    const standardError = isStandardChecked
+      ? validatePercentage(standardPercentage)
+      : "";
 
-      setErrors({
-        guaranteedPercentage: guaranteedError,
-        standardPercentage: standardError,
-      });
+    setErrors({
+      guaranteedPercentage: guaranteedError,
+      standardPercentage: standardError,
+    });
 
-      const newText = `Creator Royalties – Guaranteed Royalties ${guaranteedPercentage} % to creator`;
+    const newGuaranteedText = ` Guaranteed Creator Royalties: ${guaranteedPercentage} % to creator`;
+    const newStandardText = ` Standard Creator Royalties: ${standardPercentage} % to creator`;
+    const bothRoyaltiesText = `Guaranteed Creator Royalties: ${guaranteedPercentage} %,  Standard Creator Royalties: ${standardPercentage} % to creator`;
 
-      if (!guaranteedError && !standardError) {
-        dispatch(
-          updateRoyalties({
-            assetId,
-            labelIndex,
-            newText: newText,
-            royalties: {
-              guaranteedPercentage,
-              standardPercentage,
-              selectedRadioOption,
-            },
-          })
-        );
-        onClose();
-      }
-    } else {
-      const newText = "No Creator Royalties";
+    if (isGuaranteedChecked) {
+      setNewText(newGuaranteedText);
+      setRoyaltiesText(newGuaranteedText);
+    }
+
+    if (isStandardChecked) {
+      setNewText(newStandardText);
+      setRoyaltiesText(newStandardText);
+    }
+
+    if (isGuaranteedChecked && isStandardChecked) {
+      setNewText(bothRoyaltiesText);
+      setRoyaltiesText(bothRoyaltiesText);
+    }
+
+    if (!guaranteedError && !standardError) {
       dispatch(
         updateRoyalties({
           assetId,
@@ -72,17 +81,11 @@ const RoyaltiesModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
           royalties: {
             guaranteedPercentage,
             standardPercentage,
-            selectedRadioOption,
           },
         })
       );
       onClose();
     }
-  };
-
-  const handleRadioSelect = (option: "Yes" | "No") => {
-    setSeletedRadioOption(option);
-    setErrors({ guaranteedPercentage: "", standardPercentage: "" });
   };
 
   const handlePercentageChange = (
@@ -124,104 +127,110 @@ const RoyaltiesModal = ({ onClose, assetId, labelIndex }: onCloseProps) => {
           <div className="flex flex-col lg:flex-row min-w-[300px] w-full lg:w-[809px] border-[#01010133] border-[1px] justify-between p-8 gap-8 rounded-2xl">
             <div className="flex flex-col gap-3 ">
               <div className="flex flex-col gap-1">
-                <RadioButton
-                  label="Yes"
-                  isSelected={selectedRadioOption === "Yes"}
-                  onClick={() => handleRadioSelect("Yes")}
-                />
-                {selectedRadioOption === "Yes" && (
-                  <div className="flex">
-                    <div className="w-8"></div>
-                    <div className="flex flex-col gap-[13px]">
-                      <div className="flex flex-col gap-[14px]">
+                <div className="flex">
+                  <div className="w-8"></div>
+                  <div className="flex flex-col gap-[13px]">
+                    {/* Guaranteed Royalties Section */}
+                    <div className="flex flex-col gap-[14px]">
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={isGuaranteedChecked}
+                          onChange={(e) =>
+                            setIsGuaranteedChecked(e.target.checked)
+                          }
+                        />
                         <p className="text-xl leading-9 font-normal text-[#010101]">
                           Guaranteed Royalties
                         </p>
-                        <div className="flex flex-col gap-[6px]">
-                          <div className="flex flex-col sm:flex-row gap-[13px] sm:items-center">
-                            <li className="text-[#010101]">
-                              % of each sale to creator:
-                            </li>
-                            <div className="flex gap-2 w-[140px] h-[29px]">
-                              <input
-                                type="number"
-                                value={guaranteedPercentage}
-                                className="w-[129px] p-3 border rounded-md border-gray-300 outline-orange-300"
-                                onChange={(e) =>
-                                  handlePercentageChange(
-                                    e,
-                                    setGuaranteedPercentage,
-                                    "guaranteedPercentage"
-                                  )
-                                }
-                                min="1"
-                                max="100"
-                                step="1"
-                              />
-                              <p className="font-normal text-base leading-[26px] text-[#010101]">
-                                %
-                              </p>
-                            </div>
-                            {errors.guaranteedPercentage && (
-                              <span className="text-red-500 text-sm">
-                                {errors.guaranteedPercentage}
-                              </span>
-                            )}
-                          </div>
-                          <li className="text-[#010101]">Inception fee: 3%</li>
-                        </div>
                       </div>
+                      <div className="flex flex-col gap-[6px]">
+                        <div className="flex flex-col sm:flex-row gap-[13px] sm:items-center">
+                          <li className="text-[#010101]">
+                            % of each sale to creator:
+                          </li>
+                          <div className="flex gap-2 w-[140px] h-[29px]">
+                            <input
+                              type="number"
+                              value={guaranteedPercentage}
+                              className="w-[129px] p-3 border rounded-md border-gray-300 outline-orange-300"
+                              onChange={(e) =>
+                                handlePercentageChange(
+                                  e,
+                                  setGuaranteedPercentage,
+                                  "guaranteedPercentage"
+                                )
+                              }
+                              min="1"
+                              max="100"
+                              step="1"
+                              disabled={!isGuaranteedChecked}
+                            />
+                            <p className="font-normal text-base leading-[26px] text-[#010101]">
+                              %
+                            </p>
+                          </div>
+                          {errors.guaranteedPercentage && (
+                            <span className="text-red-500 text-sm">
+                              {errors.guaranteedPercentage}
+                            </span>
+                          )}
+                        </div>
+                        <li className="text-[#010101]">Inception fee: 3%</li>
+                      </div>
+                    </div>
 
-                      <div className="flex flex-col gap-[14px]">
+                    {/* Standard Royalties Section */}
+                    <div className="flex flex-col gap-[14px]">
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="checkbox"
+                          checked={isStandardChecked}
+                          onChange={(e) =>
+                            setIsStandardChecked(e.target.checked)
+                          }
+                        />
                         <p className="text-xl leading-9 font-normal text-[#010101]">
                           Standard Royalties
                         </p>
-                        <div className="flex flex-col gap-[6px]">
-                          <div className="flex flex-col sm:flex-row  gap-[13px] sm:items-center">
-                            <li className="text-[#010101]">
-                              % of each sale to creator:
-                            </li>
-                            <div className="flex gap-2 w-[140px] h-[29px]">
-                              <input
-                                type="number"
-                                value={standardPercentage}
-                                className="w-[129px] p-3 border rounded-md border-gray-300 outline-orange-300"
-                                onChange={(e) =>
-                                  handlePercentageChange(
-                                    e,
-                                    setStandardPercentage,
-                                    "standardPercentage"
-                                  )
-                                }
-                                min="0"
-                                max="100"
-                                step="1"
-                              />
-                              <p className="font-normal text-base leading-[26px] text-[#010101]">
-                                %
-                              </p>
-                            </div>
-                            {errors.standardPercentage && (
-                              <span className="text-red-500 text-sm">
-                                {errors.standardPercentage}
-                              </span>
-                            )}
+                      </div>
+                      <div className="flex flex-col gap-[6px]">
+                        <div className="flex flex-col sm:flex-row gap-[13px] sm:items-center">
+                          <li className="text-[#010101]">
+                            % of each sale to creator:
+                          </li>
+                          <div className="flex gap-2 w-[140px] h-[29px]">
+                            <input
+                              type="number"
+                              value={standardPercentage}
+                              className="w-[129px] p-3 border rounded-md border-gray-300 outline-orange-300"
+                              onChange={(e) =>
+                                handlePercentageChange(
+                                  e,
+                                  setStandardPercentage,
+                                  "standardPercentage"
+                                )
+                              }
+                              min="0"
+                              max="100"
+                              step="1"
+                              disabled={!isStandardChecked}
+                            />
+                            <p className="font-normal text-base leading-[26px] text-[#010101]">
+                              %
+                            </p>
                           </div>
-                          <li className="text-[#010101]">Inception fee: 2%</li>
+                          {errors.standardPercentage && (
+                            <span className="text-red-500 text-sm">
+                              {errors.standardPercentage}
+                            </span>
+                          )}
                         </div>
+                        <li className="text-[#010101]">Inception fee: 2%</li>
                       </div>
                     </div>
                   </div>
-                )}
-              </div>
-
-              <div>
-                {" "}
-                <RadioButton
-                  label="No"
-                  isSelected={selectedRadioOption === "No"}
-                  onClick={() => handleRadioSelect("No")}
-                />
+                </div>
               </div>
             </div>
           </div>

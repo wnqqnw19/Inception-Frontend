@@ -31,7 +31,6 @@ interface AuctionState {
     [assetId: string]: {
       guaranteedPercentage: number | "";
       standardPercentage: number | "";
-      selectedRadioOption: "Yes" | "No" | null;
     };
   };
   termsData: {
@@ -144,7 +143,6 @@ export const auctionSlice = createSlice({
         royalties: {
           guaranteedPercentage: number | "";
           standardPercentage: number | "";
-          selectedRadioOption: "Yes" | "No" | null;
         };
       }>
     ) => {
@@ -174,7 +172,6 @@ export const auctionSlice = createSlice({
         };
       }>
     ) => {
-      // state.termsModalData = { ...action.payload };
       const { assetId, labelIndex, TermsData, newText } = action.payload;
 
       state.termsData[assetId] = TermsData;

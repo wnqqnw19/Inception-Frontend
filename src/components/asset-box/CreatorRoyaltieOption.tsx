@@ -1,0 +1,51 @@
+import { useState } from "react";
+import RoyaltiesModal from "../modal/RoyaltiesModal";
+
+interface TermSelectionProps {
+  assetId: number;
+  text: string | number;
+  labelIndex: number;
+}
+
+const CreatorRoyaltieOption = ({
+  assetId,
+  text,
+  labelIndex,
+}: TermSelectionProps) => {
+  const [isShowRoyaltiesModal, setIsShowRoyaltiesModal] = useState(false);
+  const [textValue, setTextValue] = useState(text);
+
+  const handleShowRoyaltiesModal = () => {
+    setIsShowRoyaltiesModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsShowRoyaltiesModal(false);
+  };
+
+  return (
+    <>
+      <div
+        onClick={handleShowRoyaltiesModal}
+        className="text-[#7030A0] border-[#7030A033] border rounded-[34px] px-2  cursor-pointer"
+      >
+        {textValue}
+      </div>
+
+      {isShowRoyaltiesModal && (
+        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
+            <RoyaltiesModal
+              onClose={handleCloseModal}
+              assetId={assetId}
+              labelIndex={labelIndex}
+              setRoyaltiesText={setTextValue}
+            />
+          </div>
+        </div>
+      )}
+    </>
+  );
+};
+
+export default CreatorRoyaltieOption;
