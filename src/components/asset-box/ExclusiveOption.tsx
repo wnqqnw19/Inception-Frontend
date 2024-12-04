@@ -34,9 +34,9 @@ const ExclusiveOption = ({ text, assetId }: ExclusiveOptionProps) => {
 
   const handleToggleExclusive = () => {
     const newValue =
-      exclusiveText === "Exclusive Limited Edition (No futuer Sales)"
-        ? "Non-Exclusive Limited Batch (Future sales allowed)"
-        : "Exclusive Limited Edition (No futuer Sales)";
+      exclusiveText === "Exclusive Limited Edition (No Future Sales)"
+        ? "Non-Exclusive Limited Batch (Future Sales allowed)"
+        : "Exclusive Limited Edition (No Future Sales)";
     setExclusiveText(newValue);
     setNonExclusiveInputShow((prev) => !prev);
   };
@@ -45,7 +45,7 @@ const ExclusiveOption = ({ text, assetId }: ExclusiveOptionProps) => {
     <div className="flex flex-row px-1">
       {nonExclusiveInputShow && (
         <div className="px-2 text-[#e9182a] max-w-[350px]">
-          <span onClick={() => setIsEditing(true)}>
+          <span className="text-16" onClick={() => setIsEditing(true)}>
             {isExistingValue
               ? "# Digital Video Collectible No:"
               : "Enter number of Digital Video Collatibles"}
@@ -67,7 +67,7 @@ const ExclusiveOption = ({ text, assetId }: ExclusiveOptionProps) => {
       )}
       <div
         onClick={handleToggleExclusive}
-        className="text-[#1375BD] border-[#1375BD33] cursor-pointer"
+        className="text-16 text-[#1375BD] border rounded-[34px] border-[#1375BD33] px-2 cursor-pointer"
       >
         {exclusiveText}
       </div>
