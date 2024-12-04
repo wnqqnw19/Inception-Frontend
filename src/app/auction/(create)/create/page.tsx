@@ -43,16 +43,11 @@ const CreateAuctionPage = () => {
   const sections = useMemo(() => {
     const sections = [
       <VideoTypeSection key="VideoTypeSection" />,
-      <ChooseItemsToAuctionSection
-        key="ChooseItemsToAuctionSection"
+      <VideoContentSection
+        key="VideoContentSection"
         handleNextBtn={handleClickNextBtn}
         handlePrevBtn={handleClickPrevBtn}
       />,
-      // <VideoContentSection
-      //   key="VideoContentSection"
-      //   handleNextBtn={handleClickNextBtn}
-      //   handlePrevBtn={handleClickPrevBtn}
-      // />,
     ];
 
     switch (videoContent) {

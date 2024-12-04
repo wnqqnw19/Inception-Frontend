@@ -1,12 +1,7 @@
 import { useEffect, useState } from "react";
-import AssetField from "./AssetField";
-import RoyaltiesModal from "../modal/RoyaltiesModal";
-import TermsModal from "../modal/TermsModal";
-import TypeOfLicenseModal from "../modal/TypeOfLicenseModal";
 import Image from "next/image";
 import { removeAsset } from "@/redux/slices/auctionSlice";
 import { useDispatch } from "react-redux";
-import CopyrightsModal from "../modal/CopyrightsModal";
 import ExclusiveOption from "./ExclusiveOption";
 import TermSelection from "./TermSelection";
 import CreatorRoyaltieOption from "./CreatorRoyaltieOption";
@@ -31,48 +26,9 @@ type Props = {
 };
 
 const AssetBox: React.FC<Props> = ({ assets }) => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [isPerpetualModalOpen, setIsPerpetualModalOpen] = useState(false);
-  const [selectedAssetId, setSelectedAssetId] = useState<number>(0);
-  const [isTypeOfLicenseModalOpen, setIsTypeOfLicenselModalOpen] =
-    useState(false);
-  const [isCopyrightModalOpen, setIsCopyrightModalOpen] = useState(false);
-
   const dispatch = useDispatch();
 
-  const [labelIdx, setLabelIdx] = useState<number>(0);
   const [isVisible, setIsVisible] = useState<boolean[]>([]);
-
-  const handleShowModal = (assetId: number, idx: number) => {
-    setSelectedAssetId(assetId);
-    setLabelIdx(idx);
-    setIsModalOpen(true);
-  };
-
-  const handleShowPerpetualModal = (assetId: number, idx: number) => {
-    setSelectedAssetId(assetId);
-    setLabelIdx(idx);
-    setIsPerpetualModalOpen(true);
-  };
-
-  const handleShowTypeOfLicenseModal = (assetId: number, idx: number) => {
-    setSelectedAssetId(assetId);
-    setLabelIdx(idx);
-    setIsTypeOfLicenselModalOpen(true);
-  };
-
-  const handleShowCopyright = (assetId: number, idx: number) => {
-    setSelectedAssetId(assetId);
-    setLabelIdx(idx);
-    setIsCopyrightModalOpen(true);
-  };
-
-  const handleCloseModal = () => {
-    setIsModalOpen(false);
-    setIsPerpetualModalOpen(false);
-    setIsTypeOfLicenselModalOpen(false);
-    setIsCopyrightModalOpen(false);
-  };
 
   useEffect(() => {
     setIsVisible(new Array(assets.length).fill(true));
@@ -138,7 +94,7 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                     })}
 
                   {asset.labels
-                    .map((label, idx) => ({ ...label, originalIndex: idx })) // Add original index
+                    .map((label, idx) => ({ ...label, originalIndex: idx }))
                     .filter(
                       (label) =>
                         label.text_color === "#7030A0" &&
@@ -155,7 +111,7 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                     ))}
 
                   {asset.labels
-                    .map((label, idx) => ({ ...label, originalIndex: idx })) // Add original index
+                    .map((label, idx) => ({ ...label, originalIndex: idx }))
                     .filter(
                       (label) =>
                         label.text_color === "#1375BD" &&
@@ -189,7 +145,7 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                     ))}
 
                   {asset.labels
-                    .map((label, idx) => ({ ...label, originalIndex: idx })) // Add original index
+                    .map((label, idx) => ({ ...label, originalIndex: idx }))
                     .filter(
                       (label) =>
                         label.text_color === "#7030A0" &&
@@ -214,50 +170,3 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
 };
 
 export default AssetBox;
-
-{
-  /* {isModalOpen && (
-        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
-            <RoyaltiesModal
-              onClose={handleCloseModal}
-              assetId={selectedAssetId}
-              labelIndex={labelIdx}
-            />
-          </div>
-        </div>
-      )}
-      {isPerpetualModalOpen && (
-        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
-            <TermsModal
-              onClose={handleCloseModal}
-              assetId={selectedAssetId}
-              labelIndex={labelIdx}
-            />
-          </div>
-        </div>
-      )}
-      {isTypeOfLicenseModalOpen && (
-        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
-            <TypeOfLicenseModal
-              onClose={handleCloseModal}
-              assetId={selectedAssetId}
-              labelIndex={labelIdx}
-            />
-          </div>
-        </div>
-      )}
-      {isCopyrightModalOpen && (
-        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-          <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
-            <CopyrightsModal
-              onClose={handleCloseModal}
-              assetId={selectedAssetId}
-              labelIndex={labelIdx}
-            />
-          </div>
-        </div>
-      )} */
-}
