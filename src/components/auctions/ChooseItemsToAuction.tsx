@@ -66,51 +66,53 @@ function getAssetsByIndex(index: number) {
   }
 }
 
-function getAssetsByTitle(title: string) {
-  if (title.includes("Mp3 file")) {
-    return [assets[2]];
-  }
-  if (title.includes("Wav file")) {
-    return [assets[3]];
-  }
-  if (title.includes("Copyright rights (including files)")) {
-    return [assets[5]];
-  }
-  if (title.includes("Apple LOGIC File")) {
-    return [assets[4]];
-  }
-  if (title.includes("Digital Art")) {
-    return [assets[6]];
-  }
-  if (title.includes("Physical Art")) {
-    return [assets[7]];
-  }
-  if (title.includes("Copyright Rights to Digital Art")) {
-    return [assets[8]];
-  }
-  if (title.includes("Copyright Rights to Physical Art")) {
-    return [assets[9]];
-  }
-  if (title.includes("Patent Sale")) {
-    return [assets[12]];
-  }
-  if (title.includes("Patent License")) {
-    return [assets[13]];
-  }
-  if (title.includes("Patent Exclusive License")) {
-    return [assets[14]];
-  }
-  if (title.includes("Physical Article")) {
-    return [assets[15]];
-  }
-  if (title.includes("Copyright rights (including docs)")) {
-    return [assets[10], assets[11]];
-  }
-  if (title.includes("Trademark Sale")) {
-    return [assets[16]];
-  }
+function getAssetsByTitle(titles: string[]): any[] {
+  return titles.flatMap((title: string) => {
+    if (title.includes("Mp3 file")) {
+      return [assets[2]];
+    }
+    if (title.includes("Wav file")) {
+      return [assets[3]];
+    }
+    if (title.includes("Copyright rights (including files)")) {
+      return [assets[5]];
+    }
+    if (title.includes("Apple LOGIC File")) {
+      return [assets[4]];
+    }
+    if (title.includes("Digital Art")) {
+      return [assets[6]];
+    }
+    if (title.includes("Physical Art")) {
+      return [assets[7]];
+    }
+    if (title.includes("Copyright Rights to Digital Art")) {
+      return [assets[8]];
+    }
+    if (title.includes("Copyright Rights to Physical Art")) {
+      return [assets[9]];
+    }
+    if (title.includes("Patent Sale")) {
+      return [assets[12]];
+    }
+    if (title.includes("Patent License")) {
+      return [assets[13]];
+    }
+    if (title.includes("Patent Exclusive License")) {
+      return [assets[14]];
+    }
+    if (title.includes("Physical Article")) {
+      return [assets[15]];
+    }
+    if (title.includes("Copyright rights (including docs)")) {
+      return [assets[10], assets[11]];
+    }
+    if (title.includes("Trademark Sale")) {
+      return [assets[16]];
+    }
 
-  return [];
+    return []; // If no matches, return an empty array.
+  });
 }
 
 interface ChooseItemsToAuctionSectionProps {
@@ -160,12 +162,21 @@ const ChooseItemsToAuctionSection: React.FC<
     setAssetResults(result);
   };
 
-  const handleModalSelection = (selectedTitle: string) => {
-    const addAssetResults = getAssetsByTitle(selectedTitle);
+  const handleModalSelection = (selectedTitles: string[]) => {
+    if (!Array.isArray(selectedTitles) || selectedTitles.length === 0) {
+      console.error("No valid selected titles provided.");
+      return;
+    }
+
+    const addAssetResults = getAssetsByTitle(selectedTitles);
 
     setAssetResults((prevAssets) => [...prevAssets, ...addAssetResults]);
 
-    dispatch(appendSelectedAssets(addAssetResults));
+    if (addAssetResults.length > 0) {
+      dispatch(appendSelectedAssets(addAssetResults));
+    } else {
+      console.warn("No assets found for the selected titles.");
+    }
 
     setIsModalVisible(false);
   };

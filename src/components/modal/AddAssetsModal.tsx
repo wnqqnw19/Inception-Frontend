@@ -1,40 +1,63 @@
 import Image from "next/image";
+import { useState } from "react";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
 import add_asset_items from "@/data/add-asset-items";
-import { useState } from "react";
+import { toast, ToastContainer } from "react-toastify";
 
 type AddAssetsModalProps = {
   onClose: () => void;
-  onSelection: (selectedTitle: string) => void;
+  onSelection: (selectedTitle: string[]) => void;
 };
+
 const AddAssetsModal = ({ onClose, onSelection }: AddAssetsModalProps) => {
-  const [selectedRadio, setSelectedRadio] = useState<{
-    parentIndex: number | null;
-    childIndex: number | null;
-  }>({ parentIndex: null, childIndex: null });
+  const [selectedItems, setSelectedItems] = useState<
+    { parentIndex: number; childIndex: number }[]
+  >([]);
 
-  const handleRadioSelect = (parentIndex: number, childIndex: number) => {
-    setSelectedRadio({ parentIndex, childIndex });
-  };
+  const handleSelectionToggle = (parentIndex: number, childIndex: number) => {
+    const isSelected = selectedItems.some(
+      (item) =>
+        item.parentIndex === parentIndex && item.childIndex === childIndex
+    );
 
-  const handleDoneClick = () => {
-    if (
-      selectedRadio.parentIndex !== null &&
-      selectedRadio.childIndex !== null
-    ) {
-      const selectedTitle =
-        add_asset_items[selectedRadio.parentIndex].content[
-          selectedRadio.childIndex
-        ].name;
-
-      onSelection(selectedTitle);
+    if (isSelected) {
+      // Remove the item if already selected
+      setSelectedItems((prev) =>
+        prev.filter(
+          (item) =>
+            !(
+              item.parentIndex === parentIndex && item.childIndex === childIndex
+            )
+        )
+      );
+    } else {
+      // Add the item if not selected
+      setSelectedItems((prev) => [...prev, { parentIndex, childIndex }]);
     }
-    onClose();
+  };
+  const handleDoneClick = () => {
+    if (selectedItems && selectedItems.length > 0) {
+      const selectedTitles = selectedItems.map(
+        (item) =>
+          add_asset_items[item.parentIndex]?.content[item.childIndex]?.name
+      );
+
+      onSelection(selectedTitles);
+      onClose();
+    } else {
+      toast.warning("No items selected");
+    }
   };
 
   return (
     <div className="w-full flex justify-center items-center relative z-50">
+      <ToastContainer
+        autoClose={3000}
+        closeOnClick
+        hideProgressBar={true}
+        draggable
+      />
       <div className="w-full md:w-[415px] px-10 py-10 bg-white rounded-2xl border-[1px]">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
@@ -65,11 +88,14 @@ const AddAssetsModal = ({ onClose, onSelection }: AddAssetsModalProps) => {
                     key={childrenIndex}
                     className="flex items-center gap-2"
                     onClick={() =>
-                      handleRadioSelect(parentIndex, childrenIndex)
+                      handleSelectionToggle(parentIndex, childrenIndex)
                     }
                   >
-                    {selectedRadio.parentIndex === parentIndex &&
-                    selectedRadio.childIndex === childrenIndex ? (
+                    {selectedItems.some(
+                      (selectedItem) =>
+                        selectedItem.parentIndex === parentIndex &&
+                        selectedItem.childIndex === childrenIndex
+                    ) ? (
                       <Image
                         src={CheckMarkIcon}
                         alt="Check Mark Icon"
@@ -88,6 +114,7 @@ const AddAssetsModal = ({ onClose, onSelection }: AddAssetsModalProps) => {
             </div>
           ))}
         </div>
+
         <div className="flex justify-center sm:justify-end mt-3">
           <button
             onClick={handleDoneClick}
