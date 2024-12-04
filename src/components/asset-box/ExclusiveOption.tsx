@@ -67,7 +67,7 @@ const ExclusiveOption = ({ text, assetId }: ExclusiveOptionProps) => {
       )}
       <div
         onClick={handleToggleExclusive}
-        className="text-16 text-[#1375BD] border rounded-[34px] border-[#1375BD33] px-2 cursor-pointer"
+        className="h-[28px] text-16 text-[#1375BD] border rounded-[34px] border-[#1375BD33] px-2 cursor-pointer"
       >
         {exclusiveText}
       </div>
