@@ -12,12 +12,12 @@ const AuthButton = () => {
   const { isConnected, provider, connect, logout, userInfo } = useWeb3Auth();
   const { user, setUser } = useContext(UserContext);
   const router = useRouter();
-  const [isLogin, isSetLogin] = useState(false);
+  const [isLogin, setIsLogin] = useState(false);
   const token = localStorage.getItem("token");
 
   useEffect(() => {
     if (!token) return;
-    isSetLogin(true);
+    setIsLogin(true);
   }, [token]);
 
   const name = userInfo?.name ?? "";
@@ -88,11 +88,35 @@ const AuthButton = () => {
     // router.push("/auth/signin");
   };
 
+  const handleClickLogout = async () => {
+    // try {
+      // Call the logout endpoint
+      // const response = await fetch(`${API_BASE_URL}/logout`, {
+      //   method: "POST",
+      //   credentials: "include",
+      // });
+
+      // if (response.ok) {
+      //   console.log(response)
+        localStorage.removeItem("token");
+        setIsLogin(false);
+        router.push("/");
+    //   } else {
+    //     throw new Error("Failed to log out");
+    //   }
+    // } catch (error: any) {
+    //   console.error("Error logging out:", error.message);
+    //   alert("Failed to log out. Please try again.");
+    // }
+  };
+
   return (
     <>
+      {/* {isConnected ? ( */}
       {isLogin ? (
         <button
-          onClick={() => logout()}
+          // onClick={() => logout()}
+          onClick={handleClickLogout}
           className="btn-gradient-border text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold"
         >
           Logout

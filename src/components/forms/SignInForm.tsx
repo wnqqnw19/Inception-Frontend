@@ -65,18 +65,17 @@ const SignInForm = () => {
 
       const { token, role } = data;
 
-      console.log("token:", token);
-      console.log("role:", role);
-
       localStorage.setItem("token", token);
       localStorage.setItem("role", role);
 
       if (role === "Creator") {
         toast.success("Sign-in successful!");
         router.push("/auction/create");
+        console.log("creator notification");
       } else if (role === "Buyer") {
         toast.success("Sign-in successful!");
         router.push("/auction/bidder");
+        console.log("buyer notification");
       }
 
       return true; // Return true on successful sign-in
@@ -153,22 +152,21 @@ const SignInForm = () => {
             <p className="text-red-500 text-sm mt-1">{errors.password}</p>
           )}
         </div>
-
-        <div className="flex gap-2  my-7">
-          <button
-            onClick={handleClickSignIn}
-            className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700"
-          >
-            {loading ? "Login..." : "Login"}
-          </button>
-          <button
-            onClick={handleShowSignUpPage}
-            className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700"
-          >
-            Register
-          </button>
-        </div>
       </form>
+      <div className="flex gap-2  my-7">
+        <button
+          onClick={handleClickSignIn}
+          className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700"
+        >
+          {loading ? "Login..." : "Login"}
+        </button>
+        <button
+          onClick={handleShowSignUpPage}
+          className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700"
+        >
+          Register
+        </button>
+      </div>
     </div>
   );
 };
