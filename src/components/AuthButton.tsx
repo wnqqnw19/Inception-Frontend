@@ -1,20 +1,32 @@
 import { useWeb3Auth } from "@web3auth/modal-react-hooks";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 import { ethers } from "ethers";
 import { loginOrRegister } from "@/api/auth";
 import axios from "axios";
 import { UserContext } from "@/context/UserProviderContext";
+import { useRouter } from "next/navigation";
+import LoginModal from "./modal/LoginModal";
 const API_BASE_URL = "http://127.0.0.1:5000/api/auth";
 
 const AuthButton = () => {
   const { isConnected, provider, connect, logout, userInfo } = useWeb3Auth();
   const { user, setUser } = useContext(UserContext);
+  const router = useRouter();
+  const [isLogin, isSetLogin] = useState(false);
+  const token = localStorage.getItem("token");
+
+  useEffect(() => {
+    if (!token) return;
+    isSetLogin(true);
+  }, [token]);
 
   const name = userInfo?.name ?? "";
   const email = userInfo?.email ?? "";
   const idToken = userInfo?.idToken ?? "";
   const profileImage = userInfo?.profileImage ?? "";
   const verifierId = userInfo?.verifierId ?? "";
+
+  const [isVisibleLoginModal, setIsVisibleLoginModal] = useState(false);
 
   useEffect(() => {
     const fetchAddress = async () => {
@@ -71,9 +83,14 @@ const AuthButton = () => {
     fetchAddress();
   }, [provider]);
 
+  const handleClickLogin = () => {
+    setIsVisibleLoginModal(true);
+    // router.push("/auth/signin");
+  };
+
   return (
     <>
-      {isConnected ? (
+      {isLogin ? (
         <button
           onClick={() => logout()}
           className="btn-gradient-border text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold"
@@ -83,13 +100,16 @@ const AuthButton = () => {
       ) : (
         <>
           <button
-            onClick={connect}
+            // onClick={connect}
+            onClick={handleClickLogin}
             className="btn-gradient-border text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold"
           >
             Login
           </button>
         </>
       )}
+
+      {isVisibleLoginModal && <LoginModal />}
     </>
   );
 };
