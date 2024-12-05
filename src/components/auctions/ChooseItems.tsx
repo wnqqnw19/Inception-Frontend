@@ -150,23 +150,40 @@ const ChooseItemsSection: React.FC<ChooseItemsSectionProps> = ({
               data={currentGenres.data}
               onSearchResults={handleSearchResults}
             />
-            <div
-              className={`mt-10 grid gap-4 ${
-                columns === 1 ? "grid-cols-2" : `grid-cols-1 md:grid-cols-2`
-              }`}
-            >
-              {filteredGenres.map((item, index) => (
-                <RadioButtonWithHashtag
-                  label={item.genre}
-                  hashtag={item.hashtag}
-                  onClick={() => handleRadioSelect(item.genre)}
-                  isSelected={
-                    subContent.some((e) => e === item.genre) ? true : false
-                  }
-                  key={index}
-                />
-              ))}
-            </div>
+
+            {videoContent.includes("Inventing (Patentable)") ? (
+              <div className="mt-10 grid gap-4 grid-cols-1">
+                {filteredGenres.map((item, index) => (
+                  <RadioButtonWithHashtag
+                    label={item.genre}
+                    hashtag={item.hashtag}
+                    onClick={() => handleRadioSelect(item.genre)}
+                    isSelected={
+                      subContent.some((e) => e === item.genre) ? true : false
+                    }
+                    key={index}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div
+                className={`mt-10 grid gap-4 ${
+                  columns === 1 ? "grid-cols-2" : `grid-cols-1 md:grid-cols-2`
+                }`}
+              >
+                {filteredGenres.map((item, index) => (
+                  <RadioButtonWithHashtag
+                    label={item.genre}
+                    hashtag={item.hashtag}
+                    onClick={() => handleRadioSelect(item.genre)}
+                    isSelected={
+                      subContent.some((e) => e === item.genre) ? true : false
+                    }
+                    key={index}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

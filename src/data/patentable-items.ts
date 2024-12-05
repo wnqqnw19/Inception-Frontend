@@ -7,7 +7,7 @@ const patentable_items = [
   {
     genre:
       "Artificial Intelligence: Inventions that use artificial intelligence to automate tasks or solve problems.",
-    hashtag: "#ArtificialIntelligence, #AI",
+    hashtag: "#AI",
   },
   {
     genre:

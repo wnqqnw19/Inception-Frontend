@@ -44,8 +44,7 @@ export default function Home() {
       toast.success("Login Successfully!");
     }
     setUserRole(role);
-    console.log("use effect in:", role)
-    console.log("use effect in:", userRole)
+
     if (role === "Buyer") {
       setIsDisableCreateAuctionBtn(true);
     }
