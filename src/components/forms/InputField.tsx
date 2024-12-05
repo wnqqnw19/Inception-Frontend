@@ -4,7 +4,9 @@ interface InputFieldProps {
   label: string;
   name: string;
   value: string;
-  onChange: () => void;
+  onChange: (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+  ) => void;
   placeholder: string;
   error: string;
   type: string;
