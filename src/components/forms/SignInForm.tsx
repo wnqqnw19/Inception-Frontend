@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 const API_BASE_URL = "http://127.0.0.1:5000/api";
@@ -60,7 +61,7 @@ const SignInForm = () => {
 
       const data = await response.json();
       toast.success("Sign-in successful!");
-      router.push("/dashboard");
+      router.push("/auction/bidder");
       return true; // Return true on successful sign-in
     } catch (error: any) {
       toast.error(error.message || "Something went wrong. Please try again.");
@@ -69,11 +70,11 @@ const SignInForm = () => {
   };
 
   const handleClickSignIn = async () => {
-    const isSuccess = await handleSubmit();
-    if (isSuccess) {
-      toast.success("Signed up successfully!");
-      router.push("/auction/create");
-    }
+    await handleSubmit();
+  };
+
+  const handleShowSignUpPage = () => {
+    router.push("/auth/signup");
   };
 
   return (
@@ -134,12 +135,20 @@ const SignInForm = () => {
           )}
         </div>
 
-        <button
-          onClick={handleClickSignIn}
-          className="w-full bg-blue-500 text-white font-bold py-2 px-4 my-5 rounded hover:bg-blue-700"
-        >
-          Sign In
-        </button>
+        <div className="flex gap-2  my-7">
+          <button
+            onClick={handleClickSignIn}
+            className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700"
+          >
+            Login
+          </button>
+          <button
+            onClick={handleShowSignUpPage}
+            className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700"
+          >
+            Register
+          </button>
+        </div>
       </form>
     </div>
   );

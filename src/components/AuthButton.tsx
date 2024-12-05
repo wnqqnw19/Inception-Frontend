@@ -4,11 +4,13 @@ import { ethers } from "ethers";
 import { loginOrRegister } from "@/api/auth";
 import axios from "axios";
 import { UserContext } from "@/context/UserProviderContext";
+import { useRouter } from "next/navigation";
 const API_BASE_URL = "http://127.0.0.1:5000/api/auth";
 
 const AuthButton = () => {
   const { isConnected, provider, connect, logout, userInfo } = useWeb3Auth();
   const { user, setUser } = useContext(UserContext);
+  const router = useRouter();
 
   const name = userInfo?.name ?? "";
   const email = userInfo?.email ?? "";
@@ -71,6 +73,10 @@ const AuthButton = () => {
     fetchAddress();
   }, [provider]);
 
+  const handleClickLogin = () => {
+    router.push("/auth/signin");
+  };
+
   return (
     <>
       {isConnected ? (
@@ -83,7 +89,8 @@ const AuthButton = () => {
       ) : (
         <>
           <button
-            onClick={connect}
+            // onClick={connect}
+            onClick={handleClickLogin}
             className="btn-gradient-border text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold"
           >
             Login

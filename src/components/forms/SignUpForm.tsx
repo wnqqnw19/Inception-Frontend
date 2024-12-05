@@ -3,7 +3,9 @@
 import { useEffect, useState } from "react";
 import countries from "@/data/countries";
 import { useRouter } from "next/navigation";
+import "react-toastify/dist/ReactToastify.css";
 import { toast, ToastContainer } from "react-toastify";
+import Link from "next/link";
 
 const API_BASE_URL = "http://127.0.0.1:5000/api";
 interface FormData {
@@ -158,12 +160,14 @@ const SignUpForm = () => {
 
       if (!response.ok) {
         const errorData = await response.json();
-        console.error("Error:", errorData);
-        alert("Failed to sign up. Please try again.");
+        toast.error(errorData.message);
+        console.log(errorData.message)
+        console.log("Error:", errorData);
+        // alert("Failed to sign up. Please try again.");
         return false;
       }
       return true;
-    } catch (error) {
+    } catch (error: any) {
       console.error("Error:", error);
       alert("An error occurred. Please try again.");
       return false;
@@ -656,8 +660,11 @@ const SignUpForm = () => {
         onClick={handleClickSignUp}
         className="w-full bg-blue-500 text-white font-bold py-2 px-4 my-5 rounded hover:bg-blue-700"
       >
-        Sign Up
-      </button>
+        Register
+      </button>{" "}
+      <Link href="/" className="text-blue-600 underline">
+        Back to home
+      </Link>
     </div>
   );
 };
