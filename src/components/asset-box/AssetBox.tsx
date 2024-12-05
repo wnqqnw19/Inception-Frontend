@@ -91,6 +91,7 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                         <div key={label.text}>
                           <ExclusiveOption
                             assetId={asset.number}
+                            assetitle={asset.title}
                             text={label.text}
                           />
                         </div>
