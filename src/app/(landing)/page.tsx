@@ -28,25 +28,44 @@ import { useWeb3Auth } from "@web3auth/modal-react-hooks";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { UserContext } from "@/context/UserProviderContext";
-import { useContext, useEffect } from "react";
+import { useContext, useEffect, useState } from "react";
 
 export default function Home() {
   const { isConnected } = useWeb3Auth();
   const { user } = useContext(UserContext);
+  const role = localStorage.getItem("role");
+  const [userRole, setUserRole] = useState<string | null>("");
+
+  const [isDisableCreateAuctionBtn, setIsDisableCreateAuctionBtn] =
+    useState(false);
 
   useEffect(() => {
     if (user) {
       toast.success("Login Successfully!");
     }
-  }, [user]);
+    setUserRole(role);
+    console.log("use effect in:", role)
+    console.log("use effect in:", userRole)
+    if (role === "Buyer") {
+      setIsDisableCreateAuctionBtn(true);
+    }
+  }, [user, role]);
 
   const router = useRouter();
 
   const handleCreateAuction = () => {
-    if (isConnected) {
+    // if (isConnected) {
+    //   router.push("/auction/create");
+    // } else {
+    //   toast.info("Please register!");
+    // }
+    console.log("handle create auction");
+    console.log("role", userRole);
+    if (userRole === "Creator") {
       router.push("/auction/create");
-    } else {
-      toast.info("Please register!");
+    } else if (userRole === "Buyer") {
+      console.log("buyer button");
+      toast.error("You are a Buyer, you can't access");
     }
   };
 
@@ -76,7 +95,7 @@ export default function Home() {
                 className="text-[32px] md:text-[50px] xl:text-[64px] leading-[36px] md:leading-[50px] xl:leading-[70px] font-bold text-[#F8F2DA] drop-shadow-[0px_4px_10.2px_#000]"
                 style={{
                   textShadow:
-                    "-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;",
+                    "-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000",
                 }}
               >
                 Monetize creativity. Engage fans. Bid live.
@@ -90,7 +109,9 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
               <button
                 onClick={handleCreateAuction}
-                className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]"
+                className={`bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px] ${
+                  isDisableCreateAuctionBtn && "disabled"
+                }`}
               >
                 Create Auction
               </button>

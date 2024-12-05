@@ -64,7 +64,7 @@ const SignUpForm = () => {
     },
     email: "",
     phone: "",
-    role: "",
+    role: "Creator",
     password: "",
     passwordConfirm: "",
     socials: {
@@ -161,9 +161,7 @@ const SignUpForm = () => {
       if (!response.ok) {
         const errorData = await response.json();
         toast.error(errorData.message);
-        console.log(errorData.message)
         console.log("Error:", errorData);
-        // alert("Failed to sign up. Please try again.");
         return false;
       }
       return true;

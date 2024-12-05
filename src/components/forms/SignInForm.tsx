@@ -19,6 +19,7 @@ const SignInForm = () => {
     password: "",
   });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [loading, setLoading] = useState(false);
 
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};
@@ -47,6 +48,7 @@ const SignInForm = () => {
     if (!validateForm()) return false;
 
     try {
+      setLoading(true);
       const response = await fetch(`${API_BASE_URL}/auth/signin`, {
         method: "POST",
         headers: {
@@ -60,12 +62,29 @@ const SignInForm = () => {
       }
 
       const data = await response.json();
-      toast.success("Sign-in successful!");
-      router.push("/auction/bidder");
+
+      const { token, role } = data;
+
+      console.log("token:", token);
+      console.log("role:", role);
+
+      localStorage.setItem("token", token);
+      localStorage.setItem("role", role);
+
+      if (role === "Creator") {
+        toast.success("Sign-in successful!");
+        router.push("/auction/create");
+      } else if (role === "Buyer") {
+        toast.success("Sign-in successful!");
+        router.push("/auction/bidder");
+      }
+
       return true; // Return true on successful sign-in
     } catch (error: any) {
       toast.error(error.message || "Something went wrong. Please try again.");
       return false; // Return false on error
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -140,7 +159,7 @@ const SignInForm = () => {
             onClick={handleClickSignIn}
             className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700"
           >
-            Login
+            {loading ? "Login..." : "Login"}
           </button>
           <button
             onClick={handleShowSignUpPage}
