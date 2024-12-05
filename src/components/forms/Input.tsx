@@ -1,25 +1,40 @@
-interface InputProps {
+interface InputFieldProps {
   label: string;
-  type?: string;
-  placeholder?: string;
-  register: any;
-  error?: string;
+  name: string;
+  value: string;
+  onChange: () => void;
+  placeholder: string;
+  error: string;
+  type: string;
+  required: boolean;
 }
 
-const Input = ({
+const InputField = ({
   label,
-  type = "text",
+  name,
+  value,
+  onChange,
   placeholder,
-  register,
   error,
-}: InputProps) => {
-    return (
-    <div>
-      <label htmlFor="">{label}</label>
-      <input type={type} placeholder={placeholder} {...register} className="" />
-      {error && <p className="text-red-500 text-xs mt-2">{error}</p>}
-    </div>
-  );
-};
+  type = "text",
+  required = false,
+}: InputFieldProps) => (
+  <div>
+    <label className="block text-sm font-medium text-gray-700">
+      {label} {required && <span className="text-red-600">*</span>}
+    </label>
+    <input
+      type={type}
+      name={name}
+      value={value}
+      onChange={onChange}
+      placeholder={placeholder}
+      className={`mt-1 block w-full border ${
+        error ? "border-red-500" : "border-gray-300"
+      } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
+    />
+    <ErrorMessage error={error} />
+  </div>
+);
 
-export default Input;
+export default InputField;
