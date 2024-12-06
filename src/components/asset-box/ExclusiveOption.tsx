@@ -5,9 +5,14 @@ import { useDispatch } from "react-redux";
 interface ExclusiveOptionProps {
   assetId: number;
   text: string | number;
+  assetitle?: string;
 }
 
-const ExclusiveOption = ({ text, assetId }: ExclusiveOptionProps) => {
+const ExclusiveOption = ({
+  text,
+  assetId,
+  assetitle,
+}: ExclusiveOptionProps) => {
   const [isEditing, setIsEditing] = useState(false);
   const [value, setValue] = useState("");
   const [isExistingValue, setIsExistingValue] = useState(false);
@@ -47,8 +52,8 @@ const ExclusiveOption = ({ text, assetId }: ExclusiveOptionProps) => {
         <div className="px-2 text-[#e9182a] max-w-[350px]">
           <span className="text-16" onClick={() => setIsEditing(true)}>
             {isExistingValue
-              ? "# Digital Video Collectible No:"
-              : "Enter number of Digital Video Collatibles"}
+              ? `# ${assetitle} No:`
+              : `Enter number of ${assetitle}`}
           </span>{" "}
           {isEditing ? (
             <input

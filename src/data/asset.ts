@@ -1,7 +1,7 @@
 const assets = [
   {
     number: 1,
-    title: "Single/Dual Stream Video Digital Video Collectible",
+    title: "Single/Dual Stream Video Digital Collectible",
     hashtag: true,
     labels: [
       {
