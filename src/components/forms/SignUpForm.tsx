@@ -142,9 +142,6 @@ const SignUpForm = () => {
     }
   };
 
-  //   useEffect(() => {
-  //     if (!validateForm()) return;
-  //   }, [formData]);
 
   const handleSubmit = async (): Promise<boolean> => {
     if (!validateForm()) return false;
