@@ -29,22 +29,19 @@ const AuthButton = () => {
   const [isVisibleLoginModal, setIsVisibleLoginModal] = useState(false);
 
   useEffect(() => {
+    // console.log(userData);
+
     const fetchAddress = async () => {
       if (provider) {
         try {
+          console.log(userInfo);
           const ethersProvider = new ethers.BrowserProvider(provider as any);
           const signer = await ethersProvider.getSigner();
           const walletAddress = await signer.getAddress();
 
+          localStorage.setItem("walletAddress", walletAddress);
+
           if (walletAddress) {
-            const userData = await loginOrRegister({
-              name,
-              email,
-              idToken,
-              profileImage,
-              verifierId,
-              walletAddress,
-            });
             const {
               data: { nonce },
             } = await axios.post(`${API_BASE_URL}/request-nonce`, {
@@ -63,6 +60,16 @@ const AuthButton = () => {
             });
             setUser(user);
             localStorage.setItem("token", token);
+            router.push("/auction/user");
+            
+            await loginOrRegister({
+              name,
+              email,
+              idToken,
+              profileImage,
+              verifierId,
+              walletAddress,
+            });
           }
         } catch (error) {
           if (error instanceof Error) {
@@ -81,42 +88,25 @@ const AuthButton = () => {
     };
 
     fetchAddress();
-  }, [provider]);
+  }, [provider, userInfo]);
 
   const handleClickLogin = () => {
     setIsVisibleLoginModal(true);
-    // router.push("/auth/signin");
   };
 
   const handleClickLogout = async () => {
-    // try {
-      // Call the logout endpoint
-      // const response = await fetch(`${API_BASE_URL}/logout`, {
-      //   method: "POST",
-      //   credentials: "include",
-      // });
-
-      // if (response.ok) {
-      //   console.log(response)
-        localStorage.removeItem("token");
-        setIsLogin(false);
-        router.push("/");
-    //   } else {
-    //     throw new Error("Failed to log out");
-    //   }
-    // } catch (error: any) {
-    //   console.error("Error logging out:", error.message);
-    //   alert("Failed to log out. Please try again.");
-    // }
+    localStorage.removeItem("token");
+    setIsLogin(false);
+    router.push("/");
   };
 
   return (
     <>
-      {/* {isConnected ? ( */}
-      {isLogin ? (
+      {isConnected ? (
+        // {isLogin ? (
         <button
-          // onClick={() => logout()}
-          onClick={handleClickLogout}
+          onClick={() => logout()}
+          // onClick={handleClickLogout}
           className="btn-gradient-border text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold"
         >
           Logout
@@ -124,8 +114,8 @@ const AuthButton = () => {
       ) : (
         <>
           <button
-            // onClick={connect}
-            onClick={handleClickLogin}
+            onClick={connect}
+            // onClick={handleClickLogin}
             className="btn-gradient-border text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold"
           >
             Login

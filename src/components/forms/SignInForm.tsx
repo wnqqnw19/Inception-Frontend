@@ -44,52 +44,52 @@ const SignInForm = () => {
     setFormData({ ...formData, [name]: value });
   };
 
-  const handleSubmit = async (): Promise<boolean> => {
-    if (!validateForm()) return false;
+  // const handleSubmit = async (): Promise<boolean> => {
+  //   if (!validateForm()) return false;
 
-    try {
-      setLoading(true);
-      const response = await fetch(`${API_BASE_URL}/auth/signin`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+  //   try {
+  //     setLoading(true);
+  //     const response = await fetch(`${API_BASE_URL}/auth/signin`, {
+  //       method: "POST",
+  //       headers: {
+  //         "Content-Type": "application/json",
+  //       },
+  //       body: JSON.stringify(formData),
+  //     });
 
-      if (!response.ok) {
-        throw new Error("Failed to sign in");
-      }
+  //     if (!response.ok) {
+  //       throw new Error("Failed to sign in");
+  //     }
 
-      const data = await response.json();
+  //     const data = await response.json();
 
-      const { token, role } = data;
+  //     const { token, role } = data;
 
-      localStorage.setItem("token", token);
-      localStorage.setItem("role", role);
+  //     localStorage.setItem("token", token);
+  //     localStorage.setItem("role", role);
 
-      if (role === "Creator") {
-        toast.success("Sign-in successful!");
-        router.push("/auction/create");
-        console.log("creator notification");
-      } else if (role === "Buyer") {
-        toast.success("Sign-in successful!");
-        router.push("/auction/bidder");
-        console.log("buyer notification");
-      }
+  //     if (role === "Creator") {
+  //       toast.success("Sign-in successful!");
+  //       router.push("/auction/create");
+  //       console.log("creator notification");
+  //     } else if (role === "Buyer") {
+  //       toast.success("Sign-in successful!");
+  //       router.push("/auction/bidder");
+  //       console.log("buyer notification");
+  //     }
 
-      return true; // Return true on successful sign-in
-    } catch (error: any) {
-      toast.error(error.message || "Something went wrong. Please try again.");
-      return false; // Return false on error
-    } finally {
-      setLoading(false);
-    }
-  };
+  //     return true; // Return true on successful sign-in
+  //   } catch (error: any) {
+  //     toast.error(error.message || "Something went wrong. Please try again.");
+  //     return false; // Return false on error
+  //   } finally {
+  //     setLoading(false);
+  //   }
+  // };
 
-  const handleClickSignIn = async () => {
-    await handleSubmit();
-  };
+  // const handleClickSignIn = async () => {
+  //   await handleSubmit();
+  // };
 
   const handleShowSignUpPage = () => {
     router.push("/auth/signup");
@@ -104,10 +104,10 @@ const SignInForm = () => {
         draggable
       />
       <form
-        onSubmit={(e) => {
-          e.preventDefault();
-          handleClickSignIn();
-        }}
+        // onSubmit={(e) => {
+        //   e.preventDefault();
+        //   handleClickSignIn();
+        // }}
         className=""
       >
         <h2 className="text-2xl font-bold mb-6 text-center">Sign In</h2>
@@ -155,7 +155,7 @@ const SignInForm = () => {
       </form>
       <div className="flex gap-2  my-7">
         <button
-          onClick={handleClickSignIn}
+          // onClick={handleClickSignIn}
           className="w-full bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700"
         >
           {loading ? "Login..." : "Login"}

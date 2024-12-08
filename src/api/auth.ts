@@ -19,13 +19,22 @@ export const loginOrRegister = async ({
   walletAddress,
 }: LoginOrRegisterParams) => {
   try {
-    const response = await axios.post(`${API_BASE_URL}/auth/login`, {
-      walletAddress,
+    console.log({
       name,
       email,
       idToken,
-      profileImage,
       verifierId,
+      walletAddress,
+      profileImage,
+    });
+    
+    const response = await axios.post(`${API_BASE_URL}/auth/login`, {
+      name,
+      email,
+      idToken,
+      verifierId,
+      profileImage,
+      walletAddress,
     });
 
     return response.data.user;
