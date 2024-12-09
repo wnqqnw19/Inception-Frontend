@@ -7,19 +7,11 @@ import { useRouter } from "next/navigation";
 const API_BASE_URL = "http://127.0.0.1:5000/api";
 
 type FormData = {
-  age: number;
+  age: number | "";
   location: string;
   profession: string;
   talent: string;
   auctionItem: string;
-};
-
-type Errors = {
-  age?: string;
-  location?: string;
-  profession?: string;
-  talent?: string;
-  auctionItem?: string;
 };
 
 interface LiveAuctionListItemSectionProps {
@@ -33,7 +25,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState<FormData>({
-    age: 18,
+    age: "",
     location: "",
     profession: "",
     talent: "",
@@ -42,75 +34,38 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
 
   const router = useRouter();
 
-  const [errors, setErrors] = useState<Errors>({});
-
-  const validateInput = (): boolean => {
-    const newErrors: Errors = {};
-
-    if (
-      !formData.age ||
-      isNaN(Number(formData.age)) ||
-      Number(formData.age) <= 0
-    ) {
-      newErrors.age = "Please enter a valid age.";
-    }
-
-    if (!formData.location.trim()) {
-      newErrors.location = "Location cannot be empty.";
-    }
-
-    if (!formData.profession.trim()) {
-      newErrors.profession = "Profession cannot be empty.";
-    }
-
-    if (!formData.talent.trim()) {
-      newErrors.talent = "Talent cannot be empty.";
-    }
-
-    if (!formData.auctionItem.trim()) {
-      newErrors.auctionItem = "Auction item cannot be empty.";
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
-
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
       ...prevData,
-      [name]: value,
+      [name]: name === "age" ? (value === "" ? "" : Number(value)) : value,
     }));
   };
 
   const handleSubmit = async (): Promise<boolean> => {
-    if (validateInput()) {
-      try {
-        setLoading(true);
-        const response = await fetch(`${API_BASE_URL}/auction/list-items`, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(formData),
-        });
+    try {
+      setLoading(true);
+      console.log(formData);
+      const response = await fetch(`${API_BASE_URL}/auction/list-items`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
 
-        if (response.ok) {
-          console.log(response)
-          return true;
-        } else {
-          console.error("Failed to submit form data.");
-          return false;
-        }
-      } catch (error) {
-        console.error("Error submitting form data:", error);
+      if (response.ok) {
+        console.log(response);
+        return true;
+      } else {
+        console.error("Failed to submit form data.");
         return false;
-      } finally {
-        setLoading(false);
       }
-    } else {
-      console.log("Validation errors", errors);
+    } catch (error) {
+      console.error("Error submitting form data:", error);
       return false;
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -127,7 +82,10 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   return (
     <>
       <form
-        onSubmit={handleSubmit}
+        onSubmit={(e) => {
+          e.preventDefault();
+          handleSubmit();
+        }}
         className="flex flex-col w-full sm:w-[400px] md:w-[610px] lg:w-[808px] mx-auto"
       >
         <div className="flex flex-col gap-2 items-center mb-6 md:mb-10">
@@ -148,12 +106,11 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
               type="text"
               name="age"
               id="age"
-              value={formData.age}
+              value={formData.age === "" ? "" : formData.age}
               onChange={handleInputChange}
               className="input-style"
-              placeholder="Text"
+              placeholder="Please write down..."
             />
-            {errors.age && <span className="text-red-500">{errors.age}</span>}
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="location" className="text-20">
@@ -166,11 +123,8 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
               value={formData.location}
               onChange={handleInputChange}
               className="input-style"
-              placeholder="Text"
+              placeholder="Please write down..."
             />
-            {errors.location && (
-              <span className="text-red-500">{errors.location}</span>
-            )}
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="profession" className="text-20">
@@ -183,11 +137,8 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
               value={formData.profession}
               onChange={handleInputChange}
               className="input-style"
-              placeholder="Text"
+              placeholder="Please write down..."
             />
-            {errors.profession && (
-              <span className="text-red-500">{errors.profession}</span>
-            )}
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="talent" className="text-20">
@@ -200,11 +151,8 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
               value={formData.talent}
               onChange={handleInputChange}
               className="input-style"
-              placeholder="Text"
+              placeholder="Please write down..."
             />
-            {errors.talent && (
-              <span className="text-red-500">{errors.talent}</span>
-            )}
           </div>
           <div className="flex flex-col gap-1">
             <label htmlFor="auctionItem" className="text-20">
@@ -217,11 +165,8 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
               value={formData.auctionItem}
               onChange={handleInputChange}
               className="input-style"
-              placeholder="Text"
+              placeholder="Please write down..."
             />
-            {errors.auctionItem && (
-              <span className="text-red-500">{errors.auctionItem}</span>
-            )}
           </div>
         </div>
       </form>
