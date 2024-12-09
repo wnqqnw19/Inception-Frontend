@@ -1,0 +1,269 @@
+"use client";
+
+import PreviousNextBtn from "../PreviousNextBtn";
+const timeZones = Intl.supportedValuesOf("timeZone");
+
+interface ScheduleAuctionSectionProps {
+  handleNextBtn: () => void;
+  handlePrevBtn: () => void;
+}
+
+const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
+  handleNextBtn,
+  handlePrevBtn,
+}) => {
+
+  const handleClickPreviousBtn = () => {
+    handlePrevBtn();
+  };
+
+  const handleClickNextBtn = () => {
+    handleNextBtn();
+  };
+
+  return (
+    <>
+      <div className="flex flex-col justify-center items-center gap-6 md:gap-10">
+        <p className="text-page-title text-center mb-4 md:mb-6">
+          Schedule Auction
+        </p>
+
+        <div className="flex flex-col w-full xl:w-[1140px] h-auto border rounded-xl sm:rounded-2xl px-4 sm:px-12 py-6 sm:py-20 border-[#cbd0d7]">
+          <form action="" className="flex flex-col gap-3">
+            <div className="flex flex-col md:flex-row gap-5">
+              {/* Start Date */}
+              <div className="flex items-center gap-3">
+                <label htmlFor="startDate" className="text-20 w-[105px]">
+                  Start Date:
+                </label>
+                <input
+                  type="date"
+                  id="startDate"
+                  name="startDate"
+                  className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
+                />
+              </div>
+
+              <div className="flex flex-col md:flex-row gap-3">
+                {/* State Time */}
+                <div className="flex items-center gap-3">
+                  <label htmlFor="stateDate" className="text-20 w-[105px]">
+                    Start Time:
+                  </label>
+                  <input
+                    type="time"
+                    id="startTime"
+                    name="startTime"
+                    className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
+                  />
+                </div>
+
+                {/* Time Zone */}
+                <div className="flex items-center gap-3">
+                  <label htmlFor="stateDate" className="text-20 w-[105px]">
+                    Time Zone:
+                  </label>
+                  <select
+                    name="timeZone"
+                    id="timeZone"
+                    className="w-[193px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
+                  >
+                    {timeZones.map((zone) => (
+                      <option value={zone} key={zone}>
+                        {zone}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-5">
+              <div className="flex items-center gap-3">
+                <input
+                  type="checkbox"
+                  // checked={isChecked}
+                  // onChange={onCheck}
+                  className="w-4 h-4"
+                />
+                <label htmlFor="liveDuration" className="text-20">
+                  Can also immediately start after create auction complete
+                </label>
+              </div>
+
+              <div className="flex flex-col gap-2 ml-5">
+                <div className="flex items-center gap-3">
+                  <label htmlFor="liveDuration" className="text-20 w-[160px]">
+                    Live Duration:{" "}
+                  </label>
+                  <input
+                    type="number"
+                    id="liveDuration"
+                    name="liveDuration"
+                    min={1}
+                    max={30}
+                    className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 shadow-sm w-[80px]"
+                  />
+                  <p className="text-16">Minutes</p>
+                </div>
+
+                <div className="flex items-center gap-3">
+                  <label htmlFor="liveDuration" className="text-20 w-[160px]">
+                    Bidding Duration:{" "}
+                  </label>
+                  <input
+                    type="number"
+                    id="liveDuration"
+                    name="liveDuration"
+                    min={1}
+                    className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 shadow-sm w-[80px]"
+                  />
+                  <select
+                    id="biddingUnit"
+                    name="biddingUnit"
+                    className="w-[120px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
+                  >
+                    <option value="minutes">Minutes</option>
+                    <option value="hours">Hours</option>
+                    <option value="days">Days</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <p className="text-20">Reminder(s)</p>
+              <div className="flex items-center gap-2">
+                <div className="flex items-center">
+                  <div className="flex flex-col md:flex-row items-start md:items-center gap-[21px] ml-5">
+                    {" "}
+                    {/* <p className="text-16">Add reminder - </p> */}
+                    <div className="flex items-center gap-3">
+                      <input type="checkbox" className="w-4 h-4" />
+                      <label
+                        htmlFor="liveDuration"
+                        className="text-16 w-[120px]"
+                      >
+                        Add reminder
+                      </label>
+                    </div>
+                    <div className="flex gap-3">
+                      <input
+                        type="number"
+                        id="liveDuration"
+                        name="liveDuration"
+                        min={1}
+                        max={60}
+                        className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 shadow-sm w-[80px]"
+                      />
+                      <select
+                        id="biddingUnit"
+                        name="biddingUnit"
+                        className="w-[120px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
+                      >
+                        <option value="minutes">Minutes</option>
+                        <option value="hours">Hours</option>
+                        <option value="days">Days</option>
+                      </select>
+                    </div>
+                  </div>
+                </div>
+                <p className="text-16">before auction</p>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <button className="w-[200px] h-[60px] border border-gray-500 rounded-md">
+                Add Calendar
+              </button>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <p className="text-20">Options</p>
+              <div className="flex items-center gap-2">
+                <div className="flex flex-col gap-3 ml-5">
+                  <div className="flex items-center gap-3">
+                    <input type="checkbox" className="w-4 h-4" />
+                    <label htmlFor="liveDuration" className="text-16">
+                      Extend bidding – if a bid is placed within 1 minute of
+                      closing, add 1 minute to the auction
+                    </label>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <input type="checkbox" className="w-4 h-4" />
+                    <label htmlFor="liveDuration" className="text-16">
+                      Schedule recurring auctions for the same assets (e.g,
+                      weekly, monthly).
+                    </label>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <input type="checkbox" className="w-4 h-4" />
+                    <label htmlFor="liveDuration" className="text-16">
+                      Choose whether the auction is private
+                      (invite-only/exclusive) or public
+                    </label>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <input type="checkbox" className="w-4 h-4" />
+                    <label htmlFor="liveDuration" className="text-16">
+                      Extend bidding – if a bid is placed within 1 minute of
+                      closing, add 1 minute to the auction
+                    </label>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <input type="checkbox" className="w-4 h-4" />
+                    <label htmlFor="liveDuration" className="text-16">
+                      Set up email or app notifications for participants
+                    </label>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <input type="checkbox" className="w-4 h-4" />
+                    <label htmlFor="liveDuration" className="text-16">
+                      Allow bidders to preview the auction items before the
+                      start
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <p className="text-20">
+                End message: Thank you for participating in my auction
+              </p>
+              <div className="flex items-center gap-2">
+                <div className="flex flex-col gap-3 ml-5">
+                  <div className="flex items-center gap-3">
+                    <input type="checkbox" className="w-4 h-4" />
+                    <label htmlFor="liveDuration" className="text-16">
+                      See my upcoming auctions. + Link
+                    </label>
+                  </div>
+
+                  <div className="flex items-center gap-3">
+                    <input type="checkbox" className="w-4 h-4" />
+                    <label htmlFor="liveDuration" className="text-16">
+                      Join my Discord after auction
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <PreviousNextBtn
+        handleClickPreviousBtn={handleClickPreviousBtn}
+        handleClickNextBtn={handleClickNextBtn}
+      />
+    </>
+  );
+};
+
+export default ScheduleAuctionSection;
