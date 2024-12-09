@@ -26,8 +26,11 @@ const RoyaltiesModal = ({
   const [guaranteedPercentage, setGuaranteedPercentage] = useState<number | "">(
     ""
   );
+  const [standardPercentage, setStandardPercentage] = useState<number | "">(20);
+
   const [errors, setErrors] = useState({
     guaranteedPercentage: "",
+    standardPercentage: "",
   });
 
   const validatePercentage = (value: number | ""): string => {
@@ -37,19 +40,35 @@ const RoyaltiesModal = ({
     return "";
   };
 
-  const handlePercentageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handlePercentageChange = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    type: string
+  ) => {
     const value = parseFloat(e.target.value);
     const error = validatePercentage(value);
 
     if (isNaN(value)) {
-      setGuaranteedPercentage("");
-      setErrors((prev) => ({
-        ...prev,
-        guaranteedPercentage: "Invalid number.",
-      }));
+      if (type === "guaranteed") {
+        setGuaranteedPercentage("");
+        setErrors((prev) => ({
+          ...prev,
+          guaranteedPercentage: "Invalid number.",
+        }));
+      } else {
+        setStandardPercentage(20);
+        setErrors((prev) => ({
+          ...prev,
+          standardPercentage: "Invalid number.",
+        }));
+      }
     } else {
-      setGuaranteedPercentage(value);
-      setErrors((prev) => ({ ...prev, guaranteedPercentage: error }));
+      if (type === "guaranteed") {
+        setGuaranteedPercentage(value);
+        setErrors((prev) => ({ ...prev, guaranteedPercentage: error }));
+      } else {
+        setStandardPercentage(value);
+        setErrors((prev) => ({ ...prev, standardPercentage: error }));
+      }
     }
   };
 
@@ -57,28 +76,36 @@ const RoyaltiesModal = ({
     setSelectedOption(option);
     if (option === "Guaranteed Royalties") {
       setGuaranteedPercentage("");
-      setErrors({ guaranteedPercentage: "" });
+      setErrors({ guaranteedPercentage: "", standardPercentage: "" });
     }
   };
 
   const handleClickDone = () => {
     if (selectedOption === "Guaranteed Royalties") {
       const error = validatePercentage(guaranteedPercentage);
-      setErrors({ guaranteedPercentage: error });
+      setErrors((prev) => ({ ...prev, guaranteedPercentage: error }));
 
       if (error) return;
     }
 
     const newGuaranteedText = `Guaranteed Creator Royalties: ${guaranteedPercentage} % to creator`;
-    const newStandardText = `Standard Creator Royalties: 20 % to creator`;
+    const newStandardText = `Standard Creator Royalties: ${standardPercentage} % to creator`;
+    const noneText = "No creator royalites";
 
-    const newText =
-      selectedOption === "Guaranteed Royalties"
-        ? newGuaranteedText
-        : newStandardText;
+    let newText = "";
+
+    switch (selectedOption) {
+      case "Guaranteed Royalties":
+        newText = newGuaranteedText;
+        break;
+      case "Standard Royalties":
+        newText = newStandardText;
+        break;
+      default:
+        newText = noneText;
+    }
 
     setRoyaltiesText(newText);
-
     dispatch(
       updateRoyalties({
         assetId,
@@ -89,7 +116,8 @@ const RoyaltiesModal = ({
             selectedOption === "Guaranteed Royalties"
               ? guaranteedPercentage
               : 0,
-          standardPercentage: selectedOption === "Standard Royalties" ? 20 : 0,
+          standardPercentage:
+            selectedOption === "Standard Royalties" ? standardPercentage : 0,
         },
       })
     );
@@ -142,7 +170,9 @@ const RoyaltiesModal = ({
                               type="number"
                               value={guaranteedPercentage}
                               className="w-[129px] p-3 border rounded-md border-gray-300 outline-orange-300"
-                              onChange={handlePercentageChange}
+                              onChange={(e) =>
+                                handlePercentageChange(e, "guaranteed")
+                              }
                               min="0"
                               max="100"
                               step="1"
@@ -176,12 +206,38 @@ const RoyaltiesModal = ({
                             % of each sale to creator:
                           </li>
                           <div className="flex gap-2 w-[140px] h-[29px]">
+                            <input
+                              type="number"
+                              value={standardPercentage}
+                              className="w-[129px] p-3 border rounded-md border-gray-300 outline-orange-300"
+                              onChange={(e) =>
+                                handlePercentageChange(e, "standard")
+                              }
+                              min="0"
+                              max="100"
+                              step="1"
+                            />
                             <p className="font-normal text-base leading-[26px] text-[#010101]">
-                              20 %
+                              %
                             </p>
                           </div>
+                          {errors.standardPercentage && (
+                            <span className="text-red-500 text-sm">
+                              {errors.guaranteedPercentage}
+                            </span>
+                          )}
                         </div>
                         <li className="text-[#010101]">Inception fee: 2%</li>
+                      </div>
+                    </div>
+                    {/* None */}
+                    <div className="flex flex-col gap-[14px]">
+                      <div className="flex items-center gap-2">
+                        <RadioButton
+                          label="None"
+                          isSelected={selectedOption === "None"}
+                          onClick={() => handleClickRadio("None")}
+                        />
                       </div>
                     </div>
                   </div>
