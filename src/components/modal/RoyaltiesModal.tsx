@@ -90,14 +90,22 @@ const RoyaltiesModal = ({
 
     const newGuaranteedText = `Guaranteed Creator Royalties: ${guaranteedPercentage} % to creator`;
     const newStandardText = `Standard Creator Royalties: ${standardPercentage} % to creator`;
+    const noneText = "No creator royalites";
 
-    const newText =
-      selectedOption === "Guaranteed Royalties"
-        ? newGuaranteedText
-        : newStandardText;
+    let newText = "";
+
+    switch (selectedOption) {
+      case "Guaranteed Royalties":
+        newText = newGuaranteedText;
+        break;
+      case "Standard Royalties":
+        newText = newStandardText;
+        break;
+      default:
+        newText = noneText;
+    }
 
     setRoyaltiesText(newText);
-
     dispatch(
       updateRoyalties({
         assetId,
@@ -220,6 +228,16 @@ const RoyaltiesModal = ({
                           )}
                         </div>
                         <li className="text-[#010101]">Inception fee: 2%</li>
+                      </div>
+                    </div>
+                    {/* None */}
+                    <div className="flex flex-col gap-[14px]">
+                      <div className="flex items-center gap-2">
+                        <RadioButton
+                          label="None"
+                          isSelected={selectedOption === "None"}
+                          onClick={() => handleClickRadio("None")}
+                        />
                       </div>
                     </div>
                   </div>
