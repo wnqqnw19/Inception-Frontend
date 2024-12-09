@@ -217,8 +217,10 @@ const SetBiddingPreference = forwardRef(
           <div className="flex">
             <div className="w-9"></div>
             <div className="flex flex-col gap-[10x]">
-              <div className="flex gap-3">
-                <li className="text-16">Set fee:</li>
+              <div className="flex gap-[45px]">
+                <li className="text-16" style={{ listStyleType: "none" }}>
+                  Set fee:
+                </li>
                 <div className="flex gap-1">
                   <input
                     type="number"
@@ -242,7 +244,6 @@ const SetBiddingPreference = forwardRef(
               {errors.fee && (
                 <p className="text-red-500 text-sm text-end">{errors.fee}</p>
               )}
-              <li className="text-16">Can be 0</li>
             </div>
           </div>
           {/* )} */}
