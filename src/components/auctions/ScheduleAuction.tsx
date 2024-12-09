@@ -4,11 +4,9 @@ import { useState } from "react";
 import PreviousNextBtn from "../PreviousNextBtn";
 const timeZones = Intl.supportedValuesOf("timeZone");
 
-interface Reminder {
-  time: number;
-  unit: string;
-}
-
+type Reminder = {
+  [key: string]: string | number;
+};
 interface ScheduleAuctionSectionProps {
   handleNextBtn: () => void;
   handlePrevBtn: () => void;
@@ -19,9 +17,29 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   handlePrevBtn,
 }) => {
   const [startImmediately, setStartImmediately] = useState(false);
+
   const [reminders, setReminders] = useState<Reminder[]>([
     { time: 10, unit: "minutes" },
   ]);
+
+  const handleAddReminder = () => {
+    setReminders([...reminders, { time: 10, unit: "minutes" }]);
+  };
+
+  const handleRemoveReminder = (index: number) => {
+    setReminders(reminders.filter((_, i) => i !== index));
+  };
+
+  const handleReminderChange = (
+    index: number,
+    field: keyof Reminder,
+    value: string | number
+  ) => {
+    const updatedReminders: Reminder[] = [...reminders];
+    updatedReminders[index][field] = value;
+
+    setReminders(updatedReminders);
+  };
 
   const handleClickPreviousBtn = () => {
     handlePrevBtn();
@@ -146,45 +164,52 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </div>
             </div>
 
+            {/* Reminders Section */}
             <div className="flex flex-col gap-3">
-              <p className="text-20">Reminder(s)</p>
-              <div className="flex items-center gap-2">
-                <div className="flex items-center">
-                  <div className="flex flex-col md:flex-row items-start md:items-center gap-[21px] ml-5">
-                    {" "}
-                    {/* <p className="text-16">Add reminder - </p> */}
-                    <div className="flex items-center gap-3">
-                      <input type="checkbox" className="w-4 h-4" />
-                      <label
-                        htmlFor="liveDuration"
-                        className="text-16 w-[120px]"
-                      >
-                        Add reminder
-                      </label>
-                    </div>
-                    <div className="flex gap-3">
-                      <input
-                        type="number"
-                        id="liveDuration"
-                        name="liveDuration"
-                        min={1}
-                        max={60}
-                        className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 shadow-sm w-[80px]"
-                      />
-                      <select
-                        id="biddingUnit"
-                        name="biddingUnit"
-                        className="w-[120px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
-                      >
-                        <option value="minutes">Minutes</option>
-                        <option value="hours">Hours</option>
-                        <option value="days">Days</option>
-                      </select>
-                    </div>
-                  </div>
+              <p className="text-20">Reminders</p>
+              {reminders.map((reminder, index) => (
+                <div key={index} className="flex items-center gap-3">
+                  <input
+                    type="number"
+                    value={reminder.time}
+                    min={1}
+                    max={60}
+                    onChange={(e) =>
+                      handleReminderChange(
+                        index,
+                        "time",
+                        parseInt(e.target.value, 10)
+                      )
+                    }
+                    className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 shadow-sm w-[80px]"
+                  />
+                  <select
+                    value={reminder.unit}
+                    onChange={(e) =>
+                      handleReminderChange(index, "unit", e.target.value)
+                    }
+                    className="w-[120px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
+                  >
+                    <option value="minutes">Minutes</option>
+                    <option value="hours">Hours</option>
+                    <option value="days">Days</option>
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveReminder(index)}
+                    className="text-red-500"
+                  >
+                    Remove
+                  </button>
                 </div>
-                <p className="text-16">before auction</p>
-              </div>
+              ))}
+              <button
+                type="button"
+                onClick={handleAddReminder}
+                className="w-[140px] h-[40px] border border-gray-500 rounded-md"
+              >
+                Add Reminder
+              </button>
             </div>
 
             <div className="flex flex-col gap-3">
