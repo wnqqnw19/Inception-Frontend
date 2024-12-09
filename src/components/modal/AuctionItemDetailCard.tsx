@@ -34,9 +34,9 @@ const AuctionItemDetailCard: React.FC<AuctionItemDetailCardProps> = ({
             </p>
             <div className="flex flex-col gap-2">
               <p className="text-base text-center leading-6 font-normal text-[#707070]">
-                A tradeable digital video collectible showing the full video
-                captured during thie auction. Personal rights only. Limited
-                edition. Transferrable
+                A tradable digital video collectible showing the full video
+                captured during the auction. Personal rights only. Limited
+                edition. Transferable
               </p>
               <div className="flex flex-col gap-2">
                 <div className="flex flex-col items-center text-center">
