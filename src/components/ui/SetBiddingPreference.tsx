@@ -178,8 +178,10 @@ const SetBiddingPreference = forwardRef(
           <div className="flex">
             <div className="w-9"></div>
             <div className="flex flex-col gap-[10x]">
-              <div className="flex justify-between">
-                <li className="text-16">Starting Bid:</li>
+              <div className="flex justify-between gap-3">
+                <li className="text-16 " style={{ listStyleType: "none" }}>
+                  Starting Bid:
+                </li>
                 <div className="flex gap-1">
                   <input
                     type="number"
