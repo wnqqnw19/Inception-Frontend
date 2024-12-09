@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import DropdownSection from "@/components/DropdownSection";
-import video_content_category from "@/data/video-content-cetegory";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
-import { setVideoContent } from "@/redux/slices/auctionSlice";
 import PreviousNextBtn from "../PreviousNextBtn";
+import DropdownSection from "@/components/DropdownSection";
+import { setVideoContent } from "@/redux/slices/auctionSlice";
+import video_content_category from "@/data/video-content-cetegory";
 
 interface VideoContentSectionProps {
   handleNextBtn: () => void;
