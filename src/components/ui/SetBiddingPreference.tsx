@@ -8,6 +8,10 @@ interface SetBiddingPreferenceProps {
 
 const SetBiddingPreference = forwardRef(
   ({ groupId }: SetBiddingPreferenceProps, ref) => {
+    const [startingBidCurrency, setStartingBidCurrency] = useState("USDT");
+    const [winningBidCurrency, setWinningBidCurrency] = useState("USDT");
+    const [feeCurrency, setFeeCurrency] = useState("USDT");
+
     const [fee, setFee] = useState("");
     const [startingBid, setStartingBid] = useState("");
     const [minWinningBid, setMinWinningBid] = useState("");
@@ -113,14 +117,25 @@ const SetBiddingPreference = forwardRef(
           }));
           return false;
         }
-        if (wallet.percentage < 0 || wallet.percentage > 100) {
+
+        const percentage = Number(wallet.percentage);
+
+        if (percentage < 0 || percentage > 100) {
           setErrors((prev) => ({
             ...prev,
             wallets: "Percentages must be between 0 and 100.",
           }));
           return false;
         }
-        totalPercentage += wallet.percentage;
+        totalPercentage += percentage;
+      }
+      
+      if (totalPercentage !== 100) {
+        setErrors((prev) => ({
+          ...prev,
+          wallets: "Total percentage must equal 100%.",
+        }));
+        return false;
       }
 
       if (totalPercentage > 100) {
@@ -158,6 +173,7 @@ const SetBiddingPreference = forwardRef(
 
     return (
       <div className="flex flex-col w-full lg:w-[679px] h-fit border border-[#01010133] rounded-2xl p-8 gap-8">
+
         <div className="flex flex-col gap-[14px]">
           <span className="text-20">Auction</span>
           <div className="flex">
@@ -175,11 +191,20 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) => setStartingBid(e.target.value)}
                     onBlur={validateStartingBid}
                   />
-                  <p className="text-16">ETH</p>
+                  <select
+                    className="text-16 border rounded-md border-[#01010133] h-[29px] outline-orange-300 px-2"
+                    value={startingBidCurrency}
+                    onChange={(e) => setStartingBidCurrency(e.target.value)}
+                  >
+                    <option value="ETH">ETH</option>
+                    <option value="USDT">USDT</option>
+                  </select>
                 </div>
               </div>
               {errors.startingBid && (
-                <p className="text-red-500 text-sm text-end">{errors.startingBid}</p>
+                <p className="text-red-500 text-sm text-end">
+                  {errors.startingBid}
+                </p>
               )}
               <div className=" flex gap-[13px]">
                 <li className="text-16">Minimum Winning Bid: </li>
@@ -193,11 +218,20 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) => setMinWinningBid(e.target.value)}
                     onBlur={validateMinWinningBid}
                   />
-                  <p className="text-16">ETH</p>
+                  <select
+                    className="text-16 border rounded-md border-[#01010133] h-[29px] outline-orange-300 px-2"
+                    value={winningBidCurrency}
+                    onChange={(e) => setWinningBidCurrency(e.target.value)}
+                  >
+                    <option value="ETH">ETH</option>
+                    <option value="USDT">USDT</option>
+                  </select>
                 </div>
               </div>
               {errors.minWinningBid && (
-                <p className="text-red-500 text-sm text-end">{errors.minWinningBid}</p>
+                <p className="text-red-500 text-sm text-end">
+                  {errors.minWinningBid}
+                </p>
               )}
               <li className="text-16">Can be 0</li>
             </div>
@@ -219,7 +253,14 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) => setFee(e.target.value)}
                     onBlur={validateFee}
                   />
-                  <p className="text-16">ETH</p>
+                  <select
+                    className="text-16 border rounded-md border-[#01010133] h-[29px] outline-orange-300 px-2"
+                    value={feeCurrency}
+                    onChange={(e) => setFeeCurrency(e.target.value)}
+                  >
+                    <option value="ETH">ETH</option>
+                    <option value="USDT">USDT</option>
+                  </select>
                 </div>
               </div>
               {errors.fee && (
@@ -276,7 +317,7 @@ const SetBiddingPreference = forwardRef(
         {errors.wallets && (
           <p className="text-red-500 text-sm">{errors.wallets}</p>
         )}
-        <div>
+        <div className="flex justify-between">
           <button
             onClick={addWallet}
             className="w-[140px] h-[40px] rounded-[4px] border border-[#010101] flex justify-center items-center gap-2"

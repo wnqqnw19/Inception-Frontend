@@ -19,6 +19,8 @@ import GroupAuctionItemsSection from "@/components/ui/GroupAuctionItems";
 
 import { ToastContainer, toast } from "react-toastify";
 import React from "react";
+import ScheduleAuctionSection from "@/components/auctions/ScheduleAuction";
+import SocialMediaSection from "@/components/auctions/SocailMedia";
 
 const CreateAuctionPage = () => {
   const videoContent = useSelector<RootState>(
@@ -104,6 +106,16 @@ const CreateAuctionPage = () => {
       />,
       <SetBiddingPreferencesSection
         key="SetBiddingPreferencesSection"
+        handleNextBtn={handleClickNextBtn}
+        handlePrevBtn={handleClickPrevBtn}
+      />,
+      <ScheduleAuctionSection
+        key="LiveAuctionListItemSection"
+        handleNextBtn={handleClickNextBtn}
+        handlePrevBtn={handleClickPrevBtn}
+      />,
+      <SocialMediaSection
+        key="LiveAuctionListItemSection"
         handleNextBtn={handleClickNextBtn}
         handlePrevBtn={handleClickPrevBtn}
       />,
