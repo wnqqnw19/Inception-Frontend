@@ -69,15 +69,6 @@ const CreateAuctionPage = () => {
           />
         );
         break;
-      case "Live":
-        sections.push(
-          <LiveCreationSection
-            key="LiveCreationSection"
-            handleNextBtn={handleClickNextBtn}
-            handlePrevBtn={handleClickPrevBtn}
-          />
-        );
-        break;
       default:
         sections.push(
           <ChooseItemsSection
@@ -86,6 +77,16 @@ const CreateAuctionPage = () => {
             handlePrevBtn={handleClickPrevBtn}
           />
         );
+    }
+
+    if (["Art", "Inventing (Patentable)", "Trademarkable"].includes(videoContent)) {
+      sections.push(
+        <LiveCreationSection
+          key="LiveCreationSection"
+          handleNextBtn={handleClickNextBtn}
+          handlePrevBtn={handleClickPrevBtn}
+        />
+      );
     }
 
     sections.push(

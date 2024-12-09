@@ -51,21 +51,6 @@ const video_content_cetegory = [
       { name: "Fill-In", hashtag: "#FillIn", description: "" },
     ],
   },
-  {
-    title: "Is this a live creation or is it pre-created?",
-    options: [
-      {
-        name: "Live",
-        hashtag: "#LiveCreation",
-        description: "(not yet copywritten)",
-      },
-      {
-        name: "Pre-created",
-        hashtag: "#PreCreated",
-        description: "(already copywritten)",
-      },
-    ],
-  },
 ];
 
 export default video_content_cetegory;
