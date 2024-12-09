@@ -237,7 +237,10 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) => setFeeCurrency(e.target.value)}
                   >
                     <option value="ETH">ETH</option>
-                    <option value="USDT">USDT</option>
+                    <option value="USDT">USD</option>
+                    <option value="ETH">GBP</option>
+                    <option value="USDT">CAD</option>
+                    <option value="ETH">AUD</option>
                   </select>
                 </div>
               </div>
