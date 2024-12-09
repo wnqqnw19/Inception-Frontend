@@ -1,7 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import PreviousNextBtn from "../PreviousNextBtn";
 const timeZones = Intl.supportedValuesOf("timeZone");
+
+interface Reminder {
+  time: number;
+  unit: string;
+}
 
 interface ScheduleAuctionSectionProps {
   handleNextBtn: () => void;
@@ -12,6 +18,10 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
+  const [startImmediately, setStartImmediately] = useState(false);
+  const [reminders, setReminders] = useState<Reminder[]>([
+    { time: 10, unit: "minutes" },
+  ]);
 
   const handleClickPreviousBtn = () => {
     handlePrevBtn();
@@ -40,6 +50,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   type="date"
                   id="startDate"
                   name="startDate"
+                  disabled={startImmediately}
                   className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
                 />
               </div>
@@ -54,6 +65,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     type="time"
                     id="startTime"
                     name="startTime"
+                    disabled={startImmediately}
                     className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
                   />
                 </div>
@@ -66,6 +78,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   <select
                     name="timeZone"
                     id="timeZone"
+                    disabled={startImmediately}
                     className="w-[193px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
                   >
                     {timeZones.map((zone) => (
@@ -82,12 +95,14 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               <div className="flex items-center gap-3">
                 <input
                   type="checkbox"
-                  // checked={isChecked}
-                  // onChange={onCheck}
+                  id="startImmediately"
+                  checked={startImmediately}
+                  onChange={() => setStartImmediately(!startImmediately)}
                   className="w-4 h-4"
                 />
                 <label htmlFor="liveDuration" className="text-20">
-                  Can also immediately start after create auction complete
+                  Start immediately upon completion of this Create Auction
+                  process
                 </label>
               </div>
 
@@ -185,8 +200,8 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   <div className="flex items-center gap-3">
                     <input type="checkbox" className="w-4 h-4" />
                     <label htmlFor="liveDuration" className="text-16">
-                      Extend bidding – if a bid is placed within 1 minute of
-                      closing, add 1 minute to the auction
+                      {`Extend bidding – if a bid is placed within 1 minute of
+                      closing, add 1 minute to the auction`}
                     </label>
                   </div>
 
