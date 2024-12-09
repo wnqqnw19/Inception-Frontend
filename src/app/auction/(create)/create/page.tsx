@@ -141,12 +141,21 @@ const CreateAuctionPage = () => {
       />
       <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
         {/* ProgressBar and Video Content Category Part */}
-        <ProgressBar progress={progress} />
-        {currentSection !== 0 && (
-          <VideoContentCategory
-            mtitle={videoContent}
-            initialSubtitle={subContent}
-          />
+
+        {currentSection <
+          sections.findIndex(
+            (section) => section.key === "SetBiddingPreferencesSection"
+          ) && (
+          <>
+            <ProgressBar progress={progress} />
+
+            {currentSection !== 0 && (
+              <VideoContentCategory
+                mtitle={videoContent}
+                initialSubtitle={subContent}
+              />
+            )}
+          </>
         )}
         {/* Main Part */}
 
