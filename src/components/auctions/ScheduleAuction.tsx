@@ -3,7 +3,7 @@
 import { useState } from "react";
 import PreviousNextBtn from "../PreviousNextBtn";
 const timeZones = Intl.supportedValuesOf("timeZone");
-import GoogleCalendarIcon from '@/assets/images/creator/google-calendar.svg';
+import GoogleCalendarIcon from "@/assets/images/creator/google-calendar.svg";
 type Reminder = {
   [key: string]: string | number;
 };
@@ -109,6 +109,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </div>
             </div>
 
+            {/* Start immediately */}
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-3">
                 <input
@@ -212,6 +213,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </button>
             </div>
 
+            {/* Add Calendar */}
             <div className="flex gap-3 my-3">
               <p className="text-20">Add to</p>
               <div className="flex items-center gap-4">
@@ -261,6 +263,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </div>
             </div>
 
+            {/* Options */}
             <div className="flex flex-col gap-3">
               <p className="text-20">Options</p>
               <div className="flex items-center gap-2">
@@ -315,6 +318,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </div>
             </div>
 
+            {/* End Message */}
             <div className="flex flex-col gap-3">
               <p className="text-20">
                 End message: Thank you for participating in my auction
