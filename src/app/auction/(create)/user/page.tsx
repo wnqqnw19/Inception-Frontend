@@ -1,13 +1,13 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import countries from "@/data/countries";
 import { useRouter } from "next/navigation";
 import "react-toastify/dist/ReactToastify.css";
 import { toast, ToastContainer } from "react-toastify";
 import axios from "axios";
-import Image from "next/image";
-import { useWeb3Auth } from "@web3auth/modal-react-hooks";
-import { loginOrRegister } from "@/api/auth";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
+import { setUserStatus } from "@/redux/slices/authSlice";
 
 const API_BASE_URL = "http://127.0.0.1:5000/api";
 interface FormData {
@@ -38,7 +38,27 @@ interface FormData {
 
 const UserPage = () => {
   const router = useRouter();
-  const { userInfo } = useWeb3Auth();
+  const dispatch = useDispatch();
+
+  const isExistingUser = useSelector(
+    (state: RootState) => state.auth.userStatus?.isExistingUser
+  );
+
+  const role = useSelector(
+    (state: RootState) => state.auth.userStatus?.role
+  ) as string;
+
+  useEffect(() => {
+    localStorage.setItem("role", role);
+    if (isExistingUser) {
+      if (role === "Creator") {
+        router.push("/auction/create");
+      } else if (role === "Buyer") {
+        router.push("/auction/bidder");
+      }
+    }
+  }, [isExistingUser, role]);
+
   const [userRole, setUserRole] = useState("");
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
@@ -131,7 +151,15 @@ const UserPage = () => {
         walletAddress,
       });
 
-      console.log(response)
+      const userRole: string = response.data.result.role;
+
+      dispatch(
+        setUserStatus({
+          isExistingUser: false,
+          role: userRole,
+        })
+      );
+
       if (!(response.data.message === "Success")) {
         toast.error(response.data.error);
         return false;
@@ -168,6 +196,7 @@ const UserPage = () => {
     const isSuccess = await handleSubmit();
 
     if (isSuccess) {
+      console.log("isSuccess:", isSuccess);
       toast.success("Registered successfully thank you!");
       if (userRole === "Creator") {
         router.push("/auction/create");

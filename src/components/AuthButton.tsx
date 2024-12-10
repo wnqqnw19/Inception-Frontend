@@ -6,19 +6,16 @@ import axios from "axios";
 import { UserContext } from "@/context/UserProviderContext";
 import { useRouter } from "next/navigation";
 import LoginModal from "./modal/LoginModal";
+import { useDispatch } from "react-redux";
+import { setUserStatus } from "@/redux/slices/authSlice";
 const API_BASE_URL = "http://127.0.0.1:5000/api/auth";
 
 const AuthButton = () => {
+  const dispatch = useDispatch();
+
   const { isConnected, provider, connect, logout, userInfo } = useWeb3Auth();
   const { user, setUser } = useContext(UserContext);
   const router = useRouter();
-  const [isLogin, setIsLogin] = useState(false);
-  const token = localStorage.getItem("token");
-
-  useEffect(() => {
-    if (!token) return;
-    setIsLogin(true);
-  }, [token]);
 
   const name = userInfo?.name ?? "";
   const email = userInfo?.email ?? "";
@@ -26,15 +23,13 @@ const AuthButton = () => {
   const profileImage = userInfo?.profileImage ?? "";
   const verifierId = userInfo?.verifierId ?? "";
 
-  const [isVisibleLoginModal, setIsVisibleLoginModal] = useState(false);
+  // const [isVisibleLoginModal, setIsVisibleLoginModal] = useState(false);
 
   useEffect(() => {
-    // console.log(userData);
 
     const fetchAddress = async () => {
       if (provider) {
         try {
-          console.log(userInfo);
           const ethersProvider = new ethers.BrowserProvider(provider as any);
           const signer = await ethersProvider.getSigner();
           const walletAddress = await signer.getAddress();
@@ -61,8 +56,8 @@ const AuthButton = () => {
             setUser(user);
             localStorage.setItem("token", token);
             router.push("/auction/user");
-            
-            await loginOrRegister({
+
+            const userStatus = await loginOrRegister({
               name,
               email,
               idToken,
@@ -70,6 +65,13 @@ const AuthButton = () => {
               verifierId,
               walletAddress,
             });
+
+            dispatch(
+              setUserStatus({
+                isExistingUser: userStatus.isExistingUser,
+                role: userStatus.role,
+              })
+            );
           }
         } catch (error) {
           if (error instanceof Error) {
@@ -90,15 +92,14 @@ const AuthButton = () => {
     fetchAddress();
   }, [provider, userInfo]);
 
-  const handleClickLogin = () => {
-    setIsVisibleLoginModal(true);
-  };
+  // const handleClickLogin = () => {
+  //   setIsVisibleLoginModal(true);
+  // };
 
-  const handleClickLogout = async () => {
-    localStorage.removeItem("token");
-    setIsLogin(false);
-    router.push("/");
-  };
+  // const handleClickLogout = async () => {
+  //   localStorage.removeItem("token");
+  //   router.push("/");
+  // };
 
   return (
     <>
@@ -123,7 +124,7 @@ const AuthButton = () => {
         </>
       )}
 
-      {isVisibleLoginModal && <LoginModal />}
+      {/* {isVisibleLoginModal && <LoginModal />} */}
     </>
   );
 };

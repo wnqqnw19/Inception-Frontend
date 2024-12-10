@@ -207,7 +207,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
             <div className="flex flex-col gap-3">
               <p className="text-20">Reminders</p>
               {reminders.map((reminder, index) => (
-                <div key={index} className="flex items-center gap-3">
+                <div key={index} className="flex items-center gap-3 ml-5">
                   <input
                     type="number"
                     value={reminder.time}

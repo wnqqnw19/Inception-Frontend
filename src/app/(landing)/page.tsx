@@ -24,52 +24,30 @@ import SectionWithBtnSection from "@/components/sections/section-withbtn";
 import ServiceFeatureCard from "@/components/ui/FeatureCard";
 import AuctionCardList from "@/components/ui/AuctionCardList";
 import FAQAccordition from "@/components/FAQAccordition";
-import { useWeb3Auth } from "@web3auth/modal-react-hooks";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { UserContext } from "@/context/UserProviderContext";
-import { useContext, useEffect, useState } from "react";
+
 
 export default function Home() {
-  const { isConnected } = useWeb3Auth();
-  const { user } = useContext(UserContext);
   const role = localStorage.getItem("role");
-  const [userRole, setUserRole] = useState<string | null>("");
-
-  const [isDisableCreateAuctionBtn, setIsDisableCreateAuctionBtn] =
-    useState(false);
-
-  useEffect(() => {
-    if (user) {
-      toast.success("Login Successfully!");
-    }
-    setUserRole(role);
-
-    if (role === "Buyer") {
-      setIsDisableCreateAuctionBtn(true);
-    }
-  }, [user, role]);
-
   const router = useRouter();
 
   const handleCreateAuction = () => {
-    // if (isConnected) {
-    //   router.push("/auction/create");
-    // } else {
-    //   toast.info("Please register!");
-    // }
-    console.log("handle create auction");
-    console.log("role", userRole);
-    if (userRole === "Creator") {
+    if (role === "Creator") {
       router.push("/auction/create");
-    } else if (userRole === "Buyer") {
-      console.log("buyer button");
+    } else if (role === "Buyer") {
       toast.error("You are a Buyer, you can't access");
+      return;
     }
   };
 
   const handleBrowseAuction = () => {
-    router.push("/auction/bidder");
+    if (role === "Buyer") {
+      router.push("/auction/bidder");
+    } else if (role === "Creator") {
+      toast.error("You are a Creator, you can't access");
+      return;
+    }
   };
 
   return (
@@ -108,9 +86,7 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row gap-4 md:gap-[18px] justify-center md:justify-start">
               <button
                 onClick={handleCreateAuction}
-                className={`bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px] ${
-                  isDisableCreateAuctionBtn && "disabled"
-                }`}
+                className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-6 md:px-[34px] py-2 md:py-[11px] text-sm md:text-base leading-5 md:leading-6 font-semibold rounded-full w-full md:w-[190px] h-[46px]"
               >
                 Create Auction
               </button>
