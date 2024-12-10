@@ -50,6 +50,11 @@ const CreateAuctionPage = () => {
         handleNextBtn={handleClickNextBtn}
         handlePrevBtn={handleClickPrevBtn}
       />,
+      <SocialMediaSection
+        key="LiveAuctionListItemSection"
+        handleNextBtn={handleClickNextBtn}
+        handlePrevBtn={handleClickPrevBtn}
+      />,
       <VideoContentSection
         key="VideoContentSection"
         handleNextBtn={handleClickNextBtn}
