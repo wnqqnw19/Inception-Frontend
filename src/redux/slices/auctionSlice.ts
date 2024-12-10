@@ -59,7 +59,7 @@ interface AuctionState {
   startDate: string;
   startTime: string;
   timeZone: string;
-  liveDuration: number;
+  liveDuration: number | null;
   biddingDuration: any;
 }
 
@@ -278,8 +278,8 @@ export const auctionSlice = createSlice({
         startDate: string;
         startTime: string;
         timeZone: string;
-        liveDuration: number;
-        biddingDuration: { value: number; unit: string };
+        liveDuration: number | null;
+        biddingDuration: { value: number; unit: string } | undefined;
       }>
     ) => {
       state.startDate = action.payload.startDate;
