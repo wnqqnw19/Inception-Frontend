@@ -3,7 +3,7 @@
 import { useState } from "react";
 import PreviousNextBtn from "../PreviousNextBtn";
 const timeZones = Intl.supportedValuesOf("timeZone");
-
+import GoogleCalendarIcon from '@/assets/images/creator/google-calendar.svg';
 type Reminder = {
   [key: string]: string | number;
 };
@@ -212,10 +212,53 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </button>
             </div>
 
-            <div className="flex flex-col gap-3">
-              <button className="w-[200px] h-[60px] border border-gray-500 rounded-md">
-                Add Calendar
-              </button>
+            <div className="flex gap-3">
+              <p className="text-20">Add to</p>
+              <div className="flex items-center gap-4">
+                {/* Google Calendar */}
+                <a
+                  href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Your+Event+Title&dates=20240101T100000Z/20240101T110000Z&details=Event+details+go+here"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-blue-500"
+                >
+                  <img
+                    src="/creator/google-calendar.svg"
+                    alt="Google Calendar"
+                    className="w-5 h-5"
+                  />
+                  Google Calendar
+                </a>
+
+                {/* Outlook Calendar */}
+                <a
+                  href="/path/to/event.ics"
+                  download="event.ics"
+                  className="flex items-center gap-2 text-blue-500"
+                >
+                  <img
+                    src="/creator/outlook-calendar.svg"
+                    alt="Outlook Calendar"
+                    className="w-5 h-5"
+                  />
+                  Outlook Calendar (.ics)
+                </a>
+
+                {/* Yahoo Calendar */}
+                <a
+                  href="https://calendar.yahoo.com/?v=60&title=Your+Event+Title&st=20240101T100000Z&et=20240101T110000Z&desc=Event+details+go+here"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-purple-500"
+                >
+                  <img
+                    src="/creator/yahoo-calendar.svg"
+                    alt="Yahoo Calendar"
+                    className="w-5 h-5"
+                  />
+                  Yahoo Calendar
+                </a>
+              </div>
             </div>
 
             <div className="flex flex-col gap-3">
