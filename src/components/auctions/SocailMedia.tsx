@@ -16,6 +16,11 @@ const platforms: string[] = [
   "SnapChat",
 ];
 
+interface Account {
+  platform: string;
+  account: string;
+}
+
 interface SocialMediaSectionProps {
   handleNextBtn: () => void;
   handlePrevBtn: () => void;
@@ -35,38 +40,52 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
     (state) => state.auction.subContent
   );
 
-  const originMessage = `Watch me create a new song live on Inception on ${startDate} at ${startTime} #Live, #${videoContent}, #${subContent}`;
+  const originMessage = `
+  Watch me create a new song live on Inception on ${startDate} at ${startTime} #Live, #${videoContent}, ${subContent
+    .map((item) => `#${item}`)
+    .join(
+      ", "
+    )} #I will be auctioning [digital video collectibles], [IP rights to the digital video collectibles], and [IP rights to the song]
+`;
 
   const [selectedOption, setSelectedOption] = useState("");
   const [message, setMessage] = useState(originMessage);
-
-  const [socialAccounts, setSocialAccounts] = useState<
-    { platform: string; account: string }[]
-  >([]);
+  const [formData, setFormData] = useState<Account>({
+    platform: "",
+    account: "",
+  });
+  const [accounts, setAccounts] = useState<Account[]>([]);
+  const [errors, setErrors] = useState<{ platform?: string; account?: string }>(
+    {}
+  );
 
   const handleRadioClick = (option: string) => {
     setSelectedOption(option);
   };
 
-  const handleAccountChange = (
-    index: number,
-    key: "platform" | "account",
-    value: string
-  ) => {
-    console.log("value:", value);
+  const validateForm = () => {
+    const newErrors: { platform?: string; account?: string } = {};
 
-    const updatesAccounts = [...socialAccounts];
-    updatesAccounts[index][key] = value;
-    setSocialAccounts(updatesAccounts);
+    if (!formData.platform) newErrors.platform = "Platform is required.";
+    if (!formData.account) newErrors.account = "Account name is required.";
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
   };
 
-  const handleRemoveAccount = (index: number) => {
-    const updateAccounts = socialAccounts.filter((_, i) => i !== index);
-    setSocialAccounts(updateAccounts);
+  const handleAccountChange = (field: keyof Account, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
   };
 
   const handleAddAccount = () => {
-    setSocialAccounts([...socialAccounts, { platform: "", account: "" }]);
+    if (!validateForm()) return;
+
+    if (formData.platform && formData.account) {
+      setAccounts((prev) => [...prev, formData]);
+      setFormData({ platform: "", account: "" });
+    } else {
+      alert("Please fill in both fields before adding.");
+    }
   };
 
   const handleClickPreviousBtn = () => {
@@ -107,7 +126,7 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
                 name="message"
                 id="message"
                 value={message}
-                className="w-full p-3 border rounded-md border-gray-300 outline-orange-300 h-[92px]"
+                className="w-full p-3 border rounded-md border-gray-300 outline-orange-300 h-[150px]"
                 onChange={(e) => setMessage(e.target.value)}
               />
             </div>
@@ -116,14 +135,34 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
           {/* Add Social Media Accounts */}
           <div className="flex flex-col gap-5">
             <p className="text-20">Social Media Accounts</p>
-            <div className="flex flex-col gap-3 items-start">
-              {socialAccounts.map((account, index) => (
-                <div key={index} className="flex gap-5">
+
+            <div className="flex flex-col gap-8 items-start">
+              <div className="flex flex-col gap-3 ml-5">
+                {accounts.map((account, index) => (
+                  <div key={index} className="flex gap-5 items-center">
+                    <input type="checkbox" className="w-4 h-4" />
+                    <label
+                      htmlFor={account.platform}
+                      className="font-normal text-lg w-[85px]"
+                    >
+                      {account.platform}
+                    </label>
+                    <label
+                      htmlFor={account.account}
+                      className="font-normal text-lg"
+                    >
+                      {account.account}
+                    </label>
+                  </div>
+                ))}
+              </div>
+              <div className="flex gap-5">
+                <div className="flex flex-col gap-1">
                   <select
-                    className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
-                    value={account.platform}
+                    className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 h-[45px]"
+                    value={formData.platform}
                     onChange={(e) =>
-                      handleAccountChange(index, "platform", e.target.value)
+                      handleAccountChange("platform", e.target.value)
                     }
                   >
                     <option value="">Select Platform</option>
@@ -133,26 +172,32 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
                       </option>
                     ))}
                   </select>
+                  {errors.platform && (
+                    <span className="text-red-500 text-sm">
+                      {errors.platform}
+                    </span>
+                  )}
+                </div>
+                <div className="flex flex-col gap-1">
                   <input
                     type="text"
-                    placeholder="Account Name"
-                    className="input-style"
-                    value={account.account}
+                    placeholder="Enter Your Account Name"
+                    className="input-main w-[230px] h-[45px]"
+                    value={formData.account}
                     onChange={(e) =>
-                      handleAccountChange(index, "account", e.target.value)
+                      handleAccountChange("account", e.target.value)
                     }
                   />
-                  <button
-                    onClick={() => handleRemoveAccount(index)}
-                    className="text-red-500"
-                  >
-                    Remove
-                  </button>
+                  {errors.account && (
+                    <span className="text-red-500 text-sm">
+                      {errors.account}
+                    </span>
+                  )}
                 </div>
-              ))}
+              </div>
               <button
-                onClick={handleAddAccount}
                 className="text-blue-600 text-lg"
+                onClick={handleAddAccount}
               >
                 + Add New Social Media Account
               </button>
