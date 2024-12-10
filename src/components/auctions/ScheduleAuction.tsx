@@ -212,7 +212,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </button>
             </div>
 
-            <div className="flex gap-3">
+            <div className="flex gap-3 my-3">
               <p className="text-20">Add to</p>
               <div className="flex items-center gap-4">
                 {/* Google Calendar */}
