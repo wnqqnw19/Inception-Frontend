@@ -275,15 +275,15 @@ export const auctionSlice = createSlice({
     scheduleAuction: (
       state,
       action: PayloadAction<{
-        startDate: string;
-        startTime: string;
+        formattedStartDate: string;
+        formattedStartTime: string;
         timeZone: string;
         liveDuration: number | null;
         biddingDuration: { value: number; unit: string } | undefined;
       }>
     ) => {
-      state.startDate = action.payload.startDate;
-      state.startTime = action.payload.startTime;
+      state.startDate = action.payload.formattedStartDate;
+      state.startTime = action.payload.formattedStartTime;
       state.timeZone = action.payload.timeZone;
       state.liveDuration = action.payload.liveDuration ?? null;
       state.biddingDuration = action.payload.biddingDuration ?? null;
