@@ -3,6 +3,8 @@
 import { useState } from "react";
 import RadioButton from "@/components/ui/radio/RadioButton";
 import PreviousNextBtn from "../PreviousNextBtn";
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
 
 const platforms: string[] = [
   "X/Twitter",
@@ -23,10 +25,20 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
-  const [selectedOption, setSelectedOption] = useState("");
-  const [message, setMessage] = useState(
-    "Watch me create a new song live on Inception on [Date] at [Time]. #Live, #Music, #Rock, #"
+  const startDate = useSelector<RootState>((state) => state.auction.startDate);
+  const startTime = useSelector<RootState>((state) => state.auction.startTime);
+  const videoContent = useSelector<RootState>(
+    (state) => state.auction.videoContent
+  ) as string;
+
+  const subContent = useSelector<RootState, string[]>(
+    (state) => state.auction.subContent
   );
+
+  const originMessage = `Watch me create a new song live on Inception on ${startDate} at ${startTime} #Live, #${videoContent}, #${subContent}`;
+
+  const [selectedOption, setSelectedOption] = useState("");
+  const [message, setMessage] = useState(originMessage);
 
   const [socialAccounts, setSocialAccounts] = useState<
     { platform: string; account: string }[]
