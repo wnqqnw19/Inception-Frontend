@@ -56,6 +56,11 @@ interface AuctionState {
       textareas: string[];
     };
   };
+  startDate: string;
+  startTime: string;
+  timeZone: string;
+  liveDuration: number | null;
+  biddingDuration: any;
 }
 
 // interface CopyrightState {
@@ -74,6 +79,11 @@ const initialState: AuctionState = {
   termsData: {},
   biddingPreferences: {},
   copyrightTitle: {},
+  startDate: "",
+  startTime: "",
+  timeZone: "",
+  liveDuration: 0,
+  biddingDuration: null,
 };
 
 export const auctionSlice = createSlice({
@@ -261,6 +271,23 @@ export const auctionSlice = createSlice({
         asset.labels[labelIndex].text = newText;
       }
     },
+
+    scheduleAuction: (
+      state,
+      action: PayloadAction<{
+        startDate: string;
+        startTime: string;
+        timeZone: string;
+        liveDuration: number | null;
+        biddingDuration: { value: number; unit: string } | undefined;
+      }>
+    ) => {
+      state.startDate = action.payload.startDate;
+      state.startTime = action.payload.startTime;
+      state.timeZone = action.payload.timeZone;
+      state.liveDuration = action.payload.liveDuration ?? null;
+      state.biddingDuration = action.payload.biddingDuration ?? null;
+    },
   },
 });
 
@@ -278,4 +305,5 @@ export const {
   updateCustomLabel,
   addBiddingPreferences,
   updateCopyrightTitle,
+  scheduleAuction,
 } = auctionSlice.actions;

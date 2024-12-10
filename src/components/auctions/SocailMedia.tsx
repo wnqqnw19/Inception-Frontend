@@ -3,6 +3,8 @@
 import { useState } from "react";
 import RadioButton from "@/components/ui/radio/RadioButton";
 import PreviousNextBtn from "../PreviousNextBtn";
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
 
 const platforms: string[] = [
   "X/Twitter",
@@ -23,19 +25,48 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
+  const startDate = useSelector<RootState>((state) => state.auction.startDate);
+  const startTime = useSelector<RootState>((state) => state.auction.startTime);
+  const videoContent = useSelector<RootState>(
+    (state) => state.auction.videoContent
+  ) as string;
+
+  const subContent = useSelector<RootState, string[]>(
+    (state) => state.auction.subContent
+  );
+
+  const originMessage = `Watch me create a new song live on Inception on ${startDate} at ${startTime} #Live, #${videoContent}, #${subContent}`;
+
   const [selectedOption, setSelectedOption] = useState("");
-  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>([]);
+  const [message, setMessage] = useState(originMessage);
+
+  const [socialAccounts, setSocialAccounts] = useState<
+    { platform: string; account: string }[]
+  >([]);
 
   const handleRadioClick = (option: string) => {
     setSelectedOption(option);
   };
 
-  const handleCheckboxChange = (platform: string) => {
-    setSelectedPlatforms((prevSelected) =>
-      prevSelected.includes(platform)
-        ? prevSelected.filter((item) => item !== platform)
-        : [...prevSelected, platform]
-    );
+  const handleAccountChange = (
+    index: number,
+    key: "platform" | "account",
+    value: string
+  ) => {
+    console.log("value:", value);
+
+    const updatesAccounts = [...socialAccounts];
+    updatesAccounts[index][key] = value;
+    setSocialAccounts(updatesAccounts);
+  };
+
+  const handleRemoveAccount = (index: number) => {
+    const updateAccounts = socialAccounts.filter((_, i) => i !== index);
+    setSocialAccounts(updateAccounts);
+  };
+
+  const handleAddAccount = () => {
+    setSocialAccounts([...socialAccounts, { platform: "", account: "" }]);
   };
 
   const handleClickPreviousBtn = () => {
@@ -49,8 +80,8 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
   return (
     <>
       <div className="flex flex-col justify-center items-center gap-6 md:gap-10">
-        <p className="text-page-title text-center mb-4 md:mb-6">
-          Social Mediza
+        <p className="text-32 text-center max-w-[700px]">
+          Do you want to post this auction to your social media accounts?
         </p>
 
         <div className="flex flex-col gap-5 border rounded-xl sm:rounded-2xl px-4 sm:px-12 py-6 sm:py-20 border-[#cbd0d7] mb-4 w-full xl:w-[1140px]">
@@ -60,54 +91,78 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
               isSelected={selectedOption === "Yes"}
               onClick={() => handleRadioClick("Yes")}
             />
-            {selectedOption === "Yes" && (
-              <div className="flex gap-5 mt-3">
-                <span className="text-lg font-medium">Message:</span>{" "}
-                <span
-                  className="text-lg font-normal
-            "
-                >
-                  Watch me create a new song live on Inception on [Date] at
-                  [Time]..
-                  <span className="text-cyan-400">
-                    {" "}
-                    #Live, #Music, #Rock, #
-                  </span>
-                  I will be auctioning [digital video collectibles], [IP rights
-                  to the digital video collectibles], and [IP rights to the
-                  song]
-                </span>
-              </div>
-            )}
+
             <RadioButton
               label="No"
               isSelected={selectedOption === "No"}
               onClick={() => handleRadioClick("No")}
             />
           </div>
+          {selectedOption === "Yes" && (
+            <div className="flex gap-5 mt-3">
+              <label htmlFor="message" className="text-lg font-medium">
+                Message:
+              </label>{" "}
+              <textarea
+                name="message"
+                id="message"
+                value={message}
+                className="w-full p-3 border rounded-md border-gray-300 outline-orange-300 h-[92px]"
+                onChange={(e) => setMessage(e.target.value)}
+              />
+            </div>
+          )}
 
+          {/* Add Social Media Accounts */}
           <div className="flex flex-col gap-5">
             <p className="text-20">Social Media Accounts</p>
-            <div className="flex flex-col gap-3 ml-5">
-              {platforms.map((platform) => (
-                <div className="flex items-center gap-3" key={platform}>
+            <div className="flex flex-col gap-3 items-start">
+              {socialAccounts.map((account, index) => (
+                <div key={index} className="flex gap-5">
+                  <select
+                    className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
+                    value={account.platform}
+                    onChange={(e) =>
+                      handleAccountChange(index, "platform", e.target.value)
+                    }
+                  >
+                    <option value="">Select Platform</option>
+                    {platforms.map((platform) => (
+                      <option key={platform} value={platform}>
+                        {platform}
+                      </option>
+                    ))}
+                  </select>
                   <input
-                    type="checkbox"
-                    className="w-4 h-4"
-                    id={platform.toLowerCase()}
-                    checked={selectedPlatforms.includes(platform)}
-                    onChange={() => handleCheckboxChange(platform)}
+                    type="text"
+                    placeholder="Account Name"
+                    className="input-style"
+                    value={account.account}
+                    onChange={(e) =>
+                      handleAccountChange(index, "account", e.target.value)
+                    }
                   />
-                  <label htmlFor={platform.toLowerCase()} className="text-16">
-                    {platform}
-                  </label>
+                  <button
+                    onClick={() => handleRemoveAccount(index)}
+                    className="text-red-500"
+                  >
+                    Remove
+                  </button>
                 </div>
               ))}
+              <button
+                onClick={handleAddAccount}
+                className="text-blue-600 text-lg"
+              >
+                + Add New Social Media Account
+              </button>
             </div>
           </div>
 
           <div className="flex flex-col gap-5">
-            <p className="text-20">Link to Waiting for Auction</p>
+            <p className="text-center text-sm mt-4">
+              This message will be posted when the auction setup is complete.
+            </p>
           </div>
         </div>
       </div>

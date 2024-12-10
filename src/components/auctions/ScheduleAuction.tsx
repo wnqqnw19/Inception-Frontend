@@ -3,7 +3,9 @@
 import { useState } from "react";
 import PreviousNextBtn from "../PreviousNextBtn";
 const timeZones = Intl.supportedValuesOf("timeZone");
-import GoogleCalendarIcon from '@/assets/images/creator/google-calendar.svg';
+import GoogleCalendarIcon from "@/assets/images/creator/google-calendar.svg";
+import { useDispatch } from "react-redux";
+import { scheduleAuction } from "@/redux/slices/auctionSlice";
 type Reminder = {
   [key: string]: string | number;
 };
@@ -16,8 +18,18 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
-  const [startImmediately, setStartImmediately] = useState(false);
+  const dispatch = useDispatch();
 
+  const [startDate, setStartDate] = useState("");
+  const [startTime, setStartTime] = useState("");
+  const [timeZone, setTimeZone] = useState(timeZones[0]);
+  const [liveDuration, setLiveDuration] = useState<number | null>(null);
+  const [biddingDuration, setBiddingDuration] = useState<{
+    value: number;
+    unit: string;
+  }>({ value: 0, unit: "minutes" });
+
+  const [startImmediately, setStartImmediately] = useState(false);
   const [reminders, setReminders] = useState<Reminder[]>([
     { time: 10, unit: "minutes" },
   ]);
@@ -46,6 +58,16 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   };
 
   const handleClickNextBtn = () => {
+    dispatch(
+      scheduleAuction({
+        startDate,
+        startTime,
+        timeZone,
+        liveDuration,
+        biddingDuration: biddingDuration.value ? biddingDuration : undefined,
+      })
+    );
+
     handleNextBtn();
   };
 
@@ -69,6 +91,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   id="startDate"
                   name="startDate"
                   disabled={startImmediately}
+                  onChange={(e) => setStartDate(e.target.value)}
                   className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
                 />
               </div>
@@ -84,6 +107,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     id="startTime"
                     name="startTime"
                     disabled={startImmediately}
+                    onChange={(e) => setStartTime(e.target.value)}
                     className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
                   />
                 </div>
@@ -97,6 +121,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     name="timeZone"
                     id="timeZone"
                     disabled={startImmediately}
+                    onChange={(e) => setTimeZone(e.target.value)}
                     className="w-[193px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
                   >
                     {timeZones.map((zone) => (
@@ -109,6 +134,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </div>
             </div>
 
+            {/* Start immediately */}
             <div className="flex flex-col gap-5">
               <div className="flex items-center gap-3">
                 <input
@@ -133,6 +159,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     type="number"
                     id="liveDuration"
                     name="liveDuration"
+                    onChange={(e) => setLiveDuration(Number(e.target.value))}
                     min={1}
                     max={30}
                     className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 shadow-sm w-[80px]"
@@ -149,11 +176,23 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     id="liveDuration"
                     name="liveDuration"
                     min={1}
+                    onChange={(e) =>
+                      setBiddingDuration((prev) => ({
+                        ...prev,
+                        value: Number(e.target.value),
+                      }))
+                    }
                     className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 shadow-sm w-[80px]"
                   />
                   <select
                     id="biddingUnit"
                     name="biddingUnit"
+                    onChange={(e) =>
+                      setBiddingDuration((prev) => ({
+                        ...prev,
+                        unit: e.target.value,
+                      }))
+                    }
                     className="w-[120px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
                   >
                     <option value="minutes">Minutes</option>
@@ -212,7 +251,8 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </button>
             </div>
 
-            <div className="flex gap-3">
+            {/* Add Calendar */}
+            <div className="flex gap-3 my-3">
               <p className="text-20">Add to</p>
               <div className="flex items-center gap-4">
                 {/* Google Calendar */}
@@ -261,6 +301,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </div>
             </div>
 
+            {/* Options */}
             <div className="flex flex-col gap-3">
               <p className="text-20">Options</p>
               <div className="flex items-center gap-2">
@@ -315,6 +356,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </div>
             </div>
 
+            {/* End Message */}
             <div className="flex flex-col gap-3">
               <p className="text-20">
                 End message: Thank you for participating in my auction
