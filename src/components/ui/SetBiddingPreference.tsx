@@ -129,7 +129,7 @@ const SetBiddingPreference = forwardRef(
         }
         totalPercentage += percentage;
       }
-      
+
       if (totalPercentage !== 100) {
         setErrors((prev) => ({
           ...prev,
@@ -173,14 +173,15 @@ const SetBiddingPreference = forwardRef(
 
     return (
       <div className="flex flex-col w-full lg:w-[679px] h-fit border border-[#01010133] rounded-2xl p-8 gap-8">
-
         <div className="flex flex-col gap-[14px]">
           <span className="text-20">Auction</span>
           <div className="flex">
             <div className="w-9"></div>
             <div className="flex flex-col gap-[10x]">
-              <div className="flex justify-between">
-                <li className="text-16">Starting Bid:</li>
+              <div className="flex justify-between gap-3">
+                <li className="text-16 " style={{ listStyleType: "none" }}>
+                  Starting Bid:
+                </li>
                 <div className="flex gap-1">
                   <input
                     type="number"
@@ -197,7 +198,10 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) => setStartingBidCurrency(e.target.value)}
                   >
                     <option value="ETH">ETH</option>
-                    <option value="USDT">USDT</option>
+                    <option value="USDT">USD</option>
+                    <option value="ETH">GBP</option>
+                    <option value="USDT">CAD</option>
+                    <option value="ETH">AUD</option>
                   </select>
                 </div>
               </div>
@@ -206,34 +210,6 @@ const SetBiddingPreference = forwardRef(
                   {errors.startingBid}
                 </p>
               )}
-              <div className=" flex gap-[13px]">
-                <li className="text-16">Minimum Winning Bid: </li>
-                <div className="flex gap-1">
-                  <input
-                    type="number"
-                    className="w-[112px] h-[29px] border rounded-md border-[#01010133] outline-orange-300 indent-3"
-                    min="0"
-                    step="0.001"
-                    value={minWinningBid}
-                    onChange={(e) => setMinWinningBid(e.target.value)}
-                    onBlur={validateMinWinningBid}
-                  />
-                  <select
-                    className="text-16 border rounded-md border-[#01010133] h-[29px] outline-orange-300 px-2"
-                    value={winningBidCurrency}
-                    onChange={(e) => setWinningBidCurrency(e.target.value)}
-                  >
-                    <option value="ETH">ETH</option>
-                    <option value="USDT">USDT</option>
-                  </select>
-                </div>
-              </div>
-              {errors.minWinningBid && (
-                <p className="text-red-500 text-sm text-end">
-                  {errors.minWinningBid}
-                </p>
-              )}
-              <li className="text-16">Can be 0</li>
             </div>
           </div>
 
@@ -241,8 +217,10 @@ const SetBiddingPreference = forwardRef(
           <div className="flex">
             <div className="w-9"></div>
             <div className="flex flex-col gap-[10x]">
-              <div className="flex gap-3">
-                <li className="text-16">Set fee:</li>
+              <div className="flex gap-[45px]">
+                <li className="text-16" style={{ listStyleType: "none" }}>
+                  Set fee:
+                </li>
                 <div className="flex gap-1">
                   <input
                     type="number"
@@ -259,14 +237,16 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) => setFeeCurrency(e.target.value)}
                   >
                     <option value="ETH">ETH</option>
-                    <option value="USDT">USDT</option>
+                    <option value="USDT">USD</option>
+                    <option value="ETH">GBP</option>
+                    <option value="USDT">CAD</option>
+                    <option value="ETH">AUD</option>
                   </select>
                 </div>
               </div>
               {errors.fee && (
                 <p className="text-red-500 text-sm text-end">{errors.fee}</p>
               )}
-              <li className="text-16">Can be 0</li>
             </div>
           </div>
           {/* )} */}

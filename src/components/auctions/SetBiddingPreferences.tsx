@@ -69,6 +69,7 @@ const SetBiddingPreferencesSection: React.FC<
   }, [assets, groupedAssets]);
 
   const handleClickNextBtn = () => {
+    console.log("handle Click Button")
     let isValid = true;
 
     const groupPreferences: {
@@ -76,16 +77,13 @@ const SetBiddingPreferencesSection: React.FC<
       preferences: {
         fee: string;
         startingBid: string;
-        minWinnigBid: string;
         wallets: { address: string; percentage: number }[];
       };
     }[] = [];
 
     setBiddingPreferenceSectionRef.current.map((ref, index) => {
       if (ref) {
-        console.log(ref);
         const startingBidValid = ref.validateStartingBid();
-        const minWinningBidValid = ref.validateMinWinningBid();
 
         const feeValid = ref.validateFee();
         const walletValid = ref.validateWallets();
@@ -108,7 +106,6 @@ const SetBiddingPreferencesSection: React.FC<
         // }
         if (
           !startingBidValid ||
-          !minWinningBidValid ||
           !feeValid ||
           !walletValid
         ) {
@@ -129,6 +126,7 @@ const SetBiddingPreferencesSection: React.FC<
         dispatch(addBiddingPreferences({ groupId, preferences }));
       });
 
+      console.log("Next Clicked:");
       handleNextBtn();
     }
   };

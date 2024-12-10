@@ -1,8 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import PreviousNextBtn from "../PreviousNextBtn";
 const timeZones = Intl.supportedValuesOf("timeZone");
-
+import GoogleCalendarIcon from '@/assets/images/creator/google-calendar.svg';
+type Reminder = {
+  [key: string]: string | number;
+};
 interface ScheduleAuctionSectionProps {
   handleNextBtn: () => void;
   handlePrevBtn: () => void;
@@ -12,6 +16,30 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
+  const [startImmediately, setStartImmediately] = useState(false);
+
+  const [reminders, setReminders] = useState<Reminder[]>([
+    { time: 10, unit: "minutes" },
+  ]);
+
+  const handleAddReminder = () => {
+    setReminders([...reminders, { time: 10, unit: "minutes" }]);
+  };
+
+  const handleRemoveReminder = (index: number) => {
+    setReminders(reminders.filter((_, i) => i !== index));
+  };
+
+  const handleReminderChange = (
+    index: number,
+    field: keyof Reminder,
+    value: string | number
+  ) => {
+    const updatedReminders: Reminder[] = [...reminders];
+    updatedReminders[index][field] = value;
+
+    setReminders(updatedReminders);
+  };
 
   const handleClickPreviousBtn = () => {
     handlePrevBtn();
@@ -40,6 +68,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   type="date"
                   id="startDate"
                   name="startDate"
+                  disabled={startImmediately}
                   className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
                 />
               </div>
@@ -54,6 +83,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     type="time"
                     id="startTime"
                     name="startTime"
+                    disabled={startImmediately}
                     className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
                   />
                 </div>
@@ -66,6 +96,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   <select
                     name="timeZone"
                     id="timeZone"
+                    disabled={startImmediately}
                     className="w-[193px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
                   >
                     {timeZones.map((zone) => (
@@ -82,12 +113,14 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               <div className="flex items-center gap-3">
                 <input
                   type="checkbox"
-                  // checked={isChecked}
-                  // onChange={onCheck}
+                  id="startImmediately"
+                  checked={startImmediately}
+                  onChange={() => setStartImmediately(!startImmediately)}
                   className="w-4 h-4"
                 />
                 <label htmlFor="liveDuration" className="text-20">
-                  Can also immediately start after create auction complete
+                  Start immediately upon completion of this Create Auction
+                  process
                 </label>
               </div>
 
@@ -131,51 +164,101 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </div>
             </div>
 
+            {/* Reminders Section */}
             <div className="flex flex-col gap-3">
-              <p className="text-20">Reminder(s)</p>
-              <div className="flex items-center gap-2">
-                <div className="flex items-center">
-                  <div className="flex flex-col md:flex-row items-start md:items-center gap-[21px] ml-5">
-                    {" "}
-                    {/* <p className="text-16">Add reminder - </p> */}
-                    <div className="flex items-center gap-3">
-                      <input type="checkbox" className="w-4 h-4" />
-                      <label
-                        htmlFor="liveDuration"
-                        className="text-16 w-[120px]"
-                      >
-                        Add reminder
-                      </label>
-                    </div>
-                    <div className="flex gap-3">
-                      <input
-                        type="number"
-                        id="liveDuration"
-                        name="liveDuration"
-                        min={1}
-                        max={60}
-                        className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 shadow-sm w-[80px]"
-                      />
-                      <select
-                        id="biddingUnit"
-                        name="biddingUnit"
-                        className="w-[120px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
-                      >
-                        <option value="minutes">Minutes</option>
-                        <option value="hours">Hours</option>
-                        <option value="days">Days</option>
-                      </select>
-                    </div>
-                  </div>
+              <p className="text-20">Reminders</p>
+              {reminders.map((reminder, index) => (
+                <div key={index} className="flex items-center gap-3">
+                  <input
+                    type="number"
+                    value={reminder.time}
+                    min={1}
+                    max={60}
+                    onChange={(e) =>
+                      handleReminderChange(
+                        index,
+                        "time",
+                        parseInt(e.target.value, 10)
+                      )
+                    }
+                    className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 shadow-sm w-[80px]"
+                  />
+                  <select
+                    value={reminder.unit}
+                    onChange={(e) =>
+                      handleReminderChange(index, "unit", e.target.value)
+                    }
+                    className="w-[120px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
+                  >
+                    <option value="minutes">Minutes</option>
+                    <option value="hours">Hours</option>
+                    <option value="days">Days</option>
+                  </select>
+                  <button
+                    type="button"
+                    onClick={() => handleRemoveReminder(index)}
+                    className="text-red-500"
+                  >
+                    Remove
+                  </button>
                 </div>
-                <p className="text-16">before auction</p>
-              </div>
+              ))}
+              <button
+                type="button"
+                onClick={handleAddReminder}
+                className="w-[140px] h-[40px] border border-gray-500 rounded-md"
+              >
+                Add Reminder
+              </button>
             </div>
 
-            <div className="flex flex-col gap-3">
-              <button className="w-[200px] h-[60px] border border-gray-500 rounded-md">
-                Add Calendar
-              </button>
+            <div className="flex gap-3">
+              <p className="text-20">Add to</p>
+              <div className="flex items-center gap-4">
+                {/* Google Calendar */}
+                <a
+                  href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Your+Event+Title&dates=20240101T100000Z/20240101T110000Z&details=Event+details+go+here"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-blue-500"
+                >
+                  <img
+                    src="/creator/google-calendar.svg"
+                    alt="Google Calendar"
+                    className="w-5 h-5"
+                  />
+                  Google Calendar
+                </a>
+
+                {/* Outlook Calendar */}
+                <a
+                  href="/path/to/event.ics"
+                  download="event.ics"
+                  className="flex items-center gap-2 text-blue-500"
+                >
+                  <img
+                    src="/creator/outlook-calendar.svg"
+                    alt="Outlook Calendar"
+                    className="w-5 h-5"
+                  />
+                  Outlook Calendar (.ics)
+                </a>
+
+                {/* Yahoo Calendar */}
+                <a
+                  href="https://calendar.yahoo.com/?v=60&title=Your+Event+Title&st=20240101T100000Z&et=20240101T110000Z&desc=Event+details+go+here"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-purple-500"
+                >
+                  <img
+                    src="/creator/yahoo-calendar.svg"
+                    alt="Yahoo Calendar"
+                    className="w-5 h-5"
+                  />
+                  Yahoo Calendar
+                </a>
+              </div>
             </div>
 
             <div className="flex flex-col gap-3">
@@ -185,8 +268,8 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   <div className="flex items-center gap-3">
                     <input type="checkbox" className="w-4 h-4" />
                     <label htmlFor="liveDuration" className="text-16">
-                      Extend bidding – if a bid is placed within 1 minute of
-                      closing, add 1 minute to the auction
+                      {`Extend bidding – if a bid is placed within 1 minute of
+                      closing, add 1 minute to the auction`}
                     </label>
                   </div>
 

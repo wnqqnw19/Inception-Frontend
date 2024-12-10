@@ -14,7 +14,6 @@ type Asset = {
 interface BiddingPreferences {
   fee: string;
   startingBid: string;
-  minWinnigBid: string;
   wallets: {
     address: string;
     percentage: number;
