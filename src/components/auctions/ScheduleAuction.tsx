@@ -21,7 +21,11 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   const dispatch = useDispatch();
 
   const [startDate, setStartDate] = useState("");
+  const [formattedStartDate, setFormattedStartDate] = useState("");
+
   const [startTime, setStartTime] = useState("");
+  const [formattedStartTime, setFormattedStartTime] = useState("");
+
   const [timeZone, setTimeZone] = useState(timeZones[0]);
   const [liveDuration, setLiveDuration] = useState<number | null>(null);
   const [biddingDuration, setBiddingDuration] = useState<{
@@ -33,6 +37,42 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   const [reminders, setReminders] = useState<Reminder[]>([
     { time: 10, unit: "minutes" },
   ]);
+
+  const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedDate = e.target.value;
+    setStartDate(selectedDate);
+
+    if (selectedDate) {
+      const formattedDate = new Intl.DateTimeFormat("en-US", {
+        weekday: "long",
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      }).format(new Date(selectedDate));
+
+      setFormattedStartDate(formattedDate);
+    }
+  };
+
+  const handleTimeChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedTime = e.target.value;
+    setStartTime(selectedTime);
+
+    if (selectedTime) {
+      const [hours, minutes] = selectedTime.split(":").map(Number);
+
+      const date = new Date();
+
+      date.setHours(hours, minutes);
+
+      const formattedTime = new Intl.DateTimeFormat("en-US", {
+        hour: "numeric",
+        minute: "numeric",
+        hour12: true,
+      }).format(date);
+      setFormattedStartTime(formattedTime);
+    }
+  };
 
   const handleAddReminder = () => {
     setReminders([...reminders, { time: 10, unit: "minutes" }]);
@@ -60,8 +100,8 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   const handleClickNextBtn = () => {
     dispatch(
       scheduleAuction({
-        startDate,
-        startTime,
+        formattedStartDate,
+        formattedStartTime,
         timeZone,
         liveDuration,
         biddingDuration: biddingDuration.value ? biddingDuration : undefined,
@@ -91,7 +131,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   id="startDate"
                   name="startDate"
                   disabled={startImmediately}
-                  onChange={(e) => setStartDate(e.target.value)}
+                  onChange={handleDateChange}
                   className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
                 />
               </div>
@@ -107,7 +147,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     id="startTime"
                     name="startTime"
                     disabled={startImmediately}
-                    onChange={(e) => setStartTime(e.target.value)}
+                    onChange={handleTimeChange}
                     className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
                   />
                 </div>
