@@ -3,8 +3,6 @@
 import { useState } from "react";
 import RadioButton from "@/components/ui/radio/RadioButton";
 import PreviousNextBtn from "../PreviousNextBtn";
-import { useSelector } from "react-redux";
-import { RootState } from "@/redux/store";
 import EditableMessage from "../EditableMessage";
 
 const platforms: string[] = [
@@ -31,26 +29,7 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
-  const startDate = useSelector<RootState>((state) => state.auction.startDate);
-  const startTime = useSelector<RootState>((state) => state.auction.startTime);
-  const videoContent = useSelector<RootState>(
-    (state) => state.auction.videoContent
-  ) as string;
-
-  const subContent = useSelector<RootState, string[]>(
-    (state) => state.auction.subContent
-  );
-
-  const originMessage = `
-  Watch me create a new song live on Inception on ${startDate} at ${startTime} #Live, #${videoContent}, ${subContent
-    .map((item) => `#${item}`)
-    .join(
-      ", "
-    )} #I will be auctioning [digital video collectibles], [IP rights to the digital video collectibles], and [IP rights to the song]
-`;
-
   const [selectedOption, setSelectedOption] = useState("");
-  const [message, setMessage] = useState(originMessage);
   const [formData, setFormData] = useState<Account>({
     platform: "",
     account: "",
@@ -122,25 +101,8 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
             <div className="flex gap-5 mt-3">
               <label htmlFor="message" className="text-lg font-medium">
                 Message:
-              </label>{" "}
-              {/* <textarea
-                name="message"
-                id="message"
-                value={message}
-                className="w-full p-3 border rounded-md border-gray-300 outline-orange-300 h-[150px]"
-                onChange={(e) => setMessage(e.target.value)}
-              /> */}
-              {/* <p className="text-20">
-                Watch me create a new song live on Inception on{" "}
-                <span className="text-red-600">January 1st 2025</span>at{" "}
-                <span className="text-red-600">10:00 AM</span>
-                <span className="text-cyan-600">#Live</span>
-                <span className="text-cyan-600">#Music</span>
-                <span className="text-cyan-600">#Jazz</span>
-                <span className="text-cyan-600">#</span>I will be auctioning
-                [digital video collectibles], [IP rights to the digital video
-                collectibles], and [IP rights to the song]
-              </p> */}
+              </label>
+
               <EditableMessage />
             </div>
           )}
