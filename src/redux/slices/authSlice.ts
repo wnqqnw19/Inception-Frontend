@@ -7,10 +7,12 @@ interface UserStatus {
 
 interface AuthState {
   userStatus: UserStatus | null;
+  loading: boolean;
 }
 
 const initialState: AuthState = {
   userStatus: null,
+  loading: true,
 };
 
 export const authSlice = createSlice({
@@ -27,7 +29,11 @@ export const authSlice = createSlice({
     reUserStatus: (state) => {
       state.userStatus = null;
     },
+
+    setLoading: (state, action: PayloadAction<boolean>) => {
+      state.loading = action.payload;
+    },
   },
 });
 
-export const { setUserStatus, reUserStatus } = authSlice.actions;
+export const { setUserStatus, reUserStatus, setLoading } = authSlice.actions;

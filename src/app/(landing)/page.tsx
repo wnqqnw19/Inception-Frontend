@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import GuiterBackgroundImg from "@/assets/images/landing/homepage/guiter-background.png";
@@ -9,7 +10,6 @@ import FirstStepIcon from "@/assets/images/landing/homepage/first-step.svg";
 import SecondStepIcon from "@/assets/images/landing/homepage/second-step.svg";
 import ThirdStepIcon from "@/assets/images/landing/homepage/third-step.svg";
 import StepLineIcon from "@/assets/images/landing/homepage/step-line.svg";
-
 import { homepage_about } from "@/data/landing-pages";
 import top_creators from "@/data/top-creators";
 import auction_card_items from "@/data/auction-card-items";
@@ -29,22 +29,28 @@ import "react-toastify/dist/ReactToastify.css";
 
 
 export default function Home() {
-  const role = localStorage.getItem("role");
   const router = useRouter();
+  const [userRole, setUserRole] = useState<string | null>("");
+  const [isLoading, setIsLoading] = useState(false);
+
+  useEffect(() => {
+    const role = localStorage.getItem("role");
+    setUserRole(role);
+  }, [userRole]);
 
   const handleCreateAuction = () => {
-    if (role === "Creator") {
+    if (userRole === "Creator") {
       router.push("/auction/create");
-    } else if (role === "Buyer") {
+    } else if (userRole === "Buyer") {
       toast.error("You are a Buyer, you can't access");
       return;
     }
   };
 
   const handleBrowseAuction = () => {
-    if (role === "Buyer") {
+    if (userRole === "Buyer") {
       router.push("/auction/bidder");
-    } else if (role === "Creator") {
+    } else if (userRole === "Creator") {
       toast.error("You are a Creator, you can't access");
       return;
     }

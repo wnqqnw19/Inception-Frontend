@@ -7,7 +7,7 @@ import { UserContext } from "@/context/UserProviderContext";
 import { useRouter } from "next/navigation";
 import LoginModal from "./modal/LoginModal";
 import { useDispatch } from "react-redux";
-import { setUserStatus } from "@/redux/slices/authSlice";
+import { setLoading, setUserStatus } from "@/redux/slices/authSlice";
 const API_BASE_URL = "http://127.0.0.1:5000/api/auth";
 
 const AuthButton = () => {
@@ -26,7 +26,6 @@ const AuthButton = () => {
   // const [isVisibleLoginModal, setIsVisibleLoginModal] = useState(false);
 
   useEffect(() => {
-
     const fetchAddress = async () => {
       if (provider) {
         try {
@@ -72,6 +71,7 @@ const AuthButton = () => {
                 role: userStatus.role,
               })
             );
+            dispatch(setLoading(false));
           }
         } catch (error) {
           if (error instanceof Error) {
