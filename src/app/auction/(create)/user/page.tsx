@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { setUserStatus } from "@/redux/slices/authSlice";
 
-import { FadeLoader } from "react-spinners";
+import { BeatLoader, FadeLoader } from "react-spinners";
 
 const API_BASE_URL = "http://127.0.0.1:5000/api";
 interface FormData {
@@ -199,6 +199,9 @@ const UserPage = () => {
       {loading ? (
         <div className="w-full h-[80vh] flex justify-center items-center">
           <FadeLoader
+            height={10}
+            width={3}
+            radius={1}
             color="#36d7b7"
             loading={loading}
             aria-label="Loading Spinner"
