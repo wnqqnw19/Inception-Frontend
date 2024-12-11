@@ -5,6 +5,7 @@ import RadioButton from "@/components/ui/radio/RadioButton";
 import PreviousNextBtn from "../PreviousNextBtn";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
+import EditableMessage from "../EditableMessage";
 
 const platforms: string[] = [
   "X/Twitter",
@@ -122,13 +123,25 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
               <label htmlFor="message" className="text-lg font-medium">
                 Message:
               </label>{" "}
-              <textarea
+              {/* <textarea
                 name="message"
                 id="message"
                 value={message}
                 className="w-full p-3 border rounded-md border-gray-300 outline-orange-300 h-[150px]"
                 onChange={(e) => setMessage(e.target.value)}
-              />
+              /> */}
+              {/* <p className="text-20">
+                Watch me create a new song live on Inception on{" "}
+                <span className="text-red-600">January 1st 2025</span>at{" "}
+                <span className="text-red-600">10:00 AM</span>
+                <span className="text-cyan-600">#Live</span>
+                <span className="text-cyan-600">#Music</span>
+                <span className="text-cyan-600">#Jazz</span>
+                <span className="text-cyan-600">#</span>I will be auctioning
+                [digital video collectibles], [IP rights to the digital video
+                collectibles], and [IP rights to the song]
+              </p> */}
+              <EditableMessage />
             </div>
           )}
 
