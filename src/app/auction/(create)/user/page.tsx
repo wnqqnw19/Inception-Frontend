@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { setUserStatus } from "@/redux/slices/authSlice";
 
-import { BeatLoader, FadeLoader } from "react-spinners";
+import { ClipLoader, FadeLoader } from "react-spinners";
 
 const API_BASE_URL = "http://127.0.0.1:5000/api";
 interface FormData {
@@ -64,6 +64,7 @@ const UserPage = () => {
   }, [isExistingUser, role]);
 
   const [userRole, setUserRole] = useState("");
+  const [isSuccess, setIsSuccess] = useState(false);
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
     middleName: "",
@@ -90,6 +91,7 @@ const UserPage = () => {
     // },
   });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [isLoading, setIsLoading] = useState(false);
 
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};
@@ -155,12 +157,12 @@ const UserPage = () => {
         walletAddress,
       });
 
-      const userRole: string = response.data.result.role;
+      const role: string = response.data.result.role;
 
       dispatch(
         setUserStatus({
           isExistingUser: false,
-          role: userRole,
+          role: role,
         })
       );
 
@@ -168,7 +170,6 @@ const UserPage = () => {
         toast.error(response.data.error);
         return false;
       }
-      const role = response.data.result.role;
       setUserRole(role);
 
       return true;
@@ -178,12 +179,8 @@ const UserPage = () => {
       return false;
     }
   };
-
-  const handleClickNextBtn = async () => {
-    const isSuccess = await handleSubmit();
-
+  useEffect(() => {
     if (isSuccess) {
-      console.log("isSuccess:", isSuccess);
       toast.success("Registered successfully thank you!");
       if (userRole === "Creator") {
         router.push("/auction/create");
@@ -192,6 +189,13 @@ const UserPage = () => {
         router.push("/auction/bidder");
       }
     }
+  }, [isSuccess]);
+
+  const handleClickNextBtn = async () => {
+    setIsLoading(true);
+    const isSuccess = await handleSubmit();
+    setIsSuccess(isSuccess);
+    setIsLoading(false);
   };
 
   return (
@@ -203,9 +207,6 @@ const UserPage = () => {
             width={3}
             radius={1}
             color="#36d7b7"
-            loading={loading}
-            aria-label="Loading Spinner"
-            data-testid="loader"
           />
         </div>
       ) : (
@@ -578,14 +579,15 @@ const UserPage = () => {
                 </form>
               </div>
               <button className="next-button" onClick={handleClickNextBtn}>
-                Submit
-                {/* <Image
-              src="/creator/next-arrow.svg"
-              alt="Previous Icon"
-              width={24}
-              height={24}
-              className="w-5 sm:w-6"
-            /> */}
+                {isLoading ? (
+                  <ClipLoader
+                    color="white"
+                    size={25}
+                    loading={true}
+                  />
+                ) : (
+                  "Submit"
+                )}
               </button>
             </div>
           </div>

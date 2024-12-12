@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { BeatLoader } from "react-spinners";
+import { BeatLoader, ClipLoader } from "react-spinners";
 
 const API_BASE_URL = "http://127.0.0.1:5000/api";
 
@@ -189,10 +189,10 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
           </div>
           <button className="next-button" onClick={handleClickFinishBtn}>
             {loading ? (
-              <BeatLoader
-                color="#36d7b7"
-                size={8}
-                loading={loading}
+              <ClipLoader
+                color="white"
+                size={25}
+                loading={true}
                 aria-label="Loading Spinner"
                 data-testid="loader"
               />
