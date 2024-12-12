@@ -18,7 +18,6 @@ export const loginOrRegister = async ({
   verifierId,
   walletAddress,
 }: LoginOrRegisterParams) => {
-  console.log("Login Or Register")
   try {
     const response = await axios.post(`${API_BASE_URL}/auth/login`, {
       name,
@@ -29,12 +28,13 @@ export const loginOrRegister = async ({
       walletAddress,
     });
 
+    console.log(response);
     return {
-      isExistingUser: response.data.isExistingUser,
       user: response.data.user,
-      role: response.data.role
+      role: response.data.role,
+      isLoggedIn: response.data.isLoggedIn,
+      isExistingUser: response.data.isExistingUser,
     };
-
   } catch (error) {
     console.error("API Error:", error);
     throw new Error("Failed to login or register");

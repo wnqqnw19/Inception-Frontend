@@ -1,13 +1,16 @@
+import axios from "axios";
 import { useWeb3Auth } from "@web3auth/modal-react-hooks";
 import { useContext, useEffect, useState } from "react";
 import { ethers } from "ethers";
 import { loginOrRegister } from "@/api/auth";
-import axios from "axios";
 import { UserContext } from "@/context/UserProviderContext";
 import { useRouter } from "next/navigation";
-import LoginModal from "./modal/LoginModal";
 import { useDispatch } from "react-redux";
-import { setUserStatus } from "@/redux/slices/authSlice";
+import {
+  setLoading,
+  setLoggedIn,
+  setUserStatus,
+} from "@/redux/slices/authSlice";
 const API_BASE_URL = "http://127.0.0.1:5000/api/auth";
 
 const AuthButton = () => {
@@ -23,19 +26,20 @@ const AuthButton = () => {
   const profileImage = userInfo?.profileImage ?? "";
   const verifierId = userInfo?.verifierId ?? "";
 
-  // const [isVisibleLoginModal, setIsVisibleLoginModal] = useState(false);
+  // useEffect(() => {
+  //   isConnected && dispatch(setLoading(true))
+  // }, [isConnected])
 
   useEffect(() => {
-
     const fetchAddress = async () => {
       if (provider) {
+        dispatch(setLoading(true));
         try {
           const ethersProvider = new ethers.BrowserProvider(provider as any);
           const signer = await ethersProvider.getSigner();
           const walletAddress = await signer.getAddress();
 
           localStorage.setItem("walletAddress", walletAddress);
-
           if (walletAddress) {
             const {
               data: { nonce },
@@ -55,7 +59,6 @@ const AuthButton = () => {
             });
             setUser(user);
             localStorage.setItem("token", token);
-            router.push("/auction/user");
 
             const userStatus = await loginOrRegister({
               name,
@@ -66,12 +69,19 @@ const AuthButton = () => {
               walletAddress,
             });
 
+              if (userStatus.isLoggedIn) {
+              dispatch(setLoggedIn(true));
+            }
+
             dispatch(
               setUserStatus({
                 isExistingUser: userStatus.isExistingUser,
                 role: userStatus.role,
               })
             );
+
+            dispatch(setLoading(false));
+            router.push("/auction/user");
           }
         } catch (error) {
           if (error instanceof Error) {
@@ -88,18 +98,8 @@ const AuthButton = () => {
         }
       }
     };
-
     fetchAddress();
   }, [provider, userInfo]);
-
-  // const handleClickLogin = () => {
-  //   setIsVisibleLoginModal(true);
-  // };
-
-  // const handleClickLogout = async () => {
-  //   localStorage.removeItem("token");
-  //   router.push("/");
-  // };
 
   return (
     <>

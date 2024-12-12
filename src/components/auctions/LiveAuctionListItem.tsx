@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { BeatLoader, ClipLoader } from "react-spinners";
 
 const API_BASE_URL = "http://127.0.0.1:5000/api";
 
@@ -45,7 +46,6 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   const handleSubmit = async (): Promise<boolean> => {
     try {
       setLoading(true);
-      console.log(formData);
       const response = await fetch(`${API_BASE_URL}/auction/list-items`, {
         method: "POST",
         headers: {
@@ -188,7 +188,17 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
             </button>
           </div>
           <button className="next-button" onClick={handleClickFinishBtn}>
-            {loading ? "Submitting..." : "Finish"}
+            {loading ? (
+              <ClipLoader
+                color="white"
+                size={25}
+                loading={true}
+                aria-label="Loading Spinner"
+                data-testid="loader"
+              />
+            ) : (
+              "Finish"
+            )}
             <Image
               src="/creator/next-arrow.svg"
               alt="Previous Icon"

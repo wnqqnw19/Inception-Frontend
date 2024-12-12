@@ -1,16 +1,20 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 interface UserStatus {
-  isExistingUser?: boolean;
   role?: string;
+  isExistingUser?: boolean;
 }
 
 interface AuthState {
   userStatus: UserStatus | null;
+  loading: boolean;
+  isLoggedIn?: boolean;
 }
 
 const initialState: AuthState = {
   userStatus: null,
+  loading: false,
+  isLoggedIn: false,
 };
 
 export const authSlice = createSlice({
@@ -19,7 +23,10 @@ export const authSlice = createSlice({
   reducers: {
     setUserStatus: (
       state,
-      action: PayloadAction<{ isExistingUser: boolean; role: string }>
+      action: PayloadAction<{
+        role: string;
+        isExistingUser?: boolean;
+      }>
     ) => {
       state.userStatus = action.payload;
     },
@@ -27,7 +34,16 @@ export const authSlice = createSlice({
     reUserStatus: (state) => {
       state.userStatus = null;
     },
+
+    setLoading: (state, action: PayloadAction<boolean>) => {
+      state.loading = action.payload;
+    },
+
+    setLoggedIn: (state, action: PayloadAction<boolean>) => {
+      state.isLoggedIn = action.payload;
+    },
   },
 });
 
-export const { setUserStatus, reUserStatus } = authSlice.actions;
+export const { setUserStatus, reUserStatus, setLoading, setLoggedIn } =
+  authSlice.actions;

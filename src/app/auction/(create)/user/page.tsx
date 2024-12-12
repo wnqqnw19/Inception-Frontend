@@ -9,6 +9,8 @@ import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { setUserStatus } from "@/redux/slices/authSlice";
 
+import { ClipLoader, FadeLoader } from "react-spinners";
+
 const API_BASE_URL = "http://127.0.0.1:5000/api";
 interface FormData {
   firstName: string;
@@ -48,6 +50,8 @@ const UserPage = () => {
     (state: RootState) => state.auth.userStatus?.role
   ) as string;
 
+  const loading = useSelector((state: RootState) => state.auth.loading);
+
   useEffect(() => {
     localStorage.setItem("role", role);
     if (isExistingUser) {
@@ -60,6 +64,7 @@ const UserPage = () => {
   }, [isExistingUser, role]);
 
   const [userRole, setUserRole] = useState("");
+  const [isSuccess, setIsSuccess] = useState(false);
   const [formData, setFormData] = useState<FormData>({
     firstName: "",
     middleName: "",
@@ -86,6 +91,7 @@ const UserPage = () => {
     // },
   });
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
+  const [isLoading, setIsLoading] = useState(false);
 
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};
@@ -151,12 +157,12 @@ const UserPage = () => {
         walletAddress,
       });
 
-      const userRole: string = response.data.result.role;
+      const role: string = response.data.result.role;
 
       dispatch(
         setUserStatus({
           isExistingUser: false,
-          role: userRole,
+          role: role,
         })
       );
 
@@ -164,7 +170,6 @@ const UserPage = () => {
         toast.error(response.data.error);
         return false;
       }
-      const role = response.data.result.role;
       setUserRole(role);
 
       return true;
@@ -174,29 +179,8 @@ const UserPage = () => {
       return false;
     }
   };
-
-  const handleClickNextBtn = async () => {
-    // const name = userInfo?.name ?? "";
-    // const email = userInfo?.email ?? "";
-    // const idToken = userInfo?.idToken ?? "";
-    // const profileImage = userInfo?.profileImage ?? "";
-    // const verifierId = userInfo?.verifierId ?? "";
-
-    // const walletAddress = localStorage.getItem("walletAddress") ?? "";
-
-    // await loginOrRegister({
-    //   name,
-    //   email,
-    //   idToken,
-    //   profileImage,
-    //   verifierId,
-    //   walletAddress,
-    // });
-
-    const isSuccess = await handleSubmit();
-
+  useEffect(() => {
     if (isSuccess) {
-      console.log("isSuccess:", isSuccess);
       toast.success("Registered successfully thank you!");
       if (userRole === "Creator") {
         router.push("/auction/create");
@@ -205,264 +189,294 @@ const UserPage = () => {
         router.push("/auction/bidder");
       }
     }
+  }, [isSuccess]);
+
+  const handleClickNextBtn = async () => {
+    setIsLoading(true);
+    const isSuccess = await handleSubmit();
+    setIsSuccess(isSuccess);
+    setIsLoading(false);
   };
 
   return (
-    <div className="container mx-auto mt-[70px] sm:mt-[100px] z-30 relative">
-      <ToastContainer
-        autoClose={2000}
-        closeOnClick
-        hideProgressBar={true}
-        draggable
-      />
-      <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
-        <div className="flex flex-col items-end gap-5 py-[50px] w-full sm:w-[610px] lg:w-[808px] mx-auto">
-          {/* <p className="text-36 mb-10 text-black text-center"></p> */}
+    <>
+      {loading ? (
+        <div className="w-full h-[80vh] flex justify-center items-center">
+          <FadeLoader
+            height={10}
+            width={3}
+            radius={1}
+            color="#36d7b7"
+          />
+        </div>
+      ) : (
+        <div className="container mx-auto mt-[70px] sm:mt-[100px] z-30 relative">
+          <ToastContainer
+            autoClose={2000}
+            closeOnClick
+            hideProgressBar={true}
+            draggable
+          />
+          <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
+            <div className="flex flex-col items-end gap-5 py-[50px] w-full sm:w-[610px] lg:w-[808px] mx-auto">
+              {/* <p className="text-36 mb-10 text-black text-center"></p> */}
 
-          <div className="h-fit border-[1px] rounded-2xl px-3 sm:px-16 py-10 sm:py-14 border-[#cbd0d7] mb-4">
-            <form onSubmit={handleSubmit} className="">
-              <div className="flex flex-col gap-3">
-                {/* Student Name */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">
-                      First Name <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="firstName"
-                      value={formData.firstName}
-                      onChange={handleChange}
-                      className={`mt-1 block w-full border ${
-                        errors.firstName ? "border-red-500" : "border-gray-300"
-                      } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
-                      placeholder="First Name"
-                    />
-                    {errors.firstName && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.firstName}
-                      </p>
-                    )}
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">
-                      Middle Name
-                    </label>
-                    <input
-                      type="text"
-                      name="middleName"
-                      value={formData.middleName}
-                      onChange={handleChange}
-                      className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
-                      placeholder="Middle Name"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">
-                      Last Name <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="lastName"
-                      value={formData.lastName}
-                      onChange={handleChange}
-                      className={`mt-1 block w-full border ${
-                        errors.lastName ? "border-red-500" : "border-gray-300"
-                      } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
-                      placeholder="First Name"
-                    />
-                    {errors.lastName && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.lastName}
-                      </p>
-                    )}
-                  </div>
-                </div>
+              <div className="h-fit border-[1px] rounded-2xl px-3 sm:px-16 py-10 sm:py-14 border-[#cbd0d7] mb-4">
+                <form onSubmit={handleSubmit} className="">
+                  <div className="flex flex-col gap-3">
+                    {/* Student Name */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700">
+                          First Name <span className="text-red-600">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          name="firstName"
+                          value={formData.firstName}
+                          onChange={handleChange}
+                          className={`mt-1 block w-full border ${
+                            errors.firstName
+                              ? "border-red-500"
+                              : "border-gray-300"
+                          } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
+                          placeholder="First Name"
+                        />
+                        {errors.firstName && (
+                          <p className="text-red-500 text-sm mt-1">
+                            {errors.firstName}
+                          </p>
+                        )}
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700">
+                          Middle Name
+                        </label>
+                        <input
+                          type="text"
+                          name="middleName"
+                          value={formData.middleName}
+                          onChange={handleChange}
+                          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500"
+                          placeholder="Middle Name"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700">
+                          Last Name <span className="text-red-600">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          name="lastName"
+                          value={formData.lastName}
+                          onChange={handleChange}
+                          className={`mt-1 block w-full border ${
+                            errors.lastName
+                              ? "border-red-500"
+                              : "border-gray-300"
+                          } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
+                          placeholder="First Name"
+                        />
+                        {errors.lastName && (
+                          <p className="text-red-500 text-sm mt-1">
+                            {errors.lastName}
+                          </p>
+                        )}
+                      </div>
+                    </div>
 
-                {/* Address */}
-                <div className="flex flex-col gap-1 mb-4">
-                  <div className="flex flex-col gap-1">
-                    <label className="block text-sm font-medium text-gray-700">
-                      Address <span className="text-red-600">*</span>
-                    </label>
-                    <div className="flex flex-col gap-1">
-                      <input
-                        type="text"
-                        name="address.street"
-                        value={formData.address.street}
-                        onChange={handleChange}
-                        className={`mt-1 block w-full border ${
-                          errors.street ? "border-red-500" : "border-gray-300"
-                        } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
-                        placeholder="Street Address"
-                      />
-                      {errors.street && (
-                        <p className="text-red-500 text-sm mt-1">
-                          {errors.street}
-                        </p>
-                      )}
-                    </div>
-                    <input
-                      type="text"
-                      name="address.street2"
-                      value={formData.address.street2}
-                      onChange={handleChange}
-                      className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 mb-2"
-                      placeholder="Street Address Line 2"
-                    />
-                  </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <div className="flex flex-col gap-1">
-                      {" "}
-                      <input
-                        type="text"
-                        name="address.city"
-                        value={formData.address.city}
-                        onChange={handleChange}
-                        className={`mt-1 block w-full border ${
-                          errors.city ? "border-red-500" : "border-gray-300"
-                        } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
-                        placeholder="City"
-                      />
-                      {errors.city && (
-                        <p className="text-red-500 text-sm mt-1">
-                          {errors.city}
-                        </p>
-                      )}
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <input
-                        type="text"
-                        name="address.state"
-                        value={formData.address.state}
-                        onChange={handleChange}
-                        className={`mt-1 block w-full border ${
-                          errors.state ? "border-red-500" : "border-gray-300"
-                        } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
-                        placeholder="State"
-                      />
-                      {errors.state && (
-                        <p className="text-red-500 text-sm mt-1">
-                          {errors.state}
-                        </p>
-                      )}
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      <input
-                        type="text"
-                        name="address.zip"
-                        value={formData.address.zip}
-                        onChange={handleChange}
-                        className={`mt-1 block w-full border ${
-                          errors.zip ? "border-red-500" : "border-gray-300"
-                        } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
-                        placeholder="Postal / Zip Code"
-                      />
-                      {errors.zip && (
-                        <p className="text-red-500 text-sm mt-1">
-                          {errors.zip}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                  {/* Countries */}
-                  <div className="w-full mt-1">
-                    <label
-                      htmlFor="country-select"
-                      className="block text-sm font-medium text-gray-700 mb-1"
-                    >
-                      Country <span className="text-red-600">*</span>
-                    </label>
-                    <select
-                      name="address.country"
-                      value={formData.address.country}
-                      onChange={handleChange}
-                      className={`block w-full border border-gray-300 rounded-md bg-white py-2 px-3 shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm ${
-                        errors.country ? "border-red-500" : "border-gray-300"
-                      } `}
-                    >
-                      {countries.map((country, index) => (
-                        <option
-                          key={index}
-                          value={country.toLowerCase().replace(/\s+/g, "-")}
+                    {/* Address */}
+                    <div className="flex flex-col gap-1 mb-4">
+                      <div className="flex flex-col gap-1">
+                        <label className="block text-sm font-medium text-gray-700">
+                          Address <span className="text-red-600">*</span>
+                        </label>
+                        <div className="flex flex-col gap-1">
+                          <input
+                            type="text"
+                            name="address.street"
+                            value={formData.address.street}
+                            onChange={handleChange}
+                            className={`mt-1 block w-full border ${
+                              errors.street
+                                ? "border-red-500"
+                                : "border-gray-300"
+                            } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
+                            placeholder="Street Address"
+                          />
+                          {errors.street && (
+                            <p className="text-red-500 text-sm mt-1">
+                              {errors.street}
+                            </p>
+                          )}
+                        </div>
+                        <input
+                          type="text"
+                          name="address.street2"
+                          value={formData.address.street2}
+                          onChange={handleChange}
+                          className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 mb-2"
+                          placeholder="Street Address Line 2"
+                        />
+                      </div>
+                      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div className="flex flex-col gap-1">
+                          {" "}
+                          <input
+                            type="text"
+                            name="address.city"
+                            value={formData.address.city}
+                            onChange={handleChange}
+                            className={`mt-1 block w-full border ${
+                              errors.city ? "border-red-500" : "border-gray-300"
+                            } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
+                            placeholder="City"
+                          />
+                          {errors.city && (
+                            <p className="text-red-500 text-sm mt-1">
+                              {errors.city}
+                            </p>
+                          )}
+                        </div>
+                        <div className="flex flex-col gap-1">
+                          <input
+                            type="text"
+                            name="address.state"
+                            value={formData.address.state}
+                            onChange={handleChange}
+                            className={`mt-1 block w-full border ${
+                              errors.state
+                                ? "border-red-500"
+                                : "border-gray-300"
+                            } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
+                            placeholder="State"
+                          />
+                          {errors.state && (
+                            <p className="text-red-500 text-sm mt-1">
+                              {errors.state}
+                            </p>
+                          )}
+                        </div>
+                        <div className="flex flex-col gap-1">
+                          <input
+                            type="text"
+                            name="address.zip"
+                            value={formData.address.zip}
+                            onChange={handleChange}
+                            className={`mt-1 block w-full border ${
+                              errors.zip ? "border-red-500" : "border-gray-300"
+                            } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
+                            placeholder="Postal / Zip Code"
+                          />
+                          {errors.zip && (
+                            <p className="text-red-500 text-sm mt-1">
+                              {errors.zip}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                      {/* Countries */}
+                      <div className="w-full mt-1">
+                        <label
+                          htmlFor="country-select"
+                          className="block text-sm font-medium text-gray-700 mb-1"
                         >
-                          {country}
-                        </option>
-                      ))}
-                    </select>
-                    {errors.country && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.country}
-                      </p>
-                    )}
-                  </div>
-                </div>
+                          Country <span className="text-red-600">*</span>
+                        </label>
+                        <select
+                          name="address.country"
+                          value={formData.address.country}
+                          onChange={handleChange}
+                          className={`block w-full border border-gray-300 rounded-md bg-white py-2 px-3 shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm ${
+                            errors.country
+                              ? "border-red-500"
+                              : "border-gray-300"
+                          } `}
+                        >
+                          {countries.map((country, index) => (
+                            <option
+                              key={index}
+                              value={country.toLowerCase().replace(/\s+/g, "-")}
+                            >
+                              {country}
+                            </option>
+                          ))}
+                        </select>
+                        {errors.country && (
+                          <p className="text-red-500 text-sm mt-1">
+                            {errors.country}
+                          </p>
+                        )}
+                      </div>
+                    </div>
 
-                {/* Email and Phone */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">
-                      Gmail <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      type="email"
-                      name="email"
-                      value={formData.email}
-                      onChange={handleChange}
-                      className={`mt-1 block w-full border ${
-                        errors.email ? "border-red-500" : "border-gray-300"
-                      } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
-                      placeholder="First Name"
-                    />
-                    {errors.email && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.email}
-                      </p>
-                    )}
-                  </div>
-                  <div>
-                    <label className="block text-sm font-medium text-gray-700">
-                      Phone Number <span className="text-red-600">*</span>
-                    </label>
-                    <input
-                      type="text"
-                      name="phone"
-                      value={formData.phone}
-                      onChange={handleChange}
-                      className={`mt-1 block w-full border ${
-                        errors.phone ? "border-red-500" : "border-gray-300"
-                      } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
-                      placeholder="First Name"
-                    />
-                    {errors.phone && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.phone}
-                      </p>
-                    )}
-                  </div>
-                </div>
-                {/* Role */}
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Select Role <span className="text-red-600">*</span>
-                  </label>
-                  <select
-                    name="role"
-                    value={formData.role}
-                    onChange={handleChange}
-                    className={`mt-1 block w-full border ${
-                      errors.phone ? "border-red-500" : "border-gray-300"
-                    } border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
-                  >
-                    <option value="Creator">Creator</option>
-                    <option value="Buyer">Buyer</option>
-                  </select>
-                  {errors.role && (
-                    <p className="text-red-500 text-sm mt-1">{errors.role}</p>
-                  )}
-                </div>
-                {/* Social */}
-                {/* <div className="flex flex-col gap-3 mt-5">
+                    {/* Email and Phone */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700">
+                          Gmail <span className="text-red-600">*</span>
+                        </label>
+                        <input
+                          type="email"
+                          name="email"
+                          value={formData.email}
+                          onChange={handleChange}
+                          className={`mt-1 block w-full border ${
+                            errors.email ? "border-red-500" : "border-gray-300"
+                          } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
+                          placeholder="First Name"
+                        />
+                        {errors.email && (
+                          <p className="text-red-500 text-sm mt-1">
+                            {errors.email}
+                          </p>
+                        )}
+                      </div>
+                      <div>
+                        <label className="block text-sm font-medium text-gray-700">
+                          Phone Number <span className="text-red-600">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          name="phone"
+                          value={formData.phone}
+                          onChange={handleChange}
+                          className={`mt-1 block w-full border ${
+                            errors.phone ? "border-red-500" : "border-gray-300"
+                          } rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
+                          placeholder="First Name"
+                        />
+                        {errors.phone && (
+                          <p className="text-red-500 text-sm mt-1">
+                            {errors.phone}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                    {/* Role */}
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700">
+                        Select Role <span className="text-red-600">*</span>
+                      </label>
+                      <select
+                        name="role"
+                        value={formData.role}
+                        onChange={handleChange}
+                        className={`mt-1 block w-full border ${
+                          errors.phone ? "border-red-500" : "border-gray-300"
+                        } border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500`}
+                      >
+                        <option value="Creator">Creator</option>
+                        <option value="Buyer">Buyer</option>
+                      </select>
+                      {errors.role && (
+                        <p className="text-red-500 text-sm mt-1">
+                          {errors.role}
+                        </p>
+                      )}
+                    </div>
+                    {/* Social */}
+                    {/* <div className="flex flex-col gap-3 mt-5">
                   <h3 className="text-sm font-medium text-gray-700">
                     Socials (Optional)
                   </h3>
@@ -560,23 +574,26 @@ const UserPage = () => {
                     </div>
                   </div>
                 </div> */}
+                  </div>
+                  {/* Sign Up Button */}
+                </form>
               </div>
-              {/* Sign Up Button */}
-            </form>
+              <button className="next-button" onClick={handleClickNextBtn}>
+                {isLoading ? (
+                  <ClipLoader
+                    color="white"
+                    size={25}
+                    loading={true}
+                  />
+                ) : (
+                  "Submit"
+                )}
+              </button>
+            </div>
           </div>
-          <button className="next-button" onClick={handleClickNextBtn}>
-            Submit
-            {/* <Image
-              src="/creator/next-arrow.svg"
-              alt="Previous Icon"
-              width={24}
-              height={24}
-              className="w-5 sm:w-6"
-            /> */}
-          </button>
         </div>
-      </div>
-    </div>
+      )}
+    </>
   );
 };
 
