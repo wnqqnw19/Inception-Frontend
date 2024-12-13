@@ -2,6 +2,7 @@
 import { useState } from "react";
 import RadioButton from "@/components/ui/radio/RadioButton";
 import PreviousNextBtn from "../PreviousNextBtn";
+import axios from "axios";
 
 interface LiveCreationSectionProps {
   handleNextBtn: () => void;
@@ -12,6 +13,7 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
+  const [file, setFile] = useState<File | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [selectedOption, setSelectedOption] = useState("");
   const [description, setDescription] = useState<string>("");
@@ -29,7 +31,7 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
     handlePrevBtn();
   };
 
-  const handleClickNextBtn = () => {
+  const handleClickNextBtn = async () => {
     const newErrors = {
       file:
         selectedOption === "PreCreated" && !fileName ? "File is required." : "",
@@ -41,18 +43,69 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
 
     setErrors(newErrors);
     const isValid = Object.values(newErrors).every((error) => !error);
-    if (isValid) {
-      handleNextBtn();
-    } else {
+    if (!isValid) {
       return;
+    }
+
+    if (selectedOption === "PreCreated" && file) {
+      try {
+        const formData = new FormData();
+
+        const pinataApiKey = process.env.NEXT_PUBLIC_PINATA_API_KEY;
+        const pinataSecretApiKey = process.env.NEXT_PUBLIC_PINATA_API_SECRET;
+
+        // Upload file to Pinata
+        const fileResponse = await axios.post(
+          "https://api.pinata.cloud/pinning/pinFileToIPFS",
+          formData,
+          {
+            headers: {
+              "Content-Type": "multipart/form-data",
+              pinata_api_key: pinataApiKey,
+              pinata_secret_api_key: pinataSecretApiKey,
+            },
+          }
+        );
+
+        const fileHash = fileResponse.data.IpfsHash;
+
+        // Upload description to Pinata
+        const metadata = {
+          description,
+          fileHash,
+        };
+
+        const jsonResponse = await axios.post(
+          "https://api.pinata.cloud/pinning/pinJSONToIPFS",
+          metadata,
+          {
+            headers: {
+              "Content-Type": "application/json",
+              pinata_api_key: pinataApiKey,
+              pinata_secret_api_key: pinataSecretApiKey,
+            },
+          }
+        );
+        const jsonHash = jsonResponse.data.IpfsHash;
+
+        console.log("File uploaded successfully:", fileHash);
+        console.log("Metadata uploaded successfully:", jsonHash);
+
+        handleNextBtn();
+      } catch (error) {
+        console.error("Error uploading to IPFS:", error);
+      }
+    } else {
+      handleNextBtn();
     }
   };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+    const selectedFile = event.target.files?.[0];
 
-    if (file) {
-      setFileName(file.name);
+    if (selectedFile) {
+      setFile(selectedFile);
+      setFileName(selectedFile.name);
       setErrors((prevErrors) => ({ ...prevErrors, file: "" }));
     }
   };

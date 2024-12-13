@@ -26,20 +26,17 @@ const AuthButton = () => {
   const profileImage = userInfo?.profileImage ?? "";
   const verifierId = userInfo?.verifierId ?? "";
 
-  // useEffect(() => {
-  //   isConnected && dispatch(setLoading(true))
-  // }, [isConnected])
-
   useEffect(() => {
     const fetchAddress = async () => {
       if (provider) {
-        dispatch(setLoading(true));
         try {
+          console.log("Provider with Fetch Address");
           const ethersProvider = new ethers.BrowserProvider(provider as any);
           const signer = await ethersProvider.getSigner();
           const walletAddress = await signer.getAddress();
 
           localStorage.setItem("walletAddress", walletAddress);
+
           if (walletAddress) {
             const {
               data: { nonce },
@@ -57,6 +54,7 @@ const AuthButton = () => {
               walletAddress,
               signature,
             });
+            dispatch(setLoading(true));
             setUser(user);
             localStorage.setItem("token", token);
 
@@ -69,7 +67,7 @@ const AuthButton = () => {
               walletAddress,
             });
 
-              if (userStatus.isLoggedIn) {
+            if (userStatus.isLoggedIn) {
               dispatch(setLoggedIn(true));
             }
 
@@ -80,8 +78,8 @@ const AuthButton = () => {
               })
             );
 
-            dispatch(setLoading(false));
             router.push("/auction/user");
+            dispatch(setLoading(false));
           }
         } catch (error) {
           if (error instanceof Error) {
@@ -104,10 +102,8 @@ const AuthButton = () => {
   return (
     <>
       {isConnected ? (
-        // {isLogin ? (
         <button
           onClick={() => logout()}
-          // onClick={handleClickLogout}
           className="btn-gradient-border text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold"
         >
           Logout
@@ -116,15 +112,12 @@ const AuthButton = () => {
         <>
           <button
             onClick={connect}
-            // onClick={handleClickLogin}
             className="btn-gradient-border text-white w-[112px] h-[46px] px-[34px] py-[11px] rounded-full text-base leading-6 font-semibold"
           >
             Login
           </button>
         </>
       )}
-
-      {/* {isVisibleLoginModal && <LoginModal />} */}
     </>
   );
 };
