@@ -1,13 +1,16 @@
 import Image from "next/image";
+import { ClipLoader } from "react-spinners";
 
 interface PreviousNextBtnProps {
   handleClickPreviousBtn: () => void;
   handleClickNextBtn: () => void;
+  isLoading?: boolean;
 }
 
 const PreviousNextBtn = ({
   handleClickPreviousBtn,
   handleClickNextBtn,
+  isLoading = false,
 }: PreviousNextBtnProps) => {
   return (
     <div className="w-full flex justify-end md:pr-[174px] xl:pr-0">
@@ -25,14 +28,27 @@ const PreviousNextBtn = ({
           </button>
         </div>
         <button className="next-button" onClick={handleClickNextBtn}>
-          Next
-          <Image
-            src="/creator/next-arrow.svg"
-            alt="Previous Icon"
-            width={24}
-            height={24}
-            className="w-5 sm:w-6"
-          />
+          {isLoading ? (
+            <ClipLoader
+              color="white"
+              size={25}
+              loading={true}
+              aria-label="Loading Spinner"
+              data-testid="loader"
+            />
+          ) : (
+            <>
+              {" "}
+              Next
+              <Image
+                src="/creator/next-arrow.svg"
+                alt="Previous Icon"
+                width={24}
+                height={24}
+                className="w-5 sm:w-6"
+              />
+            </>
+          )}
         </button>
       </div>
     </div>

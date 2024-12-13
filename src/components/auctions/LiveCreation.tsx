@@ -17,6 +17,7 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
   const [fileName, setFileName] = useState<string | null>(null);
   const [selectedOption, setSelectedOption] = useState("");
   const [description, setDescription] = useState<string>("");
+  const [loading, setLoading] = useState(false);
 
   const [errors, setErrors] = useState({
     file: "",
@@ -49,7 +50,9 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
 
     if (selectedOption === "PreCreated" && file) {
       try {
+        setLoading(true);
         const formData = new FormData();
+        formData.append("file", file);
 
         const pinataApiKey = process.env.NEXT_PUBLIC_PINATA_API_KEY;
         const pinataSecretApiKey = process.env.NEXT_PUBLIC_PINATA_API_SECRET;
@@ -91,6 +94,8 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
         console.log("File uploaded successfully:", fileHash);
         console.log("Metadata uploaded successfully:", jsonHash);
 
+        setLoading(false);
+       
         handleNextBtn();
       } catch (error) {
         console.error("Error uploading to IPFS:", error);
@@ -189,6 +194,7 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
       <PreviousNextBtn
         handleClickPreviousBtn={handleClickPreviousBtn}
         handleClickNextBtn={handleClickNextBtn}
+        isLoading={loading}
       />
     </>
   );
