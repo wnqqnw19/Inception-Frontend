@@ -184,9 +184,11 @@ const UserPage = () => {
       toast.success("Registered successfully thank you!");
       if (userRole === "Creator") {
         router.push("/auction/create");
+        setIsLoading(false);
       }
       if (userRole === "Buyer") {
         router.push("/auction/bidder");
+        setIsLoading(false);
       }
     }
   }, [isSuccess]);
@@ -195,19 +197,13 @@ const UserPage = () => {
     setIsLoading(true);
     const isSuccess = await handleSubmit();
     setIsSuccess(isSuccess);
-    setIsLoading(false);
   };
 
   return (
     <>
       {loading ? (
         <div className="w-full h-[80vh] flex justify-center items-center">
-          <FadeLoader
-            height={10}
-            width={3}
-            radius={1}
-            color="#36d7b7"
-          />
+          <FadeLoader height={10} width={3} radius={1} color="#36d7b7" />
         </div>
       ) : (
         <div className="container mx-auto mt-[70px] sm:mt-[100px] z-30 relative">
@@ -580,11 +576,7 @@ const UserPage = () => {
               </div>
               <button className="next-button" onClick={handleClickNextBtn}>
                 {isLoading ? (
-                  <ClipLoader
-                    color="white"
-                    size={25}
-                    loading={true}
-                  />
+                  <ClipLoader color="white" size={25} loading={true} />
                 ) : (
                   "Submit"
                 )}

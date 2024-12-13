@@ -57,7 +57,7 @@ export default function Home() {
 
   return (
     <>
-      {false ? (
+      {loading ? (
         <div className="w-full h-[80vh] flex justify-center items-center">
           <BeatLoader
             color="#36d7b7"
