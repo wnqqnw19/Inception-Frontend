@@ -61,11 +61,12 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                   className="absolute top-2 right-2 cursor-pointer"
                 />
                 <div className="flex justify-center items-center w-fit px-1 h-[24px] md:h-[25px] bg-[#F26423] rounded-[4px] text-white text-center text-sm md:text-base leading-5 md:leading-[21px]">
-                  Assets #{asset.number}
+                  {/* Assets #{asset.number} */}
+                  Assets: {asset.title}
                 </div>
-                <p className="text-base leading-[26px] font-normal text-black">
+                {/* <p className="text-base leading-[26px] font-normal text-black">
                   {asset.title}
-                </p>
+                </p> */}
                 <div className="flex flex-wrap items-center gap-2">
                   {asset.labels
                     .filter((label) => label.text_color === "#e9182a")
