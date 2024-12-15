@@ -1,6 +1,7 @@
 import { forwardRef, useImperativeHandle, useState } from "react";
 import Image from "next/image";
 import PlusIcon from "@/assets/images/creator/plus.svg";
+import RadioButton from "./radio/RadioButton";
 
 interface SetBiddingPreferenceProps {
   groupId: number;
@@ -9,12 +10,12 @@ interface SetBiddingPreferenceProps {
 const SetBiddingPreference = forwardRef(
   ({ groupId }: SetBiddingPreferenceProps, ref) => {
     const [startingBidCurrency, setStartingBidCurrency] = useState("USDT");
-    const [winningBidCurrency, setWinningBidCurrency] = useState("USDT");
     const [feeCurrency, setFeeCurrency] = useState("USDT");
 
     const [fee, setFee] = useState("");
     const [startingBid, setStartingBid] = useState("");
-    const [minWinningBid, setMinWinningBid] = useState("");
+
+    const [selectedOption, setSelectedOption] = useState("");
 
     const [wallets, setWallets] = useState([
       { address: "", percentage: 0 },
@@ -45,33 +46,6 @@ const SetBiddingPreference = forwardRef(
         return false;
       }
       setErrors((prev) => ({ ...prev, startingBid: "" }));
-      return true;
-    };
-
-    const validateMinWinningBid = () => {
-      if (!minWinningBid) {
-        setErrors((prev) => ({
-          ...prev,
-          minWinningBid: "Minimum Winning Bid cannot be empty.",
-        }));
-        return false;
-      }
-      const numericValue = parseFloat(minWinningBid);
-      if (isNaN(numericValue) || numericValue <= 0) {
-        setErrors((prev) => ({
-          ...prev,
-          minWinningBid: "Minimum Winning Bid must be a positive number.",
-        }));
-        return false;
-      }
-      if (numericValue > parseFloat(startingBid)) {
-        setErrors((prev) => ({
-          ...prev,
-          minWinningBid: "Minimum Winning Bid cannot exceed Starting Bid.",
-        }));
-        return false;
-      }
-      setErrors((prev) => ({ ...prev, minWinningBid: "" }));
       return true;
     };
 
@@ -159,22 +133,29 @@ const SetBiddingPreference = forwardRef(
 
     useImperativeHandle(ref, () => ({
       validateStartingBid,
-      validateMinWinningBid,
       validateFee,
       validateWallets,
 
       getValues: () => ({
         fee,
         startingBid,
-        minWinningBid,
         wallets,
       }),
     }));
 
+    const handleClickRadio = (option: string) => {
+      setSelectedOption(option);
+    };
+
     return (
       <div className="flex flex-col w-full lg:w-[679px] h-fit border border-[#01010133] rounded-2xl p-8 gap-8">
         <div className="flex flex-col gap-[14px]">
-          <span className="text-20">Auction</span>
+          {/* <span className="text-20">Auction</span> */}
+          <RadioButton
+            label="Auction"
+            isSelected={selectedOption === "Auction"}
+            onClick={() => handleClickRadio("Auction")}
+          />
           <div className="flex">
             <div className="w-9"></div>
             <div className="flex flex-col gap-[10x]">
@@ -213,7 +194,11 @@ const SetBiddingPreference = forwardRef(
             </div>
           </div>
 
-          <span className="text-20">Fixed Fee</span>
+          <RadioButton
+            label="Fixed Fee"
+            isSelected={selectedOption === "Fixed Fee"}
+            onClick={() => handleClickRadio("Fixed Fee")}
+          />
           <div className="flex">
             <div className="w-9"></div>
             <div className="flex flex-col gap-[10x]">
