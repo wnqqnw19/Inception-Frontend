@@ -67,7 +67,7 @@ const StreamCreatorControl: React.FC<StreamCreatorControlProps> = ({
             />
           </button>
         </div>
-        <button className="bg-[#F70000] px-[18px] py-[9px] rounded-[100px] w-[118px]">
+        <button className="bg-[#F70000] px-[18px] py-[9px] rounded-[100px] w-[120px]">
           <span className="text-xl font-bold leading-[26px] text-white">
             End Live
           </span>
@@ -95,7 +95,7 @@ const StreamCreatorControl: React.FC<StreamCreatorControlProps> = ({
           />
         </button>
         <div className="flex items-center absolute bottom-3 left-1/2 -translate-x-1/2 bg-[#F70000] px-[18px] py-[9px] rounded-[100px] w-[93px] h-9">
-          <span className="text-sm font-bold leading-[18px] text-white">
+          <span className="text-[13px] font-bold leading-[18px] text-white">
             End Live
           </span>
         </div>

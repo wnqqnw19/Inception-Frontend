@@ -11,6 +11,7 @@ import CustomBidModal from "@/components/modal/CustomBidModal";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import BidderVideoStream from "@/components/ui/BidderViewStream";
 import { FadeLoader } from "react-spinners";
+import BidderCarousel from "@/components/ui/carousel/BidderCarousel";
 
 export default function BidderViewpage() {
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
@@ -35,14 +36,7 @@ export default function BidderViewpage() {
 
   return (
     <Suspense
-      fallback={
-        <FadeLoader
-          height={10}
-          width={3}
-          radius={1}
-          color="#36d7b7"
-        />
-      }
+      fallback={<FadeLoader height={10} width={3} radius={1} color="#36d7b7" />}
     >
       <div className="flex flex-col h-auto mt-[70px] sm:mt-[100px]">
         {isAuctionModalOpen && (
@@ -112,11 +106,7 @@ export default function BidderViewpage() {
                   />
                 </div>
 
-                <div className="flex flex-col md:flex-row gap-4 mt-4">
-                  <BidItem onBidClick={handleBidClick} />
-                  <BidItem onBidClick={handleBidClick} />
-                  <BidItem onBidClick={handleBidClick} />
-                </div>
+                <BidderCarousel />
               </div>
 
               <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
