@@ -4,7 +4,6 @@ import SetBiddingPreference from "@/components/ui/SetBiddingPreference";
 import SelectedAssetToAuctionItem from "../ui/SelectedAssetToAuctionItem";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useRef, useState } from "react";
-import { toast } from "react-toastify";
 import PreviousNextBtn from "../PreviousNextBtn";
 import { addBiddingPreferences } from "@/redux/slices/auctionSlice";
 
