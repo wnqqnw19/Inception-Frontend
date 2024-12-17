@@ -244,7 +244,7 @@ export const auctionSlice = createSlice({
         state.biddingPreferences = {};
       }
 
-      state.biddingPreferences[groupId] = preferences;
+      state.biddingPreferences[groupId + 1] = preferences;
     },
     // copyright management
     updateCopyrightTitle: (

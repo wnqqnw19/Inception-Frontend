@@ -67,7 +67,7 @@ const GroupAuctionItemsSection: React.FC<GroupAuctionItemsSectionProps> = ({
               isVisible[index] && (
                 <div
                   key={index}
-                  className="flex flex-row md:flex-col xl:flex-row gap-8"
+                  className="flex flex-row md:flex-col xl:flex-row gap-3 sm:gap-8"
                 >
                   <AssetGroupRadioButton
                     optionsCount={optionsCount}

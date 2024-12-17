@@ -4,6 +4,10 @@ import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { BeatLoader, ClipLoader } from "react-spinners";
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
+import { saveAuction } from "@/services/auctionService";
+import { toast, ToastContainer } from "react-toastify";
 
 const API_BASE_URL = "http://127.0.0.1:5000/api";
 
@@ -23,6 +27,7 @@ interface LiveAuctionListItemSectionProps {
 const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   handlePrevBtn,
 }) => {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState<FormData>({
@@ -33,7 +38,70 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     auctionItem: "",
   });
 
-  const router = useRouter();
+  const auctionState = useSelector((state: RootState) => state.auction);
+  const {
+    videoType,
+    videoContent,
+    subContent,
+    selectedAssets,
+    royalties,
+    termsData,
+    biddingPreferences,
+    startDate,
+    startTime,
+    timeZone,
+    liveDuration,
+    biddingDuration,
+  } = auctionState;
+
+  const groupAssets = useSelector(
+    (state: RootState) => state.groupAsset.groupedAssets
+  );
+
+  // Format Data by Asset Unit
+  const formattedData = selectedAssets.map((asset) => {
+    const assetId = asset.number.toString();
+    const group = groupAssets.find((g) => g.assetId === assetId);
+    const groupId = group?.groupId ?? 0;
+
+    return {
+      videoType,
+      videoContent,
+      subContent,
+      title: asset.title,
+      exclusive: asset.labels.find(
+        (label) =>
+          typeof label.text === "string" && label.text.includes("Exclusive")
+      )?.text,
+      transferrable: asset.labels.find(
+        (label) =>
+          typeof label.text === "string" && label.text.includes("transferrable")
+      )?.text,
+      license: asset.labels.find(
+        (label) =>
+          typeof label.text === "string" && label.text.includes("License")
+      )?.text,
+      term: termsData[assetId]?.selectedTerm || null,
+      copyright: auctionState.copyrightTitle[assetId]?.title || null,
+      royalty: royalties[assetId]?.standardPercentage || 0,
+      price:
+        biddingPreferences[groupId]?.startingBid ||
+        biddingPreferences[groupId]?.fee ||
+        null,
+      wallets: biddingPreferences[groupId]?.wallets.map(
+        (wallet: { address: string; percentage: number }) => ({
+          address: wallet.address,
+          percentage: wallet.percentage,
+        })
+      ),
+      startDate,
+      startTime,
+      timeZone,
+      liveDuration,
+      biddingDuration,
+      groupId: group?.groupId || null,
+    };
+  });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const { name, value } = e.target;
@@ -45,7 +113,6 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
 
   const handleSubmit = async (): Promise<boolean> => {
     try {
-      setLoading(true);
       const response = await fetch(`${API_BASE_URL}/auction/list-items`, {
         method: "POST",
         headers: {
@@ -64,15 +131,17 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     } catch (error) {
       console.error("Error submitting form data:", error);
       return false;
-    } finally {
-      setLoading(false);
     }
   };
 
   const handleClickFinishBtn = async () => {
-    if (await handleSubmit()) {
-      router.push("/auction/creator");
-    }
+    setLoading(true);
+    await handleSubmit();
+
+    const response = await saveAuction(formattedData);
+    toast.success(response.message);
+    setLoading(false);
+    router.push("/auction/creator");
   };
 
   const handleClickPreviousBtn = () => {
@@ -81,6 +150,12 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
 
   return (
     <>
+      <ToastContainer
+        autoClose={3000}
+        closeOnClick
+        hideProgressBar={true}
+        draggable
+      />
       <form
         onSubmit={(e) => {
           e.preventDefault();

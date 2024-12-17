@@ -23,9 +23,9 @@ const SelectedAssetToAuctionItem: React.FC<SelectedAssetToAuctionItemProps> = ({
       <div className="flex flex-col gap-[10px] w-full">
         <div className="flex flex-col justify-between w-full gap-[10px]">
           <div className="flex justify-between gap-1">
-            <span className="asset-text-box">
-              <p>Asset</p>
-              <p>#{assetNumber}</p>
+            <span className="flex justify-center items-start bg-[#F26423] px-[6px] py-[2px] gap-1 rounded-[4px] w-fit h-fit text-white text-base leading-[21px] font-medium;">
+              <p>Asset:</p>
+              <p> {title}</p>
             </span>
             <Image
               src="/creator/asset-close.svg"
@@ -37,7 +37,7 @@ const SelectedAssetToAuctionItem: React.FC<SelectedAssetToAuctionItemProps> = ({
             />
           </div>
           <div className="flex flex-col text-16">
-            <p>{title}</p>
+            {/* <p>{title}</p> */}
             <div className="flex flex-wrap gap-1">
               {labels.map((label, index) => (
                 <span
