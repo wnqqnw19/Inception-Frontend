@@ -76,7 +76,10 @@ const SetBiddingPreference = forwardRef(
 
     const validateWallets = () => {
       let totalPercentage = 0;
+      const addressSet = new Set(); // Track unique wallet addresses
+    
       for (const wallet of wallets) {
+        // Check for empty wallet address
         if (!wallet.address.trim()) {
           setErrors((prev) => ({
             ...prev,
@@ -84,6 +87,8 @@ const SetBiddingPreference = forwardRef(
           }));
           return false;
         }
+    
+        // Check for invalid wallet address format
         if (!/^0x[a-fA-F0-9]{40}$/.test(wallet.address)) {
           setErrors((prev) => ({
             ...prev,
@@ -91,9 +96,19 @@ const SetBiddingPreference = forwardRef(
           }));
           return false;
         }
-
+    
+        // Check for duplicate wallet addresses
+        if (addressSet.has(wallet.address)) {
+          setErrors((prev) => ({
+            ...prev,
+            wallets: "Wallet addresses must be unique.",
+          }));
+          return false;
+        }
+        addressSet.add(wallet.address);
+    
+        // Check percentage validity
         const percentage = Number(wallet.percentage);
-
         if (percentage < 0 || percentage > 100) {
           setErrors((prev) => ({
             ...prev,
@@ -101,9 +116,11 @@ const SetBiddingPreference = forwardRef(
           }));
           return false;
         }
+    
         totalPercentage += percentage;
       }
-
+    
+      // Check total percentage equals 100
       if (totalPercentage !== 100) {
         setErrors((prev) => ({
           ...prev,
@@ -111,18 +128,11 @@ const SetBiddingPreference = forwardRef(
         }));
         return false;
       }
-
-      if (totalPercentage > 100) {
-        setErrors((prev) => ({
-          ...prev,
-          wallets: "Total percentage cannot exceed 100%.",
-        }));
-        return false;
-      }
-
-      setErrors((prev) => ({ ...prev, wallets: "" }));
+    
+      setErrors((prev) => ({ ...prev, wallets: "" })); // Clear errors
       return true;
     };
+    
 
     const addWallet = () => {
       setWallets((prevWallets) => [
@@ -132,10 +142,15 @@ const SetBiddingPreference = forwardRef(
     };
 
     useImperativeHandle(ref, () => ({
-      validateStartingBid,
-      validateFee,
+      validate: () => {
+        if (selectedOption === "Auction") {
+          return validateStartingBid();
+        } else if (selectedOption === "Fixed Fee") {
+          return validateFee();
+        }
+        return true;
+      },
       validateWallets,
-
       getValues: () => ({
         fee,
         startingBid,

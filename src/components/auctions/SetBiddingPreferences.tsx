@@ -69,7 +69,6 @@ const SetBiddingPreferencesSection: React.FC<
   }, [assets, groupedAssets]);
 
   const handleClickNextBtn = () => {
-    console.log("handle Click Button")
     let isValid = true;
 
     const groupPreferences: {
@@ -83,32 +82,13 @@ const SetBiddingPreferencesSection: React.FC<
 
     setBiddingPreferenceSectionRef.current.map((ref, index) => {
       if (ref) {
-        const startingBidValid = ref.validateStartingBid();
-
-        const feeValid = ref.validateFee();
+        const startingBidValid =
+          ref.selectedOption === "Auction" ? ref.validateStartingBid() : true;
+        const feeValid =
+          ref.selectedOption === "Fixed Fee" ? ref.validateFee() : true;
         const walletValid = ref.validateWallets();
 
-        // if (!startingBidValid) {
-        //   toast.error(`The Starting Bid is invalid`);
-        //   isValid = false;
-        // }
-        // if (!minWinningBidValid) {
-        //   toast.error(`The Minimum Winning Bid is invalid`);
-        //   isValid = false;
-        // }
-        // if (!feeValid) {
-        //   toast.error(`The Fee is invalid`);
-        //   isValid = false;
-        // }
-        // if (!walletValid) {
-        //   toast.error(`The Wallets are invalid`);
-        //   isValid = false;
-        // }
-        if (
-          !startingBidValid ||
-          !feeValid ||
-          !walletValid
-        ) {
+        if (!startingBidValid || !feeValid || !walletValid) {
           isValid = false;
         }
 
@@ -126,7 +106,6 @@ const SetBiddingPreferencesSection: React.FC<
         dispatch(addBiddingPreferences({ groupId, preferences }));
       });
 
-      console.log("Next Clicked:");
       handleNextBtn();
     }
   };
