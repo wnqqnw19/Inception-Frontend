@@ -73,14 +73,18 @@ const SetBiddingPreferencesSection: React.FC<
     const groupPreferences: {
       groupId: number;
       preferences: {
+        // priceType: string;
         fee: string;
+        feeCurrency: string;
         startingBid: string;
+        startingBidCurrency: string;
         wallets: { address: string; percentage: number }[];
       };
     }[] = [];
 
     setBiddingPreferenceSectionRef.current.map((ref, index) => {
       if (ref) {
+        console.log(ref);
         const startingBidValid =
           ref.selectedOption === "Auction" ? ref.validateStartingBid() : true;
         const feeValid =

@@ -12,13 +12,20 @@ type Asset = {
 };
 
 interface BiddingPreferences {
+  // priceType: string;
   fee: string;
+  feeCurrency: string;
   startingBid: string;
+  startingBidCurrency: string;
   wallets: {
     address: string;
     percentage: number;
   }[];
 }
+
+type Reminder = {
+  [key: string]: string | number;
+};
 
 interface AuctionState {
   videoType: number;
@@ -61,6 +68,7 @@ interface AuctionState {
   timeZone: string;
   liveDuration: number | null;
   biddingDuration: any;
+  reminders: Reminder[];
 }
 
 // interface CopyrightState {
@@ -84,6 +92,7 @@ const initialState: AuctionState = {
   timeZone: "",
   liveDuration: 0,
   biddingDuration: null,
+  reminders: [],
 };
 
 export const auctionSlice = createSlice({
@@ -280,6 +289,7 @@ export const auctionSlice = createSlice({
         timeZone: string;
         liveDuration: number | null;
         biddingDuration: { value: number; unit: string } | undefined;
+        reminders: Reminder[];
       }>
     ) => {
       state.startDate = action.payload.formattedStartDate;
@@ -287,6 +297,7 @@ export const auctionSlice = createSlice({
       state.timeZone = action.payload.timeZone;
       state.liveDuration = action.payload.liveDuration ?? null;
       state.biddingDuration = action.payload.biddingDuration ?? null;
+      state.reminders = action.payload.reminders;
     },
   },
 });

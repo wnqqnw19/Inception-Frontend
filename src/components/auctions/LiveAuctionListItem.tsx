@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { BeatLoader, ClipLoader } from "react-spinners";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { saveAuction } from "@/services/auctionService";
+import { createAuction } from "@/services/auctionService";
 import { toast, ToastContainer } from "react-toastify";
 
 const API_BASE_URL = "http://127.0.0.1:5000/api";
@@ -27,7 +27,9 @@ interface LiveAuctionListItemSectionProps {
 const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   handlePrevBtn,
 }) => {
+  const token = localStorage.getItem("token");
   const router = useRouter();
+
   const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState<FormData>({
@@ -52,6 +54,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     timeZone,
     liveDuration,
     biddingDuration,
+    reminders,
   } = auctionState;
 
   const groupAssets = useSelector(
@@ -59,49 +62,71 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   );
 
   // Format Data by Asset Unit
-  const formattedData = selectedAssets.map((asset) => {
-    const assetId = asset.number.toString();
-    const group = groupAssets.find((g) => g.assetId === assetId);
-    const groupId = group?.groupId ?? 0;
+  const formattedData = {
+    token,
+    videoType,
+    videoContent,
+    subContent,
+    groups: groupAssets.map((group) => {
+      const groupId = group.groupId;
 
-    return {
-      videoType,
-      videoContent,
-      subContent,
-      title: asset.title,
-      exclusive: asset.labels.find(
-        (label) =>
-          typeof label.text === "string" && label.text.includes("Exclusive")
-      )?.text,
-      transferrable: asset.labels.find(
-        (label) =>
-          typeof label.text === "string" && label.text.includes("transferrable")
-      )?.text,
-      license: asset.labels.find(
-        (label) =>
-          typeof label.text === "string" && label.text.includes("License")
-      )?.text,
-      term: termsData[assetId]?.selectedTerm || null,
-      copyright: auctionState.copyrightTitle[assetId]?.title || null,
-      royalty: royalties[assetId]?.standardPercentage || 0,
-      price:
-        biddingPreferences[groupId]?.startingBid ||
-        biddingPreferences[groupId]?.fee ||
-        null,
-      wallets: biddingPreferences[groupId]?.wallets.map(
+      // Filter assets belonging to the current group
+      const assetsInGroup = selectedAssets.filter(
+        (asset) => group.assetId === asset.number.toString()
+      );
+
+      // Format the assets
+      const formattedAssets = assetsInGroup.map((asset) => {
+        const assetId = asset.number.toString();
+        return {
+          title: asset.title,
+          exclusive: asset.labels.find(
+            (label) =>
+              typeof label.text === "string" && label.text.includes("Exclusive")
+          )?.text,
+          transferrable: asset.labels.find(
+            (label) =>
+              typeof label.text === "string" &&
+              label.text.includes("transferrable")
+          )?.text,
+          license: asset.labels.find(
+            (label) =>
+              typeof label.text === "string" && label.text.includes("License")
+          )?.text,
+          copyright: auctionState.copyrightTitle[assetId]?.title || null,
+          term: termsData[assetId]?.selectedTerm || null,
+          royalty:
+            `Guaranteed Royalties ${royalties[assetId]?.standardPercentage} to creator` ||
+            `Standard Royalties ${royalties[assetId]?.guaranteedPercentage} to creator` ||
+            "No Creator royalties",
+        };
+      });
+
+      const priceType =
+        (biddingPreferences[groupId]?.fee && "Sale") ||
+        (biddingPreferences[groupId]?.startingBid && "Auction");
+      // Format wallets for the current group
+      const wallets = biddingPreferences[groupId]?.wallets.map(
         (wallet: { address: string; percentage: number }) => ({
           address: wallet.address,
           percentage: wallet.percentage,
         })
-      ),
-      startDate,
-      startTime,
-      timeZone,
-      liveDuration,
-      biddingDuration,
-      groupId: group?.groupId || null,
-    };
-  });
+      );
+
+      return {
+        groupId,
+        assets: formattedAssets,
+        priceType,
+        wallets,
+      };
+    }),
+    startDate,
+    startTime,
+    timeZone,
+    liveDuration,
+    biddingDuration,
+    reminders,
+  };
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const { name, value } = e.target;
@@ -138,10 +163,10 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     setLoading(true);
     await handleSubmit();
 
-    const response = await saveAuction(formattedData);
+    const response = await createAuction(formattedData);
     toast.success(response.message);
     setLoading(false);
-    router.push("/auction/creator");
+    // router.push("/auction/creator");
   };
 
   const handleClickPreviousBtn = () => {

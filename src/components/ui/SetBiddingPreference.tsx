@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, useState } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useState } from "react";
 import Image from "next/image";
 import PlusIcon from "@/assets/images/creator/plus.svg";
 import RadioButton from "./radio/RadioButton";
@@ -14,7 +14,6 @@ const SetBiddingPreference = forwardRef(
 
     const [fee, setFee] = useState("");
     const [startingBid, setStartingBid] = useState("");
-
     const [selectedOption, setSelectedOption] = useState("");
 
     const [wallets, setWallets] = useState([
@@ -77,7 +76,7 @@ const SetBiddingPreference = forwardRef(
     const validateWallets = () => {
       let totalPercentage = 0;
       const addressSet = new Set(); // Track unique wallet addresses
-    
+
       for (const wallet of wallets) {
         // Check for empty wallet address
         if (!wallet.address.trim()) {
@@ -87,7 +86,7 @@ const SetBiddingPreference = forwardRef(
           }));
           return false;
         }
-    
+
         // Check for invalid wallet address format
         if (!/^0x[a-fA-F0-9]{40}$/.test(wallet.address)) {
           setErrors((prev) => ({
@@ -96,7 +95,7 @@ const SetBiddingPreference = forwardRef(
           }));
           return false;
         }
-    
+
         // Check for duplicate wallet addresses
         if (addressSet.has(wallet.address)) {
           setErrors((prev) => ({
@@ -106,7 +105,7 @@ const SetBiddingPreference = forwardRef(
           return false;
         }
         addressSet.add(wallet.address);
-    
+
         // Check percentage validity
         const percentage = Number(wallet.percentage);
         if (percentage < 0 || percentage > 100) {
@@ -116,10 +115,10 @@ const SetBiddingPreference = forwardRef(
           }));
           return false;
         }
-    
+
         totalPercentage += percentage;
       }
-    
+
       // Check total percentage equals 100
       if (totalPercentage !== 100) {
         setErrors((prev) => ({
@@ -128,11 +127,10 @@ const SetBiddingPreference = forwardRef(
         }));
         return false;
       }
-    
+
       setErrors((prev) => ({ ...prev, wallets: "" })); // Clear errors
       return true;
     };
-    
 
     const addWallet = () => {
       setWallets((prevWallets) => [
@@ -153,10 +151,14 @@ const SetBiddingPreference = forwardRef(
       validateWallets,
       getValues: () => ({
         fee,
+        feeCurrency,
         startingBid,
+        startingBidCurrency,
         wallets,
       }),
     }));
+
+
 
     const handleClickRadio = (option: string) => {
       setSelectedOption(option);

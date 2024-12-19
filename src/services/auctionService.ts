@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const saveAuction = async (auctionData: any) => {
+export const createAuction = async (auctionData: any) => {
   console.log("Save Auction");
   console.log(auctionData);
 

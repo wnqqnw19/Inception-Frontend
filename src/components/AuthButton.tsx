@@ -61,7 +61,7 @@ const AuthButton = () => {
             const userStatus = await loginOrRegister({
               name,
               email,
-              idToken,
+              idToken: userInfo?.idToken || token,
               profileImage,
               verifierId,
               walletAddress,
