@@ -1,0 +1,150 @@
+"use client";
+
+import { getAssets } from "@/api/asset";
+import { useEffect, useState } from "react";
+import { FadeLoader } from "react-spinners";
+
+type Wallet = { address: string; percentage: number };
+
+type Asset = {
+  id: number;
+  title: string;
+  exclusive?: string;
+  transferrable?: string;
+  term?: string;
+  license?: string;
+  copyright?: string;
+  royalty?: string;
+  groupId: number;
+  group: {
+    priceType: string;
+    price: string;
+    unit?: string;
+    wallets: Wallet[];
+  };
+};
+
+type GroupedAssets = {
+  groupId: number;
+  assets: Asset[];
+};
+
+const SummaryPage = () => {
+  const [auctionAssets, setAuctionAssets] = useState<GroupedAssets[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [errors, setErrors] = useState<string | null>(null);
+
+  useEffect(() => {
+    const fetchAssets = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        if (!token) throw new Error("Token not found in localStorage");
+
+        const { assets } = await getAssets(token);
+
+        // Group assets by groupId
+        const groupedAssets: any = Object.values(
+          assets.reduce(
+            (groups: Record<number, GroupedAssets>, asset: Asset) => {
+              if (!groups[asset.groupId]) {
+                groups[asset.groupId] = {
+                  groupId: asset.groupId,
+                  assets: [],
+                };
+              }
+              groups[asset.groupId].assets.push(asset);
+              return groups;
+            },
+            {}
+          )
+        );
+        setAuctionAssets(groupedAssets);
+        setLoading(false);
+      } catch (error: any) {
+        setErrors(error.message);
+        setLoading(false);
+      }
+    };
+
+    fetchAssets();
+  }, []);
+
+  if (errors) {
+    return <div className="text-center text-red-500">Error: {errors}</div>;
+  }
+
+  if (loading) {
+    return (
+      <div className="w-full h-[80vh] flex justify-center items-center">
+        <FadeLoader color="#36d7b7" loading={true} />
+      </div>
+    );
+  }
+
+  if (auctionAssets.length === 0) {
+    return (
+      <div className="text-center mt-10 text-gray-500">No assets available</div>
+    );
+  }
+
+  return (
+    <div className="container mx-auto pt-9 sm:pt-11 mt-[100px] max-w-[1200px]">
+      <p className="text-36 mb-10 text-black text-center">Summary</p>
+      <div className="flex flex-col gap-5 divide-y divide-gray-500">
+        {auctionAssets.map((group) => (
+          <div key={group.groupId} className="flex flex-col gap-3 py-4">
+            <span className="w-fit px-5 py-2 text-xl font-normal rounded-lg bg-[#F26423] text-white">
+              Group #{group.groupId}
+            </span>
+            {group.assets.map((asset, index) => (
+              <div
+                key={asset.id}
+                className="flex justify-between ml-10 pt-3 border-b pb-3"
+              >
+                <div className="flex flex-col gap-2">
+                  <p className="text-16 font-semibold"> {asset.title}</p>
+                  {asset.exclusive && (
+                    <p className="text-16"> {asset.exclusive}</p>
+                  )}
+                  {asset.transferrable && (
+                    <p className="text-16">{asset.transferrable}</p>
+                  )}
+                  {asset.term && <p className="text-16"> {asset.term}</p>}
+                  {asset.license && <p className="text-16"> {asset.license}</p>}
+                  {asset.copyright && (
+                    <p className="text-16">{asset.copyright}</p>
+                  )}
+                  {asset.royalty && <p className="text-16">{asset.royalty}</p>}
+                </div>
+
+                {index == 0 && <div className="flex flex-col">
+                  <p className="font-semibold">
+                    {asset.group.priceType === "Auction"
+                      ? "Auction"
+                      : "Buy it Now"}
+                  </p>
+                  <p>
+                    {asset.group.priceType === "Auction"
+                      ? "Starting Bid"
+                      : "Fee"}
+                    : ${asset.group.price} {asset.group.unit || ""}
+                  </p>
+                  <div className="flex flex-col gap-1 mt-3">
+                    {asset.group.wallets.map((wallet, index) => (
+                      <div key={index} className="text-14">
+                        Wallet #{index + 1}: {wallet.address} -{" "}
+                        {wallet.percentage}%
+                      </div>
+                    ))}
+                  </div>
+                </div>}
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default SummaryPage;

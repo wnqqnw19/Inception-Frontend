@@ -6,6 +6,7 @@ const timeZones = Intl.supportedValuesOf("timeZone");
 import GoogleCalendarIcon from "@/assets/images/creator/google-calendar.svg";
 import { useDispatch } from "react-redux";
 import { scheduleAuction } from "@/redux/slices/auctionSlice";
+
 type Reminder = {
   [key: string]: string | number;
 };
@@ -105,6 +106,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
         timeZone,
         liveDuration,
         biddingDuration: biddingDuration.value ? biddingDuration : undefined,
+        reminders,
       })
     );
 

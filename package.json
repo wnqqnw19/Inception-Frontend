@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
+    "@prisma/client": "^6.1.0",
     "@reduxjs/toolkit": "^2.3.0",
     "@web3auth/default-evm-adapter": "^9.4.0",
     "@web3auth/ethereum-provider": "^9.4.0",
