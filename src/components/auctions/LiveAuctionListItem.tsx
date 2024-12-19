@@ -166,7 +166,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     const response = await createAuction(formattedData);
     toast.success(response.message);
     setLoading(false);
-    // router.push("/auction/creator");
+    router.push("/auction/summary");
   };
 
   const handleClickPreviousBtn = () => {
