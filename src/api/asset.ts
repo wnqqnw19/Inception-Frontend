@@ -22,8 +22,8 @@ export const getAssetsForCreator = async (token: string) => {
     const response = await axios.post(`/auction/getAssetsForCreator`, {
       token,
     });
-
-    return { message: response.data.message, assets: response.data.data };
+    console.log(response)
+    return response.data.data;
   } catch (error: any) {
     console.error(
       "Failed to fetch assets:",
