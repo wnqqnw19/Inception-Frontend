@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import PreviousIcon from "@/assets/images/creator/carousel-previous.svg";
 import NextIcon from "@/assets/images/creator/carousel-next.svg";
@@ -56,6 +56,11 @@ const AssetCarousel = () => {
       )
     );
   };
+
+  useEffect(() => {
+    const token = localStorage.getItem("token");
+    getAssetInfo(token);
+  }, []);
 
   return (
     <div className="relative w-full max-w-[959px] mx-auto overflow-hidden">
@@ -177,3 +182,6 @@ const AssetCarousel = () => {
 };
 
 export default AssetCarousel;
+function getAssetInfo(token: any) {
+  throw new Error("Function not implemented.");
+}
