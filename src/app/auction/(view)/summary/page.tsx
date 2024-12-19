@@ -1,8 +1,11 @@
 "use client";
 
+import Image from "next/image";
+
 import { getAssets } from "@/api/asset";
 import { useEffect, useState } from "react";
 import { FadeLoader } from "react-spinners";
+import { useRouter } from "next/navigation";
 
 type Wallet = { address: string; percentage: number };
 
@@ -30,6 +33,8 @@ type GroupedAssets = {
 };
 
 const SummaryPage = () => {
+  const router = useRouter();
+
   const [auctionAssets, setAuctionAssets] = useState<GroupedAssets[]>([]);
   const [loading, setLoading] = useState(true);
   const [errors, setErrors] = useState<string | null>(null);
@@ -87,6 +92,10 @@ const SummaryPage = () => {
     );
   }
 
+  const handleClickNextButton = () => {
+    router.push("/auction/creator");
+  };
+
   return (
     <div className="container mx-auto pt-9 sm:pt-11 mt-[100px] max-w-[1200px]">
       <p className="text-36 mb-10 text-black text-center">Summary</p>
@@ -94,7 +103,7 @@ const SummaryPage = () => {
         {auctionAssets.map((group) => (
           <div key={group.groupId} className="flex flex-col gap-3 py-4">
             <span className="w-fit px-5 py-2 text-xl font-normal rounded-lg bg-[#F26423] text-white">
-              Group #{group.groupId}
+              Asset #{group.groupId}
             </span>
             {group.assets.map((asset, index) => (
               <div
@@ -117,31 +126,47 @@ const SummaryPage = () => {
                   {asset.royalty && <p className="text-16">{asset.royalty}</p>}
                 </div>
 
-                {index == 0 && <div className="flex flex-col">
-                  <p className="font-semibold">
-                    {asset.group.priceType === "Auction"
-                      ? "Auction"
-                      : "Buy it Now"}
-                  </p>
-                  <p>
-                    {asset.group.priceType === "Auction"
-                      ? "Starting Bid"
-                      : "Fee"}
-                    : ${asset.group.price} {asset.group.unit || ""}
-                  </p>
-                  <div className="flex flex-col gap-1 mt-3">
-                    {asset.group.wallets.map((wallet, index) => (
-                      <div key={index} className="text-14">
-                        Wallet #{index + 1}: {wallet.address} -{" "}
-                        {wallet.percentage}%
-                      </div>
-                    ))}
+                {index == 0 && (
+                  <div className="flex flex-col">
+                    <p className="font-semibold">
+                      {asset.group.priceType === "Auction"
+                        ? "Auction"
+                        : "Buy it Now"}
+                    </p>
+                    <p>
+                      {asset.group.priceType === "Auction"
+                        ? "Starting Bid"
+                        : "Fee"}
+                      : ${asset.group.price} {asset.group.unit || ""}
+                    </p>
+                    <div className="flex flex-col gap-1 mt-3">
+                      {asset.group.wallets.map((wallet, index) => (
+                        <div key={index} className="text-14">
+                          Wallet #{index + 1}: {wallet.address} -{" "}
+                          {wallet.percentage}%
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                </div>}
+                )}
               </div>
             ))}
           </div>
         ))}
+      </div>
+      <div className="w-full flex justify-end md:pr-[174px] xl:pr-0">
+        <div className="flex justify-center lg:justify-end items-end gap-6 my-[40px] sm:my-[45px]">
+          <button className="next-button" onClick={handleClickNextButton}>
+            Next
+            <Image
+              src="/creator/next-arrow.svg"
+              alt="Previous Icon"
+              width={24}
+              height={24}
+              className="w-5 sm:w-6"
+            />
+          </button>
+        </div>
       </div>
     </div>
   );

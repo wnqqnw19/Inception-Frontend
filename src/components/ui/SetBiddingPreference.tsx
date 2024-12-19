@@ -197,9 +197,9 @@ const SetBiddingPreference = forwardRef(
                   >
                     <option value="ETH">ETH</option>
                     <option value="USDT">USD</option>
-                    <option value="ETH">GBP</option>
-                    <option value="USDT">CAD</option>
-                    <option value="ETH">AUD</option>
+                    <option value="GBP">GBP</option>
+                    <option value="CAD">CAD</option>
+                    <option value="AUD">AUD</option>
                   </select>
                 </div>
               </div>
@@ -240,9 +240,9 @@ const SetBiddingPreference = forwardRef(
                   >
                     <option value="ETH">ETH</option>
                     <option value="USDT">USD</option>
-                    <option value="ETH">GBP</option>
-                    <option value="USDT">CAD</option>
-                    <option value="ETH">AUD</option>
+                    <option value="GBP">GBP</option>
+                    <option value="CAD">CAD</option>
+                    <option value="AUD">AUD</option>
                   </select>
                 </div>
               </div>
