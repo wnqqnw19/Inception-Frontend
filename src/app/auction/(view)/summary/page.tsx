@@ -93,7 +93,7 @@ const SummaryPage = () => {
   }
 
   const handleClickNextButton = () => {
-    router.push("/auction/creator");
+    router.push("/auction/upcoming");
   };
 
   return (
