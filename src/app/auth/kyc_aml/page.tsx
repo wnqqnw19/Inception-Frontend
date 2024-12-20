@@ -119,9 +119,7 @@ const KyCAMLPage = () => {
 
             {/* File Upload */}
             <div className="flex flex-col gap-1 w-full">
-              <p className="text-sm sm:text-base leading-6 sm:leading-[26px] font-normal text-[#00000090]">
-                File Upload
-              </p>
+              <p className="text-20">File Upload</p>
               <div className="border-[1px] border-dashed border-[#00000040] rounded-md p-[50px] text-center flex flex-col items-center justify-center gap-6">
                 <Image
                   src="/creator/upload-cloud.svg"
