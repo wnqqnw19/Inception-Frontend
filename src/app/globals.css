@@ -31,12 +31,21 @@ body {
 .text-18 {
   @apply text-base sm:text-[18px] leading-6 sm:leading-[26px] font-medium;
 }
+
+.text-normal-18 {
+  @apply text-base sm:text-[18px] leading-6 sm:leading-[26px] font-normal;
+}
+
 .text-20 {
   @apply text-base sm:text-xl leading-6 sm:leading-8 font-normal text-[#000000];
 }
 
 .text-24 {
   @apply text-xl sm:text-2xl md:text-2xl leading-[30px] sm:leading-[38px] font-normal;
+}
+
+.text-bold-24 {
+  @apply text-xl sm:text-2xl md:text-2xl leading-[30px] sm:leading-[38px] font-bold;
 }
 
 .text-32 {
