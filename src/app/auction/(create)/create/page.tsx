@@ -105,11 +105,11 @@ const CreateAuctionPage = () => {
         handleNextBtn={handleClickNextBtn}
         handlePrevBtn={handleClickPrevBtn}
       />,
-      // <SetBiddingPreferencesSection
-      //   key="SetBiddingPreferencesSection"
-      //   handleNextBtn={handleClickNextBtn}
-      //   handlePrevBtn={handleClickPrevBtn}
-      // />,
+      <SetBiddingPreferencesSection
+        key="SetBiddingPreferencesSection"
+        handleNextBtn={handleClickNextBtn}
+        handlePrevBtn={handleClickPrevBtn}
+      />,
       <ScheduleAuctionSection
         key="LiveAuctionListItemSection"
         handleNextBtn={handleClickNextBtn}
