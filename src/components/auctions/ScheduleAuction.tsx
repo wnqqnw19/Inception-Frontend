@@ -77,6 +77,10 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
     (state) => state.auction.biddingDuration?.unit
   );
 
+  const initReminders = useSelector<RootState>(
+    (state) => state.auction.reminders
+  ) as Reminder[];
+
   const [startDate, setStartDate] = useState(formatDate(initStartDate) || "");
   const [formattedStartDate, setFormattedStartDate] = useState("");
 
@@ -101,10 +105,11 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
         ? initBiddingDurationUnit
         : "minutes",
   });
+
   const [startImmediately, setStartImmediately] = useState(false);
-  const [reminders, setReminders] = useState<Reminder[]>([
-    { time: 10, unit: "minutes" },
-  ]);
+  const [reminders, setReminders] = useState<Reminder[]>(
+    initReminders || [{ time: 10, unit: "minutes" }]
+  );
 
   const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedDate = e.target.value;
@@ -155,8 +160,9 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
     field: keyof Reminder,
     value: string | number
   ) => {
-    const updatedReminders: Reminder[] = [...reminders];
-    updatedReminders[index][field] = value;
+    const updatedReminders = reminders.map((reminder, i) =>
+      i === index ? { ...reminder, [field]: value } : reminder
+    );
 
     setReminders(updatedReminders);
   };
@@ -164,6 +170,27 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   const handleClickPreviousBtn = () => {
     handlePrevBtn();
   };
+
+  useEffect(() => {
+    dispatch(
+      scheduleAuction({
+        formattedStartDate,
+        formattedStartTime,
+        timeZone,
+        liveDuration,
+        biddingDuration,
+        reminders,
+      })
+    );
+  }, [
+    startDate,
+    startTime,
+    timeZone,
+    liveDuration,
+    biddingDuration,
+    reminders,
+    dispatch,
+  ]);
 
   const handleClickNextBtn = () => {
     dispatch(
@@ -271,6 +298,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     type="number"
                     id="liveDuration"
                     name="liveDuration"
+                    value={liveDuration}
                     onChange={(e) => setLiveDuration(Number(e.target.value))}
                     min={1}
                     max={30}
@@ -288,6 +316,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     id="liveDuration"
                     name="liveDuration"
                     min={1}
+                    value={biddingDuration.value}
                     onChange={(e) =>
                       setBiddingDuration((prev) => ({
                         ...prev,
@@ -299,6 +328,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   <select
                     id="biddingUnit"
                     name="biddingUnit"
+                    value={biddingDuration.unit}
                     onChange={(e) =>
                       setBiddingDuration((prev) => ({
                         ...prev,
@@ -315,23 +345,31 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
               </div>
             </div>
 
-            {/* Reminders Section */}
-            <div className="flex flex-col gap-3">
-              <p className="text-20">Reminders</p>
+            {/* Reminders */}
+            <div className="flex flex-col gap-5">
+              <div className="flex items-center gap-3">
+                <p className="text-20 w-[160px]">Reminders:</p>
+                <button
+                  type="button"
+                  onClick={handleAddReminder}
+                  className="text-blue-500 underline"
+                >
+                  Add Reminder
+                </button>
+              </div>
               {reminders.map((reminder, index) => (
                 <div key={index} className="flex items-center gap-3 ml-5">
                   <input
                     type="number"
                     value={reminder.time}
-                    min={1}
-                    max={60}
                     onChange={(e) =>
                       handleReminderChange(
                         index,
                         "time",
-                        parseInt(e.target.value, 10)
+                        Number(e.target.value)
                       )
                     }
+                    min={1}
                     className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 shadow-sm w-[80px]"
                   />
                   <select
@@ -339,11 +377,11 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     onChange={(e) =>
                       handleReminderChange(index, "unit", e.target.value)
                     }
-                    className="w-[120px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
+                    className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 shadow-sm w-[100px]"
                   >
                     <option value="minutes">Minutes</option>
                     <option value="hours">Hours</option>
-                    <option value="days">Days</option>
+                    <option value="hours">Days</option>
                   </select>
                   <button
                     type="button"
@@ -354,13 +392,6 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   </button>
                 </div>
               ))}
-              <button
-                type="button"
-                onClick={handleAddReminder}
-                className="w-[140px] h-[40px] border border-gray-500 rounded-md"
-              >
-                Add Reminder
-              </button>
             </div>
 
             {/* Add Calendar */}
