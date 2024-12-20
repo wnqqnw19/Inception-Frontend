@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PreviousNextBtn from "../PreviousNextBtn";
 const timeZones = Intl.supportedValuesOf("timeZone");
 import GoogleCalendarIcon from "@/assets/images/creator/google-calendar.svg";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { scheduleAuction } from "@/redux/slices/auctionSlice";
+import { RootState } from "@/redux/store";
 
 type Reminder = {
   [key: string]: string | number;
@@ -15,25 +16,91 @@ interface ScheduleAuctionSectionProps {
   handlePrevBtn: () => void;
 }
 
+const formatDate = (dateString: string | undefined) => {
+  if (!dateString) return "";
+
+  const date = new Date(dateString);
+  if (isNaN(date.getTime())) {
+    console.error("Invalid date string passed to formatDate:", dateString);
+    return "";
+  }
+
+  return date.toISOString().split("T")[0]; // Format as 'YYYY-MM-DD'
+};
+
+const formatTime = (timeString: string | undefined) => {
+  if (!timeString) return "";
+
+  const [time, meridian] = timeString.split(" ");
+  const [hours, minutes] = time.split(":").map(Number);
+
+  const adjustedHours =
+    meridian.toUpperCase() === "PM" && hours < 12
+      ? hours + 12
+      : meridian.toUpperCase() === "AM" && hours === 12
+      ? 0
+      : hours;
+
+  const formattedHours = adjustedHours.toString().padStart(2, "0");
+  const formattedMinutes = minutes.toString().padStart(2, "0");
+
+  return `${formattedHours}:${formattedMinutes}`;
+};
+
 const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
   const dispatch = useDispatch();
 
-  const [startDate, setStartDate] = useState("");
+  const initStartDate = useSelector<RootState>(
+    (state) => state.auction.startDate
+  ) as string;
+
+  const initStartTime = useSelector<RootState>(
+    (state) => state.auction.startTime
+  ) as string;
+
+  const initTimeZone = useSelector<RootState>(
+    (state) => state.auction.timeZone
+  );
+
+  const initLiveDuration = useSelector<RootState>(
+    (state) => state.auction.liveDuration
+  ) as number;
+
+  const initBiddingDurationValue = useSelector<RootState>(
+    (state) => state.auction.biddingDuration?.value
+  );
+
+  const initBiddingDurationUnit = useSelector<RootState>(
+    (state) => state.auction.biddingDuration?.unit
+  );
+
+  const [startDate, setStartDate] = useState(formatDate(initStartDate) || "");
   const [formattedStartDate, setFormattedStartDate] = useState("");
 
-  const [startTime, setStartTime] = useState("");
+  const [startTime, setStartTime] = useState(formatTime(initStartTime) || "");
   const [formattedStartTime, setFormattedStartTime] = useState("");
 
-  const [timeZone, setTimeZone] = useState(timeZones[0]);
-  const [liveDuration, setLiveDuration] = useState<number | null>(null);
+  const [timeZone, setTimeZone] = useState<string>(
+    typeof initTimeZone === "string" ? initTimeZone : timeZones[0] || ""
+  );
+
+  const [liveDuration, setLiveDuration] = useState(initLiveDuration || 1);
   const [biddingDuration, setBiddingDuration] = useState<{
     value: number;
     unit: string;
-  }>({ value: 0, unit: "minutes" });
-
+  }>({
+    value:
+      typeof initBiddingDurationValue === "number"
+        ? initBiddingDurationValue
+        : 1,
+    unit:
+      typeof initBiddingDurationUnit === "string"
+        ? initBiddingDurationUnit
+        : "minutes",
+  });
   const [startImmediately, setStartImmediately] = useState(false);
   const [reminders, setReminders] = useState<Reminder[]>([
     { time: 10, unit: "minutes" },
@@ -132,6 +199,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   type="date"
                   id="startDate"
                   name="startDate"
+                  value={startDate}
                   disabled={startImmediately}
                   onChange={handleDateChange}
                   className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
@@ -148,6 +216,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     type="time"
                     id="startTime"
                     name="startTime"
+                    value={startTime}
                     disabled={startImmediately}
                     onChange={handleTimeChange}
                     className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
@@ -163,6 +232,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     name="timeZone"
                     id="timeZone"
                     disabled={startImmediately}
+                    value={timeZone}
                     onChange={(e) => setTimeZone(e.target.value)}
                     className="w-[193px] px-3 py-2 border rounded-md border-[#01010133] outline-orange-300"
                   >

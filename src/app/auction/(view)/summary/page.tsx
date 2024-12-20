@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-import { getAssets } from "@/api/asset";
+import { getAssetsForSummary } from "@/api/asset";
 import { useEffect, useState } from "react";
 import { FadeLoader } from "react-spinners";
 import { useRouter } from "next/navigation";
@@ -45,7 +45,7 @@ const SummaryPage = () => {
         const token = localStorage.getItem("token");
         if (!token) throw new Error("Token not found in localStorage");
 
-        const { assets } = await getAssets(token);
+        const { assets } = await getAssetsForSummary(token);
 
         // Group assets by groupId
         const groupedAssets: any = Object.values(

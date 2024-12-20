@@ -5,7 +5,7 @@ import PreviousIcon from "@/assets/images/creator/carousel-previous.svg";
 import NextIcon from "@/assets/images/creator/carousel-next.svg";
 import PinIcon from "@/assets/images/creator/pin.svg";
 import VideoIcon from "@/assets/images/creator/video.svg";
-import { getAssetsForCreator } from "@/api/asset";
+import { getAssetForAuction } from "@/api/asset";
 import { BeatLoader, FadeLoader } from "react-spinners";
 
 type newGroup = {
@@ -72,7 +72,7 @@ const AssetCarousel = () => {
         const token = localStorage.getItem("token");
         if (!token) throw new Error("Token not found in localStorage");
 
-        const assets = await getAssetsForCreator(token);
+        const assets = await getAssetForAuction(token);
         setAuctionAssets(assets);
         setLoading(false);
       } catch (error: any) {
