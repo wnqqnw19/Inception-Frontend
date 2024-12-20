@@ -105,11 +105,11 @@ const CreateAuctionPage = () => {
         handleNextBtn={handleClickNextBtn}
         handlePrevBtn={handleClickPrevBtn}
       />,
-      <SetBiddingPreferencesSection
-        key="SetBiddingPreferencesSection"
-        handleNextBtn={handleClickNextBtn}
-        handlePrevBtn={handleClickPrevBtn}
-      />,
+      // <SetBiddingPreferencesSection
+      //   key="SetBiddingPreferencesSection"
+      //   handleNextBtn={handleClickNextBtn}
+      //   handlePrevBtn={handleClickPrevBtn}
+      // />,
       <ScheduleAuctionSection
         key="LiveAuctionListItemSection"
         handleNextBtn={handleClickNextBtn}
@@ -142,12 +142,7 @@ const CreateAuctionPage = () => {
       />
       <Suspense
         fallback={
-          <FadeLoader
-            height={10}
-            width={3}
-            radius={1}
-            color="#36d7b7"
-          />
+          <FadeLoader height={10} width={3} radius={1} color="#36d7b7" />
         }
       >
         <div className="max-w-[1140px] mx-auto px-4 lg:px-0">

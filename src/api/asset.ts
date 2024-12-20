@@ -1,8 +1,8 @@
 import axios from "./axios";
 
-export const getAssets = async (token: string) => {
+export const getAssetsForSummary = async (token: string) => {
   try {
-    const response = await axios.post(`/auction/getAssets`, {
+    const response = await axios.post(`/auction/getAssetsForSummary`, {
       token,
     });
 
@@ -17,9 +17,9 @@ export const getAssets = async (token: string) => {
   }
 };
 
-export const getAssetsForCreator = async (token: string) => {
+export const getAssetForAuction = async (token: string) => {
   try {
-    const response = await axios.post(`/auction/getAssetsForCreator`, {
+    const response = await axios.post(`/auction/getAssetForAuction`, {
       token,
     });
     console.log(response)

@@ -7,7 +7,7 @@ import VideoIcon from "@/assets/images/bidder/video.svg";
 import PinIcon from "@/assets/images/bidder/pin.svg";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import CustomBidModal from "@/components/modal/CustomBidModal";
-import { getAssetsForCreator } from "@/api/asset";
+import { getAssetForAuction } from "@/api/asset";
 import { BeatLoader } from "react-spinners";
 
 type newGroup = {
@@ -73,7 +73,7 @@ const BidderCarousel = () => {
         const token = localStorage.getItem("token");
         if (!token) throw new Error("Token not found in localStorage");
 
-        const assets = await getAssetsForCreator(token);
+        const assets = await getAssetForAuction(token);
         setAuctionAssets(assets);
         setLoading(false);
       } catch (error: any) {
