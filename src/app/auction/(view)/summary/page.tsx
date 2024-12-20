@@ -97,7 +97,7 @@ const SummaryPage = () => {
   };
 
   return (
-    <div className="container mx-auto pt-9 sm:pt-11 mt-[100px] max-w-[1200px]">
+    <div className="container mx-auto pt-9 sm:pt-11 mt-[100px] max-w-[1200px] px-5 sm:px-10 md:px-16">
       <p className="text-36 mb-10 text-black text-center">Summary</p>
       <div className="flex flex-col gap-5 divide-y divide-gray-500">
         {auctionAssets.map((group) => (
@@ -108,26 +108,26 @@ const SummaryPage = () => {
             {group.assets.map((asset, index) => (
               <div
                 key={asset.id}
-                className="flex justify-between ml-10 pt-3 border-b pb-3"
+                className="flex flex-col lg:flex-row justify-between ml-1 sm:ml-10 pt-3 pb-3 gap-5"
               >
                 <div className="flex flex-col gap-2">
-                  <p className="text-16 font-semibold"> {asset.title}</p>
+                  <p className="text-14 font-semibold"> {asset.title}</p>
                   {asset.exclusive && (
-                    <p className="text-16"> {asset.exclusive}</p>
+                    <p className="text-14"> {asset.exclusive}</p>
                   )}
                   {asset.transferrable && (
-                    <p className="text-16">{asset.transferrable}</p>
+                    <p className="text-14">{asset.transferrable}</p>
                   )}
-                  {asset.term && <p className="text-16"> {asset.term}</p>}
-                  {asset.license && <p className="text-16"> {asset.license}</p>}
+                  {asset.term && <p className="text-14"> {asset.term}</p>}
+                  {asset.license && <p className="text-14"> {asset.license}</p>}
                   {asset.copyright && (
-                    <p className="text-16">{asset.copyright}</p>
+                    <p className="text-14">{asset.copyright}</p>
                   )}
-                  {asset.royalty && <p className="text-16">{asset.royalty}</p>}
+                  {asset.royalty && <p className="text-14">{asset.royalty}</p>}
                 </div>
 
                 {index == 0 && (
-                  <div className="flex flex-col">
+                  <div className="hidden lg:flex flex-col">
                     <p className="font-semibold">
                       {asset.group.priceType === "Auction"
                         ? "Auction"
@@ -140,6 +140,30 @@ const SummaryPage = () => {
                       : ${asset.group.price} {asset.group.unit || ""}
                     </p>
                     <div className="flex flex-col gap-1 mt-3">
+                      {asset.group.wallets.map((wallet, index) => (
+                        <div key={index} className="text-14">
+                          Wallet #{index + 1}: {wallet.address} -{" "}
+                          {wallet.percentage}%
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {index === group.assets.length - 1 && (
+                  <div className="flex lg:hidden flex-col">
+                    <p className="font-semibold">
+                      {asset.group.priceType === "Auction"
+                        ? "Auction"
+                        : "Buy it Now"}
+                    </p>
+                    <p>
+                      {asset.group.priceType === "Auction"
+                        ? "Starting Bid"
+                        : "Fee"}
+                      : ${asset.group.price} {asset.group.unit || ""}
+                    </p>
+                    <div className="flex flex-col gap-2 sm:gap-1 mt-3 w-fit">
                       {asset.group.wallets.map((wallet, index) => (
                         <div key={index} className="text-14">
                           Wallet #{index + 1}: {wallet.address} -{" "}
