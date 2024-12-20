@@ -1,47 +1,43 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import PreviousIcon from "@/assets/images/creator/carousel-previous.svg";
 import NextIcon from "@/assets/images/creator/carousel-next.svg";
 import VideoIcon from "@/assets/images/bidder/video.svg";
 import PinIcon from "@/assets/images/bidder/pin.svg";
-import BidItem from "@/components/BidItem";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import CustomBidModal from "@/components/modal/CustomBidModal";
+import { getAssetsForCreator } from "@/api/asset";
+import { BeatLoader } from "react-spinners";
 
-interface CarouselItem {
-  id: number;
-  title: string;
-  price: number;
-  highestBid: number;
-  lowestBid: number;
-  totalBids: number;
-  availableBids: number;
-  icon: string;
-  pinned: boolean;
-}
-
-const carouselData: CarouselItem[] = [
-  {
-    id: 1,
-    title: "A",
-    price: 40.24,
-    highestBid: 50,
-    lowestBid: 0.5,
-    totalBids: 100,
-    availableBids: 90,
-    icon: "🎥",
-    pinned: false,
-  },
-];
+type newGroup = {
+  groupId: number;
+  price: string;
+  asset: { id: number }[];
+  pinned?: boolean;
+};
+type Assets = {
+  auctionId: number;
+  live_duration: number;
+  bidding_duration: {
+    value: number;
+    unit: string;
+  };
+  groups: newGroup[];
+};
 
 const BidderCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [items, setItems] = useState(carouselData);
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
 
-  const totalItems = Math.round(items.length / 3);
+  const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [errors, setErrors] = useState<string | null>(null);
+
+  const totalItems = Math.round(
+    auctionAssets.reduce((acc, auction) => acc + auction.groups.length, 0) / 3
+  );
 
   // Move to Previous Slide
   const prevSlide = () => {
@@ -54,13 +50,40 @@ const BidderCarousel = () => {
   };
 
   // Pin Item
-  const togglePin = (id: number) => {
-    setItems((prevItems) =>
-      prevItems.map((item) =>
-        item.id === id ? { ...item, pinned: !item.pinned } : item
+  const togglePin = (auctionId: number, groupId: number) => {
+    setAuctionAssets((prevAssets) =>
+      prevAssets.map((auction) =>
+        auction.auctionId === auctionId
+          ? {
+              ...auction,
+              groups: auction.groups.map((group) =>
+                group.groupId === groupId
+                  ? { ...group, pinned: !group.pinned }
+                  : group
+              ),
+            }
+          : auction
       )
     );
   };
+
+  useEffect(() => {
+    const fetchAssets = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        if (!token) throw new Error("Token not found in localStorage");
+
+        const assets = await getAssetsForCreator(token);
+        setAuctionAssets(assets);
+        setLoading(false);
+      } catch (error: any) {
+        setErrors(error.message);
+        setLoading(false);
+      }
+    };
+
+    fetchAssets();
+  }, []);
 
   const handleClickBidNow = () => {
     setIsAuctionModalOpen(true);
@@ -78,6 +101,14 @@ const BidderCarousel = () => {
   const handleCloseCustomBidModal = () => {
     setIsCustomBidModalOpen(false);
   };
+
+  if (loading)
+    return (
+      <div className="relative w-full max-w-[959px] mx-auto overflow-hidden flex justify-center items-center mt-14">
+        <BeatLoader color="#36d7b7" loading={true} />
+      </div>
+    );
+  if (errors) return <div>Error: {errors}</div>;
 
   return (
     <div className="relative w-full max-w-[959px] mx-auto overflow-hidden">
@@ -106,53 +137,62 @@ const BidderCarousel = () => {
           transform: `translateX(-${currentIndex * 100}%)`,
         }}
       >
-        {items.map((item) => (
-          <div key={item.id} className="flex flex-col md:flex-row gap-4 mt-4">
-            <div className="w-[281px] h-[141px] relative bg-white rounded-2xl">
-              <button
-                onClick={() => togglePin(item.id)}
-                title="Pin this item"
-                className={`flex w-[28px] h-[28px] rounded-[500px] bg-gradient-to-r from-[#F2642310] to-[#FEE40310] absolute -top-2 right-0 justify-center items-center ${
-                  item.pinned ? "opacity-100" : "opacity-50"
-                }`}
-              >
-                <Image src={PinIcon} alt="Pin" width={16} height={16} />
-              </button>
-              <div className="flex flex-col gap-[21px] py-[19px] px-4">
-                <div className="flex gap-3">
-                  <Image
-                    src={VideoIcon}
-                    alt="Video Image"
-                    width={32}
-                    height={32}
-                  />
-                  <div>
-                    <p className="text-base font-semibold leading-[21px]">
-                      Inception Video
-                    </p>
-                    <a
-                      href="#"
-                      className="text-xs font-normal leading-[18px] text-[#2700C1] underline decoration-2"
-                    >
-                      Standard Personal Right
-                    </a>
+        {auctionAssets.map((auction) =>
+          auction.groups.map((group) => (
+            <div
+              key={group.groupId}
+              className="flex flex-col md:flex-row gap-4 mt-4"
+            >
+              <div className="w-[281px] h-[141px] relative bg-white rounded-2xl">
+                <button
+                  onClick={() => togglePin(auction.auctionId, group.groupId)}
+                  title="Pin this item"
+                  className={`flex w-[28px] h-[28px] rounded-[500px] bg-gradient-to-r from-[#F2642310] to-[#FEE40310] absolute -top-2 right-0 justify-center items-center ${
+                    group.pinned ? "opacity-100" : "opacity-50"
+                  }`}
+                >
+                  <Image src={PinIcon} alt="Pin" width={16} height={16} />
+                </button>
+                <div className="flex flex-col gap-[21px] py-[19px] px-4">
+                  <div className="flex gap-3">
+                    <Image
+                      src={VideoIcon}
+                      alt="Video Image"
+                      width={32}
+                      height={32}
+                    />
+                    <div>
+                      <p className="text-base font-semibold leading-[21px]">
+                        Inception Video
+                      </p>
+                      <a
+                        href="#"
+                        className="text-xs font-normal leading-[18px] text-[#2700C1] underline decoration-2"
+                      >
+                        Standard Personal Right
+                      </a>
+                    </div>
                   </div>
-                </div>
-                <div className="flex items-center gap-[18px]">
-                  <p className="font-semibold text-[32px] leading-[42px]">
-                    ${item.price}
-                  </p>
-                  <button
-                    onClick={handleClickBidNow}
-                    className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-8 py-[10px] rounded-[100px]"
-                  >
-                    Bid Now
-                  </button>
+                  <div className="flex items-center gap-[18px]">
+                    <p className="font-semibold text-[32px] leading-[42px]">
+                      ${group.price}
+                    </p>
+                    <button
+                      onClick={handleClickBidNow}
+                      className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-8 py-[10px] rounded-[100px]"
+                    >
+                      Bid Now
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-        ))}
+          ))
+        )}
+
+        {/* {items.map((item) => (
+        
+        ))} */}
       </div>
 
       {/* Navigation Buttons */}
