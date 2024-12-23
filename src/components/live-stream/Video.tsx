@@ -6,7 +6,9 @@ import {
   useRemoteParticipant,
   useTracks,
 } from "@livekit/components-react";
+import { OfflineVideo } from "./OfflineVideo";
 import { LiveVideo } from "./LiveVideo";
+import { LoadingVideo } from "./LoadingVideo";
 
 interface VideoProps {
   hostName: string;
@@ -24,9 +26,9 @@ export const Video = ({ hostName, hostIdentity }: VideoProps) => {
   let content;
 
   if (!participant && connectionState === ConnectionState.Connected) {
-    // content = <OfflineVideo username={hostName} />;
+    content = <OfflineVideo username={hostName} />;
   } else if (!participant || tracks.length === 0) {
-    // content = <LoadingVideo label={connectionState} />;
+    content = <LoadingVideo label={connectionState} />;
   } else {
     content = <LiveVideo participant={participant} />;
   }

@@ -8,7 +8,6 @@ import Creator from "@/assets/images/bidder/creator.png";
 import AuctionStatusView from "@/components/auctions/AuctionStatusView";
 import CreatorVideoStream from "@/components/ui/CreatorVideoStream";
 import { FadeLoader } from "react-spinners";
-import { Video } from "@/components/live-stream/Video";
 
 export default function BidderViewpage() {
   const [isChatVisible, setIsChatVisible] = useState(true);
@@ -75,7 +74,6 @@ export default function BidderViewpage() {
 
                 <div className="flex flex-col md:flex-row gap-4 mt-4">
                   {/* <AuctionStatusView /> */}
-                  <Video hostName="Adam" hostIdentity="adam_brodi" />
                 </div>
               </div>
 
