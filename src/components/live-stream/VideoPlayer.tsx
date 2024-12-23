@@ -1,4 +1,4 @@
-import VideoControl from "@/components/StreamCreatorControl";
+import VideoControl from "@/components/live-stream/StreamCreatorControl";
 
 
 type VideoPlayerProps = {

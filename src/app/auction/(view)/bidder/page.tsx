@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { Suspense, useState } from "react";
-import Chat from "@/components/Chat";
+import Chat from "@/components/chat/Chat";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import Creator from "@/assets/images/bidder/creator.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";

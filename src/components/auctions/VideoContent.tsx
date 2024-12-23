@@ -3,8 +3,8 @@
 import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
-import PreviousNextBtn from "../PreviousNextBtn";
-import DropdownSection from "@/components/DropdownSection";
+import PreviousNextBtn from "../ui/PreviousNextBtn";
+import DropdownSection from "@/components/ui/DropdownSection";
 import { setVideoContent } from "@/redux/slices/auctionSlice";
 import video_content_category from "@/data/video-content-cetegory";
 

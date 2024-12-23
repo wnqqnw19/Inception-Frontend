@@ -1,5 +1,5 @@
-import LandingFooter from "@/components/nav/footer/landing-footer";
 import Header from "@/components/nav/header";
+import LandingFooter from "@/components/nav/footer/landing-footer";
 
 export default function LandingLayout({
   children,
@@ -8,7 +8,6 @@ export default function LandingLayout({
 }) {
   return (
     <section>
-      {" "}
       <Header isLoggIn={false} />
       {children}
       <LandingFooter />

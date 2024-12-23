@@ -2,8 +2,8 @@
 
 import { useState } from "react";
 import RadioButton from "@/components/ui/radio/RadioButton";
-import PreviousNextBtn from "../PreviousNextBtn";
-import EditableMessage from "../EditableMessage";
+import PreviousNextBtn from "../ui/PreviousNextBtn";
+import EditableMessage from "../ui/EditableMessage";
 
 const platforms: string[] = [
   "X/Twitter",
@@ -29,7 +29,7 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
-  const [selectedOption, setSelectedOption] = useState("");
+  const [selectedOption, setSelectedOption] = useState("Yes");
   const [formData, setFormData] = useState<Account>({
     platform: "",
     account: "",

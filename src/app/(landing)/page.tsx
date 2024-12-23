@@ -23,7 +23,7 @@ import HeroBackgroundImg from "@/assets/images/landing/hero-background.png";
 import SectionWithBtnSection from "@/components/sections/section-withbtn";
 import ServiceFeatureCard from "@/components/ui/FeatureCard";
 import AuctionCardList from "@/components/ui/AuctionCardList";
-import FAQAccordition from "@/components/FAQAccordition";
+import FAQAccordition from "@/components/ui/FAQAccordition";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BeatLoader, FadeLoader } from "react-spinners";

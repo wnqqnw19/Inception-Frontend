@@ -1,4 +1,4 @@
-import AssetCarousel from "./ui/carousel/CreatorCarousel";
+import AssetCarousel from "../ui/carousel/CreatorCarousel";
 
 const AuctionStatusView = () => {
   return (

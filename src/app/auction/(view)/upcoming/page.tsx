@@ -21,8 +21,9 @@ type Asset = {
 
 type Group = {
   groupId: number;
-  priceType: string;
   price: string;
+  priceUnit: string;
+  priceType: string;
   wallets: Wallet[];
   asset: Asset[];
 };
@@ -54,6 +55,8 @@ const UpcomingAuctionPage = () => {
         if (!token) throw new Error("Token not found in localStorage");
 
         const data = await getUpcomingData(token);
+
+        console.log(data)
         setUpcomingData(data.assets);
         setLoading(false);
       } catch (error: any) {
@@ -183,7 +186,7 @@ const UpcomingAuctionPage = () => {
                           {group.priceType === "Auction"
                             ? "Starting Bid"
                             : "Fee"}
-                          : ${group.price}
+                          : ${group.price} {group.priceUnit}
                         </p>
                       </div>
                     )}
@@ -199,7 +202,7 @@ const UpcomingAuctionPage = () => {
                           {group.priceType === "Auction"
                             ? "Starting Bid"
                             : "Fee"}
-                          : ${group.price}
+                          : ${group.price} {group.priceUnit}
                         </p>
                       </div>
                     )}

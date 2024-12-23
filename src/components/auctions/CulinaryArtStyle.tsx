@@ -6,8 +6,8 @@ import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/redux/store";
 import { setSubContent } from "@/redux/slices/auctionSlice";
 import culinary_art_styles from "@/data/culinary-art-styles";
-import DropdownSection from "@/components/DropdownSection";
-import PreviousNextBtn from "../PreviousNextBtn";
+import DropdownSection from "@/components/ui/DropdownSection";
+import PreviousNextBtn from "../ui/PreviousNextBtn";
 
 interface CulinaryArtStyleSectionProps {
   handleNextBtn: () => void;

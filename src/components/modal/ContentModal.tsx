@@ -10,7 +10,7 @@ import writing_style_items from "@/data/writing-style-items";
 import visual_art_craft_items from "@/data/visual-art-craft-items";
 import paint_draw_items from "@/data/paint-draw-items";
 import patentable_items from "@/data/patentable-items";
-import SearchBar, { SearchBarRef } from "../SearchBar";
+import SearchBar, { SearchBarRef } from "../ui/SearchBar";
 
 type onCloseProps = {
   onClose: () => void;

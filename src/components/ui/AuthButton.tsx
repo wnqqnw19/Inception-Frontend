@@ -74,11 +74,10 @@ const AuthButton = () => {
             dispatch(
               setUserStatus({
                 isExistingUser: userStatus.isExistingUser,
-                role: userStatus.role,
               })
             );
 
-            router.push("/auction/user");
+            router.push("/auth/signup_type");
             dispatch(setLoading(false));
           }
         } catch (error) {

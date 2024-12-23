@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import RadioButton from "@/components/ui/radio/RadioButton";
-import PreviousNextBtn from "../PreviousNextBtn";
+import PreviousNextBtn from "../ui/PreviousNextBtn";
 import axios from "axios";
 
 interface LiveCreationSectionProps {

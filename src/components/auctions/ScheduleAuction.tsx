@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import PreviousNextBtn from "../PreviousNextBtn";
+import PreviousNextBtn from "../ui/PreviousNextBtn";
 const timeZones = Intl.supportedValuesOf("timeZone");
 import GoogleCalendarIcon from "@/assets/images/creator/google-calendar.svg";
 import { useDispatch, useSelector } from "react-redux";
@@ -91,7 +91,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
     typeof initTimeZone === "string" ? initTimeZone : timeZones[0] || ""
   );
 
-  const [liveDuration, setLiveDuration] = useState(initLiveDuration || 1);
+  const [liveDuration, setLiveDuration] = useState(initLiveDuration || 10);
   const [biddingDuration, setBiddingDuration] = useState<{
     value: number;
     unit: string;
@@ -99,7 +99,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
     value:
       typeof initBiddingDurationValue === "number"
         ? initBiddingDurationValue
-        : 1,
+        : 30,
     unit:
       typeof initBiddingDurationUnit === "string"
         ? initBiddingDurationUnit

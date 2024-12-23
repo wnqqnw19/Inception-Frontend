@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { Suspense, useState } from "react";
-import Chat from "@/components/Chat";
+import Chat from "@/components/chat/Chat";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import Creator from "@/assets/images/bidder/creator.png";
-import AuctionStatusView from "@/components/AuctionStatusView";
+import AuctionStatusView from "@/components/auctions/AuctionStatusView";
 import CreatorVideoStream from "@/components/ui/CreatorVideoStream";
 import { FadeLoader } from "react-spinners";
 

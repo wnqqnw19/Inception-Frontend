@@ -9,8 +9,8 @@ interface SetBiddingPreferenceProps {
 
 const SetBiddingPreference = forwardRef(
   ({ groupId }: SetBiddingPreferenceProps, ref) => {
-    const [startingBidCurrency, setStartingBidCurrency] = useState("USDT");
-    const [feeCurrency, setFeeCurrency] = useState("USDT");
+    const [startingBidCurrency, setStartingBidCurrency] = useState("USD");
+    const [feeCurrency, setFeeCurrency] = useState("USD");
 
     const [fee, setFee] = useState("");
     const [startingBid, setStartingBid] = useState("");
@@ -196,7 +196,7 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) => setStartingBidCurrency(e.target.value)}
                   >
                     <option value="ETH">ETH</option>
-                    <option value="USDT">USD</option>
+                    <option value="USD">USD</option>
                     <option value="GBP">GBP</option>
                     <option value="CAD">CAD</option>
                     <option value="AUD">AUD</option>
@@ -239,7 +239,7 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) => setFeeCurrency(e.target.value)}
                   >
                     <option value="ETH">ETH</option>
-                    <option value="USDT">USD</option>
+                    <option value="USD">USD</option>
                     <option value="GBP">GBP</option>
                     <option value="CAD">CAD</option>
                     <option value="AUD">AUD</option>

@@ -1,7 +1,7 @@
 import { use, useState } from "react";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
-import CheckboxWithTextarea from "../CheckboxWithTextarea";
+import CheckboxWithTextarea from "../ui/CheckboxWithTextarea";
 import { toast, ToastContainer } from "react-toastify";
 import { useDispatch } from "react-redux";
 import { updateCopyrightTitle } from "@/redux/slices/auctionSlice";

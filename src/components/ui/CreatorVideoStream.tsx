@@ -1,5 +1,5 @@
 import Image from "next/image";
-import StreamCreatorControl from "../StreamCreatorControl";
+import StreamCreatorControl from "../live-stream/StreamCreatorControl";
 
 type VideoPlayerProps = {
   toggleChat: () => void;

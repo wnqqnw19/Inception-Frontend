@@ -21,6 +21,7 @@ type Asset = {
   groupId: number;
   group: {
     priceType: string;
+    priceUnit: string;
     price: string;
     unit?: string;
     wallets: Wallet[];
@@ -47,6 +48,8 @@ const SummaryPage = () => {
 
         const { assets } = await getAssetsForSummary(token);
 
+        console.log(assets);
+
         // Group assets by groupId
         const groupedAssets: any = Object.values(
           assets.reduce(
@@ -64,6 +67,7 @@ const SummaryPage = () => {
           )
         );
         setAuctionAssets(groupedAssets);
+
         setLoading(false);
       } catch (error: any) {
         setErrors(error.message);
@@ -73,6 +77,10 @@ const SummaryPage = () => {
 
     fetchAssets();
   }, []);
+
+  useEffect(() => {
+    console.log(auctionAssets);
+  }, [auctionAssets]);
 
   if (errors) {
     return <div className="text-center text-red-500">Error: {errors}</div>;
@@ -137,8 +145,9 @@ const SummaryPage = () => {
                       {asset.group.priceType === "Auction"
                         ? "Starting Bid"
                         : "Fee"}
-                      : ${asset.group.price} {asset.group.unit || ""}
+                      : ${asset.group.price} {asset.group.priceUnit || ""}
                     </p>
+
                     <div className="flex flex-col gap-1 mt-3">
                       {asset.group.wallets.map((wallet, index) => (
                         <div key={index} className="text-14">
