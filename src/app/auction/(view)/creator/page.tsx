@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { Suspense, useState } from "react";
-import Chat from "@/components/Chat";
+import Chat from "@/components/chat/Chat";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import Creator from "@/assets/images/bidder/creator.png";
-import AuctionStatusView from "@/components/AuctionStatusView";
+import AuctionStatusView from "@/components/auctions/AuctionStatusView";
 import CreatorVideoStream from "@/components/ui/CreatorVideoStream";
 import { FadeLoader } from "react-spinners";
 
@@ -18,14 +18,7 @@ export default function BidderViewpage() {
 
   return (
     <Suspense
-      fallback={
-        <FadeLoader
-          height={10}
-          width={3}
-          radius={1}
-          color="#36d7b7"
-        />
-      }
+      fallback={<FadeLoader height={10} width={3} radius={1} color="#36d7b7" />}
     >
       <div className="flex flex-col h-auto mt-[70px] sm:mt-[100px]">
         <div className="flex justify-center items-center max-w-[1280px] mx-auto">
@@ -47,6 +40,8 @@ export default function BidderViewpage() {
               </div>
             </div>
 
+            {/* <AuctionVideo /> */}
+            {/* <LiveKitRoom /> */}
             <div className="flex flex-col lg:flex-row justify-between mt-4">
               <div className="flex flex-col">
                 <div className="flex sm:hidden justify-between items-start pb-3">

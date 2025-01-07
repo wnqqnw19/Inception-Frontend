@@ -1,5 +1,5 @@
 import Image from "next/image";
-import StreamBidderControl from "../StreamBidderControl";
+import StreamBidderControl from "../live-stream/StreamBidderControl";
 
 const BidderVideoStream = () => {
   return (

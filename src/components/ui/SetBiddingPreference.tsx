@@ -9,8 +9,8 @@ interface SetBiddingPreferenceProps {
 
 const SetBiddingPreference = forwardRef(
   ({ groupId }: SetBiddingPreferenceProps, ref) => {
-    const [startingBidCurrency, setStartingBidCurrency] = useState("USDT");
-    const [feeCurrency, setFeeCurrency] = useState("USDT");
+    const [startingBidCurrency, setStartingBidCurrency] = useState("USD");
+    const [feeCurrency, setFeeCurrency] = useState("USD");
 
     const [fee, setFee] = useState("");
     const [startingBid, setStartingBid] = useState("");
@@ -158,10 +158,16 @@ const SetBiddingPreference = forwardRef(
       }),
     }));
 
-
-
-    const handleClickRadio = (option: string) => {
+    const handleOptionChange = (option: string) => {
       setSelectedOption(option);
+
+      if (option === "Auction") {
+        setFee("");
+        setErrors((prev) => ({ ...prev, fee: "" }));
+      } else if (option === "Fixed Fee") {
+        setStartingBid("");
+        setErrors((prev) => ({ ...prev, startingBid: "" }));
+      }
     };
 
     return (
@@ -171,7 +177,7 @@ const SetBiddingPreference = forwardRef(
           <RadioButton
             label="Auction"
             isSelected={selectedOption === "Auction"}
-            onClick={() => handleClickRadio("Auction")}
+            onClick={() => handleOptionChange("Auction")}
           />
           <div className="flex">
             <div className="w-9"></div>
@@ -188,7 +194,7 @@ const SetBiddingPreference = forwardRef(
                     step="0.001"
                     value={startingBid}
                     onChange={(e) => setStartingBid(e.target.value)}
-                    onBlur={validateStartingBid}
+                    // onBlur={validateStartingBid}
                   />
                   <select
                     className="text-16 border rounded-md border-[#01010133] h-[29px] outline-orange-300 px-2"
@@ -196,7 +202,7 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) => setStartingBidCurrency(e.target.value)}
                   >
                     <option value="ETH">ETH</option>
-                    <option value="USDT">USD</option>
+                    <option value="USD">USD</option>
                     <option value="GBP">GBP</option>
                     <option value="CAD">CAD</option>
                     <option value="AUD">AUD</option>
@@ -214,7 +220,7 @@ const SetBiddingPreference = forwardRef(
           <RadioButton
             label="Fixed Fee"
             isSelected={selectedOption === "Fixed Fee"}
-            onClick={() => handleClickRadio("Fixed Fee")}
+            onClick={() => handleOptionChange("Fixed Fee")}
           />
           <div className="flex">
             <div className="w-9"></div>
@@ -231,7 +237,7 @@ const SetBiddingPreference = forwardRef(
                     step="0.001"
                     value={fee}
                     onChange={(e) => setFee(e.target.value)}
-                    onBlur={validateFee}
+                    // onBlur={validateFee}
                   />
                   <select
                     className="text-16 border rounded-md border-[#01010133] h-[29px] outline-orange-300 px-2"
@@ -239,7 +245,7 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) => setFeeCurrency(e.target.value)}
                   >
                     <option value="ETH">ETH</option>
-                    <option value="USDT">USD</option>
+                    <option value="USD">USD</option>
                     <option value="GBP">GBP</option>
                     <option value="CAD">CAD</option>
                     <option value="AUD">AUD</option>
@@ -273,7 +279,7 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) =>
                       handleInputChange(index, "address", e.target.value)
                     }
-                    onBlur={validateWallets}
+                    // onBlur={validateWallets}
                   />
                 </div>
                 <div className="flex md:justify-between items-center gap-2">
@@ -288,7 +294,7 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) =>
                       handleInputChange(index, "percentage", e.target.value)
                     }
-                    onBlur={validateWallets}
+                    // onBlur={validateWallets}
                   />
                   <span className="text-16">%</span>
                 </div>

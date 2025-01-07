@@ -21,6 +21,7 @@ type Asset = {
   groupId: number;
   group: {
     priceType: string;
+    priceUnit: string;
     price: string;
     unit?: string;
     wallets: Wallet[];
@@ -47,6 +48,8 @@ const SummaryPage = () => {
 
         const { assets } = await getAssetsForSummary(token);
 
+        console.log(assets);
+
         // Group assets by groupId
         const groupedAssets: any = Object.values(
           assets.reduce(
@@ -64,6 +67,7 @@ const SummaryPage = () => {
           )
         );
         setAuctionAssets(groupedAssets);
+
         setLoading(false);
       } catch (error: any) {
         setErrors(error.message);
@@ -73,6 +77,10 @@ const SummaryPage = () => {
 
     fetchAssets();
   }, []);
+
+  useEffect(() => {
+    console.log(auctionAssets);
+  }, [auctionAssets]);
 
   if (errors) {
     return <div className="text-center text-red-500">Error: {errors}</div>;
@@ -100,10 +108,10 @@ const SummaryPage = () => {
     <div className="container mx-auto pt-9 sm:pt-11 mt-[100px] max-w-[1200px] px-5 sm:px-10 md:px-16">
       <p className="text-36 mb-10 text-black text-center">Summary</p>
       <div className="flex flex-col gap-5 divide-y divide-gray-500">
-        {auctionAssets.map((group) => (
-          <div key={group.groupId} className="flex flex-col gap-3 py-4">
+        {auctionAssets.map((group, index) => (
+          <div key={index} className="flex flex-col gap-3 py-4">
             <span className="w-fit px-5 py-2 text-xl font-normal rounded-lg bg-[#F26423] text-white">
-              Asset #{group.groupId}
+              Auction Item #{group.groupId}
             </span>
             {group.assets.map((asset, index) => (
               <div
@@ -137,8 +145,9 @@ const SummaryPage = () => {
                       {asset.group.priceType === "Auction"
                         ? "Starting Bid"
                         : "Fee"}
-                      : ${asset.group.price} {asset.group.unit || ""}
+                      : ${asset.group.price} {asset.group.priceUnit || ""}
                     </p>
+
                     <div className="flex flex-col gap-1 mt-3">
                       {asset.group.wallets.map((wallet, index) => (
                         <div key={index} className="text-14">
@@ -178,6 +187,7 @@ const SummaryPage = () => {
           </div>
         ))}
       </div>
+
       <div className="w-full flex justify-end md:pr-[174px] xl:pr-0">
         <div className="flex justify-center lg:justify-end items-end gap-6 my-[40px] sm:my-[45px]">
           <button className="next-button" onClick={handleClickNextButton}>

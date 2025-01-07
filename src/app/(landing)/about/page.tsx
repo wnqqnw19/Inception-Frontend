@@ -5,7 +5,7 @@ import LogoLeftIcon from "@/assets/images/landing/about/logo-left.png";
 import LogoRightIcon from "@/assets/images/landing/about/logo-right.png";
 import DancingImg from "@/assets/images/landing/about/dancing.png";
 
-import FAQAccordition from "@/components/FAQAccordition";
+import FAQAccordition from "@/components/ui/FAQAccordition";
 import faqItems from "@/data/faq-items";
 import ImageRightSection from "@/components/sections/image-right-section";
 

@@ -24,7 +24,7 @@ export const authSlice = createSlice({
     setUserStatus: (
       state,
       action: PayloadAction<{
-        role: string;
+        role?: string;
         isExistingUser?: boolean;
       }>
     ) => {

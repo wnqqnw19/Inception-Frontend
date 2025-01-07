@@ -21,8 +21,9 @@ type Asset = {
 
 type Group = {
   groupId: number;
-  priceType: string;
   price: string;
+  priceUnit: string;
+  priceType: string;
   wallets: Wallet[];
   asset: Asset[];
 };
@@ -54,6 +55,8 @@ const UpcomingAuctionPage = () => {
         if (!token) throw new Error("Token not found in localStorage");
 
         const data = await getUpcomingData(token);
+
+        console.log(data)
         setUpcomingData(data.assets);
         setLoading(false);
       } catch (error: any) {
@@ -142,8 +145,8 @@ const UpcomingAuctionPage = () => {
           </p>
 
           <div className="flex flex-col gap-5 divide-y divide-gray-500">
-            {auction.groups.map((group) => (
-              <div key={group.groupId} className="flex flex-col gap-3 py-4">
+            {auction.groups.map((group, index) => (
+              <div key={index} className="flex flex-col gap-3 py-4">
                 <span className="w-fit px-5 py-2 text-xl font-normal rounded-lg bg-[#F26423] text-white">
                   Asset #{group.groupId}
                 </span>
@@ -183,7 +186,7 @@ const UpcomingAuctionPage = () => {
                           {group.priceType === "Auction"
                             ? "Starting Bid"
                             : "Fee"}
-                          : ${group.price}
+                          : ${group.price} {group.priceUnit}
                         </p>
                       </div>
                     )}
@@ -199,7 +202,7 @@ const UpcomingAuctionPage = () => {
                           {group.priceType === "Auction"
                             ? "Starting Bid"
                             : "Fee"}
-                          : ${group.price}
+                          : ${group.price} {group.priceUnit}
                         </p>
                       </div>
                     )}

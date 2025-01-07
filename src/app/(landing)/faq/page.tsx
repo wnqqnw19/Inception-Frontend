@@ -1,5 +1,5 @@
 import faqItems from "@/data/faq-items";
-import FAQAccordition from "@/components/FAQAccordition";
+import FAQAccordition from "@/components/ui/FAQAccordition";
 
 const FAQPage = () => {
   return (

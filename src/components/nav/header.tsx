@@ -7,7 +7,7 @@ import { usePathname } from "next/navigation";
 import Logo from "@/assets/images/landing/logo.svg";
 import MenuOpenIcon from "@/assets/images/landing/menu-open.svg";
 import MenuCloseIcon from "@/assets/images/landing/menu-close.svg";
-import AuthButton from "../AuthButton";
+import AuthButton from "../ui/AuthButton";
 
 type HeaderProps = {
   isLoggIn: boolean;

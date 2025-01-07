@@ -1,14 +1,15 @@
 "use client";
 
+import React from "react";
 import Image from "next/image";
-import VideoTypeSection from "@/components/auctions/VideoType";
-import ProgressBar from "@/components/ProgressBar";
-import VideoContentCategory from "@/components/ui/VideoContentCategory";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
+import ProgressBar from "@/components/ui/ProgressBar";
+import { Suspense, useMemo, useState } from "react";
+import VideoTypeSection from "@/components/auctions/VideoType";
+import VideoContentCategory from "@/components/ui/VideoContentCategory";
 import ChooseItemsSection from "@/components/auctions/ChooseItems";
 import VideoContentSection from "@/components/auctions/VideoContent";
-import { Suspense, useMemo, useState } from "react";
 import CulinaryArtStyleSection from "@/components/auctions/CulinaryArtStyle";
 import ChooseSportsSection from "@/components/auctions/ChooseSports";
 import LiveCreationSection from "@/components/auctions/LiveCreation";
@@ -17,11 +18,10 @@ import SetBiddingPreferencesSection from "@/components/auctions/SetBiddingPrefer
 import LiveAuctionListItemSection from "@/components/auctions/LiveAuctionListItem";
 import GroupAuctionItemsSection from "@/components/ui/GroupAuctionItems";
 
+import { FadeLoader } from "react-spinners";
 import { ToastContainer, toast } from "react-toastify";
-import React from "react";
 import ScheduleAuctionSection from "@/components/auctions/ScheduleAuction";
 import SocialMediaSection from "@/components/auctions/SocailMedia";
-import { FadeLoader } from "react-spinners";
 
 const CreateAuctionPage = () => {
   const videoContent = useSelector<RootState>(
@@ -82,9 +82,9 @@ const CreateAuctionPage = () => {
         );
     }
 
-    if (
-      ["Art", "Inventing (Patentable)", "Trademarkable"].includes(videoContent)
-    ) {
+    // if (
+    //   ["Art", "Inventing (Patentable)", "Trademarkable"].includes(videoContent)
+    // ) {
       sections.push(
         <LiveCreationSection
           key="LiveCreationSection"
@@ -92,7 +92,7 @@ const CreateAuctionPage = () => {
           handlePrevBtn={handleClickPrevBtn}
         />
       );
-    }
+    // }
 
     sections.push(
       <ChooseItemsToAuctionSection
@@ -164,10 +164,9 @@ const CreateAuctionPage = () => {
             </>
           )}
           {/* Main Part */}
-
           <div className="my-10">
             {React.cloneElement(sections[currentSection], {
-              setCurrentSection, // Pass it as a prop
+              setCurrentSection,
             })}
           </div>
 

@@ -3,11 +3,11 @@
 import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 
+import { useEffect, useState } from "react";
 import SelectedAssetToAuctionItem from "../ui/SelectedAssetToAuctionItem";
 import AssetGroupRadioButton from "./radio/AssetGroupRadioButton";
-import { useEffect, useState } from "react";
-import PreviousNextBtn from "../PreviousNextBtn";
 import { setAssetGroup } from "@/redux/slices/groupSlice";
+import PreviousNextBtn from "./PreviousNextBtn";
 
 interface GroupAuctionItemsSectionProps {
   handleNextBtn: () => void;

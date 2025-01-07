@@ -16,7 +16,7 @@ import {
   setSelectedAssets,
 } from "@/redux/slices/auctionSlice";
 import { Asset } from "next/font/google";
-import PreviousNextBtn from "../PreviousNextBtn";
+import PreviousNextBtn from "../ui/PreviousNextBtn";
 
 type Label = {
   text: string | number;

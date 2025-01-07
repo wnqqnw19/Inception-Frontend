@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import DropdownSection from "@/components/DropdownSection";
+import DropdownSection from "@/components/ui/DropdownSection";
 import sports_content_category from "@/data/sports-content-category";
 import { setSubContent } from "@/redux/slices/auctionSlice";
 import { AppDispatch, RootState } from "@/redux/store";
 import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import PreviousNextBtn from "../PreviousNextBtn";
+import PreviousNextBtn from "../ui/PreviousNextBtn";
 
 interface ChooseSportsSectionProps {
   handleNextBtn: () => void;

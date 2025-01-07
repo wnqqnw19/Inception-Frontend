@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 import Logo from "@/assets/images/landing/logo.svg";
 import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
 
 const initialKycCardData = [
   {
@@ -72,9 +72,9 @@ const SignupTypePage = () => {
     if (selectedCardIndex === 0) {
       router.push(`/auth/kyc_aml`);
     } else if (selectedCardIndex === 1) {
-      router.push(`/auth/kyc`);
+      router.push(`/auth/base_signup`);
     } else if (selectedCardIndex === 2) {
-      router.push(`/auth/signup`);
+      router.push(`/auth/base_signup`);
     } else {
       console.log("No card selected.");
       return;

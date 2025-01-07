@@ -96,15 +96,28 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
           copyright: auctionState.copyrightTitle[assetId]?.title || null,
           term: termsData[assetId]?.selectedTerm || null,
           royalty:
-            `Guaranteed Royalties ${royalties[assetId]?.standardPercentage} to creator` ||
-            `Standard Royalties ${royalties[assetId]?.guaranteedPercentage} to creator` ||
+            (royalties[assetId]?.standardPercentage &&
+              `Guaranteed Royalties ${royalties[assetId]?.standardPercentage} to creator`) ||
+            (royalties[assetId]?.guaranteedPercentage &&
+              `Standard Royalties ${royalties[assetId]?.guaranteedPercentage} to creator`) ||
             "No Creator royalties",
         };
       });
 
+      const price =
+        biddingPreferences[groupId]?.fee ||
+        biddingPreferences[groupId]?.startingBid;
+
       const priceType =
         (biddingPreferences[groupId]?.fee && "Sale") ||
         (biddingPreferences[groupId]?.startingBid && "Auction");
+
+      const priceUnit =
+        (biddingPreferences[groupId]?.fee &&
+          biddingPreferences[groupId]?.feeCurrency) ||
+        (biddingPreferences[groupId]?.startingBid &&
+          biddingPreferences[groupId]?.startingBidCurrency);
+
       // Format wallets for the current group
       const wallets = biddingPreferences[groupId]?.wallets.map(
         (wallet: { address: string; percentage: number }) => ({
@@ -116,7 +129,9 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
       return {
         groupId,
         assets: formattedAssets,
+        price,
         priceType,
+        priceUnit,
         wallets,
       };
     }),

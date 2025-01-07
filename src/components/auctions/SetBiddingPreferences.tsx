@@ -4,7 +4,7 @@ import SetBiddingPreference from "@/components/ui/SetBiddingPreference";
 import SelectedAssetToAuctionItem from "../ui/SelectedAssetToAuctionItem";
 import { useDispatch, useSelector } from "react-redux";
 import { useEffect, useRef, useState } from "react";
-import PreviousNextBtn from "../PreviousNextBtn";
+import PreviousNextBtn from "../ui/PreviousNextBtn";
 import { addBiddingPreferences } from "@/redux/slices/auctionSlice";
 
 interface SetBiddingPreferencesSectionProps {
@@ -84,7 +84,6 @@ const SetBiddingPreferencesSection: React.FC<
 
     setBiddingPreferenceSectionRef.current.map((ref, index) => {
       if (ref) {
-        console.log(ref);
         const startingBidValid =
           ref.selectedOption === "Auction" ? ref.validateStartingBid() : true;
         const feeValid =
@@ -120,28 +119,34 @@ const SetBiddingPreferencesSection: React.FC<
           Set Bidding Preferences
         </p>
 
-        <div className="flex flex-col w-full xl:w-[1140px] h-auto rounded-xl sm:rounded-2xl lg:px-[50px] xl:px-0">
+        <div className="flex flex-col w-full xl:w-[1140px] h-auto rounded-xl sm:rounded-2xl lg:px-[50px] xl:px-0 divide-y-[2px]  divide-[#F2642380]">
           {mergedGroups.map((item: MergedGroup, index: number) => (
-            <div
-              key={index}
-              className="flex flex-col xl:flex-row gap-2 sm:gap-5 my-3"
-            >
-              <div className="flex flex-col gap-2">
-                {item.assets.map((asset: SelectedAsset, subindex: number) => (
-                  <SelectedAssetToAuctionItem
-                    key={subindex}
-                    assetNumber={String(asset.number)}
-                    title={asset.title}
-                    labels={asset.labels}
-                  />
-                ))}
+            <div key={index} className="flex flex-col pt-5 pb-3">
+              {/* <span className="text-xl font-medium">
+                Auction Item #{item.groupId}
+              </span> */}
+              <span className="flex justify-center items-start bg-[#F26423] px-3 py-[5px] gap-1 rounded-[4px] w-fit h-fit text-white text-base leading-[21px] font-medium;">
+                <p>Auction Item #</p>
+                <p> {item.groupId}</p>
+              </span>
+              <div className="flex flex-col xl:flex-row gap-2 sm:gap-5 pt-2">
+                <div className="flex flex-col gap-2">
+                  {item.assets.map((asset: SelectedAsset, subindex: number) => (
+                    <SelectedAssetToAuctionItem
+                      key={subindex}
+                      assetNumber={String(asset.number)}
+                      title={asset.title}
+                      labels={asset.labels}
+                    />
+                  ))}
+                </div>
+                <SetBiddingPreference
+                  ref={(el) => {
+                    setBiddingPreferenceSectionRef.current[index] = el;
+                  }}
+                  groupId={index}
+                />
               </div>
-              <SetBiddingPreference
-                ref={(el) => {
-                  setBiddingPreferenceSectionRef.current[index] = el;
-                }}
-                groupId={index}
-              />
             </div>
           ))}
         </div>

@@ -31,7 +31,6 @@ export const loginOrRegister = async ({
     console.log(response);
     return {
       user: response.data.user,
-      role: response.data.role,
       isLoggedIn: response.data.isLoggedIn,
       isExistingUser: response.data.isExistingUser,
     };

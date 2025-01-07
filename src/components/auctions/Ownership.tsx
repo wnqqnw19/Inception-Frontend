@@ -1,6 +1,6 @@
 "use client";
 
-import OwnershipDropdown from "@/components/OnwershipDropdown";
+import OwnershipDropdown from "@/components/ui/OnwershipDropdown";
 import { useState } from "react";
 
 const OwnerShipSection = () => {

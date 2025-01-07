@@ -10,12 +10,12 @@ import writing_style_items from "@/data/writing-style-items";
 import visual_art_craft_items from "@/data/visual-art-craft-items";
 import paint_draw_items from "@/data/paint-draw-items";
 import patentable_items from "@/data/patentable-items";
-import SearchBar, { SearchBarRef } from "@/components/SearchBar";
+import SearchBar, { SearchBarRef } from "@/components/ui/SearchBar";
 import RadioButtonWithHashtag from "@/components/ui/radio/RadioButtonWithHashtag";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import performance_arts from "@/data/performance-arts";
-import PreviousNextBtn from "../PreviousNextBtn";
+import PreviousNextBtn from "../ui/PreviousNextBtn";
 import dance_items from "@/data/dance-items";
 import art_items from "@/data/art-items";
 
