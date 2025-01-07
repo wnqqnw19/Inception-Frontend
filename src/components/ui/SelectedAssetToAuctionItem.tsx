@@ -27,14 +27,14 @@ const SelectedAssetToAuctionItem: React.FC<SelectedAssetToAuctionItemProps> = ({
               <p>Asset:</p>
               <p> {title}</p>
             </span>
-            <Image
+            {/* <Image
               src="/creator/asset-close.svg"
               alt="Asset Close"
               width={16}
               height={16}
               onClick={onClose}
               className="cursor-pointer"
-            />
+            /> */}
           </div>
           <div className="flex flex-col text-16">
             {/* <p>{title}</p> */}
@@ -42,9 +42,9 @@ const SelectedAssetToAuctionItem: React.FC<SelectedAssetToAuctionItemProps> = ({
               {labels.map((label, index) => (
                 <span
                   key={index}
-                  style={{
-                    color: label.text_color,
-                  }}
+                  // style={{
+                  //   color: label.text_color,
+                  // }}
                   className="px-2"
                 >
                   {label.text}

@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.1",
-    "@livekit/components-react": "^2.6.10",
+    "@livekit/components-react": "^2.6.11",
     "@livekit/components-styles": "^1.1.4",
     "@prisma/client": "^6.1.0",
     "@reduxjs/toolkit": "^2.3.0",

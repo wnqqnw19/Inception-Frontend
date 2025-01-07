@@ -145,8 +145,8 @@ const UpcomingAuctionPage = () => {
           </p>
 
           <div className="flex flex-col gap-5 divide-y divide-gray-500">
-            {auction.groups.map((group) => (
-              <div key={group.groupId} className="flex flex-col gap-3 py-4">
+            {auction.groups.map((group, index) => (
+              <div key={index} className="flex flex-col gap-3 py-4">
                 <span className="w-fit px-5 py-2 text-xl font-normal rounded-lg bg-[#F26423] text-white">
                   Asset #{group.groupId}
                 </span>

@@ -82,9 +82,9 @@ const CreateAuctionPage = () => {
         );
     }
 
-    if (
-      ["Art", "Inventing (Patentable)", "Trademarkable"].includes(videoContent)
-    ) {
+    // if (
+    //   ["Art", "Inventing (Patentable)", "Trademarkable"].includes(videoContent)
+    // ) {
       sections.push(
         <LiveCreationSection
           key="LiveCreationSection"
@@ -92,7 +92,7 @@ const CreateAuctionPage = () => {
           handlePrevBtn={handleClickPrevBtn}
         />
       );
-    }
+    // }
 
     sections.push(
       <ChooseItemsToAuctionSection

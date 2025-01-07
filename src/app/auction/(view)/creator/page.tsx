@@ -40,6 +40,8 @@ export default function BidderViewpage() {
               </div>
             </div>
 
+            {/* <AuctionVideo /> */}
+            {/* <LiveKitRoom /> */}
             <div className="flex flex-col lg:flex-row justify-between mt-4">
               <div className="flex flex-col">
                 <div className="flex sm:hidden justify-between items-start pb-3">
@@ -73,7 +75,7 @@ export default function BidderViewpage() {
                 </div>
 
                 <div className="flex flex-col md:flex-row gap-4 mt-4">
-                  {/* <AuctionStatusView /> */}
+                  <AuctionStatusView />
                 </div>
               </div>
 
