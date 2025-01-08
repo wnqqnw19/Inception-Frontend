@@ -61,7 +61,7 @@ body {
 }
 
 .input-main {
-  @apply  p-3 border rounded-md border-[#01010133] outline-orange-300;
+  @apply p-3 border rounded-md border-[#01010133] outline-orange-300;
 }
 
 .input-style {
@@ -145,4 +145,8 @@ body {
 
 .box-select-gradient-border {
   @apply to-[#FEE403] from-[#F26423];
+}
+
+.lk-room-container {
+  height: 73vh !important;
 }
