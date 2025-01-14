@@ -7,7 +7,6 @@ import {
   formatChatMessageLinks,
   LiveKitRoom,
   LocalUserChoices,
-  PreJoin,
   VideoConference,
 } from "@livekit/components-react";
 import {
@@ -32,42 +31,32 @@ export function PageClientImpl(props: {
   hq: boolean;
   codec: VideoCodec;
 }) {
-  const [preJoinChoices, setPreJoinChoices] = React.useState<
-    LocalUserChoices | undefined
-  >(undefined);
-  const preJoinDefaults = React.useMemo(() => {
-    return {
-      username: "",
-      videoEnabled: true,
-      audioEnabled: true,
-    };
-  }, []);
   const [connectionDetails, setConnectionDetails] = React.useState<
     ConnectionDetails | undefined
   >(undefined);
 
-  const handlePreJoinSubmit = React.useCallback(
-    async (values: LocalUserChoices) => {
-      setPreJoinChoices(values);
-      const url = new URL(CONN_DETAILS_ENDPOINT, window.location.origin);
+  const fetchConnectionDetails = React.useCallback(async () => {
+    const url = new URL(CONN_DETAILS_ENDPOINT, window.location.origin);
 
-      url.searchParams.append("roomName", props.roomName);
-      url.searchParams.append("participantName", values.username);
-      if (props.region) {
-        url.searchParams.append("region", props.region);
-      }
+    url.searchParams.append("roomName", props.roomName);
+    url.searchParams.append("participantName", "AdamBrodi19");
+    if (props.region) {
+      url.searchParams.append("region", props.region);
+    }
 
+    try {
       const connectionDetailsResp = await fetch(url.toString());
+      console.log(connectionDetailsResp);
       const connectionDetailsData = await connectionDetailsResp.json();
       setConnectionDetails(connectionDetailsData);
-    },
-    []
-  );
+    } catch (error) {
+      console.error("Error fetching connection details:", error);
+    }
+  }, [props.roomName, props.region]);
 
-  const handlePreJoinError = React.useCallback(
-    (e: any) => console.error(e),
-    []
-  );
+  React.useEffect(() => {
+    fetchConnectionDetails();
+  }, [fetchConnectionDetails]);
 
   return (
     <main
@@ -75,19 +64,20 @@ export function PageClientImpl(props: {
       style={{ height: "100%" }}
       className="mt-[100px]"
     >
-      {connectionDetails === undefined || preJoinChoices === undefined ? (
+      {connectionDetails === undefined ? (
         <div style={{ display: "grid", placeItems: "center", height: "100%" }}>
-          <PreJoin
-            defaults={preJoinDefaults}
-            onSubmit={handlePreJoinSubmit}
-            onError={handlePreJoinError}
-            userLabel="AdamBrodi19"
-          />
+          <p>Loading connection details...</p>
         </div>
       ) : (
         <VideoConferenceComponent
           connectionDetails={connectionDetails}
-          userChoices={preJoinChoices}
+          userChoices={{
+            username: "AdamBrodi19",
+            videoEnabled: true,
+            audioEnabled: true,
+            videoDeviceId: "default", // Set a valid video device ID
+            audioDeviceId: "default", // Set a valid audio device ID
+          }}
           options={{ codec: props.codec, hq: props.hq }}
         />
       )}
@@ -180,7 +170,10 @@ function VideoConferenceComponent(props: {
   }, []);
 
   const router = useRouter();
-  const handleOnLeave = React.useCallback(() => router.push("/"), [router]);
+  const handleOnLeave = React.useCallback(
+    () => router.push("/auction/creator"),
+    [router]
+  );
   const handleError = React.useCallback((error: Error) => {
     console.error(error);
     alert(
@@ -194,6 +187,11 @@ function VideoConferenceComponent(props: {
     );
   }, []);
 
+  console.log("participanTtoken:", props.connectionDetails.participantToken);
+  localStorage.setItem(
+    "participanTtoken",
+    props.connectionDetails.participantToken
+  );
   return (
     <>
       <LiveKitRoom

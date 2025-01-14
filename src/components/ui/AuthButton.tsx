@@ -30,12 +30,9 @@ const AuthButton = () => {
     const fetchAddress = async () => {
       if (provider) {
         try {
-          console.log("Provider with Fetch Address");
           const ethersProvider = new ethers.BrowserProvider(provider as any);
           const signer = await ethersProvider.getSigner();
           const walletAddress = await signer.getAddress();
-
-          localStorage.setItem("walletAddress", walletAddress);
 
           if (walletAddress) {
             const {
@@ -56,6 +53,9 @@ const AuthButton = () => {
             });
             dispatch(setLoading(true));
             setUser(user);
+
+            localStorage.setItem("username", name);
+            localStorage.setItem("walletAddress", walletAddress);
             localStorage.setItem("token", token);
 
             const userStatus = await loginOrRegister({

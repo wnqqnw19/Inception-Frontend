@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Suspense, useState } from "react";
-import Chat from "@/components/chat/Chat";
+import { Suspense, useEffect, useState } from "react";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import Creator from "@/assets/images/bidder/creator.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
@@ -11,10 +10,26 @@ import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import BidderVideoStream from "@/components/ui/BidderViewStream";
 import { FadeLoader } from "react-spinners";
 import BidderCarousel from "@/components/ui/carousel/BidderCarousel";
+// import CustomRoomConnection from "@/components/live-stream/bidder/CustomRoomConnection";
+import LiveStreamViewer from "@/components/live-stream/bidder/LiveStreamViewer";
+import { useRouter } from "next/navigation";
+import {
+  connectToWebSocket,
+  disconnectWebSocket,
+  getRoomName,
+} from "@/services/webSocketService";
+import { useDispatch, useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
+import { io } from "socket.io-client";
+import { Chat } from "@/components/chat/Chat";
+import LiveRoom from "@/components/live-stream/creator/LiveRoom";
+import Countdown from "@/components/auctions/Countdown";
 
 export default function BidderViewpage() {
+  const router = useRouter();
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
+  const [isHiddenShowBtn, setIsHiddenShowBtn] = useState(false);
 
   const handleBidClick = () => {
     setIsAuctionModalOpen(true);
@@ -31,6 +46,58 @@ export default function BidderViewpage() {
 
   const handleCloseCustomBidModal = () => {
     setIsCustomBidModalOpen(false);
+  };
+
+  const liveKitUrl = "wss://inceptiontest-l93sw7n7.livekit.cloud";
+  // let token = localStorage.getItem("participantToken") || "";
+  let token = "exampletoken";
+  const codec = "vp9";
+
+  const streamUrl = liveKitUrl;
+  const [roomName, setRoomName] = useState("");
+  const [streamType, setStreamType] = useState<number>(0);
+
+  useEffect(() => {
+    const videoType = localStorage.getItem("videoType");
+    if (videoType) {
+      const parsedVideoType = parseInt(videoType, 10); // Convert string to a number
+      console.log("streamType:", parsedVideoType);
+      setStreamType(parsedVideoType);
+    }
+  }, []);
+
+  // useEffect(() => {
+  // const roomName = useSelector(
+  //   (state: RootState) => state.stream.roomName
+  // ) as string;
+
+  // setRoomName(createdRoomName);
+  // }, []);
+  const socketServerUrl = "http://localhost:4000";
+
+  useEffect(() => {
+    connectToWebSocket(socketServerUrl);
+
+    console.log(connectToWebSocket(socketServerUrl));
+
+    return () => {
+      disconnectWebSocket();
+    };
+  }, []);
+
+  const onShowStream = () => {
+    const roomName = "ykrl-24jb";
+    router.push(`/auction/rooms/${roomName}`);
+  };
+
+  const handleShowLive = () => {
+    setRoomName("abc");
+    setIsHiddenShowBtn(true);
+  };
+
+  const onLeaveEvent = () => {
+    setRoomName("");
+    setIsHiddenShowBtn(false);
   };
 
   return (
@@ -94,26 +161,52 @@ export default function BidderViewpage() {
                     </div>
                   </div>
                 </div>
-                <div className="flex flex-col sm:flex-row gap-6 relative">
-                  <BidderVideoStream />
+
+                <div className="w-[1000px] h-[528px] bg-[#1a1919] rounded-2xl flex justify-center items-center">
+                  {!isHiddenShowBtn && (
+                    <button
+                      onClick={handleShowLive}
+                      className="w-[200px] h-[60px] bg-[#323233] text-white text-xl font-medium rounded-2xl"
+                    >
+                      Show Live
+                    </button>
+                  )}
+                  {/* <Countdown /> */}
+                  {roomName && (
+                    <>
+                      {streamType === 2 ? (
+                        <LiveRoom
+                          roomName={roomName}
+                          onLeaveEvent={onLeaveEvent}
+                        />
+                      ) : (
+                        <LiveStreamViewer
+                          liveKitUrl={streamUrl}
+                          roomName={roomName}
+                          token={token}
+                          onShowStream={onShowStream}
+                        />
+                      )}
+                    </>
+                  )}
+                </div>
+
+                {/* <div className="flex flex-col sm:flex-row gap-6 relative"> */}
+                {/* <BidderVideoStream />
                   <Image
                     src={Creator}
                     alt="Creator"
                     width={173}
                     height={97}
                     className="rounded-xl absolute w-[104px] sm:w-[173px] h-[59px] sm:h-[97px] top-2 sm:top-[22px] left-2 sm:left-[22px] border-[2px] border-[#0CF681]"
-                  />
-                </div>
+                  /> */}
+                {/* </div> */}
 
                 <BidderCarousel />
               </div>
 
               <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
-                <Chat
-                  toggleChat={function (): void {
-                    throw new Error("Function not implemented.");
-                  }}
-                />
+                <Chat />
                 <button className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]">
                   {" "}
                   <Image

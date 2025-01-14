@@ -56,7 +56,6 @@ const UpcomingAuctionPage = () => {
 
         const data = await getUpcomingData(token);
 
-        console.log(data)
         setUpcomingData(data.assets);
         setLoading(false);
       } catch (error: any) {

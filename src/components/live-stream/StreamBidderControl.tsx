@@ -2,11 +2,12 @@ import Image from "next/image";
 
 type ProgressBarProps = {
   progress: number;
+  onShowStream: () => void;
 };
 
-const StreamBidderControl = ({ progress }: ProgressBarProps) => {
+const StreamBidderControl = ({ progress, onShowStream }: ProgressBarProps) => {
   return (
-    <div className="w-full absolute bottom-0">
+    <div className="w-full absolute -bottom-[10px]">
       <div className="w-full px-4 sm:px-[5px]">
         <div className="relative h-1 sm:h-2 mx-auto bg-[#A3A3A3] rounded-full overflow-hidden">
           <div
@@ -16,7 +17,7 @@ const StreamBidderControl = ({ progress }: ProgressBarProps) => {
         </div>
       </div>
       <div className="py-1 sm:py-4">
-        <div className="max-w-[932px] px-4 flex justify-between">
+        <div className="w-full px-4 flex justify-between">
           <div className="flex gap-2 sm:gap-5">
             <div className="flex gap-2 sm:gap-5">
               <Image
@@ -32,6 +33,7 @@ const StreamBidderControl = ({ progress }: ProgressBarProps) => {
                 width={32}
                 height={32}
                 className="cursor-pointer w-4 sm:w-8"
+                onClick={onShowStream}
               />
               <Image
                 src="/bidder/stream-control/next.svg"
@@ -57,42 +59,50 @@ const StreamBidderControl = ({ progress }: ProgressBarProps) => {
               </div>
             </div>
           </div>
-          <div className="flex gap-2 sm:gap-5">
-            <Image
-              src="/bidder/stream-control/closed-caption.svg"
-              alt="Caption Close"
-              width={32}
-              height={32}
-              className="cursor-pointer w-4 sm:w-8"
-            />
-            <Image
-              src="/bidder/stream-control/setting.svg"
-              alt="Setting"
-              width={32}
-              height={32}
-              className="cursor-pointer w-4 sm:w-8"
-            />
-            <Image
-              src="/bidder/stream-control/miniplayer.svg"
-              alt="Min Screen"
-              width={32}
-              height={32}
-              className="cursor-pointer w-4 sm:w-8"
-            />
-            <Image
-              src="/bidder/stream-control/fullscreen-outline.svg"
-              alt="Full Screen Outline"
-              width={32}
-              height={32}
-              className="cursor-pointer w-4 sm:w-8"
-            />
-            <Image
-              src="/bidder/stream-control/fullscreen.svg"
-              alt="Full Screen"
-              width={32}
-              height={32}
-              className="cursor-pointer w-4 sm:w-8"
-            />
+          <div className="flex sm:gap-5">
+            <div className="flex gap-2 sm:gap-5">
+              <Image
+                src="/bidder/stream-control/closed-caption.svg"
+                alt="Caption Close"
+                width={32}
+                height={32}
+                className="cursor-pointer w-4 sm:w-8"
+              />
+              <Image
+                src="/bidder/stream-control/setting.svg"
+                alt="Setting"
+                width={32}
+                height={32}
+                className="cursor-pointer w-4 sm:w-8"
+              />
+              <Image
+                src="/bidder/stream-control/miniplayer.svg"
+                alt="Min Screen"
+                width={32}
+                height={32}
+                className="cursor-pointer w-4 sm:w-8"
+              />
+              <Image
+                src="/bidder/stream-control/fullscreen-outline.svg"
+                alt="Full Screen Outline"
+                width={32}
+                height={32}
+                className="cursor-pointer w-4 sm:w-8"
+              />
+              <Image
+                src="/bidder/stream-control/fullscreen.svg"
+                alt="Full Screen"
+                width={32}
+                height={32}
+                className="cursor-pointer w-4 sm:w-8"
+              />
+            </div>
+            <div
+              className="flex justify-center items-center w-[119px] h-[44px] bg-white rounded-xl text-black text-center text-base font-bold leading-[21px] cursor-pointer
+            "
+            >
+              Show Chat
+            </div>
           </div>
         </div>
       </div>

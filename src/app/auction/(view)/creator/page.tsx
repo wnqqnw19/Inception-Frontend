@@ -1,40 +1,76 @@
 "use client";
 
 import Image from "next/image";
-import { Suspense, useState } from "react";
-import Chat from "@/components/chat/Chat";
+import { Suspense, useEffect, useState } from "react";
+// import Chat from "@/components/chat/Chat";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import Creator from "@/assets/images/bidder/creator.png";
 import AuctionStatusView from "@/components/auctions/AuctionStatusView";
 import { FadeLoader } from "react-spinners";
 import { useRouter } from "next/navigation";
 import { generateRoomId } from "@/utils/client";
+import CreatorVideoStream from "@/components/ui/CreatorVideoStream";
+import { setRoomName } from "@/redux/slices/streamSlice";
+import { useDispatch } from "react-redux";
+import { createRoomName } from "@/services/streamService";
+import LiveRoom from "@/components/live-stream/creator/LiveRoom";
+import { Chat } from "@/components/chat/Chat";
+import CountdownToAuction from "@/components/auctions/Countdown";
+import { getStartDateOfAuction } from "@/services/auctionService";
 
 export default function BidderViewpage() {
   const router = useRouter();
+  const dispatch = useDispatch();
   const [isChatVisible, setIsChatVisible] = useState(true);
+  const [roomName, setRoomName] = useState("");
+  const [isHiddenStartBtn, setIsHiddenStartBtn] = useState(true);
+  const [targetTime, setTargetTime] = useState<Date>(new Date());
+  useEffect(() => {
+    const token = localStorage.getItem("token") as string;
+
+    const fetchDate = async () => {
+      try {
+        const date = await getStartDateOfAuction(token);
+        setTargetTime(date);
+      } catch (error) {
+        console.error("Error fetching date:", error);
+      }
+    };
+  }, []);
 
   const toggleChatVisibility = () => {
     setIsChatVisible((prev) => !prev);
   };
 
-  const startToShow = () => {
-    router.push(`/auction/rooms/${generateRoomId()}`);
+  const onLeaveEvent = () => {
+    setRoomName("");
+    setIsHiddenStartBtn(true);
+  };
+
+  const startToShow = async () => {
+    // const newRoomName = generateRoomId();
+    // setRoomName(newRoomName);
+    // setIsHiddenStartBtn(false);
+    // const newRoomName = await createRoomName();
+    setRoomName("abc");
+    setIsHiddenStartBtn(false);
+    // dispatch(setRoomName(roomName));
+    // router.push(`/auction/rooms/${roomName}`);
   };
 
   return (
     <Suspense
       fallback={<FadeLoader height={10} width={3} radius={1} color="#36d7b7" />}
     >
-      <div className="flex flex-col h-auto mt-[70px] sm:mt-[100px]">
-        <div className="flex justify-center items-center max-w-[1280px] mx-auto">
-          <main className="w-[375px] sm:w-full pt-1 sm:pt-8">
+      <div className="flex flex-col h-auto mt-[70px] sm:mt-[100px] w-full flex-grow">
+        <div className="flex justify-center items-center max-w-[1280px] mx-auto h-full">
+          <main className="w-[375px] sm:w-full pt-1 sm:pt-2 h-full">
             <div className="hidden sm:flex justify-between items-center">
               <p className="text-black text-4xl font-medium leading-[47px]">
                 Sailor Twift - New Pop Song
               </p>
               <div className="flex gap-[7px]">
-                <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
+                {/* <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
                   <Image src={MdiEye} alt="Eye" width={16} height={16} />
                   <p className="text-xs leading-4 font-semibold">3K+</p>
                 </div>
@@ -42,12 +78,31 @@ export default function BidderViewpage() {
                   <p className="text-white font-medium text-xl leading-[26px]">
                     Live
                   </p>
-                </div>
+                </div> */}
+                <CountdownToAuction targetTime={targetTime} />
               </div>
             </div>
 
-            <div className="flex flex-col lg:flex-row justify-between mt-4">
-              <div className="flex flex-col h-[60vh] justify-between items-center">
+            <div className="flex flex-col lg:flex-row justify-between mt-1">
+              <div className="flex flex-col h-full justify-between items-center">
+                <div className="w-[1000px] h-[528px] bg-[#1a1919] rounded-2xl flex justify-center items-center">
+                  {isHiddenStartBtn && (
+                    <button
+                      onClick={startToShow}
+                      className="w-[200px] h-[60px] bg-[#323233] text-white text-xl font-medium rounded-2xl"
+                    >
+                      Start Live
+                    </button>
+                  )}
+                  {roomName && (
+                    <>
+                      <LiveRoom
+                        roomName={roomName}
+                        onLeaveEvent={onLeaveEvent}
+                      />
+                    </>
+                  )}
+                </div>
                 {/* <div className="flex sm:hidden justify-between items-start pb-3">
                   <p className="text-black text-xl font-medium leading-[26px] max-w-[194px]">
                     Sailor Twift <br /> New Pop Song
@@ -68,6 +123,7 @@ export default function BidderViewpage() {
                   <CreatorVideoStream
                     toggleChat={toggleChatVisibility}
                     isChatVisible={isChatVisible}
+                    startLive={startToShow}
                   />
                   <Image
                     src={Creator}
@@ -78,22 +134,15 @@ export default function BidderViewpage() {
                   />
                 </div> */}
 
-                <button
-                  style={{ marginTop: "1rem" }}
-                  className="w-[300px] h-[60px] font-normal text-lg border border-gray-400 rounded-lg"
-                  onClick={startToShow}
-                >
-                  Start to Show
-                </button>
-
                 <div className="flex flex-col md:flex-row gap-4 mt-4">
                   <AuctionStatusView />
                 </div>
               </div>
 
-              {/* <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
-                {isChatVisible && <Chat toggleChat={toggleChatVisibility} />}
-              </div> */}
+              <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
+                {/* {isChatVisible && <Chat toggleChat={toggleChatVisibility} />} */}
+                <Chat />
+              </div>
             </div>
           </main>
         </div>

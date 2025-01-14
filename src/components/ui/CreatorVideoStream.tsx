@@ -3,11 +3,13 @@ import StreamCreatorControl from "../live-stream/StreamCreatorControl";
 
 type VideoPlayerProps = {
   toggleChat: () => void;
+  startLive: () => void;
   isChatVisible: boolean;
 };
 
 const CreatorVideoStream: React.FC<VideoPlayerProps> = ({
   toggleChat,
+  startLive,
   isChatVisible,
 }) => {
   return (
@@ -21,6 +23,7 @@ const CreatorVideoStream: React.FC<VideoPlayerProps> = ({
       />
       <StreamCreatorControl
         toggleChat={toggleChat}
+        startLive={startLive}
         isChatVisible={isChatVisible}
       />
     </div>

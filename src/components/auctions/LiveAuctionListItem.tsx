@@ -57,6 +57,8 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     reminders,
   } = auctionState;
 
+  if (videoType) localStorage.setItem("videoType", String(videoType));
+
   const groupAssets = useSelector(
     (state: RootState) => state.groupAsset.groupedAssets
   );
