@@ -5,7 +5,19 @@ import KebabMenu from "@/assets/images/bidder/kebab.svg";
 import CancelBtn from "@/assets/images/bidder/cancel.svg";
 import SendIcon from "@/assets/images/bidder/send.svg";
 import Avatar from "@/assets/images/bidder/avatar.svg";
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+
+import io from "socket.io-client";
+
+const serverUrl = "http://localhost:4000";
+
+const socket = io(serverUrl, {
+  transports: ["websocket"],
+});
+
+socket.on("connect", () => {
+  console.log("Connected to WebSocket server:", socket?.id);
+});
 
 function ChatMessage({
   message,
@@ -17,12 +29,16 @@ function ChatMessage({
   return (
     <div
       className={`flex gap-2 items-start break-words w-[220px] ${
-        isLocal ? "self-end" : ""
+        isLocal ? "" : ""
       }`}
     >
-      {!isLocal && (
+      {!isLocal ? (
         <div className="flex items-center justify-center w-8 h-8 rounded-full bg-gray-300 text-black">
           {message[0].toUpperCase()}
+        </div>
+      ) : (
+        <div className="flex items-center justify-center w-8 h-8 rounded-full bg-blue-300 text-black">
+          Y
         </div>
       )}
       <div className="flex flex-col">
@@ -40,38 +56,40 @@ function ChatMessage({
 }
 
 export function Chat() {
-  const inputRef = useRef<HTMLTextAreaElement>(null);
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState<
     { message: string; isLocal: boolean }[]
   >([]);
 
+  useEffect(() => {
+    socket.on("receive_message", (data) => {
+      setMessages((prevMessages) => [...prevMessages, data]);
+    });
+
+    return () => {
+      socket.off("receive_message");
+    };
+  }, []);
+
   const filteredMessages = useMemo(() => {
-    // Remove duplicates if needed
     const uniqueMessages = Array.from(new Set(messages.map((m) => m.message)));
     return uniqueMessages
       .map((msg) => messages.find((m) => m.message === msg))
       .filter(
         (msg): msg is { message: string; isLocal: boolean } => msg !== undefined
-      ); // Type guard ensures `msg` is not undefined
+      );
   }, [messages]);
 
   const onSend = () => {
     if (draft.trim()) {
-      setMessages([...messages, { message: draft, isLocal: true }]);
+      const messageData = { message: draft, isLocal: true };
+      const sendMessage = { message: draft, isLocal: false };
+      setMessages([...messages, messageData]);
+      socket.emit("send_message", sendMessage);
       setDraft("");
     }
   };
 
-  const handleInputChange = (e: React.ChangeEvent<HTMLTextAreaElement>) => {
-    setDraft(e.target.value);
-
-    // Dynamically adjust height based on content
-    if (inputRef.current) {
-      inputRef.current.style.height = "40px"; // Reset height
-      inputRef.current.style.height = `${inputRef.current.scrollHeight}px`; // Adjust height
-    }
-  };
   return (
     <div className="w-[343px] sm:w-[291px]">
       {/* Chat Header */}
@@ -122,19 +140,6 @@ export function Chat() {
                   }
                 }}
               />
-              {/* <textarea
-                ref={inputRef}
-                className="pl-9 w-full sm:w-[265px] h-[40px] max-h-[120px] overflow-y-auto resize-none rounded-full placeholder:pl-5 focus:outline-none"
-                placeholder="Say something..."
-                value={draft}
-                onChange={handleInputChange}
-                onKeyUp={(e) => {
-                  if (e.key === "Enter" && !e.shiftKey) {
-                    e.preventDefault();
-                    onSend();
-                  }
-                }}
-              /> */}
               <Image
                 src={Avatar}
                 alt="Avatar"
