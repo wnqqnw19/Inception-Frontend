@@ -2,6 +2,7 @@ import Image from "next/image";
 import StreamBidderControl from "../live-stream/StreamBidderControl";
 
 const BidderVideoStream = () => {
+  const showStream = () => {};
   return (
     <div className="w-full relative">
       <Image
@@ -11,7 +12,7 @@ const BidderVideoStream = () => {
         height={451}
         className="rounded-2xl"
       />
-      <StreamBidderControl progress={15} />
+      <StreamBidderControl progress={15} onShowStream={showStream} />
     </div>
   );
 };

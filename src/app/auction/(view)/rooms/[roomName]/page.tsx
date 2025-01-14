@@ -3,6 +3,12 @@ import * as React from "react";
 import { PageClientImpl } from "./PageClientImpl";
 import { isVideoCodec } from "@/lib/validation/room/types";
 import { useParams, useSearchParams } from "next/navigation";
+// import { useEffect } from "react";
+// import {
+//   connectToWebSocket,
+//   disconnectWebSocket,
+//   joinRoom,
+// } from "@/services/webSocketService";
 
 export default function Page() {
   const params = useParams();
@@ -25,11 +31,13 @@ export default function Page() {
   const region = searchParams.region;
 
   return (
-    <PageClientImpl
-      roomName={roomName}
-      region={region}
-      hq={hq}
-      codec={codec}
-    />
+    <>
+      <PageClientImpl
+        roomName={roomName}
+        region={region}
+        hq={hq}
+        codec={codec}
+      />
+    </>
   );
 }

@@ -11,7 +11,7 @@ export default function AuctionLayout({
   children: React.ReactNode;
 }) {
   return (
-    <section className="relative mt-[70px] sm:mt-[100px]">
+    <section className="relative mt-[70px] sm:mt-[100px] w-full">
       <Image
         src={LogoRound}
         alt="Logo Icon"

@@ -181,3 +181,9 @@ export function SettingsMenu(props: SettingsMenuProps) {
     </div>
   );
 }
+
+export type RoomMetadata = {
+  creator_identity: string;
+  enable_chat: boolean;
+  allow_participation: boolean;
+};

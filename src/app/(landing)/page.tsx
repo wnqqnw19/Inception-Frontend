@@ -88,7 +88,7 @@ export default function Home() {
               hideProgressBar={true}
               draggable
             />
-            <section className="flex justify-center relative">
+            <section className="flex justify-center relative w-full">
               <Image
                 src={HeroBackgroundImg}
                 alt="Hero Background Image"
