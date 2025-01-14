@@ -137,7 +137,7 @@ export function Chat() {
           <div className="relative ">
             {showEmojiPicker && (
               <div className="absolute bottom-[55px] right-0 z-10">
-                <Picker data={data} onEmojiSelect={addEmoji} />
+                <Picker data={data} onEmojiSelect={addEmoji} emojiSize={18} />
               </div>
             )}
             <div className="flex items-center p-2 border-t">
