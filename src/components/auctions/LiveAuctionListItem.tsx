@@ -28,6 +28,8 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   handlePrevBtn,
 }) => {
   const token = localStorage.getItem("token");
+  const walletAddress = localStorage.getItem("walletAddress");
+
   const router = useRouter();
 
   const [loading, setLoading] = useState(false);
@@ -66,6 +68,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   // Format Data by Asset Unit
   const formattedData = {
     token,
+    walletAddress,
     videoType,
     videoContent,
     subContent,
