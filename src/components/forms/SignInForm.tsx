@@ -5,7 +5,6 @@ import { useState } from "react";
 import "react-toastify/dist/ReactToastify.css";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-const API_BASE_URL = "http://127.0.0.1:5000/api";
 
 interface FormData {
   email: string;

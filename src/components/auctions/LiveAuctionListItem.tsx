@@ -9,7 +9,7 @@ import { RootState } from "@/redux/store";
 import { createAuction } from "@/services/auctionService";
 import { toast, ToastContainer } from "react-toastify";
 
-const API_BASE_URL = "http://127.0.0.1:5000/api";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 type FormData = {
   age: number | "";
