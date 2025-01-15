@@ -1,7 +1,7 @@
 import Image from "next/image";
 import FooterLogo from "@/assets/images/footer_logo.svg";
 import LinkedInSvg from "@/assets/images/linkedin.svg";
-import InstagramSvg from "@/assets/images/Instagram.svg";
+import InstagramSvg from "@/assets/images/instagram.svg";
 import FacebookSvg from "@/assets/images/facebook.svg";
 
 export default function ViewFooter() {
