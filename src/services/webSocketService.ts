@@ -24,11 +24,6 @@ export const connectToWebSocket = (serverUrl: string) => {
       }
     );
 
-    // socket.on("isLiveRoomName", (message: string) => {
-    //   console.log(message);
-    //   return message;
-    // });
-
     socket.on("roomJoined", (message: string) => {
       console.log(message);
     });

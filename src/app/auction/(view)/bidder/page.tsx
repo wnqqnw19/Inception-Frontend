@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, use, useEffect, useState } from "react";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import Creator from "@/assets/images/bidder/creator.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
@@ -24,6 +24,7 @@ import { io } from "socket.io-client";
 import { Chat } from "@/components/chat/Chat";
 import LiveRoom from "@/components/live-stream/creator/LiveRoom";
 import Countdown from "@/components/auctions/Countdown";
+import { getStreamStatus } from "@/services/streamService";
 
 export default function BidderViewpage() {
   const router = useRouter();
@@ -50,17 +51,17 @@ export default function BidderViewpage() {
 
   const liveKitUrl = "wss://inceptiontest-l93sw7n7.livekit.cloud";
   // let token = localStorage.getItem("participantToken") || "";
-  let token = "exampletoken";
   const codec = "vp9";
 
-  const streamUrl = liveKitUrl;
+  const [serverUrl, setServerUrl] = useState("wss://inceptiontest-l93sw7n7.livekit.cloud");
+  const [token, setToken] = useState("");
   const [roomName, setRoomName] = useState("");
   const [streamType, setStreamType] = useState<number>(0);
 
   useEffect(() => {
     const videoType = localStorage.getItem("videoType");
     if (videoType) {
-      const parsedVideoType = parseInt(videoType, 10); // Convert string to a number
+      const parsedVideoType = parseInt(videoType, 10);
       console.log("streamType:", parsedVideoType);
       setStreamType(parsedVideoType);
     }
@@ -86,18 +87,30 @@ export default function BidderViewpage() {
   }, []);
 
   const onShowStream = () => {
-    const roomName = "ykrl-24jb";
+    const roomName = "";
     router.push(`/auction/rooms/${roomName}`);
   };
 
   const handleShowLive = () => {
-    setRoomName("abc");
+    setRoomName("ykrl-24jb");
+    (async () => {
+      try {
+        const stream = await getStreamStatus();
+        console.log(stream);
+        setServerUrl(stream.serverUrl);
+        setRoomName(stream.roomname);
+        setToken(stream.token);
+      } catch (error) {
+        console.error("Error getting stream status:", error);
+      }
+    })();
     setIsHiddenShowBtn(true);
   };
 
   const onLeaveEvent = () => {
     setRoomName("");
     setIsHiddenShowBtn(false);
+    
   };
 
   return (
@@ -174,19 +187,19 @@ export default function BidderViewpage() {
                   {/* <Countdown /> */}
                   {roomName && (
                     <>
-                      {streamType === 2 ? (
+                      {/* {streamType === 2 ? (
                         <LiveRoom
                           roomName={roomName}
                           onLeaveEvent={onLeaveEvent}
                         />
-                      ) : (
-                        <LiveStreamViewer
-                          liveKitUrl={streamUrl}
-                          roomName={roomName}
-                          token={token}
-                          onShowStream={onShowStream}
-                        />
-                      )}
+                      ) : ( */}
+                      <LiveStreamViewer
+                        serverUrl={serverUrl}
+                        roomName={roomName}
+                        token={token}
+                        onShowStream={onShowStream}
+                      />
+                      {/* )} */}
                     </>
                   )}
                 </div>

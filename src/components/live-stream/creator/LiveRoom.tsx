@@ -24,7 +24,6 @@ export default function LiveRoomPage({ roomName, onLeaveEvent }: { roomName: str
 
   const hq = searchParams.hq === "true" ? true : false;
   const region = searchParams.region;
-
   return (
     <>
       <LiveClientImpl

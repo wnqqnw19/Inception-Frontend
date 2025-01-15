@@ -7,19 +7,20 @@ import {
   RemoteParticipant,
   RemoteTrackPublication,
 } from "livekit-client";
+import { LiveKitRoom } from "@livekit/components-react";
 
 import StreamBidderControl from "../StreamBidderControl";
 
 interface LiveStreamViewerProps {
-  liveKitUrl: string; // LiveKit WebSocket URL
-  token: string; 
+  serverUrl: string; // LiveKit WebSocket URL
+  token: string;
   roomName: string;
   onShowStream: () => void;
 }
 
 const LiveStreamViewer: React.FC<LiveStreamViewerProps> = ({
-  liveKitUrl,
-//   token,
+  serverUrl,
+  token,
   roomName,
   onShowStream,
 }) => {
@@ -27,83 +28,86 @@ const LiveStreamViewer: React.FC<LiveStreamViewerProps> = ({
   const [isLoading, setIsLoading] = useState(true);
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
-    // useEffect(() => {
-    //   const connectToRoom = async () => {
-    //     const room = new Room();
+  console.log("serverUrl: ", serverUrl);
+  console.log("token:", token);
 
-    //     try {
-    //       // Connect to the LiveKit server
-    //       await room.connect(liveKitUrl, token);
+  useEffect(() => {
+    const connectToRoom = async () => {
+      const room = new Room();
 
-    //       // Check if the room is live based on the number of participants
-    //       setIsLive(room.numParticipants > 0);
+      try {
+        await room.connect(serverUrl, token);
 
-    //       // Listen for new participants joining
-    //       room.on("participantConnected", (participant: RemoteParticipant) => {
-    //         participant.on("trackSubscribed", (track, publication: RemoteTrackPublication) => {
-    //           if (track.kind === Track.Kind.Video && videoRef.current) {
-    //             track.attach(videoRef.current); // Attach video track to the video element
-    //           }
-    //         });
-    //       });
+        setIsLive(room.numParticipants > 0);
 
-    //       // Handle existing participants
-    //       room.remoteParticipants.forEach((participant) => {
-    //         participant.getTrackPublications().forEach((publication) => {
-    //           if (publication.isSubscribed && videoRef.current) {
-    //             const track = publication.track;
-    //             if (track?.kind === Track.Kind.Video) {
-    //               track.attach(videoRef.current);
-    //             }
-    //           }
-    //         });
-    //       });
-    //     } catch (error) {
-    //       console.error("Failed to connect to LiveKit room:", error);
-    //       setIsLive(false);
-    //     } finally {
-    //       setIsLoading(false);
-    //     }
+        room.on("participantConnected", (participant: RemoteParticipant) => {
+          participant.on(
+            "trackSubscribed",
+            (track, publication: RemoteTrackPublication) => {
+              if (track.kind === Track.Kind.Video && videoRef.current) {
+                track.attach(videoRef.current);
+              }
+            }
+          );
+        });
 
-    //     // Cleanup when the component unmounts
-    //     return () => {
-    //       room.disconnect();
-    //     };
-    //   };
+        room.remoteParticipants.forEach((participant) => {
+          participant.getTrackPublications().forEach((publication) => {
+            if (publication.isSubscribed && videoRef.current) {
+              const track = publication.track;
+              if (track?.kind === Track.Kind.Video) {
+                track.attach(videoRef.current);
+              }
+            }
+          });
+        });
+      } catch (error) {
+        console.error("Failed to connect to LiveKit room:", error);
+        setIsLive(false);
+      } finally {
+        setIsLoading(false);
+      }
 
-    //   connectToRoom();
-    // }, [liveKitUrl, token]);
+      return () => {
+        room.disconnect();
+      };
+    };
 
-    // if (isLoading) {
-    //   return (
-    //     <div className="text-center mt-10">
-    //       <h2>Connecting to live stream...</h2>
-    //     </div>
-    //   );
-    // }
+    connectToRoom();
+  }, [serverUrl, token]);
 
-    // if (!isLive) {
-    //   return (
-    //     <div className="text-center mt-10">
-    //       <h2>The live stream is not active yet.</h2>
-    //     </div>
-    //   );
-    // }
+  if (isLoading) {
+    return (
+      <div className="text-center mt-10">
+        <h2>Connecting to live stream...</h2>
+      </div>
+    );
+  }
+
+  if (!isLive) {
+    return (
+      <div className="text-center mt-10">
+        <h2 className="text-white text-xl">
+          The live stream is not active yet.
+        </h2>
+      </div>
+    );
+  }
 
   return (
     <div className="rounded-xl overflow-hidden aspect-video relative group">
-      <video
-        ref={videoRef}
-        // autoPlay
-        // playsInline
-        // controls
-        className="w-full h-full object-contain"
-        style={{ backgroundColor: "#1a1919", width: "100%", height: "570px" }}
-        onError={(e) => console.error("Video playback error:", e)}
-      >
-        {/* Your browser does not support the video tag. */}
-      </video>
-      <StreamBidderControl progress={70} onShowStream={onShowStream}/>
+      <LiveKitRoom serverUrl={serverUrl} token={token}>
+        <video
+          ref={videoRef}
+          autoPlay
+          playsInline
+          controls
+          className="w-full h-full object-contain"
+          style={{ backgroundColor: "#1a1919", width: "100%", height: "570px" }}
+          onError={(e) => console.error("Video playback error:", e)}
+        />
+      </LiveKitRoom>
+      {/* <StreamBidderControl progress={70} onShowStream={onShowStream} /> */}
     </div>
   );
 };
