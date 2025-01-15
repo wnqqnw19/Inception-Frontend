@@ -12,7 +12,7 @@ import { generateRoomId } from "@/utils/client";
 import CreatorVideoStream from "@/components/ui/CreatorVideoStream";
 import { setRoomName } from "@/redux/slices/streamSlice";
 import { useDispatch } from "react-redux";
-import { createRoomName } from "@/services/streamService";
+import { createStream, endStream } from "@/services/streamService";
 import LiveRoom from "@/components/live-stream/creator/LiveRoom";
 import { Chat } from "@/components/chat/Chat";
 import CountdownToAuction from "@/components/auctions/Countdown";
@@ -25,6 +25,7 @@ export default function BidderViewpage() {
   const [roomName, setRoomName] = useState("");
   const [isHiddenStartBtn, setIsHiddenStartBtn] = useState(true);
   const [targetTime, setTargetTime] = useState<Date>(new Date());
+
   useEffect(() => {
     const token = localStorage.getItem("token") as string;
 
@@ -44,18 +45,13 @@ export default function BidderViewpage() {
 
   const onLeaveEvent = () => {
     setRoomName("");
+    endStream();
     setIsHiddenStartBtn(true);
   };
-
   const startToShow = async () => {
-    // const newRoomName = generateRoomId();
-    // setRoomName(newRoomName);
-    // setIsHiddenStartBtn(false);
-    // const newRoomName = await createRoomName();
-    setRoomName("abc");
+    const newRoomName = generateRoomId();
+    setRoomName(newRoomName);
     setIsHiddenStartBtn(false);
-    // dispatch(setRoomName(roomName));
-    // router.push(`/auction/rooms/${roomName}`);
   };
 
   return (

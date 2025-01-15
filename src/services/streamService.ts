@@ -13,7 +13,45 @@ export const fetchLiveKitToken = async (
   return response.data;
 };
 
-export const createRoomName = async () => {
-  const response = await axios.get("/livestream/createRoomName");
-  return response.data.roomName;
+export const createStream = async (
+  walletAddr: string,
+  token: string,
+  serverUrl: string,
+  roomname: string
+) => {
+  try {
+    const response = await axios.post("/livestream/createStream", {
+      walletAddr,
+      token,
+      serverUrl,
+      roomname,
+    });
+
+    return response.data;
+  } catch (error) {
+    console.error("Error creating stream:", error);
+    throw error;
+  }
+};
+
+export const endStream = async () => {
+  try {
+    const response = await axios.get("/livestream/endStream");
+    console.log(response);
+    return response;
+  } catch (error) {
+    console.error("Error deleting stream", error);
+    throw error;
+  }
+};
+
+export const getStreamStatus = async () => {
+  try {
+    const response = await axios.get("/livestream/getStreamStatus");
+    console.log(response.data);
+    return response.data.stream;
+  } catch (error) {
+    console.error("Error fetching stream", error);
+    throw error;
+  }
 };

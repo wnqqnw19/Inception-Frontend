@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { SettingsMenu } from "@/lib/validation/room/SettingsMenu";
 import { ConnectionDetails } from "@/lib/validation/room/types";
 import { decodePassphrase } from "@/utils/client";
@@ -22,6 +22,7 @@ import {
 import { useRouter } from "next/navigation";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { createStream } from "@/services/streamService";
 
 const CONN_DETAILS_ENDPOINT =
   process.env.NEXT_PUBLIC_CONN_DETAILS_ENDPOINT ?? "/api/connection-details";
@@ -34,7 +35,6 @@ export function LiveClientImpl(props: {
   codec: VideoCodec;
   onLeaveEvent: () => void;
 }) {
-  console.log("Generated Room Name: ", props.roomName);
   const [connectionDetails, setConnectionDetails] = React.useState<
     ConnectionDetails | undefined
   >(undefined);
@@ -78,10 +78,14 @@ export function LiveClientImpl(props: {
             username: "AdamBrodi19",
             videoEnabled: true,
             audioEnabled: true,
-            videoDeviceId: "default", // Set a valid video device ID
-            audioDeviceId: "default", // Set a valid audio device ID
+            videoDeviceId: "default",
+            audioDeviceId: "default",
           }}
-          options={{ codec: props.codec, hq: props.hq }}
+          options={{
+            codec: props.codec,
+            hq: props.hq,
+            roomname: props.roomName,
+          }}
           onLeaveEvent={props.onLeaveEvent}
         />
       )}
@@ -89,18 +93,40 @@ export function LiveClientImpl(props: {
   );
 }
 
-function VideoConferenceComponent(props: {
+const VideoConferenceComponent = (props: {
   userChoices: LocalUserChoices;
   connectionDetails: ConnectionDetails;
   options: {
     hq: boolean;
     codec: VideoCodec;
+    roomname: string;
   };
   onLeaveEvent: () => void;
-}) {
+}) => {
   const e2eePassphrase =
     typeof window !== "undefined" &&
     decodePassphrase(location.hash.substring(1));
+  useEffect(() => {
+    if (
+      props.connectionDetails &&
+      props.connectionDetails.participantToken &&
+      props.connectionDetails.serverUrl &&
+      props.options.roomname
+    ) {
+      const walletAddr = localStorage.getItem("walletAddress") as string;
+      const token = props.connectionDetails.participantToken;
+      const serverUrl = props.connectionDetails.serverUrl;
+      const roomname = props.options.roomname;
+
+      createStream(walletAddr, token, serverUrl, roomname)
+        .then((streamData) => {
+          console.log("Stream Data Created:", streamData);
+        })
+        .catch((error) => {
+          console.error("Error creating stream:", error);
+        });
+    }
+  }, [props]);
 
   const worker =
     typeof window !== "undefined" &&
@@ -146,7 +172,7 @@ function VideoConferenceComponent(props: {
 
   const room = React.useMemo(() => new Room(roomOptions), []);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (e2eeEnabled) {
       keyProvider
         .setKey(decodePassphrase(e2eePassphrase))
@@ -206,11 +232,11 @@ function VideoConferenceComponent(props: {
     console.log(error);
   }, []);
 
-  console.log("participanTtoken:", props.connectionDetails.participantToken);
-  localStorage.setItem(
-    "participanTtoken",
-    props.connectionDetails.participantToken
-  );
+  // localStorage.setItem(
+  //   "participanTtoken",
+  //   props.connectionDetails.participantToken
+  // );
+
   return (
     <>
       <ToastContainer
@@ -232,7 +258,7 @@ function VideoConferenceComponent(props: {
         onError={handleError}
       >
         <VideoConference
-          //   chatMessageFormatter={formatChatMessageLinks}
+          chatMessageFormatter={formatChatMessageLinks}
           SettingsComponent={SHOW_SETTINGS_MENU ? SettingsMenu : undefined}
         />
         {/* <DebugMode />
@@ -240,4 +266,4 @@ function VideoConferenceComponent(props: {
       </LiveKitRoom>
     </>
   );
-}
+};
