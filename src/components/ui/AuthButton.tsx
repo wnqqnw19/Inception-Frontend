@@ -12,9 +12,10 @@ import {
   setUserStatus,
 } from "@/redux/slices/authSlice";
 
-const API_BASE_URL = "http://127.0.0.1:5000/api/auth";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 const AuthButton = () => {
+  console.log("URL:", API_BASE_URL);
   const dispatch = useDispatch();
   const router = useRouter();
   const { isConnected, provider, connect, logout, userInfo } = useWeb3Auth();

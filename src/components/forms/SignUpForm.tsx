@@ -7,7 +7,7 @@ import "react-toastify/dist/ReactToastify.css";
 import { toast, ToastContainer } from "react-toastify";
 import Link from "next/link";
 
-const API_BASE_URL = "http://127.0.0.1:5000/api";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 interface FormData {
   firstName: string;
   middleName?: string;
