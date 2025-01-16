@@ -61,7 +61,7 @@ export default function BidderViewpage() {
       <div className="flex flex-col h-auto mt-[70px] sm:mt-[100px] w-full flex-grow">
         <div className="flex justify-center items-center max-w-[1280px] mx-auto h-full">
           <main className="w-[375px] sm:w-full pt-1 sm:pt-2 h-full">
-            <div className="hidden sm:flex justify-between items-center pt-2 sm:py-6 pb-3">
+            <div className="hidden sm:flex justify-between items-center pt-2 sm:pt-6 pb-3">
               <p className="text-black text-4xl font-medium leading-[47px]">
                 Sailor Twift - New Pop Song
               </p>
