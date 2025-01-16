@@ -19,7 +19,7 @@ export const getAssetsForSummary = async (token: string) => {
 
 export const getUpcomingData = async (token: string) => {
   try {
-    const response = await axios.post(`/auction/getUpcomingData`, {
+    const response = await axios.post(`/auction/getDataForUpcoming`, {
       token,
     }, {headers: {"ngrok-skip-browser-warning": "69420",}});
 
