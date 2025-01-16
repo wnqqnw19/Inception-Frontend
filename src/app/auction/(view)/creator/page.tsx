@@ -61,12 +61,12 @@ export default function BidderViewpage() {
       <div className="flex flex-col h-auto mt-[70px] sm:mt-[100px] w-full flex-grow">
         <div className="flex justify-center items-center max-w-[1280px] mx-auto h-full">
           <main className="w-[375px] sm:w-full pt-1 sm:pt-2 h-full">
-            <div className="hidden sm:flex justify-between items-center">
+            <div className="hidden sm:flex justify-between items-center pt-2 sm:py-6 pb-3">
               <p className="text-black text-4xl font-medium leading-[47px]">
                 Sailor Twift - New Pop Song
               </p>
               <div className="flex gap-[7px]">
-                {/* <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
+                <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
                   <Image src={MdiEye} alt="Eye" width={16} height={16} />
                   <p className="text-xs leading-4 font-semibold">3K+</p>
                 </div>
@@ -74,7 +74,7 @@ export default function BidderViewpage() {
                   <p className="text-white font-medium text-xl leading-[26px]">
                     Live
                   </p>
-                </div> */}
+                </div>
                 <CountdownToAuction targetTime={targetTime} />
               </div>
             </div>
