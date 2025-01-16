@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef } from "react";
 import { SettingsMenu } from "@/lib/validation/room/SettingsMenu";
 import { ConnectionDetails } from "@/lib/validation/room/types";
 import { decodePassphrase } from "@/utils/client";
@@ -39,7 +39,7 @@ export function LiveClientImpl(props: {
     ConnectionDetails | undefined
   >(undefined);
 
-  const fetchConnectionDetails = React.useCallback(async () => {
+  const fetchConnectionDetails = useCallback(async () => {
     const url = new URL(CONN_DETAILS_ENDPOINT, window.location.origin);
 
     url.searchParams.append("roomName", props.roomName);
@@ -59,7 +59,7 @@ export function LiveClientImpl(props: {
     }
   }, [props.roomName, props.region]);
 
-  React.useEffect(() => {
+  useEffect(() => {
     fetchConnectionDetails();
   }, [fetchConnectionDetails]);
 

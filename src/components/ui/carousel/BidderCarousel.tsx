@@ -26,7 +26,11 @@ type Assets = {
   groups: newGroup[];
 };
 
-const BidderCarousel = () => {
+interface BidderCarouselProps {
+  getVideoType: (videoType: number) => void;
+}
+
+const BidderCarousel = ({ getVideoType }: BidderCarouselProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
@@ -74,6 +78,12 @@ const BidderCarousel = () => {
         if (!token) throw new Error("Token not found in localStorage");
 
         const assets = await getAssetForAuction(token);
+        const videoType = assets[0]?.video_type;
+
+        if (videoType !== undefined) {
+          getVideoType(videoType);
+        }
+
         setAuctionAssets(assets);
         setLoading(false);
       } catch (error: any) {
