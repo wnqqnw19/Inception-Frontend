@@ -1,30 +1,39 @@
-
-import { ConnectionDetails } from '@/lib/validation/room/types';
-import { randomString } from '@/utils/client';
-import { AccessToken, AccessTokenOptions, VideoGrant } from 'livekit-server-sdk';
-import { NextRequest, NextResponse } from 'next/server';
+import { ConnectionDetails } from "@/lib/validation/room/types";
+import { randomString } from "@/utils/client";
+import {
+  AccessToken,
+  AccessTokenOptions,
+  VideoGrant,
+} from "livekit-server-sdk";
+import { NextRequest, NextResponse } from "next/server";
 
 const API_KEY = process.env.LIVEKIT_API_KEY;
 const API_SECRET = process.env.LIVEKIT_API_SECRET;
 const LIVEKIT_URL = process.env.LIVEKIT_URL;
+import jwt from "jsonwebtoken";
 
 export async function GET(request: NextRequest) {
   try {
     // Parse query parameters
-    const roomName = request.nextUrl.searchParams.get('roomName');
-    const participantName = request.nextUrl.searchParams.get('participantName');
-    const metadata = request.nextUrl.searchParams.get('metadata') ?? '';
-    const region = request.nextUrl.searchParams.get('region');
+    const roomName = request.nextUrl.searchParams.get("roomName");
+    const participantName = request.nextUrl.searchParams.get("participantName");
+    const metadata = request.nextUrl.searchParams.get("metadata") ?? "";
+    const region = request.nextUrl.searchParams.get("region");
     const livekitServerUrl = region ? getLiveKitURL(region) : LIVEKIT_URL;
     if (livekitServerUrl === undefined) {
-      throw new Error('Invalid region');
+      throw new Error("Invalid region");
     }
 
-    if (typeof roomName !== 'string') {
-      return new NextResponse('Missing required query parameter: roomName', { status: 400 });
+    if (typeof roomName !== "string") {
+      return new NextResponse("Missing required query parameter: roomName", {
+        status: 400,
+      });
     }
     if (participantName === null) {
-      return new NextResponse('Missing required query parameter: participantName', { status: 400 });
+      return new NextResponse(
+        "Missing required query parameter: participantName",
+        { status: 400 }
+      );
     }
 
     // Generate participant token
@@ -34,8 +43,10 @@ export async function GET(request: NextRequest) {
         name: participantName,
         metadata,
       },
-      roomName,
+      roomName
     );
+
+    const authToken = createAuthToken(roomName, participantName);
 
     // Return connection details
     const data: ConnectionDetails = {
@@ -43,6 +54,7 @@ export async function GET(request: NextRequest) {
       roomName: roomName,
       participantToken: participantToken,
       participantName: participantName,
+      authToken: authToken,
     };
     return NextResponse.json(data);
   } catch (error) {
@@ -52,9 +64,12 @@ export async function GET(request: NextRequest) {
   }
 }
 
-function createParticipantToken(userInfo: AccessTokenOptions, roomName: string) {
+function createParticipantToken(
+  userInfo: AccessTokenOptions,
+  roomName: string
+) {
   const at = new AccessToken(API_KEY, API_SECRET, userInfo);
-  at.ttl = '5m';
+  at.ttl = "5m";
   const grant: VideoGrant = {
     room: roomName,
     roomJoin: true,
@@ -66,11 +81,18 @@ function createParticipantToken(userInfo: AccessTokenOptions, roomName: string) 
   return at.toJwt();
 }
 
+function createAuthToken(room_name: string, identity: string) {
+  return jwt.sign(
+    JSON.stringify({ room_name, identity }),
+    process.env.LIVEKIT_API_SECRET!
+  );
+}
+
 /**
  * Get the LiveKit server URL for the given region.
  */
 function getLiveKitURL(region: string | null): string {
-  let targetKey = 'LIVEKIT_URL';
+  let targetKey = "LIVEKIT_URL";
   if (region) {
     targetKey = `LIVEKIT_URL_${region}`.toUpperCase();
   }

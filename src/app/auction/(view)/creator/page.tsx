@@ -50,7 +50,7 @@ export default function BidderViewpage() {
   };
   const startToShow = async () => {
     const newRoomName = generateRoomId();
-    setRoomName("ykrl-24jb");
+    setRoomName(newRoomName);
     setIsHiddenStartBtn(false);
   };
 

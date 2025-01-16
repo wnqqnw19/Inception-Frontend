@@ -1,80 +1,36 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
-  Room,
   Track,
-  RemoteParticipant,
-  RemoteTrackPublication,
 } from "livekit-client";
-import { LiveKitRoom } from "@livekit/components-react";
-
-import StreamBidderControl from "../StreamBidderControl";
+import {
+  LiveKitRoom,
+  useTracks,
+  VideoTrack,
+  AudioTrack,
+} from "@livekit/components-react";
 
 interface LiveStreamViewerProps {
-  serverUrl: string; // LiveKit WebSocket URL
-  token: string;
+  serverUrl: string;
+  roomToken: string;
+  authToken: string;
   roomName: string;
-  onShowStream: () => void;
 }
 
 const LiveStreamViewer: React.FC<LiveStreamViewerProps> = ({
   serverUrl,
-  token,
+  roomToken,
+  authToken,
   roomName,
-  onShowStream,
 }) => {
   const [isLive, setIsLive] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-
-  console.log("serverUrl: ", serverUrl);
-  console.log("token:", token);
 
   useEffect(() => {
-    const connectToRoom = async () => {
-      const room = new Room();
-
-      try {
-        await room.connect(serverUrl, token);
-
-        setIsLive(room.numParticipants > 0);
-
-        room.on("participantConnected", (participant: RemoteParticipant) => {
-          participant.on(
-            "trackSubscribed",
-            (track, publication: RemoteTrackPublication) => {
-              if (track.kind === Track.Kind.Video && videoRef.current) {
-                track.attach(videoRef.current);
-              }
-            }
-          );
-        });
-
-        room.remoteParticipants.forEach((participant) => {
-          participant.getTrackPublications().forEach((publication) => {
-            if (publication.isSubscribed && videoRef.current) {
-              const track = publication.track;
-              if (track?.kind === Track.Kind.Video) {
-                track.attach(videoRef.current);
-              }
-            }
-          });
-        });
-      } catch (error) {
-        console.error("Failed to connect to LiveKit room:", error);
-        setIsLive(false);
-      } finally {
-        setIsLoading(false);
-      }
-
-      return () => {
-        room.disconnect();
-      };
-    };
-
-    connectToRoom();
-  }, [serverUrl, token]);
+    setIsLoading(false);
+    setIsLive(true);
+  }, []);
 
   if (isLoading) {
     return (
@@ -96,19 +52,41 @@ const LiveStreamViewer: React.FC<LiveStreamViewerProps> = ({
 
   return (
     <div className="rounded-xl overflow-hidden aspect-video relative group">
-      <LiveKitRoom serverUrl={serverUrl} token={token}>
-        <video
-          ref={videoRef}
-          autoPlay
-          playsInline
-          controls
-          className="w-full h-full object-contain"
-          style={{ backgroundColor: "#1a1919", width: "100%", height: "570px" }}
-          onError={(e) => console.error("Video playback error:", e)}
-        />
+      <LiveKitRoom
+        serverUrl={serverUrl}
+        token={authToken}
+        onConnected={() => console.log("Connected to LiveKit room")}
+      >
+        <RoomContent />
       </LiveKitRoom>
-      {/* <StreamBidderControl progress={70} onShowStream={onShowStream} /> */}
     </div>
+  );
+};
+
+const RoomContent = () => {
+  const remoteVideoTracks = useTracks([Track.Source.Camera]).filter(
+    (t) => t.publication?.isSubscribed && t.publication.track 
+  );
+
+  const remoteAudioTracks = useTracks([Track.Source.Microphone]).filter(
+    (t) => t.publication?.isSubscribed && t.publication.track
+  );
+
+  return (
+    <>
+      {remoteVideoTracks.map((track) => (
+        <div key={track.participant.identity} className="relative">
+          <VideoTrack
+            trackRef={track}
+            className="absolute w-full h-full object-cover"
+          />
+        </div>
+      ))}
+
+      {remoteAudioTracks.map((track) => (
+        <AudioTrack trackRef={track} key={track.participant.identity} />
+      ))}
+    </>
   );
 };
 

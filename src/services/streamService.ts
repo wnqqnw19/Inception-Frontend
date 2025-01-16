@@ -15,17 +15,23 @@ export const fetchLiveKitToken = async (
 
 export const createStream = async (
   walletAddr: string,
-  token: string,
+  roomToken: string,
+  authToken: string,
   serverUrl: string,
   roomname: string
 ) => {
   try {
-    const response = await axios.post("/livestream/createStream", {
-      walletAddr,
-      token,
-      serverUrl,
-      roomname,
-    }, {headers: {"ngrok-skip-browser-warning": "69420",}});
+    const response = await axios.post(
+      "/livestream/createStream",
+      {
+        walletAddr,
+        roomToken,
+        authToken,
+        serverUrl,
+        roomname,
+      },
+      { headers: { "ngrok-skip-browser-warning": "69420" } }
+    );
 
     return response.data;
   } catch (error) {
@@ -36,7 +42,9 @@ export const createStream = async (
 
 export const endStream = async () => {
   try {
-    const response = await axios.get("/livestream/endStream", {headers: {"ngrok-skip-browser-warning": "69420",}});
+    const response = await axios.get("/livestream/endStream", {
+      headers: { "ngrok-skip-browser-warning": "69420" },
+    });
     console.log(response);
     return response;
   } catch (error) {
@@ -47,7 +55,9 @@ export const endStream = async () => {
 
 export const getStreamStatus = async () => {
   try {
-    const response = await axios.get("/livestream/getStreamStatus", {headers: {"ngrok-skip-browser-warning": "69420",}});
+    const response = await axios.get("/livestream/getStreamStatus", {
+      headers: { "ngrok-skip-browser-warning": "69420" },
+    });
     console.log(response.data);
     return response.data.stream;
   } catch (error) {
