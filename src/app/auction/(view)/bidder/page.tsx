@@ -74,7 +74,8 @@ export default function BidderViewpage() {
 
   // setRoomName(createdRoomName);
   // }, []);
-  const socketServerUrl = "http://localhost:4000";
+  // const socketServerUrl = "http://localhost:4000";
+  const socketServerUrl = "https://5e08-95-217-32-235.ngrok-free.app";
 
   useEffect(() => {
     connectToWebSocket(socketServerUrl);

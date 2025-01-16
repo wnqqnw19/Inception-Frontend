@@ -25,7 +25,7 @@ export const createStream = async (
       token,
       serverUrl,
       roomname,
-    });
+    }, {headers: {"ngrok-skip-browser-warning": "69420",}});
 
     return response.data;
   } catch (error) {
@@ -36,7 +36,7 @@ export const createStream = async (
 
 export const endStream = async () => {
   try {
-    const response = await axios.get("/livestream/endStream");
+    const response = await axios.get("/livestream/endStream", {headers: {"ngrok-skip-browser-warning": "69420",}});
     console.log(response);
     return response;
   } catch (error) {
@@ -47,7 +47,7 @@ export const endStream = async () => {
 
 export const getStreamStatus = async () => {
   try {
-    const response = await axios.get("/livestream/getStreamStatus");
+    const response = await axios.get("/livestream/getStreamStatus", {headers: {"ngrok-skip-browser-warning": "69420",}});
     console.log(response.data);
     return response.data.stream;
   } catch (error) {

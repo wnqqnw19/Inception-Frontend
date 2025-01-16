@@ -11,10 +11,13 @@ import data from "@emoji-mart/data";
 
 import io from "socket.io-client";
 
-const serverUrl = "http://localhost:4000";
+const serverUrl = "https://5e08-95-217-32-235.ngrok-free.app";
 
 const socket = io(serverUrl, {
   transports: ["websocket"],
+  extraHeaders: {
+    "ngrok-skip-browser-warning": "69420",
+  },
 });
 
 socket.on("connect", () => {

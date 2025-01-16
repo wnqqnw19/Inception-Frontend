@@ -66,10 +66,11 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
               "Content-Type": "multipart/form-data",
               pinata_api_key: pinataApiKey,
               pinata_secret_api_key: pinataSecretApiKey,
+              "ngrok-skip-browser-warning": "69420"
             },
           }
         );
-
+        
         const fileHash = fileResponse.data.IpfsHash;
 
         // Upload description to Pinata
@@ -86,6 +87,7 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
               "Content-Type": "application/json",
               pinata_api_key: pinataApiKey,
               pinata_secret_api_key: pinataSecretApiKey,
+              "ngrok-skip-browser-warning": "69420"
             },
           }
         );

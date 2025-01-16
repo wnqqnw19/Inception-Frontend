@@ -16,7 +16,7 @@ export const createAuction = async (auctionData: any) => {
 
 export const getStartDateOfAuction = async (token: string) => {
   try {
-    const response = await axios.post("/auction/getStartDateOfAuction", token);
+    const response = await axios.post("/auction/getStartDateOfAuction", token, {headers: {"ngrok-skip-browser-warning": "69420",}});
     console.log("Start date response:", response.data);
     return response.data;
   } catch (error) {
