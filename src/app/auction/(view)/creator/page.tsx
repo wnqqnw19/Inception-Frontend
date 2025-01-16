@@ -81,7 +81,7 @@ export default function BidderViewpage() {
 
             <div className="flex flex-col lg:flex-row justify-between mt-1">
               <div className="flex flex-col h-full justify-between items-center">
-                <div className="w-[1000px] h-[528px] bg-[#1a1919] rounded-2xl flex justify-center items-center">
+                <div className="w-[971px] h-[528px] bg-[#1a1919] rounded-2xl flex justify-center items-center">
                   {isHiddenStartBtn && (
                     <button
                       onClick={startToShow}
