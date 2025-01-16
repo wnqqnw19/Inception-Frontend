@@ -34,7 +34,7 @@ const LandingFooter = () => {
                 />
               </a>
               <a
-                href="https://www.facebook.com/profile.php?id=61565823746928"
+                href="https://facebook.com/profile.php?id=61565823746928"
                 aria-label="Facebook"
                 className="bg-[#FAFAFA26] p-2 rounded-full flex justify-center items-center"
               >
@@ -47,7 +47,7 @@ const LandingFooter = () => {
                 />
               </a>
               <a
-                href="https://www.instagram.com/inceptionlivecom"
+                href="https://instagram.com/inceptionlivecom"
                 aria-label="Instagram"
                 className="bg-[#FAFAFA26] p-2 rounded-full flex justify-center items-center"
               >
@@ -60,7 +60,7 @@ const LandingFooter = () => {
                 />
               </a>
               <a
-                href="https://www.tiktok.com/@inceptionlive"
+                href="https://tiktok.com/@inceptionlive"
                 aria-label="Tiktok"
                 className="bg-[#FAFAFA26] p-2 rounded-full flex justify-center items-center"
               >
