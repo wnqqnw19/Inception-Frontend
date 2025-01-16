@@ -69,6 +69,7 @@ const AuthButton = () => {
             const signature = await signer.signMessage(
               `Sign this message to login: ${nonce}`
             );
+            
             const {
               data: { token, user },
             } = await axios.post(
