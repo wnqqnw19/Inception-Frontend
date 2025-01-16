@@ -52,6 +52,8 @@ export function LiveClientImpl(props: {
       const connectionDetailsResp = await fetch(url.toString());
       const connectionDetailsData = await connectionDetailsResp.json();
       setConnectionDetails(connectionDetailsData);
+
+      console.log("ConnectionDetails:", { connectionDetails });
     } catch (error) {
       console.error("Error fetching connection details:", error);
     }

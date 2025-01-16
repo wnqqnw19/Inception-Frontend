@@ -158,7 +158,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
 
   const handleSubmit = async (): Promise<boolean> => {
     try {
-      const response = await fetch(`${API_BASE_URL}/auction/list-items`, {
+      const response = await fetch(`${API_BASE_URL}/auction/saveOptionalListItem`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
