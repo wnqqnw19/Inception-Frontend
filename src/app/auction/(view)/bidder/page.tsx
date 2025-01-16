@@ -32,31 +32,13 @@ export default function BidderViewpage() {
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
   const [isHiddenShowBtn, setIsHiddenShowBtn] = useState(false);
 
-  const handleBidClick = () => {
-    setIsAuctionModalOpen(true);
-  };
-
-  const handleCloseAuctionModal = () => {
-    setIsAuctionModalOpen(false);
-  };
-
-  const handleOpenCustomBidModal = () => {
-    setIsAuctionModalOpen(false);
-    setIsCustomBidModalOpen(true);
-  };
-
-  const handleCloseCustomBidModal = () => {
-    setIsCustomBidModalOpen(false);
-  };
-
   const liveKitUrl = "wss://inceptiontest-l93sw7n7.livekit.cloud";
   // let token = localStorage.getItem("participantToken") || "";
   const codec = "vp9";
 
-  const [serverUrl, setServerUrl] = useState(
-    "wss://inceptiontest-l93sw7n7.livekit.cloud"
-  );
-  const [token, setToken] = useState("");
+  const [serverUrl, setServerUrl] = useState("");
+  const [roomToken, setRoomToken] = useState("");
+  const [authToken, setAuthToken] = useState("");
   const [roomName, setRoomName] = useState("");
   const [streamType, setStreamType] = useState<number>(0);
 
@@ -76,13 +58,13 @@ export default function BidderViewpage() {
   };
 
   const handleShowLive = () => {
-    setRoomName("ykrl-24jb");
     (async () => {
       try {
         const stream = await getStreamStatus();
         setServerUrl(stream.serverUrl);
         setRoomName(stream.roomname);
-        setToken(stream.token);
+        setRoomToken(stream.roomToken);
+        setAuthToken(stream.authToken);
       } catch (error) {
         console.error("Error getting stream status:", error);
       }
@@ -93,6 +75,23 @@ export default function BidderViewpage() {
   const onLeaveEvent = () => {
     setRoomName("");
     setIsHiddenShowBtn(false);
+  };
+
+  const handleBidClick = () => {
+    setIsAuctionModalOpen(true);
+  };
+
+  const handleCloseAuctionModal = () => {
+    setIsAuctionModalOpen(false);
+  };
+
+  const handleOpenCustomBidModal = () => {
+    setIsAuctionModalOpen(false);
+    setIsCustomBidModalOpen(true);
+  };
+
+  const handleCloseCustomBidModal = () => {
+    setIsCustomBidModalOpen(false);
   };
 
   return (
@@ -178,8 +177,9 @@ export default function BidderViewpage() {
                         <LiveStreamViewer
                           serverUrl={serverUrl}
                           roomName={roomName}
-                          token={token}
-                          onShowStream={onShowStream}
+                          roomToken={roomToken}
+                          authToken={authToken}
+                          // onShowStream={onShowStream}
                         />
                       )}
                     </>

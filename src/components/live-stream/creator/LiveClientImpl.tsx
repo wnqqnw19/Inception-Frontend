@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { SettingsMenu } from "@/lib/validation/room/SettingsMenu";
 import { ConnectionDetails } from "@/lib/validation/room/types";
 import { decodePassphrase } from "@/utils/client";
@@ -35,7 +35,7 @@ export function LiveClientImpl(props: {
   codec: VideoCodec;
   onLeaveEvent: () => void;
 }) {
-  const [connectionDetails, setConnectionDetails] = React.useState<
+  const [connectionDetails, setConnectionDetails] = useState<
     ConnectionDetails | undefined
   >(undefined);
 
@@ -52,8 +52,6 @@ export function LiveClientImpl(props: {
       const connectionDetailsResp = await fetch(url.toString());
       const connectionDetailsData = await connectionDetailsResp.json();
       setConnectionDetails(connectionDetailsData);
-
-      console.log("ConnectionDetails:", { connectionDetails });
     } catch (error) {
       console.error("Error fetching connection details:", error);
     }
@@ -116,11 +114,12 @@ const VideoConferenceComponent = (props: {
       props.options.roomname
     ) {
       const walletAddr = localStorage.getItem("walletAddress") as string;
-      const token = props.connectionDetails.participantToken;
+      const roomtoken = props.connectionDetails.participantToken;
+      const authToken = props.connectionDetails.authToken;
       const serverUrl = props.connectionDetails.serverUrl;
       const roomname = props.options.roomname;
 
-      createStream(walletAddr, token, serverUrl, roomname)
+      createStream(walletAddr, roomtoken, authToken, serverUrl, roomname)
         .then((streamData) => {
           console.log("Stream Data Created:", streamData);
         })
