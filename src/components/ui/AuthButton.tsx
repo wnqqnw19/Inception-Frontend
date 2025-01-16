@@ -57,7 +57,7 @@ const AuthButton = () => {
           } else {
             const {
               data: { nonce },
-            } = await axios.post(`${API_BASE_URL}/request-nonce`, {
+            } = await axios.post(`${API_BASE_URL}/auth/request-nonce`, {
               walletAddress,
             }, {headers: {"ngrok-skip-browser-warning": "69420",}});
 
@@ -66,7 +66,7 @@ const AuthButton = () => {
             );
             const {
               data: { token, user },
-            } = await axios.post(`${API_BASE_URL}/verify-signature`, {
+            } = await axios.post(`${API_BASE_URL}/auth/verify-signature`, {
               walletAddress,
               signature,
             }, {headers: {"ngrok-skip-browser-warning": "69420",}});
