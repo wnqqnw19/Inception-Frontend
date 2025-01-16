@@ -70,6 +70,7 @@ const AssetCarousel = () => {
     const fetchAssets = async () => {
       try {
         const token = localStorage.getItem("token");
+        const userWalletAddr = localStorage.getItem("walletAddress")
         if (!token) throw new Error("Token not found in localStorage");
 
         const assets = await getAssetForAuction(token);

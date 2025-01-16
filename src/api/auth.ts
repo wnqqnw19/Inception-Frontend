@@ -14,10 +14,14 @@ export const getUserStatus = async (
   walletAddress: string
 ): Promise<AxiosResponse<{ isExistingUser: boolean }>> => {
   try {
-    const response = await axios.post(`${API_BASE_URL}/auth/getUserStatus`, {
-      walletAddress,
-    }, {headers: {"ngrok-skip-browser-warning": "69420",}});
-    return response;
+    const response = await axios.post(
+      `${API_BASE_URL}/auth/getUserStatus`,
+      {
+        walletAddress,
+      },
+      { headers: { "ngrok-skip-browser-warning": "69420" } }
+    );
+    return response.data;
   } catch (error) {
     console.error(error);
     throw new Error("Failed to get user status");
@@ -33,14 +37,18 @@ export const loginOrRegister = async ({
   walletAddress,
 }: LoginOrRegisterParams) => {
   try {
-    const response = await axios.post(`${API_BASE_URL}/auth/login`, {
-      name,
-      email,
-      idToken,
-      verifierId,
-      profileImage,
-      walletAddress,
-    }, {headers: {"ngrok-skip-browser-warning": "69420",}});
+    const response = await axios.post(
+      `${API_BASE_URL}/auth/login`,
+      {
+        name,
+        email,
+        idToken,
+        verifierId,
+        profileImage,
+        walletAddress,
+      },
+      { headers: { "ngrok-skip-browser-warning": "69420" } }
+    );
 
     console.log(response);
     return {
