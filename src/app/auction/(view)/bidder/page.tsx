@@ -53,7 +53,9 @@ export default function BidderViewpage() {
   // let token = localStorage.getItem("participantToken") || "";
   const codec = "vp9";
 
-  const [serverUrl, setServerUrl] = useState("wss://inceptiontest-l93sw7n7.livekit.cloud");
+  const [serverUrl, setServerUrl] = useState(
+    "wss://inceptiontest-l93sw7n7.livekit.cloud"
+  );
   const [token, setToken] = useState("");
   const [roomName, setRoomName] = useState("");
   const [streamType, setStreamType] = useState<number>(0);
@@ -111,7 +113,6 @@ export default function BidderViewpage() {
   const onLeaveEvent = () => {
     setRoomName("");
     setIsHiddenShowBtn(false);
-    
   };
 
   return (
@@ -188,19 +189,19 @@ export default function BidderViewpage() {
                   {/* <Countdown /> */}
                   {roomName && (
                     <>
-                      {/* {streamType === 2 ? (
+                      {streamType === 2 ? (
                         <LiveRoom
                           roomName={roomName}
                           onLeaveEvent={onLeaveEvent}
                         />
-                      ) : ( */}
-                      <LiveStreamViewer
-                        serverUrl={serverUrl}
-                        roomName={roomName}
-                        token={token}
-                        onShowStream={onShowStream}
-                      />
-                      {/* )} */}
+                      ) : (
+                        <LiveStreamViewer
+                          serverUrl={serverUrl}
+                          roomName={roomName}
+                          token={token}
+                          onShowStream={onShowStream}
+                        />
+                      )}
                     </>
                   )}
                 </div>
