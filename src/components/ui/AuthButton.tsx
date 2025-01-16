@@ -44,6 +44,7 @@ const AuthButton = () => {
           if (isExistingUser.isExistingUser) {
             console.log("User already exists");
             localStorage.setItem("walletAddress", walletAddress);
+            localStorage.setItem("token", idToken);
             dispatch(setLoggedIn(true));
             dispatch(
               setUserStatus({
