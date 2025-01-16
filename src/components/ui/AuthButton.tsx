@@ -39,12 +39,13 @@ const AuthButton = () => {
 
           console.log("Wallet address:", walletAddress);
 
-          const { data: isExistingUser } = await getUserStatus(walletAddress);
+          const user: any = await getUserStatus(
+            walletAddress
+          );
 
-          if (isExistingUser.isExistingUser) {
-            console.log("User already exists");
+          if (user.isExistingUser) {
             localStorage.setItem("walletAddress", walletAddress);
-            localStorage.setItem("token", idToken);
+            localStorage.setItem("token", user.token );
             dispatch(setLoggedIn(true));
             dispatch(
               setUserStatus({
@@ -57,19 +58,27 @@ const AuthButton = () => {
           } else {
             const {
               data: { nonce },
-            } = await axios.post(`${API_BASE_URL}/auth/request-nonce`, {
-              walletAddress,
-            }, {headers: {"ngrok-skip-browser-warning": "69420",}});
+            } = await axios.post(
+              `${API_BASE_URL}/auth/request-nonce`,
+              {
+                walletAddress,
+              },
+              { headers: { "ngrok-skip-browser-warning": "69420" } }
+            );
 
             const signature = await signer.signMessage(
               `Sign this message to login: ${nonce}`
             );
             const {
               data: { token, user },
-            } = await axios.post(`${API_BASE_URL}/auth/verify-signature`, {
-              walletAddress,
-              signature,
-            }, {headers: {"ngrok-skip-browser-warning": "69420",}});
+            } = await axios.post(
+              `${API_BASE_URL}/auth/verify-signature`,
+              {
+                walletAddress,
+                signature,
+              },
+              { headers: { "ngrok-skip-browser-warning": "69420" } }
+            );
 
             dispatch(setLoading(true));
             setUser(user);
