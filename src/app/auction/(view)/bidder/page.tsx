@@ -60,29 +60,10 @@ export default function BidderViewpage() {
   const [roomName, setRoomName] = useState("");
   const [streamType, setStreamType] = useState<number>(0);
 
-  useEffect(() => {
-    const videoType = localStorage.getItem("videoType");
-    if (videoType) {
-      const parsedVideoType = parseInt(videoType, 10);
-      console.log("streamType:", parsedVideoType);
-      setStreamType(parsedVideoType);
-    }
-  }, []);
-
-  // useEffect(() => {
-  // const roomName = useSelector(
-  //   (state: RootState) => state.stream.roomName
-  // ) as string;
-
-  // setRoomName(createdRoomName);
-  // }, []);
-  // const socketServerUrl = "http://localhost:4000";
   const socketServerUrl = "https://5e08-95-217-32-235.ngrok-free.app";
 
   useEffect(() => {
     connectToWebSocket(socketServerUrl);
-
-    console.log(connectToWebSocket(socketServerUrl));
 
     return () => {
       disconnectWebSocket();
@@ -99,7 +80,6 @@ export default function BidderViewpage() {
     (async () => {
       try {
         const stream = await getStreamStatus();
-        console.log(stream);
         setServerUrl(stream.serverUrl);
         setRoomName(stream.roomname);
         setToken(stream.token);
@@ -217,7 +197,7 @@ export default function BidderViewpage() {
                   /> */}
                 {/* </div> */}
 
-                <BidderCarousel />
+                <BidderCarousel getVideoType={setStreamType} />
               </div>
 
               <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
