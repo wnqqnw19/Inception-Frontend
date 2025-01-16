@@ -6,6 +6,9 @@ export const connectToWebSocket = (serverUrl: string) => {
   if (!socket) {
     socket = io(serverUrl, {
       transports: ["websocket"],
+      extraHeaders: {
+        "ngrok-skip-browser-warning": "69420",
+      },
     });
 
     socket.on("connect", () => {

@@ -16,7 +16,7 @@ export const getUserStatus = async (
   try {
     const response = await axios.post(`${API_BASE_URL}/auth/getUserStatus`, {
       walletAddress,
-    });
+    }, {headers: {"ngrok-skip-browser-warning": "69420",}});
     return response;
   } catch (error) {
     console.error(error);
@@ -40,7 +40,7 @@ export const loginOrRegister = async ({
       verifierId,
       profileImage,
       walletAddress,
-    });
+    }, {headers: {"ngrok-skip-browser-warning": "69420",}});
 
     console.log(response);
     return {

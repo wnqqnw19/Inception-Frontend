@@ -4,7 +4,7 @@ export const getAssetsForSummary = async (token: string) => {
   try {
     const response = await axios.post(`/auction/getAssetsForSummary`, {
       token,
-    });
+    }, {headers: {"ngrok-skip-browser-warning": "69420",}});
 
     return { message: response.data.message, assets: response.data.data };
   } catch (error: any) {
@@ -21,7 +21,7 @@ export const getUpcomingData = async (token: string) => {
   try {
     const response = await axios.post(`/auction/getUpcomingData`, {
       token,
-    });
+    }, {headers: {"ngrok-skip-browser-warning": "69420",}});
 
     return { message: response.data.message, assets: response.data.data };
   } catch (error: any) {
@@ -38,7 +38,7 @@ export const getAssetForAuction = async (token: string) => {
   try {
     const response = await axios.post(`/auction/getAssetForAuction`, {
       token,
-    });
+    }, {headers: {"ngrok-skip-browser-warning": "69420",}});
     console.log(response);
     return response.data.data;
   } catch (error: any) {

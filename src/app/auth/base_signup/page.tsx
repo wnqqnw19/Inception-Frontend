@@ -123,7 +123,7 @@ const BaseSignupPage = () => {
       const response = await axios.post(`${API_BASE_URL}/auth/baseSignup`, {
         formData,
         walletAddress,
-      });
+      }, {headers: {"ngrok-skip-browser-warning": "69420",}});
 
       dispatch(
         setUserStatus({

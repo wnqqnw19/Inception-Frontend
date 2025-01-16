@@ -12,9 +12,10 @@ export const uploadToPinata = async (data: object) => {
         "Content-Type": "application/json",
         pinata_api_key: PINATA_API_KEY!,
         pinata_secret_api_key: PINATA_API_SECRET!,
+        "ngrok-skip-browser-warning": "69420"
       },
     });
-
+    
     // Return the IPFS hash (CID)
     return response.data.IpfsHash;
   } catch (error) {
