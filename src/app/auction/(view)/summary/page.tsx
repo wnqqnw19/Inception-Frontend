@@ -44,7 +44,10 @@ const SummaryPage = () => {
     const fetchAssets = async () => {
       try {
         const token = localStorage.getItem("token");
-        if (!token) throw new Error("Token not found in localStorage");
+        if (!token) {
+          console.log("Token not found");
+          return;
+        }
 
         const { assets } = await getAssetsForSummary(token);
 

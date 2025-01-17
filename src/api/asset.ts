@@ -12,12 +12,10 @@ export const getAssetsForSummary = async (token: string) => {
 
     return { message: response.data.message, assets: response.data.data };
   } catch (error: any) {
-    console.error(
+    console.log(
       "Failed to fetch assets:",
       error.response?.data || error.message
     );
-
-    throw error.response?.data || new Error(error.message);
   }
 };
 
@@ -33,12 +31,10 @@ export const getUpcomingData = async (token: string) => {
 
     return { message: response.data.message, assets: response.data.data };
   } catch (error: any) {
-    console.error(
+    console.log(
       "Failed to fetch assets:",
       error.response?.data || error.message
     );
-
-    throw error.response?.data || new Error(error.message);
   }
 };
 
@@ -50,11 +46,11 @@ export const getAssetForAuction = async () => {
     console.log(response.data.data);
     return response.data.data;
   } catch (error: any) {
-    console.error(
+    console.log(
       "Failed to fetch assets:",
       error.response?.data || error.message
     );
 
-    throw error.response?.data || new Error(error.message);
+    return null;
   }
 };

@@ -52,11 +52,14 @@ const UpcomingAuctionPage = () => {
     const fetchAssets = async () => {
       try {
         const token = localStorage.getItem("token");
-        if (!token) throw new Error("Token not found in localStorage");
+        if (!token) {
+          console.log("Token not found");
+          return;
+        }
 
         const data = await getUpcomingData(token);
 
-        setUpcomingData(data.assets);
+        setUpcomingData(data?.assets);
         setLoading(false);
       } catch (error: any) {
         setErrors(error.message);
@@ -103,7 +106,11 @@ const UpcomingAuctionPage = () => {
                   {auction.timezone}
                 </p>
               </div> */}
-              <p className="text-red-500 font-semibold ml-2"> {auction.timezone}</p>(TimeZone)
+              <p className="text-red-500 font-semibold ml-2">
+                {" "}
+                {auction.timezone}
+              </p>
+              (TimeZone)
             </div>
             <div className="text-20 flex gap-2">
               <p>Live Time:</p>
