@@ -106,6 +106,7 @@ const VideoConferenceComponent = (props: {
   const e2eePassphrase =
     typeof window !== "undefined" &&
     decodePassphrase(location.hash.substring(1));
+    
   useEffect(() => {
     if (
       props.connectionDetails &&

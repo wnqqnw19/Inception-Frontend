@@ -1,21 +1,22 @@
-'use client';
-import * as React from 'react';
-import { Track } from 'livekit-client';
+"use client";
+import * as React from "react";
+import { Track } from "livekit-client";
 import {
   useMaybeLayoutContext,
   MediaDeviceMenu,
   TrackToggle,
   useRoomContext,
   useIsRecording,
-  
-} from '@livekit/components-react';
-import { useKrispNoiseFilter } from '@livekit/components-react/krisp';
-import styles from '../../../styles/SettingsMenu.module.css';
+} from "@livekit/components-react";
+import { useKrispNoiseFilter } from "@livekit/components-react/krisp";
+import styles from "../../../styles/SettingsMenu.module.css";
+import { useEffect } from "react";
 
 /**
  * @alpha
  */
-export interface SettingsMenuProps extends React.HTMLAttributes<HTMLDivElement> {}
+export interface SettingsMenuProps
+  extends React.HTMLAttributes<HTMLDivElement> {}
 
 /**
  * @alpha
@@ -27,23 +28,30 @@ export function SettingsMenu(props: SettingsMenuProps) {
 
   const settings = React.useMemo(() => {
     return {
-      media: { camera: true, microphone: true, label: 'Media Devices', speaker: true },
-      effects: { label: 'Effects' },
-      recording: recordingEndpoint ? { label: 'Recording' } : undefined,
+      media: {
+        camera: true,
+        microphone: true,
+        label: "Media Devices",
+        speaker: true,
+      },
+      effects: { label: "Effects" },
+      recording: recordingEndpoint ? { label: "Recording" } : undefined,
     };
   }, []);
 
   const tabs = React.useMemo(
-    () => Object.keys(settings).filter((t) => t !== undefined) as Array<keyof typeof settings>,
-    [settings],
+    () =>
+      Object.keys(settings).filter((t) => t !== undefined) as Array<
+        keyof typeof settings
+      >,
+    [settings]
   );
   const [activeTab, setActiveTab] = React.useState(tabs[0]);
 
   const { isNoiseFilterEnabled, setNoiseFilterEnabled, isNoiseFilterPending } =
     useKrispNoiseFilter();
 
-  React.useEffect(() => {
-    // enable Krisp by default
+  useEffect(() => {
     setNoiseFilterEnabled(true);
   }, []);
 
@@ -51,7 +59,7 @@ export function SettingsMenu(props: SettingsMenuProps) {
   const [initialRecStatus, setInitialRecStatus] = React.useState(isRecording);
   const [processingRecRequest, setProcessingRecRequest] = React.useState(false);
 
-  React.useEffect(() => {
+  useEffect(() => {
     if (initialRecStatus !== isRecording) {
       setProcessingRecRequest(false);
     }
@@ -59,10 +67,10 @@ export function SettingsMenu(props: SettingsMenuProps) {
 
   const toggleRoomRecording = async () => {
     if (!recordingEndpoint) {
-      throw TypeError('No recording endpoint specified');
+      throw TypeError("No recording endpoint specified");
     }
     if (room.isE2EEEnabled) {
-      throw Error('Recording of encrypted meetings is currently not supported');
+      throw Error("Recording of encrypted meetings is currently not supported");
     }
     setProcessingRecRequest(true);
     setInitialRecStatus(isRecording);
@@ -70,21 +78,23 @@ export function SettingsMenu(props: SettingsMenuProps) {
     if (isRecording) {
       response = await fetch(recordingEndpoint + `/stop?roomName=${room.name}`);
     } else {
-      response = await fetch(recordingEndpoint + `/start?roomName=${room.name}`);
+      response = await fetch(
+        recordingEndpoint + `/start?roomName=${room.name}`
+      );
     }
     if (response.ok) {
     } else {
       console.error(
-        'Error handling recording request, check server logs:',
+        "Error handling recording request, check server logs:",
         response.status,
-        response.statusText,
+        response.statusText
       );
       setProcessingRecRequest(false);
     }
   };
 
   return (
-    <div className="settings-menu" style={{ width: '100%' }} {...props}>
+    <div className="settings-menu" style={{ width: "100%" }} {...props}>
       <div className={styles.tabs}>
         {tabs.map(
           (tab) =>
@@ -100,11 +110,11 @@ export function SettingsMenu(props: SettingsMenuProps) {
                   settings[tab].label
                 }
               </button>
-            ),
+            )
         )}
       </div>
       <div className="tab-content">
-        {activeTab === 'media' && (
+        {activeTab === "media" && (
           <>
             {settings.media && settings.media.camera && (
               <>
@@ -121,7 +131,9 @@ export function SettingsMenu(props: SettingsMenuProps) {
               <>
                 <h3>Microphone</h3>
                 <section className="lk-button-group">
-                  <TrackToggle source={Track.Source.Microphone}>Microphone</TrackToggle>
+                  <TrackToggle source={Track.Source.Microphone}>
+                    Microphone
+                  </TrackToggle>
                   <div className="lk-button-group-menu">
                     <MediaDeviceMenu kind="audioinput" />
                   </div>
@@ -141,7 +153,7 @@ export function SettingsMenu(props: SettingsMenuProps) {
             )}
           </>
         )}
-        {activeTab === 'effects' && (
+        {activeTab === "effects" && (
           <>
             <h3>Audio</h3>
             <section>
@@ -156,17 +168,20 @@ export function SettingsMenu(props: SettingsMenuProps) {
             </section>
           </>
         )}
-        {activeTab === 'recording' && (
+        {activeTab === "recording" && (
           <>
             <h3>Record Meeting</h3>
             <section>
               <p>
                 {isRecording
-                  ? 'Meeting is currently being recorded'
-                  : 'No active recordings for this meeting'}
+                  ? "Meeting is currently being recorded"
+                  : "No active recordings for this meeting"}
               </p>
-              <button disabled={processingRecRequest} onClick={() => toggleRoomRecording()}>
-                {isRecording ? 'Stop' : 'Start'} Recording
+              <button
+                disabled={processingRecRequest}
+                onClick={() => toggleRoomRecording()}
+              >
+                {isRecording ? "Stop" : "Start"} Recording
               </button>
             </section>
           </>
@@ -174,7 +189,9 @@ export function SettingsMenu(props: SettingsMenuProps) {
       </div>
       <button
         className={`lk-button ${styles.settingsCloseButton}`}
-        onClick={() => layoutContext?.widget.dispatch?.({ msg: 'toggle_settings' })}
+        onClick={() =>
+          layoutContext?.widget.dispatch?.({ msg: "toggle_settings" })
+        }
       >
         Close
       </button>
