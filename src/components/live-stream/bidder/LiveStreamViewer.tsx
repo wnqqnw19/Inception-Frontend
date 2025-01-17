@@ -1,8 +1,12 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
+  Room,
+  RoomOptions,
   Track,
+  VideoCodec,
+  VideoPresets,
 } from "livekit-client";
 import {
   LiveKitRoom,
@@ -24,18 +28,41 @@ const LiveStreamViewer: React.FC<LiveStreamViewerProps> = ({
   authToken,
   roomName,
 }) => {
-  const [isLive, setIsLive] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  console.log("Server URL:", serverUrl);
+  console.log("RoomToken:", roomToken);
+  console.log("Auth Token:", authToken);
+  console.log("RoomName:", roomName);
+
+  const [isLive, setIsLive] = useState(true);
+  const [isLoading, setIsLoading] = useState(false);
+  const [roomInstance, setRoomInstance] = useState<Room | null>(null);
 
   useEffect(() => {
-    setIsLoading(false);
-    setIsLive(true);
-  }, []);
+    if (!isLive) {
+      console.error("Viewer attempted to join a non-live stream.");
+      return;
+    }
+
+    const room = new Room();
+    room
+      .connect(serverUrl, roomToken)
+      .then(() => {
+        console.log("Connected to the room.");
+        setRoomInstance(room);
+      })
+      .catch((error) => {
+        console.error("Error connecting to room:", error);
+      });
+
+    return () => {
+      room.disconnect();
+    };
+  }, [isLive, serverUrl, roomToken]);
 
   if (isLoading) {
     return (
       <div className="text-center mt-10">
-        <h2>Connecting to live stream...</h2>
+        <h2 className="text-white text-xl">Connecting to live stream...</h2>
       </div>
     );
   }
@@ -50,12 +77,27 @@ const LiveStreamViewer: React.FC<LiveStreamViewerProps> = ({
     );
   }
 
+  if (!roomInstance || isLoading) {
+    return (
+      <div className="text-center mt-10">
+        <h2 className="text-white text-xl">Connecting to live stream...</h2>
+      </div>
+    );
+  }
+
   return (
     <div className="rounded-xl overflow-hidden aspect-video relative group">
       <LiveKitRoom
-        serverUrl={serverUrl}
+        connect={true}
         token={authToken}
-        onConnected={() => console.log("Connected to LiveKit room")}
+        room={roomInstance}
+        serverUrl={serverUrl}
+        connectOptions={{
+          autoSubscribe: true,
+        }}
+        onDisconnected={() => {
+          console.log("Disconnected from the room");
+        }}
       >
         <RoomContent />
       </LiveKitRoom>
@@ -65,8 +107,10 @@ const LiveStreamViewer: React.FC<LiveStreamViewerProps> = ({
 
 const RoomContent = () => {
   const remoteVideoTracks = useTracks([Track.Source.Camera]).filter(
-    (t) => t.publication?.isSubscribed && t.publication.track 
+    (t) => t.publication?.isSubscribed && t.publication.track
   );
+
+  console.log("Remote Video Tracks:", remoteVideoTracks);
 
   const remoteAudioTracks = useTracks([Track.Source.Microphone]).filter(
     (t) => t.publication?.isSubscribed && t.publication.track
