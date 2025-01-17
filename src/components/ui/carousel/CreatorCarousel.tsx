@@ -73,7 +73,9 @@ const AssetCarousel = () => {
         const userWalletAddr = localStorage.getItem("walletAddress")
         if (!token) throw new Error("Token not found in localStorage");
 
-        const assets = await getAssetForAuction(token);
+        // const assets = await getAssetForAuction(token);
+        const assets = await getAssetForAuction();
+
         setAuctionAssets(assets);
         setLoading(false);
       } catch (error: any) {

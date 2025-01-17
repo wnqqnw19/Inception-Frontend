@@ -2,6 +2,7 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import {
+  ConnectionState,
   Room,
   RoomOptions,
   Track,
@@ -28,11 +29,6 @@ const LiveStreamViewer: React.FC<LiveStreamViewerProps> = ({
   authToken,
   roomName,
 }) => {
-  console.log("Server URL:", serverUrl);
-  console.log("RoomToken:", roomToken);
-  console.log("Auth Token:", authToken);
-  console.log("RoomName:", roomName);
-
   const [isLive, setIsLive] = useState(true);
   const [isLoading, setIsLoading] = useState(false);
   const [roomInstance, setRoomInstance] = useState<Room | null>(null);
@@ -94,9 +90,6 @@ const LiveStreamViewer: React.FC<LiveStreamViewerProps> = ({
         serverUrl={serverUrl}
         connectOptions={{
           autoSubscribe: true,
-        }}
-        onDisconnected={() => {
-          console.log("Disconnected from the room");
         }}
       >
         <RoomContent />

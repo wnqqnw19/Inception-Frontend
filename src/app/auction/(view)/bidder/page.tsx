@@ -10,7 +10,6 @@ import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import BidderVideoStream from "@/components/ui/BidderViewStream";
 import { FadeLoader } from "react-spinners";
 import BidderCarousel from "@/components/ui/carousel/BidderCarousel";
-// import CustomRoomConnection from "@/components/live-stream/bidder/CustomRoomConnection";
 import LiveStreamViewer from "@/components/live-stream/bidder/LiveStreamViewer";
 import { useRouter } from "next/navigation";
 import {
@@ -96,8 +95,6 @@ export default function BidderViewpage() {
   const handleCloseCustomBidModal = () => {
     setIsCustomBidModalOpen(false);
   };
-
-  const room = new Room();
 
   return (
     <Suspense
@@ -187,7 +184,6 @@ export default function BidderViewpage() {
                           roomName={roomName}
                           roomToken={roomToken}
                           authToken={authToken}
-                          onShowStream={onShowStream}
                         />
                         <LiveViewerImpl
                           room={room}
