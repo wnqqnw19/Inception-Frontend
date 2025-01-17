@@ -6,7 +6,6 @@ import NextIcon from "@/assets/images/creator/carousel-next.svg";
 import PinIcon from "@/assets/images/creator/pin.svg";
 import VideoIcon from "@/assets/images/creator/video.svg";
 import { getAssetForAuction } from "@/api/asset";
-import { BeatLoader } from "react-spinners";
 import toast, { Toaster } from "react-hot-toast";
 import CustomToast from "../CustomToast";
 
@@ -26,11 +25,14 @@ type Assets = {
   groups: newGroup[];
 };
 
-const AssetCarousel = () => {
+interface AssetCarouselProps {
+  setLoading: (loading: boolean) => void;
+}
+const AssetCarousel = ({ setLoading }: AssetCarouselProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
-  const [loading, setLoading] = useState(true);
+  // const [loading, setLoading] = useState(true);
   const [errors, setErrors] = useState<string | null>(null);
 
   const totalItems = auctionAssets.reduce(
@@ -91,18 +93,9 @@ const AssetCarousel = () => {
     fetchAssets();
   }, []);
 
-  if (loading)
-    return (
-      <div className="relative w-full max-w-[959px] mx-auto overflow-hidden flex justify-center items-center mt-14">
-        <BeatLoader color="#36d7b7" loading={true} />
-      </div>
-    );
-  if (errors) return <div>Error: {errors}</div>;
-
   return (
     <div className="relative w-full max-w-[959px] mx-auto overflow-hidden">
       <Toaster position="top-right" reverseOrder={false} />
-
       <div
         className="flex transition-transform duration-500 ease-in-out gap-2"
         style={{

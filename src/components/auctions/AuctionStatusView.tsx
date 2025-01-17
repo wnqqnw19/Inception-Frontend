@@ -1,9 +1,11 @@
 import AssetCarousel from "../ui/carousel/CreatorCarousel";
-
-const AuctionStatusView = () => {
+interface AssetCarouselProps {
+  setLoading: (loading: boolean) => void;
+}
+const AuctionStatusView = ({setLoading}: AssetCarouselProps) => {
   return (
     <div className="w-full">
-      <AssetCarousel />
+      <AssetCarousel setLoading={setLoading} />
     </div>
   );
 };
