@@ -19,7 +19,8 @@ import LiveAuctionListItemSection from "@/components/auctions/LiveAuctionListIte
 import GroupAuctionItemsSection from "@/components/ui/GroupAuctionItems";
 
 import { FadeLoader } from "react-spinners";
-import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import { toast, ToastContainer } from "react-toastify";
 import ScheduleAuctionSection from "@/components/auctions/ScheduleAuction";
 import SocialMediaSection from "@/components/auctions/SocailMedia";
 

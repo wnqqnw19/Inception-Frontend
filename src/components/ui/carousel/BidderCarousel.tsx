@@ -7,8 +7,6 @@ import VideoIcon from "@/assets/images/bidder/video.svg";
 import PinIcon from "@/assets/images/bidder/pin.svg";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import CustomBidModal from "@/components/modal/CustomBidModal";
-import { getAssetForAuction } from "@/api/asset";
-import { BeatLoader } from "react-spinners";
 
 type newGroup = {
   groupId: number;
@@ -27,17 +25,13 @@ type Assets = {
 };
 
 interface BidderCarouselProps {
-  getVideoType: (videoType: number) => void;
+  auctionAssets: Assets[];
 }
 
-const BidderCarousel = ({ getVideoType }: BidderCarouselProps) => {
+const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
-
-  const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [errors, setErrors] = useState<string | null>(null);
 
   const totalItems = Math.round(
     auctionAssets.reduce((acc, auction) => acc + auction.groups.length, 0) / 3
@@ -54,46 +48,22 @@ const BidderCarousel = ({ getVideoType }: BidderCarouselProps) => {
   };
 
   // Pin Item
-  const togglePin = (auctionId: number, groupId: number) => {
-    setAuctionAssets((prevAssets) =>
-      prevAssets.map((auction) =>
-        auction.auctionId === auctionId
-          ? {
-              ...auction,
-              groups: auction.groups.map((group) =>
-                group.groupId === groupId
-                  ? { ...group, pinned: !group.pinned }
-                  : group
-              ),
-            }
-          : auction
-      )
-    );
-  };
-
-  useEffect(() => {
-    const fetchAssets = async () => {
-      try {
-        const token = localStorage.getItem("token");
-        if (!token) throw new Error("Token not found in localStorage");
-
-        const assets = await getAssetForAuction();
-        const videoType = assets[0]?.video_type;
-
-        if (videoType !== undefined) {
-          getVideoType(videoType);
-        }
-
-        setAuctionAssets(assets);
-        setLoading(false);
-      } catch (error: any) {
-        setErrors(error.message);
-        setLoading(false);
-      }
-    };
-
-    fetchAssets();
-  }, []);
+  // const togglePin = (auctionId: number, groupId: number) => {
+  //   setAuctionAssets((prevAssets) =>
+  //     prevAssets.map((auction) =>
+  //       auction.auctionId === auctionId
+  //         ? {
+  //             ...auction,
+  //             groups: auction.groups.map((group) =>
+  //               group.groupId === groupId
+  //                 ? { ...group, pinned: !group.pinned }
+  //                 : group
+  //             ),
+  //           }
+  //         : auction
+  //     )
+  //   );
+  // };
 
   const handleClickBidNow = () => {
     setIsAuctionModalOpen(true);
@@ -111,14 +81,6 @@ const BidderCarousel = ({ getVideoType }: BidderCarouselProps) => {
   const handleCloseCustomBidModal = () => {
     setIsCustomBidModalOpen(false);
   };
-
-  if (loading)
-    return (
-      <div className="relative w-full max-w-[959px] mx-auto overflow-hidden flex justify-center items-center mt-14">
-        <BeatLoader color="#36d7b7" loading={true} />
-      </div>
-    );
-  if (errors) return <div>Error: {errors}</div>;
 
   return (
     <div className="relative w-full max-w-[959px] mx-auto overflow-hidden">
@@ -155,7 +117,7 @@ const BidderCarousel = ({ getVideoType }: BidderCarouselProps) => {
             >
               <div className="w-[281px] h-[141px] relative bg-white rounded-2xl">
                 <button
-                  onClick={() => togglePin(auction.auctionId, group.groupId)}
+                  // onClick={() => togglePin(auction.auctionId, group.groupId)}
                   title="Pin this item"
                   className={`flex w-[28px] h-[28px] rounded-[500px] bg-gradient-to-r from-[#F2642310] to-[#FEE40310] absolute -top-2 right-0 justify-center items-center ${
                     group.pinned ? "opacity-100" : "opacity-50"

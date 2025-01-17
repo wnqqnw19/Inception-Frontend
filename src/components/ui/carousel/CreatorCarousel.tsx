@@ -6,7 +6,8 @@ import NextIcon from "@/assets/images/creator/carousel-next.svg";
 import PinIcon from "@/assets/images/creator/pin.svg";
 import VideoIcon from "@/assets/images/creator/video.svg";
 import { getAssetForAuction } from "@/api/asset";
-import { BeatLoader, FadeLoader } from "react-spinners";
+import toast, { Toaster } from "react-hot-toast";
+import CustomToast from "../CustomToast";
 
 type newGroup = {
   groupId: number;
@@ -24,31 +25,30 @@ type Assets = {
   groups: newGroup[];
 };
 
-const AssetCarousel = () => {
+interface AssetCarouselProps {
+  setLoading: (loading: boolean) => void;
+  setIsAuctionExist: (isAuction: boolean) => void;
+}
+const AssetCarousel = ({ setLoading, setIsAuctionExist }: AssetCarouselProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Total items based on auctionAssets
   const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
-  const [loading, setLoading] = useState(true);
+  // const [loading, setLoading] = useState(true);
   const [errors, setErrors] = useState<string | null>(null);
 
-  // Total number of groups in auctionAssets
   const totalItems = auctionAssets.reduce(
     (acc, auction) => acc + auction.groups.length,
     0
   );
 
-  // Move to Previous Slide
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev - 1 + totalItems) % totalItems);
   };
 
-  // Move to Next Slide
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % totalItems);
   };
 
-  // Pin Item
   const togglePin = (auctionId: number, groupId: number) => {
     setAuctionAssets((prevAssets) =>
       prevAssets.map((auction) =>
@@ -69,14 +69,22 @@ const AssetCarousel = () => {
   useEffect(() => {
     const fetchAssets = async () => {
       try {
-        const token = localStorage.getItem("token");
-        const userWalletAddr = localStorage.getItem("walletAddress")
-        if (!token) throw new Error("Token not found in localStorage");
-
+        const userWalletAddr = localStorage.getItem("walletAddress");
+        // const token = localStorage.getItem("token");
+        // if (!token) {
+        //   console.log("Token not found");
+        //   return;
+        // }
         // const assets = await getAssetForAuction(token);
         const assets = await getAssetForAuction();
-
-        setAuctionAssets(assets);
+        if (assets != null) {
+          setAuctionAssets(assets);
+        } else {
+          setIsAuctionExist(false);
+          toast.custom((t) => (
+            <CustomToast t={t} message="No Assets for Auction!" />
+          ));
+        }
         setLoading(false);
       } catch (error: any) {
         setErrors(error.message);
@@ -87,16 +95,9 @@ const AssetCarousel = () => {
     fetchAssets();
   }, []);
 
-  if (loading)
-    return (
-      <div className="relative w-full max-w-[959px] mx-auto overflow-hidden flex justify-center items-center mt-14">
-        <BeatLoader color="#36d7b7" loading={true} />
-      </div>
-    );
-  if (errors) return <div>Error: {errors}</div>;
-
   return (
     <div className="relative w-full max-w-[959px] mx-auto overflow-hidden">
+      <Toaster position="top-right" reverseOrder={false} />
       <div
         className="flex transition-transform duration-500 ease-in-out gap-2"
         style={{
@@ -191,7 +192,6 @@ const AssetCarousel = () => {
         )}
       </div>
 
-      {/* Navigation Buttons */}
       <button
         onClick={prevSlide}
         disabled={currentIndex === 0}
