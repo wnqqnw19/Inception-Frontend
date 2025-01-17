@@ -16,6 +16,7 @@ export const getAssetsForSummary = async (token: string) => {
       "Failed to fetch assets:",
       error.response?.data || error.message
     );
+    return null;
   }
 };
 
@@ -35,6 +36,7 @@ export const getUpcomingData = async (token: string) => {
       "Failed to fetch assets:",
       error.response?.data || error.message
     );
+    return null;
   }
 };
 

@@ -39,6 +39,7 @@ const SummaryPage = () => {
   const [auctionAssets, setAuctionAssets] = useState<GroupedAssets[]>([]);
   const [loading, setLoading] = useState(true);
   const [errors, setErrors] = useState<string | null>(null);
+  let assets: Asset[] = [];
 
   useEffect(() => {
     const fetchAssets = async () => {
@@ -49,9 +50,13 @@ const SummaryPage = () => {
           return;
         }
 
-        const { assets } = await getAssetsForSummary(token);
+        const results = await getAssetsForSummary(token);
 
-        console.log(assets);
+        if (results) {
+          assets = results.assets;
+        } else {
+          console.log("Failed to fetch assets or no data available.");
+        }
 
         // Group assets by groupId
         const groupedAssets: any = Object.values(
