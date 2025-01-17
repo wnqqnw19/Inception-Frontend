@@ -77,7 +77,7 @@ const BidderCarousel = ({ getVideoType }: BidderCarouselProps) => {
         const token = localStorage.getItem("token");
         if (!token) throw new Error("Token not found in localStorage");
 
-        const assets = await getAssetForAuction(token);
+        const assets = await getAssetForAuction();
         const videoType = assets[0]?.video_type;
 
         if (videoType !== undefined) {
