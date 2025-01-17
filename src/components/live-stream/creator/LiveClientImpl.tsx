@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import React, {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { SettingsMenu } from "@/lib/validation/room/SettingsMenu";
 import { ConnectionDetails } from "@/lib/validation/room/types";
 import { decodePassphrase } from "@/utils/client";
@@ -106,7 +112,7 @@ const VideoConferenceComponent = (props: {
   const e2eePassphrase =
     typeof window !== "undefined" &&
     decodePassphrase(location.hash.substring(1));
-    
+
   useEffect(() => {
     if (
       props.connectionDetails &&
@@ -259,12 +265,7 @@ const VideoConferenceComponent = (props: {
         onEncryptionError={handleEncryptionError}
         onError={handleError}
       >
-        <VideoConference
-          chatMessageFormatter={formatChatMessageLinks}
-          SettingsComponent={SHOW_SETTINGS_MENU ? SettingsMenu : undefined}
-        />
-        {/* <DebugMode />
-        <RecordingIndicator /> */}
+        <VideoConference />
       </LiveKitRoom>
     </>
   );

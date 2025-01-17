@@ -166,3 +166,7 @@ body {
   height: 90vh;
   top: 10vh; */
 }
+
+.lk-chat-toggle {
+  display: none !important;
+}
