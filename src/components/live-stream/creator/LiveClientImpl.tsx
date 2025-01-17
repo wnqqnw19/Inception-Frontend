@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SettingsMenu } from "@/lib/validation/room/SettingsMenu";
 import { ConnectionDetails } from "@/lib/validation/room/types";
 import { decodePassphrase } from "@/utils/client";
@@ -135,9 +135,9 @@ const VideoConferenceComponent = (props: {
     new Worker(new URL("livekit-client/e2ee-worker", import.meta.url));
   const e2eeEnabled = !!(e2eePassphrase && worker);
   const keyProvider = new ExternalE2EEKeyProvider();
-  const [e2eeSetupComplete, setE2eeSetupComplete] = React.useState(false);
+  const [e2eeSetupComplete, setE2eeSetupComplete] = useState(false);
 
-  const roomOptions = React.useMemo((): RoomOptions => {
+  const roomOptions = useMemo((): RoomOptions => {
     let videoCodec: VideoCodec | undefined = props.options.codec
       ? props.options.codec
       : "vp9";
@@ -171,7 +171,7 @@ const VideoConferenceComponent = (props: {
     };
   }, [props.userChoices, props.options.hq, props.options.codec]);
 
-  const room = React.useMemo(() => new Room(roomOptions), []);
+  const room = useMemo(() => new Room(roomOptions), []);
 
   useEffect(() => {
     if (e2eeEnabled) {
