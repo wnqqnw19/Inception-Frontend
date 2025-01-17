@@ -27,8 +27,9 @@ type Assets = {
 
 interface AssetCarouselProps {
   setLoading: (loading: boolean) => void;
+  setIsAuctionExist: (isAuction: boolean) => void;
 }
-const AssetCarousel = ({ setLoading }: AssetCarouselProps) => {
+const AssetCarousel = ({ setLoading, setIsAuctionExist }: AssetCarouselProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
 
   const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
@@ -79,6 +80,7 @@ const AssetCarousel = ({ setLoading }: AssetCarouselProps) => {
         if (assets != null) {
           setAuctionAssets(assets);
         } else {
+          setIsAuctionExist(false);
           toast.custom((t) => (
             <CustomToast t={t} message="No Assets for Auction!" />
           ));
