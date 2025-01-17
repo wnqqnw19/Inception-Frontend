@@ -25,6 +25,8 @@ import { Chat } from "@/components/chat/Chat";
 import LiveRoom from "@/components/live-stream/creator/LiveRoom";
 import Countdown from "@/components/auctions/Countdown";
 import { getStreamStatus } from "@/services/streamService";
+import { LiveViewerImpl } from "@/components/live-stream/bidder/LiveViewerImpl";
+import { Room } from "livekit-client";
 
 export default function BidderViewpage() {
   const router = useRouter();
@@ -41,7 +43,7 @@ export default function BidderViewpage() {
   const [authToken, setAuthToken] = useState("");
   const [roomName, setRoomName] = useState("");
   const [streamType, setStreamType] = useState<number>(0);
-
+  const [username, setUsername] = useState("");
   const socketServerUrl = "https://5e08-95-217-32-235.ngrok-free.app";
 
   useEffect(() => {
@@ -65,6 +67,7 @@ export default function BidderViewpage() {
         setRoomName(stream.roomname);
         setRoomToken(stream.roomToken);
         setAuthToken(stream.authToken);
+        setUsername(stream.owner);
       } catch (error) {
         console.error("Error getting stream status:", error);
       }
@@ -93,6 +96,8 @@ export default function BidderViewpage() {
   const handleCloseCustomBidModal = () => {
     setIsCustomBidModalOpen(false);
   };
+
+  const room = new Room();
 
   return (
     <Suspense
@@ -167,6 +172,9 @@ export default function BidderViewpage() {
                   )}
                   {/* <Countdown /> */}
                   {roomName && (
+                    <LiveRoom roomName={roomName} onLeaveEvent={onLeaveEvent} />
+                  )}
+                  {/* {roomName && (
                     <>
                       {streamType === 2 ? (
                         <LiveRoom
@@ -179,11 +187,21 @@ export default function BidderViewpage() {
                           roomName={roomName}
                           roomToken={roomToken}
                           authToken={authToken}
-                          // onShowStream={onShowStream}
+                          onShowStream={onShowStream}
+                        />
+                        <LiveViewerImpl
+                          room={room}
+                          serverUrl={serverUrl}
+                          roomName={roomName}
+                          roomToken={roomToken}
+                          participantName={username}
+                          region=""
+                          hq={true}
+                          codec="vp8"
                         />
                       )}
                     </>
-                  )}
+                  )} */}
                 </div>
 
                 {/* <div className="flex flex-col sm:flex-row gap-6 relative"> */}

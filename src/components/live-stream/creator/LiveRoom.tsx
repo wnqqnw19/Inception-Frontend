@@ -1,15 +1,17 @@
 "use client";
+
 import * as React from "react";
 import { isVideoCodec } from "@/lib/validation/room/types";
-import { useParams, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { LiveClientImpl } from "./LiveClientImpl";
 
-export default function LiveRoomPage({ roomName, onLeaveEvent }: { roomName: string, onLeaveEvent: ()=>void }) {
-//   const params = useParams();
-//   const roomName = Array.isArray(params.roomName)
-//     ? params.roomName[0]
-//     : params.roomName ?? "";
-
+export default function LiveRoomPage({
+  roomName,
+  onLeaveEvent,
+}: {
+  roomName: string;
+  onLeaveEvent: () => void;
+}) {
   const searchParams = useSearchParams() as URLSearchParams & {
     region?: string;
     hq?: string;
