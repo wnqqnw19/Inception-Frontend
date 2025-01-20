@@ -24,35 +24,23 @@ import SectionWithBtnSection from "@/components/sections/section-withbtn";
 import ServiceFeatureCard from "@/components/ui/FeatureCard";
 import AuctionCardList from "@/components/ui/AuctionCardList";
 import FAQAccordition from "@/components/ui/FAQAccordition";
-import { ToastContainer, toast } from "react-toastify";
+import { ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BeatLoader, FadeLoader } from "react-spinners";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { useWeb3Auth } from "@web3auth/modal-react-hooks";
 import { Suspense } from "react";
+
 export default function Home() {
   const router = useRouter();
-  const [userRole, setUserRole] = useState<string | null>("");
-
   const loading = useSelector((state: RootState) => state.auth.loading);
 
   const handleCreateAuction = () => {
-    if (userRole === "Creator") {
-      router.push("/auction/create");
-    } else if (userRole === "Buyer") {
-      toast.error("You are a Buyer. You can't access");
-      return;
-    }
+    router.push("/creator/auction");
   };
 
   const handleBrowseAuction = () => {
-    if (userRole === "Buyer") {
-      router.push("/auction/bidder");
-    } else if (userRole === "Creator") {
-      toast.error("You are a Creator, you can't access");
-      return;
-    }
+    router.push("/bidder/auction");
   };
 
   return (

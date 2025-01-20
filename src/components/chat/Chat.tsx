@@ -21,7 +21,7 @@ const socket = io(serverUrl, {
 });
 
 socket.on("connect", () => {
-  console.log("Connected to WebSocket server:", socket?.id);
+  console.log("Connected to WebSocket server in Chat:", socket?.id);
 });
 
 function ChatMessage({
@@ -60,7 +60,11 @@ function ChatMessage({
   );
 }
 
-export function Chat() {
+interface ChatProps {
+  toggleChat?: () => void;
+}
+
+export function Chat({ toggleChat }: ChatProps) {
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState<
     { message: string; isLocal: boolean }[]
@@ -115,7 +119,7 @@ export function Chat() {
           </button>
         </div>
         <div className="flex items-center gap-2">
-          <button>
+          <button onClick={toggleChat}>
             <Image src={CancelBtn} alt="Cancel Button" width={24} height={24} />
           </button>
           <button>
