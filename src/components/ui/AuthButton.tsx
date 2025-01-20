@@ -15,7 +15,6 @@ import {
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 const AuthButton = () => {
-  console.log("URL:", API_BASE_URL);
   const dispatch = useDispatch();
   const router = useRouter();
   const { isConnected, provider, connect, logout, userInfo } = useWeb3Auth();
@@ -36,16 +35,12 @@ const AuthButton = () => {
           const ethersProvider = new ethers.BrowserProvider(provider as any);
           const signer = await ethersProvider.getSigner();
           const walletAddress = await signer.getAddress();
+          const user: any = await getUserStatus(walletAddress);
 
-          console.log("Wallet address:", walletAddress);
-
-          const user: any = await getUserStatus(
-            walletAddress
-          );
-
-          if (user.isExistingUser) {
+          if (user?.isRegisteredUser) {
             localStorage.setItem("walletAddress", walletAddress);
-            localStorage.setItem("token", user.token );
+            localStorage.setItem("token", user.token);
+            localStorage.setItem("userId", user.userId);
             dispatch(setLoggedIn(true));
             dispatch(
               setUserStatus({
@@ -69,7 +64,7 @@ const AuthButton = () => {
             const signature = await signer.signMessage(
               `Sign this message to login: ${nonce}`
             );
-            
+
             const {
               data: { token, user },
             } = await axios.post(
@@ -87,7 +82,7 @@ const AuthButton = () => {
             localStorage.setItem("token", token);
             localStorage.setItem("username", name);
             localStorage.setItem("walletAddress", walletAddress);
-
+            
             const userStatus = await loginOrRegister({
               name,
               email,
@@ -96,6 +91,8 @@ const AuthButton = () => {
               verifierId,
               walletAddress,
             });
+            
+            localStorage.setItem("userId", userStatus.userId);
 
             if (userStatus.isLoggedIn) {
               dispatch(setLoggedIn(true));
@@ -107,6 +104,7 @@ const AuthButton = () => {
               })
             );
             setIsLogin(true);
+
             router.push("/auth/signup_type");
             dispatch(setLoading(false));
             setInitialized(true);

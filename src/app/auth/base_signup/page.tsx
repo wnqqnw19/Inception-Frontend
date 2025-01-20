@@ -3,13 +3,15 @@ import { useEffect, useState } from "react";
 import countries from "@/data/countries";
 import { useRouter } from "next/navigation";
 import "react-toastify/dist/ReactToastify.css";
-import { toast, ToastContainer } from "react-toastify";
+// import { toast, ToastContainer } from "react-toastify";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { setUserStatus } from "@/redux/slices/authSlice";
 import { ClipLoader, FadeLoader } from "react-spinners";
 import PreviousNextBtn from "@/components/ui/PreviousNextBtn";
+import CustomToast from "@/components/ui/CustomToast";
+import toast from "react-hot-toast";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 interface FormData {
@@ -120,11 +122,18 @@ const BaseSignupPage = () => {
 
     try {
       const walletAddress = localStorage.getItem("walletAddress");
-      const response = await axios.post(`${API_BASE_URL}/auth/baseSignup`, {
-        formData,
-        walletAddress,
-      }, {headers: {"ngrok-skip-browser-warning": "69420",}});
 
+      const response = await axios.post(
+        `${API_BASE_URL}/auth/baseSignup`,
+        {
+          formData,
+          walletAddress,
+        },
+        { headers: { "ngrok-skip-browser-warning": "69420" } }
+      );
+
+      console.log(response);
+      
       dispatch(
         setUserStatus({
           isExistingUser: false,
@@ -132,13 +141,13 @@ const BaseSignupPage = () => {
       );
 
       if (response.data.message !== "Success") {
-        toast.error(response.data.error);
+        console.log(response.data.error);
         return false;
       }
 
       return true;
     } catch (error: any) {
-      console.error("Error:", error);
+      console.log("Error:", error);
       toast.error("An error occurred. Please try again.");
       return false;
     }
@@ -175,10 +184,16 @@ const BaseSignupPage = () => {
 
   useEffect(() => {
     if (isSuccess) {
-      toast.success("Registered Successfully!");
+      // toast.success("Registered Successfully!");
+      console.log("Registered successfully!");
+      toast.custom((t) => (
+        <CustomToast t={t} message="Registered Successfully!" />
+      ));
+
       router.push("/auction/create");
     }
   }, [isSuccess]);
+
   return (
     <>
       {loading ? (
@@ -187,12 +202,12 @@ const BaseSignupPage = () => {
         </div>
       ) : (
         <div className="container mx-auto mt-[70px] sm:mt-[100px] z-30 relative">
-          <ToastContainer
+          {/* <ToastContainer
             autoClose={2000}
             closeOnClick
             hideProgressBar={true}
             draggable
-          />
+          /> */}
           <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
             <p className="text-32 text-center">Basic Sign-Up</p>
             <div className="flex flex-col items-center gap-5 py-[50px] w-full mx-auto">

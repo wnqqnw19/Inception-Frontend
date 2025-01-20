@@ -1,22 +1,34 @@
 import axios from "@/api/axios";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 export const createAuction = async (auctionData: any) => {
   try {
-    const response = await axios.post("/auction/create", auctionData, {
+    const response = await fetch(`${API_BASE_URL}/auction/create`, {
+      method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
+      body: JSON.stringify(auctionData),
     });
-    return response.data;
+
+    if (!response.ok) {
+      const errorBody = await response.text();
+      console.log("Failed to create auction:", errorBody);
+    }
+
+    const responseData = await response.json();
+    return responseData;
   } catch (error: any) {
-    console.error("Error saving auction error:", error.message);
-    throw error;
+    console.log("Error saving auction:", error.message || error);
+    return null;
   }
 };
 
 export const getStartDateOfAuction = async (token: string) => {
   try {
-    const response = await axios.post("/auction/getStartDateOfAuction", token, {headers: {"ngrok-skip-browser-warning": "69420",}});
+    const response = await axios.post("/auction/getStartDateOfAuction", token, {
+      headers: { "ngrok-skip-browser-warning": "69420" },
+    });
     console.log("Start date response:", response.data);
     return response.data;
   } catch (error) {

@@ -12,16 +12,23 @@ interface LoginOrRegisterParams {
 
 export const getUserStatus = async (
   walletAddress: string
-): Promise<AxiosResponse<{ isExistingUser: boolean }>> => {
+): Promise<{ isExistingUser: boolean }> => {
   try {
-    const response = await axios.post(
-      `${API_BASE_URL}/auth/getUserStatus`,
-      {
-        walletAddress,
+    const response = await fetch(`${API_BASE_URL}/auth/getUserStatus`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "ngrok-skip-browser-warning": "69420",
       },
-      { headers: { "ngrok-skip-browser-warning": "69420" } }
-    );
-    return response.data;
+      body: JSON.stringify({ walletAddress }),
+    });
+
+    if (!response.ok) {
+      console.log(`HTTP error! Status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data;
   } catch (error) {
     console.error(error);
     throw new Error("Failed to get user status");
@@ -53,6 +60,7 @@ export const loginOrRegister = async ({
     console.log(response);
     return {
       user: response.data.user,
+      userId: response.data.userId,
       isLoggedIn: response.data.isLoggedIn,
       isExistingUser: response.data.isExistingUser,
     };

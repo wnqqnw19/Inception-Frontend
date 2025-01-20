@@ -75,7 +75,7 @@ const SetBiddingPreference = forwardRef(
 
     const validateWallets = () => {
       let totalPercentage = 0;
-      const addressSet = new Set(); // Track unique wallet addresses
+      const addressSet = new Set();
 
       for (const wallet of wallets) {
         // Check for empty wallet address
