@@ -83,7 +83,7 @@ const UpcomingAuctionPage = () => {
   }
 
   const handleClickNextButton = () => {
-    router.push("/auction/creator");
+    router.push("/creator/auction");
   };
 
   return (
