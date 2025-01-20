@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Image from "next/image";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
@@ -20,9 +20,11 @@ import GroupAuctionItemsSection from "@/components/ui/GroupAuctionItems";
 
 import { FadeLoader } from "react-spinners";
 import "react-toastify/dist/ReactToastify.css";
-import { toast, ToastContainer } from "react-toastify";
+// import { toast, ToastContainer } from "react-toastify";
 import ScheduleAuctionSection from "@/components/auctions/ScheduleAuction";
 import SocialMediaSection from "@/components/auctions/SocailMedia";
+// import CustomToast from "@/components/ui/CustomToast";
+// import toast  from "react-hot-toast";
 
 const CreateAuctionPage = () => {
   const videoContent = useSelector<RootState>(
@@ -44,6 +46,13 @@ const CreateAuctionPage = () => {
       setCurrentSection((prev) => prev - 1);
     }
   };
+
+  // useEffect(() => {
+  //   toast.custom((t) => (
+  //     <CustomToast t={t} message="Registered Successfully!" />
+  //   ));
+  // }, []);
+
   const sections = useMemo(() => {
     const sections = [
       <VideoTypeSection key="VideoTypeSection" />,
@@ -86,13 +95,13 @@ const CreateAuctionPage = () => {
     // if (
     //   ["Art", "Inventing (Patentable)", "Trademarkable"].includes(videoContent)
     // ) {
-      sections.push(
-        <LiveCreationSection
-          key="LiveCreationSection"
-          handleNextBtn={handleClickNextBtn}
-          handlePrevBtn={handleClickPrevBtn}
-        />
-      );
+    sections.push(
+      <LiveCreationSection
+        key="LiveCreationSection"
+        handleNextBtn={handleClickNextBtn}
+        handlePrevBtn={handleClickPrevBtn}
+      />
+    );
     // }
 
     sections.push(
@@ -135,12 +144,12 @@ const CreateAuctionPage = () => {
 
   return (
     <div className="container pt-9 sm:pt-11 mx-auto z-30 relative">
-      <ToastContainer
+      {/* <ToastContainer
         autoClose={3000}
         closeOnClick
         hideProgressBar={true}
         draggable
-      />
+      /> */}
       <Suspense
         fallback={
           <FadeLoader height={10} width={3} radius={1} color="#36d7b7" />

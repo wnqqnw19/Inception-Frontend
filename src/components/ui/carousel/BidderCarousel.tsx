@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import PreviousIcon from "@/assets/images/creator/carousel-previous.svg";
 import NextIcon from "@/assets/images/creator/carousel-next.svg";
@@ -32,6 +32,7 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
+  const [auctionAssetsState, setAuctionAssets] = useState(auctionAssets);
 
   const totalItems = Math.round(
     auctionAssets.reduce((acc, auction) => acc + auction.groups.length, 0) / 3
@@ -48,22 +49,22 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
   };
 
   // Pin Item
-  // const togglePin = (auctionId: number, groupId: number) => {
-  //   setAuctionAssets((prevAssets) =>
-  //     prevAssets.map((auction) =>
-  //       auction.auctionId === auctionId
-  //         ? {
-  //             ...auction,
-  //             groups: auction.groups.map((group) =>
-  //               group.groupId === groupId
-  //                 ? { ...group, pinned: !group.pinned }
-  //                 : group
-  //             ),
-  //           }
-  //         : auction
-  //     )
-  //   );
-  // };
+  const togglePin = (auctionId: number, groupId: number) => {
+    setAuctionAssets((prevAssets) =>
+      prevAssets.map((auction) =>
+        auction.auctionId === auctionId
+          ? {
+              ...auction,
+              groups: auction.groups.map((group) =>
+                group.groupId === groupId
+                  ? { ...group, pinned: !group.pinned }
+                  : group
+              ),
+            }
+          : auction
+      )
+    );
+  };
 
   const handleClickBidNow = () => {
     setIsAuctionModalOpen(true);
@@ -109,7 +110,7 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
           transform: `translateX(-${currentIndex * 100}%)`,
         }}
       >
-        {auctionAssets.map((auction) =>
+        {auctionAssetsState.map((auction) =>
           auction.groups.map((group) => (
             <div
               key={group.groupId}
@@ -117,7 +118,7 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
             >
               <div className="w-[281px] h-[141px] relative bg-white rounded-2xl">
                 <button
-                  // onClick={() => togglePin(auction.auctionId, group.groupId)}
+                  onClick={() => togglePin(auction.auctionId, group.groupId)}
                   title="Pin this item"
                   className={`flex w-[28px] h-[28px] rounded-[500px] bg-gradient-to-r from-[#F2642310] to-[#FEE40310] absolute -top-2 right-0 justify-center items-center ${
                     group.pinned ? "opacity-100" : "opacity-50"
@@ -161,13 +162,7 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
             </div>
           ))
         )}
-
-        {/* {items.map((item) => (
-        
-        ))} */}
       </div>
-
-      {/* Navigation Buttons */}
       <button
         onClick={prevSlide}
         disabled={currentIndex === 0}

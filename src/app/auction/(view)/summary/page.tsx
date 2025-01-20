@@ -52,6 +52,8 @@ const SummaryPage = () => {
 
         const results = await getAssetsForSummary(token);
 
+        console.log(results)
+        
         if (results) {
           assets = results.assets;
         } else {

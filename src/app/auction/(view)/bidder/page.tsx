@@ -1,31 +1,22 @@
 "use client";
 
 import Image from "next/image";
-import { Suspense, use, useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
-import Creator from "@/assets/images/bidder/creator.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
 import CustomBidModal from "@/components/modal/CustomBidModal";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
-import BidderVideoStream from "@/components/ui/BidderViewStream";
 import { FadeLoader } from "react-spinners";
 import BidderCarousel from "@/components/ui/carousel/BidderCarousel";
-import LiveStreamViewer from "@/components/live-stream/bidder/LiveStreamViewer";
 import { useRouter } from "next/navigation";
 import {
   connectToWebSocket,
   disconnectWebSocket,
-  getRoomName,
 } from "@/services/webSocketService";
-import { useDispatch, useSelector } from "react-redux";
-import { RootState } from "@/redux/store";
 import { io } from "socket.io-client";
 import { Chat } from "@/components/chat/Chat";
 import LiveRoom from "@/components/live-stream/creator/LiveRoom";
-import Countdown from "@/components/auctions/Countdown";
 import { getStreamStatus } from "@/services/streamService";
-import { LiveViewerImpl } from "@/components/live-stream/bidder/LiveViewerImpl";
-import { Room } from "livekit-client";
 import { CustomSpinner } from "@/components/ui/CustomSpinner";
 import { getAssetForAuction } from "@/api/asset";
 import toast from "react-hot-toast";
@@ -89,10 +80,8 @@ export default function BidderViewpage() {
         const assets = await getAssetForAuction();
 
         if (assets != null) {
-          console.log("Null-----------")
           setAuctionAssets(assets);
         } else {
-          console.log("Assets Null:::");
           setIsAuctionExist(false);
           toast.custom((t) => (
             <CustomToast t={t} message="No Assets for Auction!" />

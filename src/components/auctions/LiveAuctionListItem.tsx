@@ -28,6 +28,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   handlePrevBtn,
 }) => {
   const token = localStorage.getItem("token");
+  const userId = localStorage.getItem("userId");
   const walletAddress = localStorage.getItem("walletAddress");
 
   const router = useRouter();
@@ -67,6 +68,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
 
   // Format Data by Asset Unit
   const formattedData = {
+    userId,
     token,
     walletAddress,
     videoType,
@@ -75,12 +77,10 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     groups: groupAssets.map((group) => {
       const groupId = group.groupId;
 
-      // Filter assets belonging to the current group
       const assetsInGroup = selectedAssets.filter(
         (asset) => group.assetId === asset.number.toString()
       );
 
-      // Format the assets
       const formattedAssets = assetsInGroup.map((asset) => {
         const assetId = asset.number.toString();
         return {
@@ -158,16 +158,18 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
 
   const handleSubmit = async (): Promise<boolean> => {
     try {
-      const response = await fetch(`${API_BASE_URL}/auction/saveOptionalListItem`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(formData),
-      });
+      const response = await fetch(
+        `${API_BASE_URL}/auction/saveOptionalListItem`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify(formData),
+        }
+      );
 
       if (response.ok) {
-        console.log(response);
         return true;
       } else {
         console.error("Failed to submit form data.");

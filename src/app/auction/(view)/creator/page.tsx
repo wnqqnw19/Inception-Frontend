@@ -5,7 +5,6 @@ import { Suspense, useEffect, useState } from "react";
 // import Chat from "@/components/chat/Chat";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import Creator from "@/assets/images/bidder/creator.png";
-import AuctionStatusView from "@/components/auctions/AuctionStatusView";
 import { FadeLoader } from "react-spinners";
 import { useRouter } from "next/navigation";
 import { generateRoomId } from "@/utils/client";
@@ -18,6 +17,26 @@ import { Chat } from "@/components/chat/Chat";
 import CountdownToAuction from "@/components/auctions/Countdown";
 import { getStartDateOfAuction } from "@/services/auctionService";
 import { CustomSpinner } from "@/components/ui/CustomSpinner";
+import { getAssetForAuction } from "@/api/asset";
+import CustomToast from "@/components/ui/CustomToast";
+import toast from "react-hot-toast";
+import CreatorAssetCarousel from "@/components/ui/carousel/CreatorCarousel";
+
+type newGroup = {
+  groupId: number;
+  price: string;
+  asset: { id: number }[];
+  pinned?: boolean;
+};
+type Assets = {
+  auctionId: number;
+  live_duration: number;
+  bidding_duration: {
+    value: number;
+    unit: string;
+  };
+  groups: newGroup[];
+};
 
 export default function BidderViewpage() {
   const router = useRouter();
@@ -26,8 +45,10 @@ export default function BidderViewpage() {
   const [roomName, setRoomName] = useState("");
   const [isHiddenStartBtn, setIsHiddenStartBtn] = useState(true);
   const [targetTime, setTargetTime] = useState<Date>(new Date());
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [isAuctionExist, setIsAuctionExist] = useState(true);
+  const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
+  const [errors, setErrors] = useState<string | null>(null);
 
   useEffect(() => {
     const token = localStorage.getItem("token") as string;
@@ -42,6 +63,28 @@ export default function BidderViewpage() {
     };
   }, []);
 
+  useEffect(() => {
+    const fetchAssets = async () => {
+      try {
+        const assets = await getAssetForAuction();
+        if (assets != null) {
+          setAuctionAssets(assets);
+        } else {
+          setIsAuctionExist(false);
+          toast.custom((t) => (
+            <CustomToast t={t} message="No Assets for Auction!" />
+          ));
+        }
+        setLoading(false);
+      } catch (error: any) {
+        setErrors(error.message);
+        setLoading(false);
+      }
+    };
+
+    fetchAssets();
+  }, []);
+
   const toggleChatVisibility = () => {
     setIsChatVisible((prev) => !prev);
   };
@@ -51,6 +94,7 @@ export default function BidderViewpage() {
     endStream();
     setIsHiddenStartBtn(true);
   };
+
   const startToShow = async () => {
     const newRoomName = generateRoomId();
     setRoomName(newRoomName);
@@ -143,9 +187,10 @@ export default function BidderViewpage() {
                 </div> */}
 
                       <div className="flex flex-col md:flex-row gap-4 mt-4">
-                        <AuctionStatusView
-                          setLoading={setLoading}
-                          setIsAuctionExist={setIsAuctionExist}
+                        <CreatorAssetCarousel
+                          // setLoading={setLoading}
+                          // setIsAuctionExist={setIsAuctionExist}
+                          auctionAssets={auctionAssets}
                         />
                       </div>
                     </div>

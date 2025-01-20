@@ -1,13 +1,11 @@
 "use client";
-import { useEffect, useState } from "react";
+
+import { useState } from "react";
 import Image from "next/image";
 import PreviousIcon from "@/assets/images/creator/carousel-previous.svg";
 import NextIcon from "@/assets/images/creator/carousel-next.svg";
 import PinIcon from "@/assets/images/creator/pin.svg";
 import VideoIcon from "@/assets/images/creator/video.svg";
-import { getAssetForAuction } from "@/api/asset";
-import toast, { Toaster } from "react-hot-toast";
-import CustomToast from "../CustomToast";
 
 type newGroup = {
   groupId: number;
@@ -25,17 +23,12 @@ type Assets = {
   groups: newGroup[];
 };
 
-interface AssetCarouselProps {
-  setLoading: (loading: boolean) => void;
-  setIsAuctionExist: (isAuction: boolean) => void;
+interface CreatorCarouselProps {
+  auctionAssets: Assets[];
 }
-const AssetCarousel = ({ setLoading, setIsAuctionExist }: AssetCarouselProps) => {
+const CreatorAssetCarousel = ({ auctionAssets }: CreatorCarouselProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-
-  const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
-  // const [loading, setLoading] = useState(true);
-  const [errors, setErrors] = useState<string | null>(null);
-
+  const [auctionAssetsState, setAuctionAssets] = useState(auctionAssets);
   const totalItems = auctionAssets.reduce(
     (acc, auction) => acc + auction.groups.length,
     0
@@ -66,45 +59,15 @@ const AssetCarousel = ({ setLoading, setIsAuctionExist }: AssetCarouselProps) =>
     );
   };
 
-  useEffect(() => {
-    const fetchAssets = async () => {
-      try {
-        const userWalletAddr = localStorage.getItem("walletAddress");
-        // const token = localStorage.getItem("token");
-        // if (!token) {
-        //   console.log("Token not found");
-        //   return;
-        // }
-        // const assets = await getAssetForAuction(token);
-        const assets = await getAssetForAuction();
-        if (assets != null) {
-          setAuctionAssets(assets);
-        } else {
-          setIsAuctionExist(false);
-          toast.custom((t) => (
-            <CustomToast t={t} message="No Assets for Auction!" />
-          ));
-        }
-        setLoading(false);
-      } catch (error: any) {
-        setErrors(error.message);
-        setLoading(false);
-      }
-    };
-
-    fetchAssets();
-  }, []);
-
   return (
     <div className="relative w-full max-w-[959px] mx-auto overflow-hidden">
-      <Toaster position="top-right" reverseOrder={false} />
       <div
         className="flex transition-transform duration-500 ease-in-out gap-2"
         style={{
           transform: `translateX(-${(currentIndex / totalItems) * 100}%)`,
         }}
       >
-        {auctionAssets.map((auction) =>
+        {auctionAssetsState.map((auction) =>
           auction.groups.map((group) => (
             <div
               key={group.groupId}
@@ -153,7 +116,7 @@ const AssetCarousel = ({ setLoading, setIsAuctionExist }: AssetCarouselProps) =>
               <div className="flex justify-between gap-2">
                 <div className="flex flex-col justify-center items-start sm:items-center">
                   <span className="text-base sm:text-[22px] leading-[33px] font-semibold text-[#51D623]">
-                    $50
+                    ${parseFloat(group.price) + 50}
                   </span>
                   <span className="text-xs leading-[13px] font-semibold text-[#51D623]">
                     Highest Bid
@@ -219,4 +182,4 @@ const AssetCarousel = ({ setLoading, setIsAuctionExist }: AssetCarouselProps) =>
   );
 };
 
-export default AssetCarousel;
+export default CreatorAssetCarousel;
