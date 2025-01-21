@@ -9,10 +9,6 @@ import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import { FadeLoader } from "react-spinners";
 import BidderCarousel from "@/components/ui/carousel/BidderCarousel";
 import { useRouter } from "next/navigation";
-import {
-  connectToWebSocket,
-  disconnectWebSocket,
-} from "@/services/webSocketService";
 import { Chat } from "@/components/chat/Chat";
 import LiveRoom from "@/components/live-stream/creator/LiveRoom";
 import { getStreamStatus } from "@/services/streamService";
@@ -21,6 +17,12 @@ import { getAssetForAuction } from "@/api/asset";
 import toast from "react-hot-toast";
 import CustomToast from "@/components/ui/CustomToast";
 import io, { Socket } from "socket.io-client";
+
+import {
+  useAccount,
+  useConnect,
+  useDisconnect,
+} from "wagmi";
 
 type Assets = {
   auctionId: number;
@@ -39,6 +41,10 @@ type Assets = {
 
 export default function BidderViewpage() {
   const router = useRouter();
+  const { isConnected } = useAccount();
+  const { connect, connectors } = useConnect();
+  const { disconnect } = useDisconnect();
+
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
   const [isHiddenShowBtn, setIsHiddenShowBtn] = useState(false);
@@ -78,7 +84,6 @@ export default function BidderViewpage() {
     socket.emit("joinAuction", auctionId);
 
     socket.on("chatVisibilityChanged", ({ isChatVisible }) => {
-      console.log("chatVisibilityChanged in bidde page:", isChatVisible);
       setIsChatVisible(isChatVisible);
     });
 
@@ -313,25 +318,69 @@ export default function BidderViewpage() {
                       <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
                         {isChatVisible && <Chat />}
                         {isChatVisible ? (
-                          <button className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]">
-                            {" "}
-                            <Image
-                              src={WalletIcon}
-                              alt="Wallet"
-                              className="w-[21px] h-[18px] mr-2"
-                            />
-                            Connect wallet
-                          </button>
+                          <>
+                            {isConnected ? (
+                              <button
+                                onClick={disconnect as any}
+                                className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
+                              >
+                                {" "}
+                                <Image
+                                  src={WalletIcon}
+                                  alt="Wallet"
+                                  className="w-[21px] h-[18px] mr-2"
+                                />
+                                DisConnect wallet
+                              </button>
+                            ) : (
+                              <button
+                                onClick={() =>
+                                  connect({ connector: connectors[2] })
+                                }
+                                className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
+                              >
+                                {" "}
+                                <Image
+                                  src={WalletIcon}
+                                  alt="Wallet"
+                                  className="w-[21px] h-[18px] mr-2"
+                                />
+                                Connect wallet
+                              </button>
+                            )}
+                          </>
                         ) : (
-                          <button className="absolute top-[28px] right-[25px] z-50 flex justify-center items-center w-[200px] h-[46px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-medium text-base leading-[21px]">
-                            {" "}
-                            <Image
-                              src={WalletIcon}
-                              alt="Wallet"
-                              className="w-[21px] h-[18px] mr-2"
-                            />
-                            Connect wallet
-                          </button>
+                          <>
+                            {isConnected ? (
+                              <button
+                                onClick={disconnect as any}
+                                className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
+                              >
+                                {" "}
+                                <Image
+                                  src={WalletIcon}
+                                  alt="Wallet"
+                                  className="w-[21px] h-[18px] mr-2"
+                                />
+                                DisConnect wallet
+                              </button>
+                            ) : (
+                              <button
+                                onClick={() =>
+                                  connect({ connector: connectors[2] })
+                                }
+                                className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
+                              >
+                                {" "}
+                                <Image
+                                  src={WalletIcon}
+                                  alt="Wallet"
+                                  className="w-[21px] h-[18px] mr-2"
+                                />
+                                Connect wallet
+                              </button>
+                            )}
+                          </>
                         )}
                       </div>
                     </div>
