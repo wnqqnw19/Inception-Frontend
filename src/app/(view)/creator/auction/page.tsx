@@ -189,6 +189,7 @@ export default function BidderViewpage() {
                           <>
                             <LiveRoom
                               roomName={roomName}
+                              firstName={firstName}
                               onLeaveEvent={onLeaveEvent}
                             />
                           </>

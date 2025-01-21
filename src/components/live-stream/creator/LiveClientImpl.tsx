@@ -36,6 +36,7 @@ const SHOW_SETTINGS_MENU = process.env.NEXT_PUBLIC_SHOW_SETTINGS_MENU == "true";
 
 export function LiveClientImpl(props: {
   roomName: string;
+  firstName: string;
   region?: string;
   hq: boolean;
   codec: VideoCodec;
@@ -49,7 +50,7 @@ export function LiveClientImpl(props: {
     const url = new URL(CONN_DETAILS_ENDPOINT, window.location.origin);
 
     url.searchParams.append("roomName", props.roomName);
-    url.searchParams.append("participantName", "AdamBrodi19");
+    url.searchParams.append("participantName", props.firstName);
     if (props.region) {
       url.searchParams.append("region", props.region);
     }
@@ -81,7 +82,7 @@ export function LiveClientImpl(props: {
         <VideoConferenceComponent
           connectionDetails={connectionDetails}
           userChoices={{
-            username: "AdamBrodi19",
+            username: props.firstName,
             videoEnabled: true,
             audioEnabled: true,
             videoDeviceId: "default",
