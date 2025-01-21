@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
-// import Chat from "@/components/chat/Chat";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import Creator from "@/assets/images/bidder/creator.png";
 import { FadeLoader } from "react-spinners";
@@ -51,9 +50,11 @@ export default function BidderViewpage() {
   const [targetTime, setTargetTime] = useState<Date>(new Date());
   const [loading, setLoading] = useState(true);
   const [isAuctionExist, setIsAuctionExist] = useState(true);
-  const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
   const [errors, setErrors] = useState<string | null>(null);
-
+  const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [videoContent, setVideoContent] = useState("");
   const [auctionId, setAuctionId] = useState("001");
   // useEffect(() => {
   //   const token = localStorage.getItem("token") as string;
@@ -96,7 +97,15 @@ export default function BidderViewpage() {
       try {
         const assets = await getAssetForAuction();
         if (assets != null) {
-          setAuctionAssets(assets);
+          const cleanedAssets = assets.map((auction: any) => {
+            const { firstName, lastName, video_content, ...rest } = auction;
+            setFirstName(firstName);
+            setLastName(lastName);
+            setVideoContent(video_content);
+            return rest;
+          });
+
+          setAuctionAssets(cleanedAssets);
         } else {
           setIsAuctionExist(false);
           toast.custom((t) => (
@@ -116,9 +125,6 @@ export default function BidderViewpage() {
   const toggleChat = () => {
     const newVisibility = !isChatVisible;
     setIsChatVisible(newVisibility);
-
-    console.log("newVisibility in Creator page:", newVisibility);
-
     socket.emit("toggleChat", { auctionId, isChatVisible: newVisibility });
   };
 
@@ -152,7 +158,7 @@ export default function BidderViewpage() {
                 <main className="w-[375px] sm:w-full pt-1 sm:pt-2 h-full">
                   <div className="hidden sm:flex justify-between items-center pt-2 sm:pt-6 pb-3">
                     <p className="text-black text-4xl font-medium leading-[47px]">
-                      Sailor Twift - New Pop Song
+                      {firstName} {lastName}- {videoContent}
                     </p>
                     <div className="flex gap-[7px]">
                       <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
@@ -228,7 +234,10 @@ export default function BidderViewpage() {
                       {isChatVisible ? (
                         <Chat toggleChat={toggleChat} />
                       ) : (
-                        <div className="absolute bottom-4 right-9 w-[120px] h-[50px] rounded-xl text-center flex justify-center items-center border border-gray-600 text-black" onClick={toggleChat}>
+                        <div
+                          className="absolute bottom-4 right-9 w-[120px] h-[50px] rounded-xl text-center flex justify-center items-center border border-gray-600 text-black"
+                          onClick={toggleChat}
+                        >
                           <p className="text-base font-medium">Show Chat</p>
                         </div>
                       )}
