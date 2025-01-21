@@ -331,7 +331,7 @@ export default function BidderViewpage() {
                             {isConnected ? (
                               <button
                                 onClick={disconnect as any}
-                                className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
+                                className="flex justify-center items-center w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
                               >
                                 {" "}
                                 <Image
@@ -346,7 +346,7 @@ export default function BidderViewpage() {
                                 onClick={() =>
                                   connect({ connector: connectors[2] })
                                 }
-                                className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
+                                className="flex justify-center items-center w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
                               >
                                 {" "}
                                 <Image
@@ -363,7 +363,7 @@ export default function BidderViewpage() {
                             {isConnected ? (
                               <button
                                 onClick={disconnect as any}
-                                className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
+                                className="flex justify-center items-center absolute z-50 top-[30px] right-[30px] w-[220px] h-[46px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
                               >
                                 {" "}
                                 <Image
@@ -378,7 +378,7 @@ export default function BidderViewpage() {
                                 onClick={() =>
                                   connect({ connector: connectors[2] })
                                 }
-                                className="flex justify-center items-center w-full sm:w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
+                                className="flex justify-center items-center z-50 top-[30px] right-[30px] w-[220px] h-[46px]  bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
                               >
                                 {" "}
                                 <Image
