@@ -18,11 +18,7 @@ import toast from "react-hot-toast";
 import CustomToast from "@/components/ui/CustomToast";
 import io, { Socket } from "socket.io-client";
 
-import {
-  useAccount,
-  useConnect,
-  useDisconnect,
-} from "wagmi";
+import { useAccount, useConnect, useDisconnect } from "wagmi";
 
 type Assets = {
   auctionId: number;
@@ -64,7 +60,12 @@ export default function BidderViewpage() {
   const [streamType, setStreamType] = useState<number>(0);
   const [username, setUsername] = useState("");
   const socketServerUrl = "https://5e08-95-217-32-235.ngrok-free.app";
+
   const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
+  const [videoContent, setVideoContent] = useState("");
+
   const [errors, setErrors] = useState<string | null>(null);
   const [auctionId, setAuctionId] = useState("001");
   const [isChatVisible, setIsChatVisible] = useState(true);
@@ -107,7 +108,15 @@ export default function BidderViewpage() {
         const assets = await getAssetForAuction();
 
         if (assets != null) {
-          setAuctionAssets(assets);
+          const cleanedAssets = assets.map((auction: any) => {
+            const { firstName, lastName, video_content, ...rest } = auction;
+            setFirstName(firstName);
+            setLastName(lastName);
+            setVideoContent(video_content);
+            return rest;
+          });
+
+          setAuctionAssets(cleanedAssets);
         } else {
           setIsAuctionExist(false);
           toast.custom((t) => (
@@ -210,7 +219,7 @@ export default function BidderViewpage() {
                   <main className="w-[343px] sm:w-full pt-1 sm:pt-8">
                     <div className="hidden sm:flex justify-between items-center">
                       <p className="text-black text-4xl font-medium leading-[47px]">
-                        Sailor Twift - New Pop Song
+                        {firstName} {lastName}- {videoContent}
                       </p>
                       <div className="flex gap-[7px]">
                         <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
