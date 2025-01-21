@@ -235,7 +235,7 @@ export default function BidderViewpage() {
                         <Chat toggleChat={toggleChat} />
                       ) : (
                         <div
-                          className="absolute bottom-4 right-9 w-[120px] h-[50px] rounded-xl text-center flex justify-center items-center border border-gray-600 text-black"
+                          className="absolute cursor-pointer bottom-4 right-9 w-[120px] h-[50px] rounded-xl text-center flex justify-center items-center border border-gray-600 text-black"
                           onClick={toggleChat}
                         >
                           <p className="text-base font-medium">Show Chat</p>
