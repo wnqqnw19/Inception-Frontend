@@ -10,6 +10,7 @@ import Picker from "@emoji-mart/react";
 import data from "@emoji-mart/data";
 
 import io from "socket.io-client";
+import { usePathname } from "next/navigation";
 
 const serverUrl = "https://5e08-95-217-32-235.ngrok-free.app";
 
@@ -65,6 +66,9 @@ interface ChatProps {
 }
 
 export function Chat({ toggleChat }: ChatProps) {
+  const pathname = usePathname();
+  const isBidderPage = pathname === "/bidder/auction";
+
   const [draft, setDraft] = useState("");
   const [messages, setMessages] = useState<
     { message: string; isLocal: boolean }[]
@@ -118,14 +122,21 @@ export function Chat({ toggleChat }: ChatProps) {
             <Image src={DownIcon} alt="Down Icon" width={13} height={8} />
           </button>
         </div>
-        <div className="flex items-center gap-2">
-          <button onClick={toggleChat}>
-            <Image src={CancelBtn} alt="Cancel Button" width={24} height={24} />
-          </button>
-          <button>
-            <Image src={KebabMenu} alt="Abre Button" width={24} height={24} />
-          </button>
-        </div>
+        {!isBidderPage && (
+          <div className="flex items-center gap-2">
+            <button onClick={toggleChat}>
+              <Image
+                src={CancelBtn}
+                alt="Cancel Button"
+                width={24}
+                height={24}
+              />
+            </button>
+            <button>
+              <Image src={KebabMenu} alt="Abre Button" width={24} height={24} />
+            </button>
+          </div>
+        )}
       </div>
       {/* Chat Body */}
       <div className="flex justify-center h-[296px] sm:h-[522px] mt-3">
