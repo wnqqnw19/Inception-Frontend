@@ -151,7 +151,7 @@ export function Chat({ toggleChat }: ChatProps) {
               <div className="relative flex justify-center w-full items-center rounded-full bg-gradient-to-r from-[#F26423] to-[#FEE403] p-px">
                 <input
                   type="text"
-                  className="pl-9 w-full sm:w-[265px] h-[40px] rounded-full placeholder:pl-5 focus: outline-none"
+                  className="pl-9 pr-10 w-full sm:w-[265px] h-[40px] rounded-full placeholder:pl-5 focus: outline-none"
                   placeholder=""
                   value={draft}
                   onChange={(e) => setDraft(e.target.value)}
