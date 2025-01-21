@@ -229,7 +229,7 @@ export default function BidderViewpage() {
                           </div>
                         </div>
 
-                        <div className="w-[971px] h-[528px] bg-[#1a1919] rounded-2xl flex justify-center items-center">
+                        <div className="w-[971px] h-[550px] bg-[#1a1919] rounded-2xl flex justify-center items-center">
                           {!isHiddenShowBtn && (
                             <button
                               onClick={handleShowLive}
