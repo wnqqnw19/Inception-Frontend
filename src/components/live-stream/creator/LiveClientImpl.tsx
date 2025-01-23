@@ -4,14 +4,11 @@ import React, {
   useCallback,
   useEffect,
   useMemo,
-  useRef,
   useState,
 } from "react";
-import { SettingsMenu } from "@/lib/room/SettingsMenu";
 import { ConnectionDetails } from "@/lib/room/types";
 import { decodePassphrase } from "@/utils/client";
 import {
-  formatChatMessageLinks,
   LiveKitRoom,
   LocalUserChoices,
   VideoConference,
@@ -32,7 +29,6 @@ import { createStream } from "@/services/streamService";
 
 const CONN_DETAILS_ENDPOINT =
   process.env.NEXT_PUBLIC_CONN_DETAILS_ENDPOINT ?? "/api/connection-details";
-const SHOW_SETTINGS_MENU = process.env.NEXT_PUBLIC_SHOW_SETTINGS_MENU == "true";
 
 export function LiveClientImpl(props: {
   roomName: string;
@@ -240,11 +236,6 @@ const VideoConferenceComponent = (props: {
     // );
     console.log(error);
   }, []);
-
-  // localStorage.setItem(
-  //   "participanTtoken",
-  //   props.connectionDetails.participantToken
-  // );
 
   return (
     <>

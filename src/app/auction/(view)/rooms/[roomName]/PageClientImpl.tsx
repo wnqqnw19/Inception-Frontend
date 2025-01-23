@@ -1,6 +1,5 @@
 "use client";
 
-import { SettingsMenu } from "@/lib/room/SettingsMenu";
 import { ConnectionDetails } from "@/lib/room/types";
 import { decodePassphrase } from "@/utils/client";
 import {
@@ -206,12 +205,7 @@ function VideoConferenceComponent(props: {
         onEncryptionError={handleEncryptionError}
         onError={handleError}
       >
-        <VideoConference
-          chatMessageFormatter={formatChatMessageLinks}
-          SettingsComponent={SHOW_SETTINGS_MENU ? SettingsMenu : undefined}
-        />
-        {/* <DebugMode />
-        <RecordingIndicator /> */}
+        <VideoConference chatMessageFormatter={formatChatMessageLinks} />
       </LiveKitRoom>
     </>
   );
