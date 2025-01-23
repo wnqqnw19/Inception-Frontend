@@ -11,6 +11,7 @@ import CustomBidModal from "@/components/modal/CustomBidModal";
 type newGroup = {
   groupId: number;
   price: string;
+  priceType: string;
   asset: { id: number }[];
   pinned?: boolean;
 };
@@ -69,6 +70,8 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
   const handleClickBidNow = () => {
     setIsAuctionModalOpen(true);
   };
+
+  const handleClickBuyNow = () => {};
 
   const handleCloseAuctionModal = () => {
     setIsAuctionModalOpen(false);
@@ -150,12 +153,21 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
                     <p className="font-semibold text-[32px] leading-[42px]">
                       ${group.price}
                     </p>
-                    <button
-                      onClick={handleClickBidNow}
-                      className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-8 py-[10px] rounded-[100px]"
-                    >
-                      Bid Now
-                    </button>
+                    {group?.priceType === "Sale" ? (
+                      <button
+                        onClick={handleClickBuyNow}
+                        className="bg-green-500 text-[#FAFAFA] px-8 py-[10px] rounded-[100px]"
+                      >
+                        Buy Now
+                      </button>
+                    ) : (
+                      <button
+                        onClick={handleClickBidNow}
+                        className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-8 py-[10px] rounded-[100px]"
+                      >
+                        Bid Now
+                      </button>
+                    )}
                   </div>
                 </div>
               </div>

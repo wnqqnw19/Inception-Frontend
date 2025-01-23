@@ -1,7 +1,7 @@
 "use client";
 
-import { SettingsMenu } from "@/lib/validation/room/SettingsMenu";
-import { ConnectionDetails } from "@/lib/validation/room/types";
+import { SettingsMenu } from "@/lib/room/SettingsMenu";
+import { ConnectionDetails } from "@/lib/room/types";
 import { decodePassphrase } from "@/utils/client";
 import {
   formatChatMessageLinks,

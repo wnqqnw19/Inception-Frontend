@@ -30,6 +30,7 @@ type Assets = {
   groups: {
     groupId: number;
     price: string;
+    priceType: string;
     asset: { id: number }[];
     pinned?: boolean;
   }[];
@@ -49,6 +50,7 @@ export default function BidderViewpage() {
   const [isAuctionExist, setIsAuctionExist] = useState(true);
 
   const liveKitUrl = "wss://inceptiontest-l93sw7n7.livekit.cloud";
+  const socketServerUrl = "https://5e08-95-217-32-235.ngrok-free.app";
   // let token = localStorage.getItem("participantToken") || "";
   const codec = "vp9";
   let socket: Socket | null = null;
@@ -59,7 +61,6 @@ export default function BidderViewpage() {
   const [roomName, setRoomName] = useState("");
   const [streamType, setStreamType] = useState<number>(0);
   const [username, setUsername] = useState("");
-  const socketServerUrl = "https://5e08-95-217-32-235.ngrok-free.app";
 
   const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
   const [firstName, setFirstName] = useState("");
@@ -106,6 +107,8 @@ export default function BidderViewpage() {
         }
 
         const assets = await getAssetForAuction();
+
+        console.log(assets)
 
         if (assets != null) {
           const cleanedAssets = assets.map((auction: any) => {
@@ -278,6 +281,7 @@ export default function BidderViewpage() {
                           {roomName && (
                             <LiveRoom
                               roomName={roomName}
+                              firstName={firstName}
                               onLeaveEvent={onLeaveEvent}
                             />
                           )}
