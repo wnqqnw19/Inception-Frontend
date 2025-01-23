@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { isVideoCodec } from "@/lib/validation/room/types";
+import { isVideoCodec } from "@/lib/room/types";
 import { useSearchParams } from "next/navigation";
 import { LiveClientImpl } from "./LiveClientImpl";
 

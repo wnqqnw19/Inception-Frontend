@@ -1,4 +1,4 @@
-import { ConnectionDetails } from "@/lib/validation/room/types";
+import { ConnectionDetails } from "@/lib/room/types";
 import { randomString } from "@/utils/client";
 import {
   AccessToken,
