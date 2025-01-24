@@ -1,4 +1,5 @@
 "use client";
+
 import { useState } from "react";
 import Image from "next/image";
 import PreviousIcon from "@/assets/images/creator/carousel-previous.svg";
@@ -8,7 +9,6 @@ import PinIcon from "@/assets/images/bidder/pin.svg";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import CustomBidModal from "@/components/modal/CustomBidModal";
 import { buyNFT } from "@/api/asset";
-import { number } from "yup";
 
 type newGroup = {
   groupId: number;

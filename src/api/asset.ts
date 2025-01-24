@@ -55,7 +55,6 @@ export const getAssetForAuction = async () => {
     const response = await axios.get(`/auction/getAssetForAuction`, {
       headers: { "ngrok-skip-browser-warning": "69420" },
     });
-    console.log(response.data.data);
     return response.data.data;
   } catch (error: any) {
     console.log(

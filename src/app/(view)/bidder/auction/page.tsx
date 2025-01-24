@@ -1,22 +1,23 @@
 "use client";
 
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
+import { FadeLoader } from "react-spinners";
+import toast from "react-hot-toast";
+import io, { Socket } from "socket.io-client";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
-import { FadeLoader } from "react-spinners";
 import BidderCarousel from "@/components/ui/carousel/BidderCarousel";
-import { useRouter } from "next/navigation";
 import { Chat } from "@/components/chat/Chat";
 import LiveRoom from "@/components/live-stream/creator/LiveRoom";
 import { getStreamStatus } from "@/services/streamService";
 import { CustomSpinner } from "@/components/ui/CustomSpinner";
-import { getAssetForAuction } from "@/api/asset";
-import toast from "react-hot-toast";
 import CustomToast from "@/components/ui/CustomToast";
-import io, { Socket } from "socket.io-client";
+import { getAssetForAuction } from "@/api/asset";
 
 import { useAccount, useConnect, useDisconnect } from "wagmi";
+import CountdownToAuction from "@/components/auctions/Countdown";
 
 type Assets = {
   auctionId: number;
@@ -56,14 +57,17 @@ export default function BidderViewpage() {
   const [streamType, setStreamType] = useState<number>(0);
   const [username, setUsername] = useState("");
 
-  const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [videoContent, setVideoContent] = useState("");
+  const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
+
+  const [auctionTime, setAuctionTime] = useState<Date>();
 
   const [errors, setErrors] = useState<string | null>(null);
   const [auctionId, setAuctionId] = useState("001");
   const [isChatVisible, setIsChatVisible] = useState(true);
+  const [auctionStart, setAuctionStart] = useState(false);
 
   useEffect(() => {
     socket = io(socketServerUrl, {
@@ -102,14 +106,29 @@ export default function BidderViewpage() {
 
         const assets = await getAssetForAuction();
 
-        console.log(assets);
-
         if (assets != null) {
           const cleanedAssets = assets.map((auction: any) => {
-            const { firstName, lastName, video_content, ...rest } = auction;
+            const {
+              firstName,
+              lastName,
+              video_content,
+              start_date,
+              start_time,
+              timezone,
+              ...rest
+            } = auction;
             setFirstName(firstName);
             setLastName(lastName);
             setVideoContent(video_content);
+
+            const targetTime = new Date(
+              new Date(`${start_date} ${start_time}`).toLocaleString("en-US", {
+                timeZone: timezone,
+              })
+            );
+
+            setAuctionTime(targetTime);
+
             return rest;
           });
 
@@ -176,175 +195,182 @@ export default function BidderViewpage() {
               }
             >
               <div className="flex flex-col h-auto mt-[70px] sm:mt-[100px]">
-                <div className="flex justify-center items-center max-w-[1280px] mx-auto">
-                  <main className="w-[343px] sm:w-full pt-1 sm:pt-8">
-                    <div className="hidden sm:flex justify-between items-center">
-                      <p className="text-black text-4xl font-medium leading-[47px]">
-                        {firstName} {lastName}- {videoContent}
-                      </p>
-                      <div className="flex gap-[7px]">
-                        <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
-                          <Image
-                            src={MdiEye}
-                            alt="Eye"
-                            width={16}
-                            height={16}
-                          />
-                          <p className="text-xs leading-4 font-semibold">3K+</p>
-                        </div>
-                        <div className="bg-[#F70000] border rounded-[100px] w-[70px] h-[30px] text-center">
-                          <p className="text-white font-medium text-xl leading-[26px]">
-                            Live
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col xl:flex-row justify-between mt-4">
-                      <div className="flex flex-col">
-                        <div className="flex sm:hidden justify-between items-start pb-3">
-                          <p className="text-black text-xl font-medium leading-[26px] max-w-[194px]">
-                            Sailor Twift <br /> New Pop Song
-                          </p>
-                          <div className="flex gap-[5px]">
-                            <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
-                              <Image
-                                src={MdiEye}
-                                alt="Eye"
-                                width={16}
-                                height={16}
-                              />
-                              <p className="text-xs leading-4 font-semibold">
-                                3K+
-                              </p>
-                            </div>
-                            <div className="bg-[#F70000] border rounded-[100px] w-[60px] h-5 text-center">
-                              <p className="text-white font-medium text-[14px] leading-[18px]">
-                                Live
-                              </p>
-                            </div>
+                <CountdownToAuction
+                  targetTime={auctionTime as Date}
+                  setAuctionStart={setAuctionStart}
+                />
+                {auctionStart && (
+                  <div className="flex justify-center items-center max-w-[1280px] mx-auto">
+                    <main className="w-[343px] sm:w-full pt-1 sm:pt-8">
+                      <div className="hidden sm:flex justify-between items-center">
+                        <p className="text-black text-4xl font-medium leading-[47px]">
+                          {firstName} {lastName}- {videoContent}
+                        </p>
+                        <div className="flex gap-[7px]">
+                          <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
+                            <Image
+                              src={MdiEye}
+                              alt="Eye"
+                              width={16}
+                              height={16}
+                            />
+                            <p className="text-xs leading-4 font-semibold">
+                              3K+
+                            </p>
+                          </div>
+                          <div className="bg-[#F70000] border rounded-[100px] w-[70px] h-[30px] text-center">
+                            <p className="text-white font-medium text-xl leading-[26px]">
+                              Live
+                            </p>
                           </div>
                         </div>
+                      </div>
 
-                        <div className="w-[971px] h-[550px] bg-[#1a1919] rounded-2xl flex justify-center items-center">
-                          {!isHiddenShowBtn && (
-                            <button
-                              onClick={handleShowLive}
-                              className="w-[200px] h-[60px] bg-[#323233] text-white text-xl font-medium rounded-2xl"
-                            >
-                              Show Live
-                            </button>
-                          )}
-                          {/* <Countdown /> */}
-                          {roomName && (
-                            <LiveRoom
-                              roomName={roomName}
-                              firstName={firstName}
-                              onLeaveEvent={onLeaveEvent}
-                            />
-                          )}
-                          {/* {roomName && (
+                      <div className="flex flex-col xl:flex-row justify-between mt-4">
+                        <div className="flex flex-col">
+                          <div className="flex sm:hidden justify-between items-start pb-3">
+                            <p className="text-black text-xl font-medium leading-[26px] max-w-[194px]">
+                              Sailor Twift <br /> New Pop Song
+                            </p>
+                            <div className="flex gap-[5px]">
+                              <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
+                                <Image
+                                  src={MdiEye}
+                                  alt="Eye"
+                                  width={16}
+                                  height={16}
+                                />
+                                <p className="text-xs leading-4 font-semibold">
+                                  3K+
+                                </p>
+                              </div>
+                              <div className="bg-[#F70000] border rounded-[100px] w-[60px] h-5 text-center">
+                                <p className="text-white font-medium text-[14px] leading-[18px]">
+                                  Live
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="w-[971px] h-[550px] bg-[#1a1919] rounded-2xl flex justify-center items-center">
+                            {!isHiddenShowBtn && (
+                              <button
+                                onClick={handleShowLive}
+                                className="w-[200px] h-[60px] bg-[#323233] text-white text-xl font-medium rounded-2xl"
+                              >
+                                Show Live
+                              </button>
+                            )}
+                            {roomName && (
+                              <LiveRoom
+                                roomName={roomName}
+                                firstName={firstName}
+                                onLeaveEvent={onLeaveEvent}
+                              />
+                            )}
+                            {/* {roomName && (
+                                <>
+                                  {streamType === 2 ? (
+                                    <LiveRoom
+                                      roomName={roomName}
+                                      onLeaveEvent={onLeaveEvent}
+                                    />
+                                  ) : (
+                                    <LiveStreamViewer
+                                      serverUrl={serverUrl}
+                                      roomName={roomName}
+                                      roomToken={roomToken}
+                                      authToken={authToken}
+                                    />
+                                    <LiveViewerImpl
+                                      room={room}
+                                      serverUrl={serverUrl}
+                                      roomName={roomName}
+                                      roomToken={roomToken}
+                                      participantName={username}
+                                      region=""
+                                      hq={true}
+                                      codec="vp8"
+                                    />
+                                  )}
+                                </>
+                              )} */}
+                          </div>
+                          <BidderCarousel auctionAssets={auctionAssets} />
+                        </div>
+
+                        <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
+                          {isChatVisible && <Chat />}
+                          {isChatVisible ? (
                             <>
-                              {streamType === 2 ? (
-                                <LiveRoom
-                                  roomName={roomName}
-                                  onLeaveEvent={onLeaveEvent}
-                                />
+                              {isConnected ? (
+                                <button
+                                  onClick={disconnect as any}
+                                  className="flex justify-center items-center w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
+                                >
+                                  {" "}
+                                  <Image
+                                    src={WalletIcon}
+                                    alt="Wallet"
+                                    className="w-[21px] h-[18px] mr-2"
+                                  />
+                                  DisConnect wallet
+                                </button>
                               ) : (
-                                <LiveStreamViewer
-                                  serverUrl={serverUrl}
-                                  roomName={roomName}
-                                  roomToken={roomToken}
-                                  authToken={authToken}
-                                />
-                                <LiveViewerImpl
-                                  room={room}
-                                  serverUrl={serverUrl}
-                                  roomName={roomName}
-                                  roomToken={roomToken}
-                                  participantName={username}
-                                  region=""
-                                  hq={true}
-                                  codec="vp8"
-                                />
+                                <button
+                                  onClick={() =>
+                                    connect({ connector: connectors[2] })
+                                  }
+                                  className="flex justify-center items-center w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
+                                >
+                                  {" "}
+                                  <Image
+                                    src={WalletIcon}
+                                    alt="Wallet"
+                                    className="w-[21px] h-[18px] mr-2"
+                                  />
+                                  Connect wallet
+                                </button>
                               )}
                             </>
-                          )} */}
+                          ) : (
+                            <>
+                              {isConnected ? (
+                                <button
+                                  onClick={disconnect as any}
+                                  className="flex justify-center items-center absolute z-50 top-[30px] right-[30px] w-[220px] h-[46px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
+                                >
+                                  {" "}
+                                  <Image
+                                    src={WalletIcon}
+                                    alt="Wallet"
+                                    className="w-[21px] h-[18px] mr-2"
+                                  />
+                                  DisConnect wallet
+                                </button>
+                              ) : (
+                                <button
+                                  onClick={() =>
+                                    connect({ connector: connectors[2] })
+                                  }
+                                  className="flex justify-center items-center z-50 top-[30px] right-[30px] w-[220px] h-[46px]  bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
+                                >
+                                  {" "}
+                                  <Image
+                                    src={WalletIcon}
+                                    alt="Wallet"
+                                    className="w-[21px] h-[18px] mr-2"
+                                  />
+                                  Connect wallet
+                                </button>
+                              )}
+                            </>
+                          )}
                         </div>
-                        <BidderCarousel auctionAssets={auctionAssets} />
                       </div>
-
-                      <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
-                        {isChatVisible && <Chat />}
-                        {isChatVisible ? (
-                          <>
-                            {isConnected ? (
-                              <button
-                                onClick={disconnect as any}
-                                className="flex justify-center items-center w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
-                              >
-                                {" "}
-                                <Image
-                                  src={WalletIcon}
-                                  alt="Wallet"
-                                  className="w-[21px] h-[18px] mr-2"
-                                />
-                                DisConnect wallet
-                              </button>
-                            ) : (
-                              <button
-                                onClick={() =>
-                                  connect({ connector: connectors[2] })
-                                }
-                                className="flex justify-center items-center w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
-                              >
-                                {" "}
-                                <Image
-                                  src={WalletIcon}
-                                  alt="Wallet"
-                                  className="w-[21px] h-[18px] mr-2"
-                                />
-                                Connect wallet
-                              </button>
-                            )}
-                          </>
-                        ) : (
-                          <>
-                            {isConnected ? (
-                              <button
-                                onClick={disconnect as any}
-                                className="flex justify-center items-center absolute z-50 top-[30px] right-[30px] w-[220px] h-[46px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
-                              >
-                                {" "}
-                                <Image
-                                  src={WalletIcon}
-                                  alt="Wallet"
-                                  className="w-[21px] h-[18px] mr-2"
-                                />
-                                DisConnect wallet
-                              </button>
-                            ) : (
-                              <button
-                                onClick={() =>
-                                  connect({ connector: connectors[2] })
-                                }
-                                className="flex justify-center items-center z-50 top-[30px] right-[30px] w-[220px] h-[46px]  bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
-                              >
-                                {" "}
-                                <Image
-                                  src={WalletIcon}
-                                  alt="Wallet"
-                                  className="w-[21px] h-[18px] mr-2"
-                                />
-                                Connect wallet
-                              </button>
-                            )}
-                          </>
-                        )}
-                      </div>
-                    </div>
-                  </main>
-                </div>
+                    </main>
+                  </div>
+                )}
               </div>
             </Suspense>
           ) : (
