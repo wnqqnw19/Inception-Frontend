@@ -4,8 +4,6 @@ import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
-import CustomBidModal from "@/components/modal/CustomBidModal";
-import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import { FadeLoader } from "react-spinners";
 import BidderCarousel from "@/components/ui/carousel/BidderCarousel";
 import { useRouter } from "next/navigation";
@@ -41,9 +39,6 @@ export default function BidderViewpage() {
   const { isConnected } = useAccount();
   const { connect, connectors } = useConnect();
   const { disconnect } = useDisconnect();
-
-  const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
-  const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
   const [isHiddenShowBtn, setIsHiddenShowBtn] = useState(false);
 
   const [isLoading, setIsLoading] = useState(true);
@@ -51,7 +46,6 @@ export default function BidderViewpage() {
 
   const liveKitUrl = "wss://inceptiontest-l93sw7n7.livekit.cloud";
   const socketServerUrl = "https://5e08-95-217-32-235.ngrok-free.app";
-  // let token = localStorage.getItem("participantToken") || "";
   const codec = "vp9";
   let socket: Socket | null = null;
 
@@ -108,7 +102,7 @@ export default function BidderViewpage() {
 
         const assets = await getAssetForAuction();
 
-        console.log(assets)
+        console.log(assets);
 
         if (assets != null) {
           const cleanedAssets = assets.map((auction: any) => {
@@ -167,23 +161,6 @@ export default function BidderViewpage() {
     setIsHiddenShowBtn(false);
   };
 
-  const handleBidClick = () => {
-    setIsAuctionModalOpen(true);
-  };
-
-  const handleCloseAuctionModal = () => {
-    setIsAuctionModalOpen(false);
-  };
-
-  const handleOpenCustomBidModal = () => {
-    setIsAuctionModalOpen(false);
-    setIsCustomBidModalOpen(true);
-  };
-
-  const handleCloseCustomBidModal = () => {
-    setIsCustomBidModalOpen(false);
-  };
-
   return (
     <>
       {isLoading ? (
@@ -199,25 +176,6 @@ export default function BidderViewpage() {
               }
             >
               <div className="flex flex-col h-auto mt-[70px] sm:mt-[100px]">
-                {isAuctionModalOpen && (
-                  <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-                    <div className="bg-white max-md mx-auto rounded-lg relative">
-                      <AuctionItemDetailCard
-                        onClose={handleCloseAuctionModal}
-                        onBidNow={handleOpenCustomBidModal}
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {isCustomBidModalOpen && (
-                  <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-                    <div className="bg-white max-md mx-auto rounded-lg relative">
-                      <CustomBidModal onClose={handleCloseCustomBidModal} />
-                    </div>
-                  </div>
-                )}
-
                 <div className="flex justify-center items-center max-w-[1280px] mx-auto">
                   <main className="w-[343px] sm:w-full pt-1 sm:pt-8">
                     <div className="hidden sm:flex justify-between items-center">
@@ -313,18 +271,6 @@ export default function BidderViewpage() {
                             </>
                           )} */}
                         </div>
-
-                        {/* <div className="flex flex-col sm:flex-row gap-6 relative"> */}
-                        {/* <BidderVideoStream />
-                          <Image
-                            src={Creator}
-                            alt="Creator"
-                            width={173}
-                            height={97}
-                            className="rounded-xl absolute w-[104px] sm:w-[173px] h-[59px] sm:h-[97px] top-2 sm:top-[22px] left-2 sm:left-[22px] border-[2px] border-[#0CF681]"
-                          /> */}
-                        {/* </div> */}
-
                         <BidderCarousel auctionAssets={auctionAssets} />
                       </div>
 

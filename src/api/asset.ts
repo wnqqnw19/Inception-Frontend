@@ -66,3 +66,13 @@ export const getAssetForAuction = async () => {
     return null;
   }
 };
+
+export const buyNFT = async (saleId: number, finalMetadataURI: string) => {
+  return axios.post(
+    `${API_BASE_URL}/auction/buyNFT`,
+    { saleId, finalMetadataURI },
+    {
+      headers: { "ngrok-skip-browser-warning": "69420" },
+    }
+  );
+};

@@ -140,7 +140,7 @@ const CreateAuctionPage = () => {
     return sections;
   }, [videoContent]);
 
-  const progress = Math.round(((currentSection + 1) / 5) * 100);
+  const progress = Math.round(((currentSection + 1) / 6) * 100);
 
   return (
     <div className="container pt-9 sm:pt-11 mx-auto z-30 relative">

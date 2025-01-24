@@ -1,4 +1,4 @@
-[
+export const InceptionContractABI = [
   {
     "inputs": [],
     "stateMutability": "nonpayable",
