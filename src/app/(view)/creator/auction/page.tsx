@@ -170,7 +170,6 @@ export default function BidderViewpage() {
                           Live
                         </p>
                       </div>
-                      <CountdownToAuction targetTime={targetTime} />
                     </div>
                   </div>
 
