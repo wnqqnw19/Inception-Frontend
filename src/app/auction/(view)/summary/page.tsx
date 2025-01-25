@@ -46,18 +46,16 @@ const SummaryPage = () => {
       try {
         const token = localStorage.getItem("token");
         if (!token) {
-          console.log("Token not found");
+          // console.log("Token not found");
           return;
         }
 
         const results = await getAssetsForSummary(token);
 
-        console.log(results)
-        
         if (results) {
           assets = results.assets;
         } else {
-          console.log("Failed to fetch assets or no data available.");
+          // console.log("Failed to fetch assets or no data available.");
         }
 
         // Group assets by groupId

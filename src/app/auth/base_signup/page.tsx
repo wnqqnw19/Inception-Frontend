@@ -132,8 +132,6 @@ const BaseSignupPage = () => {
         { headers: { "ngrok-skip-browser-warning": "69420" } }
       );
 
-      console.log(response);
-      
       dispatch(
         setUserStatus({
           isExistingUser: false,
@@ -141,13 +139,13 @@ const BaseSignupPage = () => {
       );
 
       if (response.data.message !== "Success") {
-        console.log(response.data.error);
+        // console.log(response.data.error);
         return false;
       }
 
       return true;
     } catch (error: any) {
-      console.log("Error:", error);
+      // console.log("Error:", error);
       toast.error("An error occurred. Please try again.");
       return false;
     }

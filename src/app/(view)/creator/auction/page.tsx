@@ -158,7 +158,7 @@ export default function BidderViewpage() {
                 <main className="w-[375px] sm:w-full pt-1 sm:pt-2 h-full">
                   <div className="hidden sm:flex justify-between items-center pt-2 sm:pt-6 pb-3">
                     <p className="text-black text-4xl font-medium leading-[47px]">
-                      {firstName} {lastName}- {videoContent}
+                      {firstName && `${firstName} ${lastName}- ${videoContent}`}
                     </p>
                     <div className="flex gap-[7px]">
                       <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
