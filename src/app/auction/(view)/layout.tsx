@@ -31,7 +31,7 @@ export default function LandingLayout({
   // }, []);
 
   return (
-    <section className="flex flex-col w-[100%]">
+    <section className="flex flex-col w-[100%] h-[100vh]">
       {" "}
       <Header isLoggIn={true} />
       {children}

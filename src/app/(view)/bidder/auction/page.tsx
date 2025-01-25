@@ -1,25 +1,27 @@
 "use client";
 
-import Image from "next/image";
-import { useRouter } from "next/navigation";
 import { Suspense, useEffect, useState } from "react";
-import { FadeLoader } from "react-spinners";
+import Image from "next/image";
 import toast from "react-hot-toast";
+import { useRouter } from "next/navigation";
+import { FadeLoader } from "react-spinners";
 import io, { Socket } from "socket.io-client";
+import { useAccount, useConnect, useDisconnect } from "wagmi";
+
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
+
 import BidderCarousel from "@/components/ui/carousel/BidderCarousel";
 import { Chat } from "@/components/chat/Chat";
 import LiveRoom from "@/components/live-stream/creator/LiveRoom";
 import { getStreamStatus } from "@/services/streamService";
 import { CustomSpinner } from "@/components/ui/CustomSpinner";
 import CustomToast from "@/components/ui/CustomToast";
-import { getAssetForAuction } from "@/api/asset";
-
-import { useAccount, useConnect, useDisconnect } from "wagmi";
 import CountdownToAuction from "@/components/auctions/Countdown";
 
-type Assets = {
+import { getAssetForAuction } from "@/api/asset";
+
+interface Assets {
   auctionId: number;
   live_duration: number;
   bidding_duration: {
@@ -33,7 +35,7 @@ type Assets = {
     asset: { id: number }[];
     pinned?: boolean;
   }[];
-};
+}
 
 export default function BidderViewpage() {
   const router = useRouter();
@@ -46,7 +48,8 @@ export default function BidderViewpage() {
   const [isAuctionExist, setIsAuctionExist] = useState(true);
 
   const liveKitUrl = "wss://inceptiontest-l93sw7n7.livekit.cloud";
-  const socketServerUrl = "https://5e08-95-217-32-235.ngrok-free.app";
+  const socketServerUrl = process.env.NEXT_PUBLIC_WEBSOCKET_URL;
+
   const codec = "vp9";
   let socket: Socket | null = null;
 

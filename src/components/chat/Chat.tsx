@@ -12,7 +12,7 @@ import data from "@emoji-mart/data";
 import io from "socket.io-client";
 import { usePathname } from "next/navigation";
 
-const serverUrl = "https://5e08-95-217-32-235.ngrok-free.app";
+const serverUrl = process.env.NEXT_PUBLIC_WEBSOCKET_URL;
 
 const socket = io(serverUrl, {
   transports: ["websocket"],
