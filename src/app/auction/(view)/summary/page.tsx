@@ -96,7 +96,7 @@ const SummaryPage = () => {
 
   if (loading) {
     return (
-      <div className="w-full h-[80vh] flex justify-center items-center">
+      <div className="w-full h-[100vh] flex justify-center items-center">
         <FadeLoader color="#36d7b7" loading={true} />
       </div>
     );
@@ -113,7 +113,7 @@ const SummaryPage = () => {
   };
 
   return (
-    <div className="container mx-auto pt-9 sm:pt-11 mt-[100px] max-w-[1200px] px-5 sm:px-10 md:px-16">
+    <div className="container mx-auto pt-9 sm:pt-11 mt-[100px] max-w-[1200px] h-[80vh] px-5 sm:px-10 md:px-16">
       <p className="text-36 mb-10 text-black text-center">Summary</p>
       <div className="flex flex-col gap-5 divide-y divide-gray-500">
         {auctionAssets.map((group, index) => (

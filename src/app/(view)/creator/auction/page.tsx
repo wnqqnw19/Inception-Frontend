@@ -20,14 +20,16 @@ import { getAssetForAuction } from "@/api/asset";
 import CustomToast from "@/components/ui/CustomToast";
 import toast from "react-hot-toast";
 import CreatorAssetCarousel from "@/components/ui/carousel/CreatorCarousel";
+import io, { Socket } from "socket.io-client";
 
-type newGroup = {
+interface newGroup {
   groupId: number;
   price: string;
   asset: { id: number }[];
   pinned?: boolean;
-};
-type Assets = {
+}
+
+interface Assets {
   auctionId: number;
   live_duration: number;
   bidding_duration: {
@@ -35,11 +37,9 @@ type Assets = {
     unit: string;
   };
   groups: newGroup[];
-};
+}
 
-import io, { Socket } from "socket.io-client";
-
-const serverUrl = "https://5e08-95-217-32-235.ngrok-free.app";
+const serverUrl = process.env.NEXT_PUBLIC_WEBSOCKET_URL;
 
 let socket: Socket;
 
