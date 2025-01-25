@@ -45,7 +45,7 @@ export function PageClientImpl(props: {
 
     try {
       const connectionDetailsResp = await fetch(url.toString());
-      console.log(connectionDetailsResp);
+      // console.log(connectionDetailsResp);
       const connectionDetailsData = await connectionDetailsResp.json();
       setConnectionDetails(connectionDetailsData);
     } catch (error) {
@@ -186,7 +186,6 @@ function VideoConferenceComponent(props: {
     );
   }, []);
 
-  console.log("participanTtoken:", props.connectionDetails.participantToken);
   localStorage.setItem(
     "participanTtoken",
     props.connectionDetails.participantToken

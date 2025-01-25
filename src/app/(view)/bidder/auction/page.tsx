@@ -90,7 +90,7 @@ export default function BidderViewpage() {
     return () => {
       if (socket) {
         socket.disconnect();
-        console.log("Disconnected from WebSocket server in Bidder Page:");
+        // console.log("Disconnected from WebSocket server in Bidder Page:");
       }
     };
   }, []);
@@ -100,7 +100,7 @@ export default function BidderViewpage() {
       try {
         const token = localStorage.getItem("token");
         if (!token) {
-          console.log("Token not found");
+          // console.log("Token not found");
           return;
         }
 
