@@ -36,8 +36,10 @@ const serverUrl = process.env.NEXT_PUBLIC_WEBSOCKET_URL;
 
 let socket: Socket;
 
-export default function BidderViewpage() {
-  const [isChatVisible, setIsChatVisible] = useState(true);
+export default function CreatorViewpage() {
+  const [isVisibleChat, setVisibleChat] = useState(true);
+  const [isNotAllowChat, setNotAllowChat] = useState(true);
+
   const [roomName, setRoomName] = useState("");
   const [isHiddenStartBtn, setIsHiddenStartBtn] = useState(true);
   const [loading, setLoading] = useState(true);
@@ -63,8 +65,8 @@ export default function BidderViewpage() {
 
     socket.emit("joinAuction", auctionId);
 
-    socket.on("chatVisibilityChanged", ({ isChatVisible }) => {
-      setIsChatVisible(isChatVisible);
+    socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
+      setNotAllowChat(isNotAllowChat);
     });
 
     return () => {
@@ -103,9 +105,14 @@ export default function BidderViewpage() {
   }, []);
 
   const toggleChat = () => {
-    const newVisibility = !isChatVisible;
-    setIsChatVisible(newVisibility);
-    socket.emit("toggleChat", { auctionId, isChatVisible: newVisibility });
+    const newAllowChat = !isNotAllowChat;
+    setVisibleChat(false);
+    socket.emit("toggleChat", { auctionId, isNotAllowChat: newAllowChat });
+  };
+
+  const handleVisibleChat = () => {
+    setNotAllowChat(false);
+    setVisibleChat((prevState) => !prevState);
   };
 
   const onLeaveEvent = () => {
@@ -181,11 +188,14 @@ export default function BidderViewpage() {
                     </div>
 
                     <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
-                      {isChatVisible ? (
-                        <Chat toggleChat={toggleChat} />
+                      {isNotAllowChat || isVisibleChat ? (
+                        <Chat
+                          toggleChat={toggleChat}
+                          onVisibleChatChange={handleVisibleChat}
+                        />
                       ) : (
                         <div
-                          className="absolute cursor-pointer bottom-4 right-9 w-[120px] h-[50px] rounded-xl text-center flex justify-center items-center border border-gray-600 text-black"
+                          className="absolute cursor-pointer bottom-4 right-9 w-[150px] h-[45px] rounded-xl text-center flex justify-center items-center border border-gray-600 text-black"
                           onClick={toggleChat}
                         >
                           <p className="text-base font-medium">Show Chat</p>

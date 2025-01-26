@@ -69,7 +69,7 @@ export default function BidderViewpage() {
 
   const [errors, setErrors] = useState<string | null>(null);
   const [auctionId, setAuctionId] = useState("001");
-  const [isChatVisible, setIsChatVisible] = useState(true);
+  const [isNotAllowChat, setNotAllowChat] = useState(true);
   const [auctionStart, setAuctionStart] = useState(false);
 
   useEffect(() => {
@@ -86,8 +86,8 @@ export default function BidderViewpage() {
 
     socket.emit("joinAuction", auctionId);
 
-    socket.on("chatVisibilityChanged", ({ isChatVisible }) => {
-      setIsChatVisible(isChatVisible);
+    socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
+      setNotAllowChat(isNotAllowChat);
     });
 
     return () => {
@@ -160,6 +160,8 @@ export default function BidderViewpage() {
     };
 
     fetchAssets();
+
+    console.log("isNotAllowChat:", isNotAllowChat);
   }, []);
 
   const handleShowLive = () => {
@@ -303,8 +305,8 @@ export default function BidderViewpage() {
                         </div>
 
                         <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
-                          {isChatVisible && <Chat />}
-                          {isChatVisible ? (
+                          {isNotAllowChat && <Chat />}
+                          {isNotAllowChat ? (
                             <>
                               {isConnected ? (
                                 <button
