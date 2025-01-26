@@ -3,18 +3,11 @@
 import Image from "next/image";
 import { Suspense, useEffect, useState } from "react";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
-import Creator from "@/assets/images/bidder/creator.png";
 import { FadeLoader } from "react-spinners";
-import { useRouter } from "next/navigation";
 import { generateRoomId } from "@/utils/client";
-import CreatorVideoStream from "@/components/ui/CreatorVideoStream";
-import { setRoomName } from "@/redux/slices/streamSlice";
-import { useDispatch } from "react-redux";
-import { createStream, endStream } from "@/services/streamService";
+import { endStream } from "@/services/streamService";
 import LiveRoom from "@/components/live-stream/creator/LiveRoom";
 import { Chat } from "@/components/chat/Chat";
-import CountdownToAuction from "@/components/auctions/Countdown";
-import { getStartDateOfAuction } from "@/services/auctionService";
 import { CustomSpinner } from "@/components/ui/CustomSpinner";
 import { getAssetForAuction } from "@/api/asset";
 import CustomToast from "@/components/ui/CustomToast";
@@ -43,11 +36,12 @@ const serverUrl = process.env.NEXT_PUBLIC_WEBSOCKET_URL;
 
 let socket: Socket;
 
-export default function BidderViewpage() {
-  const [isChatVisible, setIsChatVisible] = useState(true);
+export default function CreatorViewpage() {
+  const [isVisibleChat, setVisibleChat] = useState(true);
+  const [isNotAllowChat, setNotAllowChat] = useState(true);
+
   const [roomName, setRoomName] = useState("");
   const [isHiddenStartBtn, setIsHiddenStartBtn] = useState(true);
-  const [targetTime, setTargetTime] = useState<Date>(new Date());
   const [loading, setLoading] = useState(true);
   const [isAuctionExist, setIsAuctionExist] = useState(true);
   const [errors, setErrors] = useState<string | null>(null);
@@ -56,18 +50,6 @@ export default function BidderViewpage() {
   const [lastName, setLastName] = useState("");
   const [videoContent, setVideoContent] = useState("");
   const [auctionId, setAuctionId] = useState("001");
-  // useEffect(() => {
-  //   const token = localStorage.getItem("token") as string;
-
-  //   const fetchDate = async () => {
-  //     try {
-  //       const date = await getStartDateOfAuction(token);
-  //       setTargetTime(date);
-  //     } catch (error) {
-  //       console.error("Error fetching date:", error);
-  //     }
-  //   };
-  // }, []);
 
   useEffect(() => {
     socket = io(serverUrl, {
@@ -83,8 +65,8 @@ export default function BidderViewpage() {
 
     socket.emit("joinAuction", auctionId);
 
-    socket.on("chatVisibilityChanged", ({ isChatVisible }) => {
-      setIsChatVisible(isChatVisible);
+    socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
+      setNotAllowChat(isNotAllowChat);
     });
 
     return () => {
@@ -123,9 +105,14 @@ export default function BidderViewpage() {
   }, []);
 
   const toggleChat = () => {
-    const newVisibility = !isChatVisible;
-    setIsChatVisible(newVisibility);
-    socket.emit("toggleChat", { auctionId, isChatVisible: newVisibility });
+    const newAllowChat = !isNotAllowChat;
+    setVisibleChat(false);
+    socket.emit("toggleChat", { auctionId, isNotAllowChat: newAllowChat });
+  };
+
+  const handleVisibleChat = () => {
+    setNotAllowChat(false);
+    setVisibleChat((prevState) => !prevState);
   };
 
   const onLeaveEvent = () => {
@@ -194,36 +181,6 @@ export default function BidderViewpage() {
                           </>
                         )}
                       </div>
-                      {/* <div className="flex sm:hidden justify-between items-start pb-3">
-                  <p className="text-black text-xl font-medium leading-[26px] max-w-[194px]">
-                    Sailor Twift <br /> New Pop Song
-                  </p>
-                  <div className="flex gap-[5px]">
-                    <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
-                      <Image src={MdiEye} alt="Eye" width={16} height={16} />
-                      <p className="text-xs leading-4 font-semibold">3K+</p>
-                    </div>
-                    <div className="bg-[#F70000] border rounded-[100px] w-[60px] h-5 text-center">
-                      <p className="text-white font-medium text-[14px] leading-[18px]">
-                        Live
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <div className="flex flex-col sm:flex-row gap-6 relative">
-                  <CreatorVideoStream
-                    toggleChat={toggleChatVisibility}
-                    isChatVisible={isChatVisible}
-                    startLive={startToShow}
-                  />
-                  <Image
-                    src={Creator}
-                    alt="Creator"
-                    width={173}
-                    height={97}
-                    className="rounded-xl absolute w-[104px] sm:w-[173px] h-[59px] sm:h-[97px] bottom-2 sm:bottom-[22px] top-2 sm:top-auto left-2 sm:left-[22px] border-[2px] border-[#0CF681]"
-                  />
-                </div> */}
 
                       <div className="flex flex-col md:flex-row gap-4 mt-4">
                         <CreatorAssetCarousel auctionAssets={auctionAssets} />
@@ -231,11 +188,14 @@ export default function BidderViewpage() {
                     </div>
 
                     <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
-                      {isChatVisible ? (
-                        <Chat toggleChat={toggleChat} />
+                      {isNotAllowChat || isVisibleChat ? (
+                        <Chat
+                          toggleChat={toggleChat}
+                          onVisibleChatChange={handleVisibleChat}
+                        />
                       ) : (
                         <div
-                          className="absolute cursor-pointer bottom-4 right-9 w-[120px] h-[50px] rounded-xl text-center flex justify-center items-center border border-gray-600 text-black"
+                          className="absolute cursor-pointer bottom-4 right-9 w-[150px] h-[45px] rounded-xl text-center flex justify-center items-center border border-gray-600 text-black"
                           onClick={toggleChat}
                         >
                           <p className="text-base font-medium">Show Chat</p>

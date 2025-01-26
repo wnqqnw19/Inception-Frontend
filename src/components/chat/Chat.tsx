@@ -63,9 +63,10 @@ function ChatMessage({
 
 interface ChatProps {
   toggleChat?: () => void;
+  onVisibleChatChange?: () => void;
 }
 
-export function Chat({ toggleChat }: ChatProps) {
+export function Chat({ toggleChat, onVisibleChatChange }: ChatProps) {
   const pathname = usePathname();
   const isBidderPage = pathname === "/bidder/auction";
 
@@ -75,7 +76,7 @@ export function Chat({ toggleChat }: ChatProps) {
   >([]);
 
   const [showEmojiPicker, setShowEmojiPicker] = useState(false);
-
+  const [isShowChatCloseOption, setShowChatCloseOption] = useState(false);
   useEffect(() => {
     socket.on("receive_message", (data) => {
       setMessages((prevMessages) => [...prevMessages, data]);
@@ -110,6 +111,19 @@ export function Chat({ toggleChat }: ChatProps) {
     setShowEmojiPicker(false);
   };
 
+  const handleShowChatCloseOption = () => {
+    setShowChatCloseOption((prevStatus) => !prevStatus);
+  };
+
+  const handleCloseJustForMe = () => {
+    setShowChatCloseOption(false);
+  };
+
+  const handleCloseForEveryone = () => {
+    () => toggleChat;
+    setShowChatCloseOption(false);
+  };
+
   return (
     <div className="w-[343px] sm:w-[291px]">
       {/* Chat Header */}
@@ -123,8 +137,8 @@ export function Chat({ toggleChat }: ChatProps) {
           </button>
         </div>
         {!isBidderPage && (
-          <div className="flex items-center gap-2">
-            <button onClick={toggleChat}>
+          <div className="flex items-center gap-2 relative">
+            <button onClick={handleShowChatCloseOption}>
               <Image
                 src={CancelBtn}
                 alt="Cancel Button"
@@ -132,6 +146,24 @@ export function Chat({ toggleChat }: ChatProps) {
                 height={24}
               />
             </button>
+            {isShowChatCloseOption && (
+              <div className="absolute top-[27px] right-[32px] w-[130px] bg-white shadow-lg rounded-lg z-10">
+                <ul className="flex flex-col">
+                  <li
+                    className="px-4 py-2 text-sm text-black hover:bg-gray-100 cursor-pointer"
+                    onClick={onVisibleChatChange}
+                  >
+                    Just for me
+                  </li>
+                  <li
+                    className="px-4 py-2 text-sm text-black hover:bg-gray-100 cursor-pointer"
+                    onClick={toggleChat}
+                  >
+                    For everyone
+                  </li>
+                </ul>
+              </div>
+            )}
             <button>
               <Image src={KebabMenu} alt="Abre Button" width={24} height={24} />
             </button>
