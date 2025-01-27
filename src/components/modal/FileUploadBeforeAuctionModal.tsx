@@ -1,13 +1,15 @@
 "use client";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { uploadToPinata } from "@/utils/pinata"; // Ensure this is correct
 
 type onCloseProps = {
   onClose: () => void;
 };
 
 const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
+  const [file, setFile] = useState<File | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const [name, setName] = useState<string>("");
   const [link, setLink] = useState<string>("");
@@ -15,15 +17,66 @@ const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
   const [errors, setErrors] = useState({
     file: "",
     name: "",
-    link: "",
     description: "",
   });
 
-  const handleDoneClick = () => {
+  const uploadAssetToIPFS = async () => {
+    if (!fileName) {
+      setErrors((prevErrors) => ({
+        ...prevErrors,
+        file: "Please upload a file",
+      }));
+      return;
+    }
+
+    const fileInput = document.getElementById(
+      "file-upload"
+    ) as HTMLInputElement;
+    const file = fileInput?.files?.[0];
+
+    if (!file) {
+      setErrors((prevErrors) => ({ ...prevErrors, file: "File is missing" }));
+      return;
+    }
+
+    // const metadata = JSON.stringify({
+    //   name,
+    //   description,
+    //   externalLink: link || "",
+    // });
+
+    const formData = new FormData();
+    // formData.append("file", file);
+    // formData.append("pinataMetadata", metadata);
+
+    for (let [key, value] of formData.entries()) {
+      console.log(`${key}: ${value}`);
+    }
+
+    try {
+      formData.append("file", file);
+      const fileHash = await uploadToPinata(formData);
+      console.log(fileHash);
+
+      const metadata = {
+        name,
+        description,
+        link,
+        fileHash,
+      };
+
+      const assetHash = await uploadToPinata(metadata);
+      return assetHash;
+    } catch (error) {
+      console.error("Error uploading to IPFS:", error);
+      return null;
+    }
+  };
+
+  const handleDoneClick = async () => {
     const newErrors = {
       file: fileName ? "" : "Please upload a file.",
       name: name.trim() ? "" : "Name is required.",
-      link: link.trim() ? "" : "External link is required.",
       description: description.trim() ? "" : "Description is required.",
     };
 
@@ -31,18 +84,34 @@ const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
 
     const isValid = Object.values(newErrors).every((error) => !error);
     if (isValid) {
-      onClose();
+      const ipfsHash = await uploadAssetToIPFS();
+
+      if (ipfsHash) {
+        console.log("File uploaded to IPFS:", ipfsHash);
+        onClose();
+      } else {
+        console.error("Failed upload to IPFS");
+      }
     }
   };
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
+    const selectedFile = event.target.files?.[0];
 
-    if (file) {
-      setFileName(file.name);
+    if (selectedFile) {
+      setFile(selectedFile);
+      setFileName(selectedFile.name);
       setErrors((prevErrors) => ({ ...prevErrors, file: "" }));
     }
   };
+
+  useEffect(() => {
+    console.log("file:", file);
+    console.log("fileName:", fileName);
+    console.log("name:", name);
+    console.log("description:", description);
+    console.log("link:", link);
+  }, [file, fileName, name, description, link]);
 
   return (
     <div className="w-full flex justify-center items-center">
@@ -143,9 +212,6 @@ const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
               value={link}
               onChange={(e) => setLink(e.target.value)}
             />
-            {errors.link && (
-              <p className="mt-2 text-red-500 text-sm">{errors.link}</p>
-            )}
             <p className="text-base leading-[26px] font-normal text-[#00000090]">
               {`Inception will include a link to this URL on this item's detail
               page, so that users can click to learn more about it. You are
