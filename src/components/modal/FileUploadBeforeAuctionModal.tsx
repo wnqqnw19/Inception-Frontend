@@ -2,7 +2,7 @@
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import { useEffect, useState } from "react";
-import { uploadToPinata } from "@/utils/pinata"; // Ensure this is correct
+import { uploadToPinata } from "@/utils/pinata";
 
 type onCloseProps = {
   onClose: () => void;
@@ -39,15 +39,7 @@ const FileUploadBeforeAuctionModal = ({ onClose }: onCloseProps) => {
       return;
     }
 
-    // const metadata = JSON.stringify({
-    //   name,
-    //   description,
-    //   externalLink: link || "",
-    // });
-
     const formData = new FormData();
-    // formData.append("file", file);
-    // formData.append("pinataMetadata", metadata);
 
     for (let [key, value] of formData.entries()) {
       console.log(`${key}: ${value}`);
