@@ -21,7 +21,6 @@ interface newGroup {
   asset: { id: number }[];
   pinned?: boolean;
 }
-
 interface Assets {
   auctionId: number;
   live_duration: number;
