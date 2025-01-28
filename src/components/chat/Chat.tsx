@@ -147,19 +147,19 @@ export function Chat({ toggleChat, onVisibleChatChange }: ChatProps) {
               />
             </button>
             {isShowChatCloseOption && (
-              <div className="absolute top-[27px] left-2 w-[130px] bg-white shadow-lg rounded-lg z-10">
+              <div className="absolute top-[27px] left-2 w-[155px] bg-white shadow-lg rounded-lg z-10">
                 <ul className="flex flex-col">
                   <li
                     className="px-4 py-2 text-sm text-black hover:bg-gray-100 cursor-pointer"
                     onClick={onVisibleChatChange}
                   >
-                    Just for me
+                    Close for me
                   </li>
                   <li
                     className="px-4 py-2 text-sm text-black hover:bg-gray-100 cursor-pointer"
                     onClick={toggleChat}
                   >
-                    For everyone
+                    Close for everyone
                   </li>
                 </ul>
               </div>
