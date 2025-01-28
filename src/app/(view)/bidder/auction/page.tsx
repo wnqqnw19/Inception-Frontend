@@ -273,33 +273,6 @@ export default function BidderViewpage() {
                                 onLeaveEvent={onLeaveEvent}
                               />
                             )}
-                            {/* {roomName && (
-                                <>
-                                  {streamType === 2 ? (
-                                    <LiveRoom
-                                      roomName={roomName}
-                                      onLeaveEvent={onLeaveEvent}
-                                    />
-                                  ) : (
-                                    <LiveStreamViewer
-                                      serverUrl={serverUrl}
-                                      roomName={roomName}
-                                      roomToken={roomToken}
-                                      authToken={authToken}
-                                    />
-                                    <LiveViewerImpl
-                                      room={room}
-                                      serverUrl={serverUrl}
-                                      roomName={roomName}
-                                      roomToken={roomToken}
-                                      participantName={username}
-                                      region=""
-                                      hq={true}
-                                      codec="vp8"
-                                    />
-                                  )}
-                                </>
-                              )} */}
                           </div>
                           <BidderCarousel auctionAssets={auctionAssets} />
                         </div>
