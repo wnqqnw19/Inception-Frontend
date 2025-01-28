@@ -3,10 +3,10 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { BeatLoader, ClipLoader } from "react-spinners";
+import { ClipLoader } from "react-spinners";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { createAuction } from "@/services/auctionService";
+import { createNFTForSale, SaveAuctionAssets } from "@/services/auctionService";
 import { toast, ToastContainer } from "react-toastify";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -186,10 +186,61 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     setLoading(true);
     await handleSubmit();
 
-    const response = await createAuction(formattedData);
-    console.log(response);
-    
-    toast.success(response.message);
+    const response = await SaveAuctionAssets(formattedData);
+
+    if (!response.success) {
+      console.log(response.message || "Failed to save assets for auction");
+      setLoading(false);
+      return;
+    }
+
+    const { groups } = formattedData;
+
+    if (!groups || groups.length === 0) {
+      toast.error("No assets available For NFT Creation");
+      setLoading(false);
+      return;
+    }
+
+    for (const group of groups) {
+      const { assets, wallets } = group;
+
+      if (!assets || assets.length === 0) {
+        console.error("No assets found for group", group.groupId);
+        continue;
+      }
+
+      const metadataURI = assets[0].title;
+
+      const recipients = wallets.map((wallet) => wallet.address);
+      const percentages = wallets.map((wallet) => wallet.percentage.toString());
+      const stringPercentages: string[] = percentages.map(String);
+
+      try {
+        if (group.priceType === "Sale") {
+          console.log("Creating NFT for Sale...");
+          const response = await createNFTForSale(
+            metadataURI,
+            group.price,
+            recipients,
+            stringPercentages
+          );
+
+          if (response.success) {
+            toast.success("NFT created for sale successfully");
+          } else {
+            console.log("User rejected");
+            toast.error("User rejected");
+          }
+        } else if (group.priceType === "Auction") {
+          console.log("Creating NFT for Auction...");
+        }
+      } catch (error: any) {
+        console.error("Error creating NFT:", error);
+        toast.error("Error creating NFT:" + error.message);
+      }
+    }
+
     setLoading(false);
     router.push("/auction/summary");
   };

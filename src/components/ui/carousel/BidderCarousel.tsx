@@ -37,6 +37,7 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
   const [auctionAssetsState, setAuctionAssets] = useState(auctionAssets);
   const [minBid, setMinBid] = useState(0);
+  const [currentBidPrice, setCurrentBidPrice] = useState("");
 
   const totalItems = Math.round(
     auctionAssets.reduce((acc, auction) => acc + auction.groups.length, 0) / 3
@@ -72,6 +73,7 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
 
   const handleClickBidNow = (price: number) => {
     setMinBid(price);
+    setCurrentBidPrice(price.toString());
     setIsAuctionModalOpen(true);
   };
 
@@ -114,7 +116,10 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
       {isCustomBidModalOpen && (
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative">
-            <CustomBidModal onClose={handleCloseCustomBidModal} />
+            <CustomBidModal
+              onClose={handleCloseCustomBidModal}
+              currentBidPrice={currentBidPrice}
+            />
           </div>
         </div>
       )}

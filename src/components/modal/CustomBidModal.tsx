@@ -4,6 +4,7 @@ import DocumentIcon from "@/assets/images/bidder/document.svg";
 
 interface CustomBidModalProps {
   onClose: () => void;
+  currentBidPrice: string;
 }
 
 // Reusable Bid Option Component
@@ -19,7 +20,7 @@ const BidOption = ({ label, price }: { label: string; price: string }) => (
 );
 
 // Main Component
-const CustomBidModal: React.FC<CustomBidModalProps> = ({ onClose }) => {
+const CustomBidModal = ({ onClose, currentBidPrice }: CustomBidModalProps) => {
   return (
     <div className="w-full h-full flex justify-center items-center">
       <div className="flex flex-col justify-center items-center bg-white rounded-2xl border relative">
@@ -40,7 +41,7 @@ const CustomBidModal: React.FC<CustomBidModalProps> = ({ onClose }) => {
 
           <div className="flex flex-col gap-2 text-start">
             <p className="text-base font-semibold text-[#010101]">
-              $27.51 + $22.49 shipping
+              ${currentBidPrice} + $22.49 shipping
             </p>
             <p className="text-base text-[#707070]">approx. US $50</p>
             <p className="text-base text-[#707070]">4 bids · 9h 38m left</p>
