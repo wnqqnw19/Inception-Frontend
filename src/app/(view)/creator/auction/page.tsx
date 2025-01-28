@@ -21,7 +21,6 @@ interface newGroup {
   asset: { id: number }[];
   pinned?: boolean;
 }
-
 interface Assets {
   auctionId: number;
   live_duration: number;
@@ -106,12 +105,10 @@ export default function CreatorViewpage() {
 
   const toggleChat = () => {
     const newAllowChat = !isNotAllowChat;
-    setVisibleChat(false);
     socket.emit("toggleChat", { auctionId, isNotAllowChat: newAllowChat });
   };
 
   const handleVisibleChat = () => {
-    setNotAllowChat(false);
     setVisibleChat((prevState) => !prevState);
   };
 
@@ -188,17 +185,29 @@ export default function CreatorViewpage() {
                     </div>
 
                     <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
-                      {isNotAllowChat || isVisibleChat ? (
+                      {isNotAllowChat && isVisibleChat ? (
                         <Chat
                           toggleChat={toggleChat}
                           onVisibleChatChange={handleVisibleChat}
                         />
                       ) : (
-                        <div
-                          className="absolute cursor-pointer bottom-4 right-9 w-[150px] h-[45px] rounded-xl text-center flex justify-center items-center border border-gray-600 text-black"
-                          onClick={toggleChat}
-                        >
-                          <p className="text-base font-medium">Show Chat</p>
+                        <div className="absolute cursor-pointer bottom-4 right-9 w-[150px] h-[45px] rounded-xl text-center flex justify-center items-center border border-gray-600 text-black">
+                          {!isNotAllowChat && (
+                            <p
+                              className="text-base font-medium"
+                              onClick={toggleChat}
+                            >
+                              Allow Chat
+                            </p>
+                          )}
+                          {!isVisibleChat && (
+                            <p
+                              className="text-base font-medium"
+                              onClick={handleVisibleChat}
+                            >
+                              Show Chat
+                            </p>
+                          )}
                         </div>
                       )}
                     </div>
