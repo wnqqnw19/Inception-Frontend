@@ -1,16 +1,17 @@
 import Image from "next/image";
 import { ClipLoader } from "react-spinners";
-
 interface PreviousNextBtnProps {
   handleClickPreviousBtn: () => void;
   handleClickNextBtn: () => void;
   isLoading?: boolean;
+  disabled?: boolean;
 }
 
 const PreviousNextBtn = ({
   handleClickPreviousBtn,
   handleClickNextBtn,
   isLoading = false,
+  disabled = false,
 }: PreviousNextBtnProps) => {
   return (
     <div className="w-full flex justify-end md:pr-[174px] xl:pr-0">
@@ -27,7 +28,11 @@ const PreviousNextBtn = ({
             <span className="gradient-text">Previous</span>{" "}
           </button>
         </div>
-        <button className="next-button" onClick={handleClickNextBtn}>
+        <button
+          className="next-button"
+          onClick={handleClickNextBtn}
+          disabled={disabled}
+        >
           {isLoading ? (
             <ClipLoader
               color="white"

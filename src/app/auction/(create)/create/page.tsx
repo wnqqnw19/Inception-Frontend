@@ -173,6 +173,7 @@ const CreateAuctionPage = () => {
               )}
             </>
           )}
+
           {/* Main Part */}
           <div className="my-10">
             {React.cloneElement(sections[currentSection], {
