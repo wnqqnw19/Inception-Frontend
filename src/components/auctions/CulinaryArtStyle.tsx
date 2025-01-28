@@ -31,11 +31,13 @@ const CulinaryArtStyleSection: React.FC<CulinaryArtStyleSectionProps> = ({
   };
 
   const handleClickPreviousBtn = () => {
-    handlePrevBtn()
+    handlePrevBtn();
   };
 
   const handleClickNextBtn = () => {
-    handleNextBtn()
+    if (selectedItemTitle) {
+      handleNextBtn();
+    }
   };
 
   return (
@@ -71,6 +73,7 @@ const CulinaryArtStyleSection: React.FC<CulinaryArtStyleSectionProps> = ({
       <PreviousNextBtn
         handleClickPreviousBtn={handleClickPreviousBtn}
         handleClickNextBtn={handleClickNextBtn}
+        disabled={!selectedItemTitle}
       />
     </>
   );
