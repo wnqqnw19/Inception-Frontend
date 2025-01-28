@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import DropdownSection from "@/components/ui/DropdownSection";
 import sports_content_category from "@/data/sports-content-category";
 import { setSubContent } from "@/redux/slices/auctionSlice";
@@ -34,11 +33,13 @@ const ChooseSportsSection: React.FC<ChooseSportsSectionProps> = ({
   };
 
   const handleClickPreviousBtn = () => {
-    handlePrevBtn()
+    handlePrevBtn();
   };
 
   const handleClickNextBtn = () => {
-    handleNextBtn()
+    if (selectedItemTitle) {
+      handleNextBtn();
+    }
   };
 
   return (
@@ -74,6 +75,7 @@ const ChooseSportsSection: React.FC<ChooseSportsSectionProps> = ({
       <PreviousNextBtn
         handleClickPreviousBtn={handleClickPreviousBtn}
         handleClickNextBtn={handleClickNextBtn}
+        disabled={!selectedItemTitle}
       />
     </>
   );
