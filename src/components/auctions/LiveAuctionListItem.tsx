@@ -3,10 +3,13 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ClipLoader } from "react-spinners";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { createNFTForSale, SaveAuctionAssets } from "@/services/auctionService";
+import {
+  CreateNFTForAuction,
+  createNFTForSale,
+  SaveAuctionAssets,
+} from "@/services/auctionService";
 import { toast, ToastContainer } from "react-toastify";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -32,7 +35,6 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   const walletAddress = localStorage.getItem("walletAddress");
 
   const router = useRouter();
-
   const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState<FormData>({
@@ -215,6 +217,8 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
       const recipients = wallets.map((wallet) => wallet.address);
       const percentages = wallets.map((wallet) => wallet.percentage.toString());
       const stringPercentages: string[] = percentages.map(String);
+      const minBid = group.price;
+      const duration = biddingDuration;
 
       try {
         if (group.priceType === "Sale") {
@@ -229,11 +233,23 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
           if (response.success) {
             toast.success("NFT created for sale successfully");
           } else {
-            console.log("User rejected");
             toast.error("User rejected");
           }
         } else if (group.priceType === "Auction") {
           console.log("Creating NFT for Auction...");
+          const response = await CreateNFTForAuction(
+            metadataURI,
+            minBid,
+            duration,
+            recipients,
+            stringPercentages
+          );
+
+          if (response.success) {
+            toast.success("NFT created for auction successfully");
+          } else {
+            toast.error("User rejected");
+          }
         }
       } catch (error: any) {
         console.error("Error creating NFT:", error);

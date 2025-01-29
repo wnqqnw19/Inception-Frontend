@@ -81,3 +81,64 @@ export const createNFTForSale = async (
     };
   }
 };
+
+export const buyNFT = async (
+  saleId: number,
+  metadataURI: string,
+  price: number
+) => {
+  try {
+    const { provider } = await connectWallet();
+    const signer = await getSigner(provider);
+    const contract = await getContract(provider).connect(signer);
+
+    const tx = await contract.buyNFT(saleId, metadataURI, {
+      value: ethers.parseEther(price.toString()),
+    });
+
+    console.log("Transaction Hash:", tx.hash);
+
+    const receipt = await tx.hash();
+    console.log("Transaction Confirmed", receipt);
+
+    return { success: true, message: "Transaction Confirmed" };
+  } catch (error) {
+    console.log("Error during transaction:", error);
+    return {
+      success: false,
+      message: "Transaction failed",
+    };
+  }
+};
+
+export const CreateNFTForAuction = async (
+  metadataURI: string,
+  minBid: string,
+  duration: number,
+  recipients: string[],
+  percentages: string[]
+) => {
+  try {
+    const { provider } = await connectWallet();
+    const signer = await getSigner(provider);
+    const contract = await getContract(provider).connect(signer);
+    const minBidWei = ethers.parseEther(minBid);
+
+    const tx = await contract.createAuction(
+      metadataURI,
+      minBidWei,
+      duration,
+      recipients,
+      percentages
+    );
+    await tx.wait();
+    console.log("Auction created successfully:", tx);
+    return { success: true, message: "Transaction Confirmed" };
+  } catch (error) {
+    console.log("Error during transaction:", error);
+    return {
+      success: false,
+      message: "Transaction failed",
+    };
+  }
+};
