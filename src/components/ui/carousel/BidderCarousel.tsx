@@ -40,11 +40,17 @@ interface BidderCarouselProps {
 }
 
 const BidderCarousel = ({ auctionAssets, bidderNum }: BidderCarouselProps) => {
+  
+  useEffect(() => {
+    console.log({auctionAssets})
+  }, [auctionAssets]);
+
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
   const [auctionAssetsState, setAuctionAssets] = useState(auctionAssets);
   const [minBid, setMinBid] = useState(0);
+  const [priceUnit, setPriceUnit] = useState("");
   const [currentBidPrice, setCurrentBidPrice] = useState("");
 
   const [selectedAuctionId, setSelectedAuctionId] = useState(0);
@@ -94,7 +100,8 @@ const BidderCarousel = ({ auctionAssets, bidderNum }: BidderCarouselProps) => {
     start_time: string,
     timezone: string,
     biddingValue: number,
-    biddingUnit: string
+    biddingUnit: string,
+    priceUnit: string
   ) => {
     setMinBid(price);
     setSelectedAuctionId(auctionId);
@@ -105,6 +112,7 @@ const BidderCarousel = ({ auctionAssets, bidderNum }: BidderCarouselProps) => {
     setBiddingValue(biddingValue);
     setBiddingUnit(biddingUnit);
     setIsAuctionModalOpen(true);
+    setPriceUnit(priceUnit);
   };
 
   const handleClickBuyNow = async (
@@ -149,6 +157,7 @@ const BidderCarousel = ({ auctionAssets, bidderNum }: BidderCarouselProps) => {
           <div className="bg-white max-md mx-auto rounded-lg relative">
             <AuctionItemDetailCard
               minBid={minBid}
+              priceUnit={priceUnit}
               onClose={handleCloseAuctionModal}
               onBidNow={handleOpenCustomBidModal}
             />
@@ -248,7 +257,8 @@ const BidderCarousel = ({ auctionAssets, bidderNum }: BidderCarouselProps) => {
                             auction.start_time,
                             auction.timezone,
                             auction.bidding_duration.value,
-                            auction.bidding_duration.unit
+                            auction.bidding_duration.unit,
+                            group.priceUnit
                           )
                         }
                         className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
