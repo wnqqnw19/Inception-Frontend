@@ -1,12 +1,11 @@
 "use client";
 
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useContext, useEffect, useState } from "react";
 import Image from "next/image";
 import toast from "react-hot-toast";
-import { useRouter } from "next/navigation";
 import { FadeLoader } from "react-spinners";
-import io, { Socket } from "socket.io-client";
 import { useAccount, useConnect, useDisconnect } from "wagmi";
+import { useSocket } from "@/context/SocketContext";
 
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
@@ -31,11 +30,11 @@ export default function BidderViewpage() {
   const [isAuctionExist, setIsAuctionExist] = useState(true);
 
   const liveKitUrl = "wss://inceptiontest-l93sw7n7.livekit.cloud";
-  const socketServerUrl = process.env.NEXT_PUBLIC_WEBSOCKET_URL;
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   const codec = "vp9";
-  let socket: Socket | null = null;
+
+  const { socket, isSocketConnected } = useSocket();
 
   const [serverUrl, setServerUrl] = useState("");
   const [roomToken, setRoomToken] = useState("");
@@ -62,55 +61,47 @@ export default function BidderViewpage() {
   const [highestBidder, setHighestBidder] = useState("");
 
   useEffect(() => {
-    socket = io(socketServerUrl, {
-      transports: ["websocket"],
-      extraHeaders: {
-        "ngrok-skip-browser-warning": "69420",
-      },
-    });
+    if (isSocketConnected && socket) {
+      socket.emit("joinAuction", auctionId);
+      socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
+        setNotAllowChat(isNotAllowChat);
+      });
 
-    socket.on("connect", () => {
-      console.log("Connected to WebSocket server in Bidder Page:", socket?.id);
-    });
+      // Listen for blockchain events
+      socket.on("blockchain:auctionCreated", (data) => {
+        console.log("New auction created:", data);
+        // Update auction data in your state
+        toast.success(`New auction created with ID: ${data.auctionId}`);
+        // Refresh auction data
+        // fetchAuctionData(data.auctionId);
+      });
 
-    socket.emit("joinAuction", auctionId);
-    socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
-      setNotAllowChat(isNotAllowChat);
-    });
+      socket.on("blockchain:bidPlaced", (data) => {
+        console.log("New bid placed:", data);
+        setCurrentBid(data.highestBid);
+        setHighestBidder(data.highestBidder);
+        // Show toast notification for new bid
+        toast.success(
+          `New bid placed: ${data.highestBid} by ${data.highestBidder.slice(
+            0,
+            6
+          )}...`
+        );
+        // Update auction data
+        // fetchAuctionData(data.auctionId);
+      });
 
-    // Listen for blockchain events
-    socket.on("blockchain:auctionCreated", (data) => {
-      console.log("New auction created:", data);
-      // Update auction data in your state
-      toast.success(`New auction created with ID: ${data.auctionId}`);
-      // Refresh auction data
-      // fetchAuctionData(data.auctionId);
-    });
-
-    socket.on("blockchain:bidPlaced", (data) => {
-      console.log("New bid placed:", data);
-      
-      setCurrentBid(data.highestBid);
-      setHighestBidder(data.highestBidder);
-      // Show toast notification for new bid
-      toast.success(
-        `New bid placed: ${data.highestBid} by ${data.highestBidder.slice(
-          0,
-          6
-        )}...`
-      );
-      // Update auction data
-      // fetchAuctionData(data.auctionId);
-    });
-
-    socket.on("blockchain:auctionEnded", (data) => {
-      console.log("Auction ended:", data);
-      toast.success(`Auction ended! Winner: ${data.winner.slice(0, 6)}...`);
-      // Update auction status
-      setAuctionStart(false);
-      // Refresh auction data
-      // fetchAuctionData(data.auctionId);
-    });
+      socket.on("blockchain:auctionEnded", (data) => {
+        console.log("Auction ended:", data);
+        toast.success(`Auction ended! Winner: ${data.winner.slice(0, 6)}...`);
+        // Update auction status
+        setAuctionStart(false);
+        // Refresh auction data
+        // fetchAuctionData(data.auctionId);
+      });
+    } else {
+      console.warn("Socket is not initialized");
+    }
 
     return () => {
       if (socket) {
@@ -118,7 +109,7 @@ export default function BidderViewpage() {
         console.log("Disconnected from WebSocket server in Bidder Page:");
       }
     };
-  }, []);
+  }, [isSocketConnected, socket]);
 
   useEffect(() => {
     const fetchAssets = async () => {

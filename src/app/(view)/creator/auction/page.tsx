@@ -13,7 +13,7 @@ import { getAssetForAuction } from "@/api/asset";
 import CustomToast from "@/components/ui/CustomToast";
 import toast from "react-hot-toast";
 import CreatorAssetCarousel from "@/components/ui/carousel/CreatorCarousel";
-import io, { Socket } from "socket.io-client";
+import { useSocket } from "@/context/SocketContext";
 
 interface newGroup {
   groupId: number;
@@ -39,12 +39,10 @@ interface Auction {
   isLive: boolean;
 }
 
-const serverUrl = process.env.NEXT_PUBLIC_WEBSOCKET_URL;
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-let socket: Socket;
-
 export default function CreatorViewpage() {
+  const { socket, isSocketConnected } = useSocket();
   const [isVisibleChat, setVisibleChat] = useState(true);
   const [isNotAllowChat, setNotAllowChat] = useState(true);
 
@@ -73,27 +71,36 @@ export default function CreatorViewpage() {
   );
 
   useEffect(() => {
-    socket = io(serverUrl, {
-      transports: ["websocket"],
-      extraHeaders: {
-        "ngrok-skip-browser-warning": "69420",
-      },
-    });
+    if (isSocketConnected && socket) {
+      socket.emit("joinAuction", auctionId);
 
-    socket.on("connect", () => {
-      console.log("Connected to WebSocket server in Creator Page:", socket?.id);
-    });
-
-    socket.emit("joinAuction", auctionId);
-
-    socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
-      setNotAllowChat(isNotAllowChat);
-    });
-
+      socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
+        setNotAllowChat(isNotAllowChat);
+      });
+    } else {
+      console.warn("Socket is not initialized");
+    }
     return () => {
-      socket.disconnect();
+      if (socket) {
+        socket.disconnect();
+      }
     };
-  }, [auctionId]);
+  }, [isSocketConnected, socket]);
+
+  useEffect(() => {
+    if (isSocketConnected && socket) {
+      socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
+        setNotAllowChat(isNotAllowChat);
+      });
+    } else {
+      console.warn("Socket is not initialized");
+    }
+    return () => {
+      if (socket) {
+        socket.disconnect();
+      }
+    };
+  }, [isSocketConnected, socket]);
 
   useEffect(() => {
     const fetchAssets = async () => {
@@ -127,7 +134,9 @@ export default function CreatorViewpage() {
 
   const toggleChat = () => {
     const newAllowChat = !isNotAllowChat;
-    socket.emit("toggleChat", { auctionId, isNotAllowChat: newAllowChat });
+    if (socket) {
+      socket.emit("toggleChat", { auctionId, isNotAllowChat: newAllowChat });
+    }
   };
 
   const handleVisibleChat = () => {
