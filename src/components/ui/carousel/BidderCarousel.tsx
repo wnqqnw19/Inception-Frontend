@@ -178,6 +178,7 @@ const BidderCarousel = ({ auctionAssets, bidderNum }: BidderCarouselProps) => {
               biddingValue={biddingValue}
               biddingUnit={biddingUnit}
               bidderNum={bidderNum}
+              priceUnit={priceUnit}
             />
           </div>
         </div>

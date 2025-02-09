@@ -7,8 +7,7 @@ import {
   getAuctionEndTime,
   placeBid,
 } from "@/services/auctionService";
-import axios from "axios";
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
+
 interface CustomBidModalProps {
   onClose: () => void;
   currentBidPrice: string;
@@ -19,6 +18,7 @@ interface CustomBidModalProps {
   biddingValue: number;
   biddingUnit: string;
   bidderNum: number;
+  priceUnit: string;
 }
 
 interface BidOptionProps {
@@ -48,6 +48,7 @@ const CustomBidModal = ({
   biddingValue,
   biddingUnit,
   bidderNum,
+  priceUnit,
 }: CustomBidModalProps) => {
   const [timeLeft, setTimeLeft] = useState<string>("");
   const [daysLeft, setDaysLeft] = useState<number>(0);
@@ -217,7 +218,8 @@ const CustomBidModal = ({
 
           <div className="flex flex-col gap-2 text-start">
             <p className="text-base font-semibold text-[#010101]">
-              ${currentBidPrice} + $22.49 shipping
+              {priceUnit?.toUpperCase() === "USD" ? "$" : ""}
+              {currentBidPrice} {priceUnit.toLowerCase()} + $22.49 shipping
             </p>
             <p className="text-base text-[#707070]">approx. US $50</p>
             <div className="text-base text-[#707070]">
@@ -269,7 +271,8 @@ const CustomBidModal = ({
                     </p>
                   )}
                   <p className="text-base text-[#707070]">
-                    Enter ${currentBidPrice} or more.
+                    Enter {priceUnit?.toUpperCase() === "USD" ? "$" : ""}
+                    {currentBidPrice} {priceUnit.toLowerCase()} or more.
                   </p>
                 </div>
                 <button
