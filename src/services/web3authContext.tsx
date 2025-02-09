@@ -17,13 +17,13 @@ const clientId =
 const privateKeyProvider = new EthereumPrivateKeyProvider({
   config: {
     // chainConfig: chain.ethereum,
-    chainConfig: chain.sepolia,  // testnet
+    chainConfig: chain.arbi_sepolia,  // arbitrum testnet
   },
 });
 
 const web3AuthOptions: Web3AuthOptions = {
   // chainConfig: chain.ethereum,
-  chainConfig: chain.sepolia,   // testnet
+  chainConfig: chain.arbi_sepolia,   // arbitrum testnet
   clientId,
   web3AuthNetwork: WEB3AUTH_NETWORK.SAPPHIRE_DEVNET,
   // web3AuthNetwork: WEB3AUTH_NETWORK.SAPPHIRE_MAINNET,

@@ -48,7 +48,7 @@ const CountdownToAuction = ({
   if (!timeLeft) return null;
 
   return (
-    <div className="text-center text-black h-[72vh] flex flex-col justify-center items-center gap-3">
+    <div className="text-center text-black flex flex-col justify-center items-center gap-3 mt-4">
       <h2 className="text-xl font-bold">Auction starts in:</h2>
       <div className="text-2xl font-semibold">
         {timeLeft.days >= 1 && `${timeLeft.days} day `}

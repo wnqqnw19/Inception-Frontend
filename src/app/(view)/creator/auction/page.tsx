@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Suspense, useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import { FadeLoader } from "react-spinners";
 import { generateRoomId } from "@/utils/client";
@@ -18,6 +18,7 @@ import io, { Socket } from "socket.io-client";
 interface newGroup {
   groupId: number;
   price: string;
+  priceUnit: string;
   asset: { id: number }[];
   pinned?: boolean;
 }
@@ -31,7 +32,15 @@ interface Assets {
   groups: newGroup[];
 }
 
+interface Auction {
+  id: string;
+  mediaUrl?: string;
+  mediaType?: string;
+  isLive: boolean;
+}
+
 const serverUrl = process.env.NEXT_PUBLIC_WEBSOCKET_URL;
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 let socket: Socket;
 
@@ -42,13 +51,26 @@ export default function CreatorViewpage() {
   const [roomName, setRoomName] = useState("");
   const [isHiddenStartBtn, setIsHiddenStartBtn] = useState(true);
   const [loading, setLoading] = useState(true);
+  const [uploadLoading, setUploadLoading] = useState(false);
   const [isAuctionExist, setIsAuctionExist] = useState(true);
   const [errors, setErrors] = useState<string | null>(null);
   const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [videoContent, setVideoContent] = useState("");
-  const [auctionId, setAuctionId] = useState("001");
+
+  const [auctionId, setAuctionId] = useState("1");
+  const [auction, setAuction] = useState<Auction | null>(null);
+  const [file, setFile] = useState<File | null>(null);
+
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [previewType, setPreviewType] = useState<"video" | "image" | null>(
+    null
+  );
+
+  const [textForUploadMedia, setTextForUploadMedia] = useState<string>(
+    "Choose a media file to showcase to the buyer."
+  );
 
   useEffect(() => {
     socket = io(serverUrl, {
@@ -124,10 +146,64 @@ export default function CreatorViewpage() {
     setIsHiddenStartBtn(false);
   };
 
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = e.target.files?.[0];
+
+    if (!selectedFile) return;
+    setFile(selectedFile);
+
+    const objectUrl = URL.createObjectURL(selectedFile);
+    setPreviewUrl(objectUrl);
+    setPreviewType(selectedFile.type.startsWith("video") ? "video" : "image");
+  };
+
+  const handleUploadMedia = async () => {
+    if (!file) return;
+
+    setUploadLoading(true);
+
+    const formData = new FormData();
+    formData.append("file", file);
+    formData.append("auctionId", auctionId);
+    formData.append("fileType", file.type);
+    try {
+      const response = await fetch(`${API_BASE_URL}/auction/uploadMedia`, {
+        method: "POST",
+        headers: {
+          "ngrok-skip-browser-warning": "69420",
+        },
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error("Failed to upload media.");
+      }
+
+      const data = await response.json();
+
+      setAuction((prev) =>
+        prev
+          ? {
+              ...prev,
+              mediaUrl: data.mediaUrl,
+              mediaType: data.mediaType,
+            }
+          : null
+      );
+      setTextForUploadMedia("Uploaded Media Successfully!");
+      setUploadLoading(false);
+      setPreviewUrl(null);
+      setFile(null);
+    } catch (error: any) {
+      console.error(error.message);
+      return false;
+    }
+  };
+
   return (
     <>
       {loading ? (
-        <div className="w-screen h-screen bg-white flex items-center justify-center">
+        <div className="w-full min-h-[calc(100vh-262px)] bg-white flex items-center justify-center">
           <CustomSpinner />
         </div>
       ) : (
@@ -137,9 +213,9 @@ export default function CreatorViewpage() {
               <FadeLoader height={10} width={3} radius={1} color="#36d7b7" />
             }
           >
-            <div className="relative flex flex-col h-auto mt-[70px] sm:mt-[100px] w-full flex-grow">
+            <div className="relative flex flex-col w-full flex-grow">
               <div className="flex justify-center items-center max-w-[1280px] mx-auto h-full">
-                <main className="w-[375px] sm:w-full pt-1 sm:pt-2 h-full">
+                <main className="w-[375px] sm:w-full py-1 sm:py-2 h-full">
                   <div className="hidden sm:flex justify-between items-center pt-2 sm:pt-6 pb-3">
                     <p className="text-black text-4xl font-medium leading-[47px]">
                       {firstName && `${firstName} ${lastName}- ${videoContent}`}
@@ -159,15 +235,85 @@ export default function CreatorViewpage() {
 
                   <div className="flex flex-col lg:flex-row justify-between mt-1">
                     <div className="flex flex-col h-full justify-between items-center">
-                      <div className="w-[971px] h-[550px] bg-[#1a1919] rounded-2xl flex justify-center items-center">
-                        {isHiddenStartBtn && (
+                      <div className="w-[971px] h-[550px] bg-[#1a1919] rounded-2xl flex gap-10 justify-center items-center">
+                        {/* {isHiddenStartBtn && (
                           <button
                             onClick={startToShow}
                             className="w-[200px] h-[60px] bg-[#323233] text-white text-xl font-medium rounded-2xl"
                           >
                             Start Live
                           </button>
-                        )}
+                        )} */}
+                        <div className="flex flex-col gap-3 justify-center items-center">
+                          {previewUrl && (
+                            <div className="mt-4">
+                              <p className="text-gray-500 mb-3">Preview:</p>
+                              {previewType === "video" ? (
+                                <video
+                                  controls
+                                  className="w-[450px] h-[350px] max-w-md rounded-md"
+                                >
+                                  <source src={previewUrl} type="video/mp4" />
+                                </video>
+                              ) : (
+                                <img
+                                  src={previewUrl}
+                                  alt="Preview"
+                                  className="w-[450px] h-[350px] max-w-md rounded-md"
+                                />
+                              )}
+                            </div>
+                          )}
+                          <div className="flex flex-row gap-1">
+                            <div className="flex flex-col gap-1 items-end">
+                              {!file && (
+                                <label
+                                  htmlFor="upload media"
+                                  className="text-white"
+                                >
+                                  {textForUploadMedia}
+                                </label>
+                              )}
+                              <input
+                                type="file"
+                                accept="image/*,video/*"
+                                className="w-[200px] pt-4"
+                                onChange={handleFileChange}
+                              />
+                            </div>
+
+                            {file && (
+                              <button
+                                className="text-cyan-400 text-center text-lg font-medium py-1 rounded-2xl w-[180px] h-[50px] bg-[#323233] cursor-pointer flex justify-center items-center gap-3"
+                                onClick={handleUploadMedia}
+                              >
+                                Upload Media
+                                {uploadLoading && (
+                                  <svg
+                                    className="animate-spin -ml-1 h-5 w-5 text-white"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                  >
+                                    <circle
+                                      className="opacity-25"
+                                      cx="12"
+                                      cy="12"
+                                      r="10"
+                                      stroke="currentColor"
+                                      strokeWidth="4"
+                                    ></circle>
+                                    <path
+                                      className="opacity-75"
+                                      fill="currentColor"
+                                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                    ></path>
+                                  </svg>
+                                )}
+                              </button>
+                            )}
+                          </div>
+                        </div>
                         {roomName && (
                           <>
                             <LiveRoom

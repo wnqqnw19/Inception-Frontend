@@ -6,11 +6,12 @@ import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import {
-  CreateNFTForAuction,
+  createNFTForAuction,
   createNFTForSale,
   SaveAuctionAssets,
 } from "@/services/auctionService";
 import { toast, ToastContainer } from "react-toastify";
+import { ethers } from "ethers";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -30,13 +31,12 @@ interface LiveAuctionListItemSectionProps {
 const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   handlePrevBtn,
 }) => {
+  const router = useRouter();
   const token = localStorage.getItem("token");
   const userId = localStorage.getItem("userId");
   const walletAddress = localStorage.getItem("walletAddress");
 
-  const router = useRouter();
   const [loading, setLoading] = useState(false);
-
   const [formData, setFormData] = useState<FormData>({
     age: "",
     location: "",
@@ -186,16 +186,6 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
 
   const handleClickFinishBtn = async () => {
     setLoading(true);
-    await handleSubmit();
-
-    const response = await SaveAuctionAssets(formattedData);
-
-    if (!response.success) {
-      console.log(response.message || "Failed to save assets for auction");
-      setLoading(false);
-      return;
-    }
-
     const { groups } = formattedData;
 
     if (!groups || groups.length === 0) {
@@ -217,8 +207,12 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
       const recipients = wallets.map((wallet) => wallet.address);
       const percentages = wallets.map((wallet) => wallet.percentage.toString());
       const stringPercentages: string[] = percentages.map(String);
+      const percentageNumbers = stringPercentages.map((p) => BigInt(p));
       const minBid = group.price;
-      const duration = biddingDuration;
+      const minBidInWei = BigInt(ethers.parseEther(group.price));
+      const durationInSeconds = biddingDuration.value * 60;
+
+      console.log("durationInSeconds:", durationInSeconds);
 
       try {
         if (group.priceType === "Sale") {
@@ -237,16 +231,25 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
           }
         } else if (group.priceType === "Auction") {
           console.log("Creating NFT for Auction...");
-          const response = await CreateNFTForAuction(
+          console.log("Calling createAuction with:", {
+            metadataURI,
+            minBid: minBidInWei.toString(),
+            duration: durationInSeconds.toString(),
+            recipients,
+            percentages: percentageNumbers.map((p) => p.toString()),
+          });
+
+          const response = await createNFTForAuction(
             metadataURI,
             minBid,
-            duration,
+            durationInSeconds,
             recipients,
             stringPercentages
           );
 
           if (response.success) {
-            toast.success("NFT created for auction successfully");
+            console.log("NFT created for Auction successfully")
+            toast.success("NFT created for Auction successfully");
           } else {
             toast.error("User rejected");
           }
@@ -255,6 +258,16 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
         console.error("Error creating NFT:", error);
         toast.error("Error creating NFT:" + error.message);
       }
+    }
+
+    await handleSubmit();
+
+    const response = await SaveAuctionAssets(formattedData);
+
+    if (!response || !response.success) {
+      console.log(response?.responseData?.message || "Failed to save assets for auction");
+      setLoading(false);
+      return;
     }
 
     setLoading(false);
@@ -268,7 +281,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   return (
     <>
       <ToastContainer
-        autoClose={3000}
+        autoClose={5000}
         closeOnClick
         hideProgressBar={true}
         draggable

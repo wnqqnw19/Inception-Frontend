@@ -33,11 +33,11 @@ export default function LandingLayout({
       {" "}
       <WagmiProvider config={config}>
         <QueryClientProvider client={queryClient}>
-          {children}
+          <div className="w-full min-h-[calc(100vh-262px)]">
+            {children}
+          </div>
         </QueryClientProvider>
       </WagmiProvider>
     </section>
   );
 }
-
-

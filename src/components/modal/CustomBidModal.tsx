@@ -1,14 +1,32 @@
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/bidder/modal-cancel.svg";
 import DocumentIcon from "@/assets/images/bidder/document.svg";
-
+import { useEffect, useState } from "react";
+import {
+  checkWalletBalance,
+  getAuctionEndTime,
+  placeBid,
+} from "@/services/auctionService";
+import axios from "axios";
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 interface CustomBidModalProps {
   onClose: () => void;
   currentBidPrice: string;
+  selectedAuctionId: number;
+  startDate: string;
+  startTime: string;
+  timezone: string;
+  biddingValue: number;
+  biddingUnit: string;
+  bidderNum: number;
 }
 
-// Reusable Bid Option Component
-const BidOption = ({ label, price }: { label: string; price: string }) => (
+interface BidOptionProps {
+  label: string;
+  price: string;
+}
+
+const BidOption = ({ label, price }: BidOptionProps) => (
   <div className="flex flex-col gap-1 text-center ">
     <div className="flex justify-center items-center bg-gradient-to-r from-[#F26423] to-[#FEE403] w-full h-[53px] p-px rounded-full">
       <button className="bg-white hover:bg-gradient-to-r hover:from-[#F26423] hover:to-[#FEE403] hover:text-white text-black px-8 py-2 text-base font-bold rounded-full w-[250px] sm:w-[193px] h-full">
@@ -20,7 +38,165 @@ const BidOption = ({ label, price }: { label: string; price: string }) => (
 );
 
 // Main Component
-const CustomBidModal = ({ onClose, currentBidPrice }: CustomBidModalProps) => {
+const CustomBidModal = ({
+  onClose,
+  currentBidPrice,
+  selectedAuctionId,
+  startDate,
+  startTime,
+  timezone,
+  biddingValue,
+  biddingUnit,
+  bidderNum,
+}: CustomBidModalProps) => {
+  const [timeLeft, setTimeLeft] = useState<string>("");
+  const [daysLeft, setDaysLeft] = useState<number>(0);
+  const [hoursLeft, setHoursLeft] = useState<number>(0);
+  const [minutesLeft, setMinutesLeft] = useState<number>(0);
+  const [secondsLeft, setSecondsLeft] = useState<number>(0);
+
+  const [loading, setLoading] = useState(false);
+  const [userBalance, setUserBalance] = useState<number>(0);
+  const [currentBid, setCurrentBid] = useState<number>(0);
+  const [bidAmount, setBidAmount] = useState<string>("");
+  const [insufficientFunds, setInsufficientFunds] = useState(false);
+
+  const [error, setError] = useState<string>("");
+
+  // useEffect(() => {
+  //   async function fetchAuctionDetails() {
+  //     try {
+  //       const { data } = await axios.get(
+  //         `${API_BASE_URL}/auction/${selectedAuctionId}`,
+  //         { headers: { "ngrok-skip-browser-warning": "69420" } }
+  //       );
+
+  //       console.log(data);
+
+  //       setCurrentBid(data.highestBid);
+  //     } catch (error: any) {
+  //       console.error("Failed to fetch auction details");
+  //     }
+  //   }
+
+  //   fetchAuctionDetails();
+  // }, [selectedAuctionId]);
+
+  useEffect(() => {
+    console.log("selectedAuctionId:", selectedAuctionId);
+  }, [selectedAuctionId]);
+
+  useEffect(() => {
+    const { timestamp } = getAuctionEndTime(
+      startDate,
+      startTime,
+      timezone,
+      biddingValue,
+      biddingUnit
+    );
+    if (timestamp) {
+      const updateTimeLeft = () => {
+        const now = Math.floor(Date.now() / 1000);
+        const remainingTime = timestamp - now;
+
+        if (remainingTime > 0) {
+          const days = Math.floor(remainingTime / 86400);
+          const hours = Math.floor((remainingTime % 86400) / 3600);
+          const minutes = Math.floor((remainingTime % 3600) / 60);
+          const seconds = remainingTime % 60;
+
+          setDaysLeft(days);
+          setHoursLeft(hours);
+          setMinutesLeft(minutes);
+          setSecondsLeft(seconds);
+
+          setTimeLeft(`${days}d ${hours}h ${minutes}m ${seconds}s`);
+        } else {
+          setTimeLeft("Auction ended");
+          clearInterval(interval);
+        }
+      };
+
+      updateTimeLeft();
+      const interval = setInterval(updateTimeLeft, 1000);
+      return () => clearInterval(interval);
+    }
+  }, [startDate, startTime, timezone, biddingValue, biddingUnit]);
+
+  useEffect(() => {
+    setCurrentBid(parseFloat(currentBidPrice));
+  }, [currentBidPrice]);
+
+  const validateBid = (value: string) => {
+    const trimmedValue = value.trim();
+    if (trimmedValue === "") {
+      setError("Please enter a bid amount");
+      return "";
+    }
+
+    const numValue = parseFloat(value);
+
+    if (isNaN(numValue)) {
+      setError("Invalid number.");
+      return "";
+    }
+    if (numValue <= 0) {
+      setError("Bid must be greater than zero.");
+      return "";
+    }
+
+    if (numValue < currentBid + 0.001) {
+      setError(`Bid must be at least ${(currentBid + 0.001).toFixed(4)} ETH.`);
+      return "";
+    }
+
+    if (!/^\d+(\.\d{1,4})?$/.test(value)) {
+      setError("Maximum 4 decimal places allowed.");
+      return "";
+    }
+
+    setError("");
+    return numValue;
+  };
+
+  const handleClickReviewBid = async () => {
+    setLoading(true);
+    const validBid = validateBid(bidAmount.toString());
+
+    if (validBid === "") {
+      setLoading(false);
+      return;
+    }
+
+    const formattedBalance = await checkWalletBalance();
+    setLoading(false);
+
+    if (formattedBalance !== null) {
+      setUserBalance(formattedBalance);
+
+      if (validBid > formattedBalance) {
+        setInsufficientFunds(true);
+      } else {
+        setInsufficientFunds(false);
+        console.log("Place Bid ...");
+        try {
+          const response = await placeBid(selectedAuctionId, bidAmount);
+
+          if (response) {
+            console.log("Bid placed Successfully:", response);
+            setCurrentBid(parseFloat(bidAmount));
+            setBidAmount("");
+          }
+        } catch (error) {
+          console.error("Bid failed:", error);
+          alert("Bid failed");
+        }
+      }
+    } else {
+      console.error("Failed to retrieve wallet balance.");
+    }
+  };
+
   return (
     <div className="w-full h-full flex justify-center items-center">
       <div className="flex flex-col justify-center items-center bg-white rounded-2xl border relative">
@@ -44,7 +220,9 @@ const CustomBidModal = ({ onClose, currentBidPrice }: CustomBidModalProps) => {
               ${currentBidPrice} + $22.49 shipping
             </p>
             <p className="text-base text-[#707070]">approx. US $50</p>
-            <p className="text-base text-[#707070]">4 bids · 9h 38m left</p>
+            <div className="text-base text-[#707070]">
+              {bidderNum} bids · {timeLeft} Left
+            </div>
           </div>
 
           <div className="flex flex-col gap-5">
@@ -71,14 +249,56 @@ const CustomBidModal = ({ onClose, currentBidPrice }: CustomBidModalProps) => {
                   <div className="flex justify-center items-center bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full p-px h-[55px]">
                     <input
                       type="text"
+                      step="0.0001"
+                      min={currentBid + 0.001}
+                      value={bidAmount}
+                      onChange={(e) => {
+                        const value = e.target.value;
+                        if (/^\d*\.?\d*$/.test(value) || value === "") {
+                          setBidAmount(value);
+                        }
+                      }}
                       placeholder="Enter your bid"
                       className="w-full h-full rounded-full px-8 py-4 bg-white outline-none"
                     />
                   </div>
-                  <p className="text-base text-[#707070]">Enter $50 or more.</p>
+                  {error && <p className="text-red-500 text-sm">{error}</p>}
+                  {insufficientFunds && (
+                    <p className="text-red-500 text-sm">
+                      Insufficient funds! Please check your balance
+                    </p>
+                  )}
+                  <p className="text-base text-[#707070]">
+                    Enter ${currentBidPrice} or more.
+                  </p>
                 </div>
-                <button className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-white w-[216px] h-[53px] py-4 px-8 rounded-full text-base font-bold">
+                <button
+                  onClick={handleClickReviewBid}
+                  className="flex justify-center items-center gap-3 bg-gradient-to-r from-[#F26423] to-[#FEE403] text-white w-[216px] h-[53px] py-4 px-8 rounded-full text-base font-bold"
+                >
                   Review bid
+                  {loading && (
+                    <svg
+                      className="animate-spin -ml-1 h-5 w-5 text-white"
+                      xmlns="http://www.w3.org/2000/svg"
+                      fill="none"
+                      viewBox="0 0 24 24"
+                    >
+                      <circle
+                        className="opacity-25"
+                        cx="12"
+                        cy="12"
+                        r="10"
+                        stroke="currentColor"
+                        strokeWidth="4"
+                      ></circle>
+                      <path
+                        className="opacity-75"
+                        fill="currentColor"
+                        d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                      ></path>
+                    </svg>
+                  )}
                 </button>
               </div>
             </div>

@@ -10,6 +10,7 @@ import VideoIcon from "@/assets/images/creator/video.svg";
 type newGroup = {
   groupId: number;
   price: string;
+  priceUnit: string;
   asset: { id: number }[];
   pinned?: boolean;
 };
@@ -27,6 +28,7 @@ interface CreatorCarouselProps {
   auctionAssets: Assets[];
 }
 const CreatorAssetCarousel = ({ auctionAssets }: CreatorCarouselProps) => {
+  console.log({ auctionAssets });
   const [currentIndex, setCurrentIndex] = useState(0);
   const [auctionAssetsState, setAuctionAssets] = useState(auctionAssets);
   const totalItems = auctionAssets.reduce(
@@ -108,15 +110,26 @@ const CreatorAssetCarousel = ({ auctionAssets }: CreatorCarouselProps) => {
                     </a>
                   </div>
                 </div>
-                <p className="font-semibold text-[30px] sm:text-[32px] leading-10 sm:leading-[42px]">
-                  ${group.price}
-                </p>
+                <div className="flex items-center gap-2">
+                  <p className="font-semibold text-[30px] sm:text-[32px] leading-10 sm:leading-[42px]">
+                    {group.price}{" "}
+                  </p>
+                  <p className="text-2xl font-medium">
+                    {group.priceUnit?.toLowerCase()}
+                  </p>
+                </div>
               </div>
 
               <div className="flex justify-between gap-2">
                 <div className="flex flex-col justify-center items-start sm:items-center">
-                  <span className="text-base sm:text-[22px] leading-[33px] font-semibold text-[#51D623]">
-                    ${parseFloat(group.price) + 50}
+                  <span className="flex items-center gap-1 text-[#51D623]">
+                    <p className="text-base sm:text-[22px] leading-[33px] font-semibold ">
+                      {" "}
+                      {group.price}
+                    </p>
+                    <p className="text-xl font-medium">
+                      {group.priceUnit?.toLowerCase()}
+                    </p>
                   </span>
                   <span className="text-xs leading-[13px] font-semibold text-[#51D623]">
                     Highest Bid
@@ -142,8 +155,14 @@ const CreatorAssetCarousel = ({ auctionAssets }: CreatorCarouselProps) => {
                 </div>
 
                 <div className="flex flex-col justify-center items-start sm:items-center">
-                  <span className="text-base sm:text-[22px] leading-[33px] font-semibold text-[#F70000]">
-                    ${group.price}
+                  <span className="flex items-center gap-1 text-[#F70000]">
+                    <p className="text-base sm:text-[22px] leading-[33px] font-semibold ">
+                      {" "}
+                      {group.price}
+                    </p>
+                    <p className="text-xl font-medium">
+                      {group.priceUnit?.toLowerCase()}
+                    </p>
                   </span>
                   <span className="text-xs leading-[13px] font-semibold text-[#F70000]">
                     Lowest Bid

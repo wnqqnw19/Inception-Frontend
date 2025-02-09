@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import PreviousIcon from "@/assets/images/creator/carousel-previous.svg";
 import NextIcon from "@/assets/images/creator/carousel-next.svg";
@@ -8,17 +8,24 @@ import VideoIcon from "@/assets/images/bidder/video.svg";
 import PinIcon from "@/assets/images/bidder/pin.svg";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import CustomBidModal from "@/components/modal/CustomBidModal";
-import { buyNFT } from "@/api/asset";
+import { buyNFT } from "@/services/auctionService";
+import { toast } from "react-toastify";
 
 type newGroup = {
   groupId: number;
   price: string;
   priceType: string;
+  priceUnit: string;
   asset: { id: number }[];
   pinned?: boolean;
 };
 type Assets = {
   auctionId: number;
+  start_date: string;
+  start_time: string;
+  timezone: string;
+  biddingValue: number;
+  biddingUnit: string;
   live_duration: number;
   bidding_duration: {
     value: number;
@@ -29,15 +36,24 @@ type Assets = {
 
 interface BidderCarouselProps {
   auctionAssets: Assets[];
+  bidderNum: number;
 }
 
-const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
+const BidderCarousel = ({ auctionAssets, bidderNum }: BidderCarouselProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
   const [auctionAssetsState, setAuctionAssets] = useState(auctionAssets);
   const [minBid, setMinBid] = useState(0);
   const [currentBidPrice, setCurrentBidPrice] = useState("");
+
+  const [selectedAuctionId, setSelectedAuctionId] = useState(0);
+
+  const [startDate, setStartDate] = useState("");
+  const [startTime, setStartTime] = useState("");
+  const [timezone, setTimezone] = useState("");
+  const [biddingValue, setBiddingValue] = useState(0);
+  const [biddingUnit, setBiddingUnit] = useState("");
 
   const totalItems = Math.round(
     auctionAssets.reduce((acc, auction) => acc + auction.groups.length, 0) / 3
@@ -71,18 +87,41 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
     );
   };
 
-  const handleClickBidNow = (price: number) => {
+  const handleClickBidNow = (
+    price: number,
+    auctionId: number,
+    start_date: string,
+    start_time: string,
+    timezone: string,
+    biddingValue: number,
+    biddingUnit: string
+  ) => {
     setMinBid(price);
+    setSelectedAuctionId(auctionId);
     setCurrentBidPrice(price.toString());
+    setStartDate(start_date);
+    setStartTime(start_time);
+    setTimezone(timezone);
+    setBiddingValue(biddingValue);
+    setBiddingUnit(biddingUnit);
     setIsAuctionModalOpen(true);
   };
 
-  const handleClickBuyNow = async (saleId: number, metadataURI: string) => {
+  const handleClickBuyNow = async (
+    saleId: number,
+    metadataURI: string,
+    price: string
+  ) => {
     try {
-      const response = await buyNFT(saleId, metadataURI);
-      alert("NFT purchased successfully! Transaction: " + response.data.txHash);
+      const response = await buyNFT(saleId, metadataURI, price);
+      if (response.success) {
+        console.log("Transaction hash:", response.txHash);
+        toast.success("NFT purchased successfully!");
+      } else {
+        console.error(response.message);
+      }
     } catch (error: any) {
-      alert("Error: " + error.response.data.error);
+      console.log("Failed to buy NFT...");
     }
   };
 
@@ -98,6 +137,10 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
   const handleCloseCustomBidModal = () => {
     setIsCustomBidModalOpen(false);
   };
+
+  useEffect(() => {
+    console.log(auctionAssets);
+  }, [auctionAssets]);
 
   return (
     <div className="relative w-full max-w-[959px] mx-auto overflow-hidden">
@@ -117,8 +160,15 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative">
             <CustomBidModal
+              selectedAuctionId={selectedAuctionId}
               onClose={handleCloseCustomBidModal}
               currentBidPrice={currentBidPrice}
+              startDate={startDate}
+              startTime={startTime}
+              timezone={timezone}
+              biddingValue={biddingValue}
+              biddingUnit={biddingUnit}
+              bidderNum={bidderNum}
             />
           </div>
         </div>
@@ -166,25 +216,42 @@ const BidderCarousel = ({ auctionAssets }: BidderCarouselProps) => {
                       </a>
                     </div>
                   </div>
-                  <div className="flex items-center gap-[18px]">
-                    <p className="font-semibold text-[32px] leading-[42px]">
-                      ${group.price}
-                    </p>
+                  <div className="flex items-center justify-center gap-[18px]">
+                    <div className="flex items-center gap-2">
+                      <p className="font-semibold text-2xl leading-10 sm:leading-[42px]">
+                        {group.price}{" "}
+                      </p>
+                      <p className="text-2xl font-medium">
+                        {group.priceUnit?.toLowerCase()}
+                      </p>
+                    </div>
                     {group?.priceType === "Sale" ? (
                       <button
-                        // onClick={() =>
-                        //   handleClickBuyNow(group.groupId, group.metadataURI)
-                        // }
-                        className="bg-green-500 text-[#FAFAFA] px-8 py-[10px] rounded-[100px]"
+                        onClick={() =>
+                          handleClickBuyNow(
+                            group.groupId,
+                            "ipfs://",
+                            group.price
+                          )
+                        }
+                        className="bg-green-500 text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
                       >
                         Buy Now
                       </button>
                     ) : (
                       <button
                         onClick={() =>
-                          handleClickBidNow(parseFloat(group?.price))
+                          handleClickBidNow(
+                            parseFloat(group?.price),
+                            auction.auctionId,
+                            auction.start_date,
+                            auction.start_time,
+                            auction.timezone,
+                            auction.bidding_duration.value,
+                            auction.bidding_duration.unit
+                          )
                         }
-                        className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-8 py-[10px] rounded-[100px]"
+                        className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
                       >
                         Bid Now
                       </button>

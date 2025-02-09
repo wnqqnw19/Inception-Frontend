@@ -519,6 +519,16 @@ export const CONTRACT_ABI = [
         name: "duration",
         type: "uint256",
       },
+      {
+        internalType: "address[]",
+        name: "recipients",
+        type: "address[]",
+      },
+      {
+        internalType: "uint256[]",
+        name: "percentages",
+        type: "uint256[]",
+      },
     ],
     name: "createAuction",
     outputs: [],

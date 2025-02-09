@@ -96,6 +96,18 @@ export const chain: {
     tickerName: "AETH",
     logo: "https://web3auth.io/images/web3authlog.png",
   },
+  arbi_sepolia: {
+    chainNamespace: CHAIN_NAMESPACES.EIP155,
+    chainId: "0x66EEE", // hex of 421614 
+    rpcTarget: "https://sepolia-rollup.arbitrum.io/rpc",
+    // Avoid using public rpcTarget in production.
+    // Use services like Infura, Quicknode etc
+    displayName: "Arbitrum Testnet",
+    blockExplorerUrl: "https://sepolia.arbiscan.io/",
+    ticker: "AETH",
+    tickerName: "AETH",
+    logo: "https://web3auth.io/images/web3authlog.png",
+  },
   optimism: {
     chainNamespace: CHAIN_NAMESPACES.EIP155,
     chainId: "0xA", // hex of 10

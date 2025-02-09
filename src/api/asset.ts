@@ -66,12 +66,25 @@ export const getAssetForAuction = async () => {
   }
 };
 
-export const buyNFT = async (saleId: number, finalMetadataURI: string) => {
-  return axios.post(
-    `${API_BASE_URL}/auction/buyNFT`,
-    { saleId, finalMetadataURI },
-    {
-      headers: { "ngrok-skip-browser-warning": "69420" },
+export const fetchAuctionData = async (id: string) => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/auction/${id}`, {
+      method: "GET",
+      headers: {
+        "ngrok-skip-browser-warning": "69420",
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${localStorage.getItem("token")}`,
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
     }
-  );
+
+    const data = await response.json();
+    return data;
+  } catch (error) {
+    console.error("Error fetching auction data:", error);
+    throw error;
+  }
 };

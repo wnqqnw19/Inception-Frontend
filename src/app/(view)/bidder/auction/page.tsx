@@ -18,37 +18,21 @@ import { getStreamStatus } from "@/services/streamService";
 import { CustomSpinner } from "@/components/ui/CustomSpinner";
 import CustomToast from "@/components/ui/CustomToast";
 import CountdownToAuction from "@/components/auctions/Countdown";
-
-import { getAssetForAuction } from "@/api/asset";
-
-interface Assets {
-  auctionId: number;
-  live_duration: number;
-  bidding_duration: {
-    value: number;
-    unit: string;
-  };
-  groups: {
-    groupId: number;
-    price: string;
-    priceType: string;
-    asset: { id: number }[];
-    pinned?: boolean;
-  }[];
-}
+import { fetchAuctionData, getAssetForAuction } from "@/api/asset";
+import { Assets, Auction } from "@/types/index";
 
 export default function BidderViewpage() {
-  const router = useRouter();
   const { isConnected } = useAccount();
   const { connect, connectors } = useConnect();
   const { disconnect } = useDisconnect();
   const [isHiddenShowBtn, setIsHiddenShowBtn] = useState(false);
 
-  const [isLoading, setIsLoading] = useState(true);
+  const [loading, setLoading] = useState(true);
   const [isAuctionExist, setIsAuctionExist] = useState(true);
 
   const liveKitUrl = "wss://inceptiontest-l93sw7n7.livekit.cloud";
   const socketServerUrl = process.env.NEXT_PUBLIC_WEBSOCKET_URL;
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   const codec = "vp9";
   let socket: Socket | null = null;
@@ -68,9 +52,14 @@ export default function BidderViewpage() {
   const [auctionTime, setAuctionTime] = useState<Date>();
 
   const [errors, setErrors] = useState<string | null>(null);
-  const [auctionId, setAuctionId] = useState("001");
+  const [auctionId, setAuctionId] = useState("1");
   const [isNotAllowChat, setNotAllowChat] = useState(true);
   const [auctionStart, setAuctionStart] = useState(false);
+  const [auction, setAuction] = useState<Auction | null>(null);
+
+  const [bidderNum, setBidderNum] = useState(0);
+  const [currentBid, setCurrentBid] = useState(0);
+  const [highestBidder, setHighestBidder] = useState("");
 
   useEffect(() => {
     socket = io(socketServerUrl, {
@@ -85,15 +74,48 @@ export default function BidderViewpage() {
     });
 
     socket.emit("joinAuction", auctionId);
-
     socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
       setNotAllowChat(isNotAllowChat);
+    });
+
+    // Listen for blockchain events
+    socket.on("blockchain:auctionCreated", (data) => {
+      console.log("New auction created:", data);
+      // Update auction data in your state
+      toast.success(`New auction created with ID: ${data.auctionId}`);
+      // Refresh auction data
+      // fetchAuctionData(data.auctionId);
+    });
+
+    socket.on("blockchain:bidPlaced", (data) => {
+      console.log("New bid placed:", data);
+      
+      setCurrentBid(data.highestBid);
+      setHighestBidder(data.highestBidder);
+      // Show toast notification for new bid
+      toast.success(
+        `New bid placed: ${data.highestBid} by ${data.highestBidder.slice(
+          0,
+          6
+        )}...`
+      );
+      // Update auction data
+      // fetchAuctionData(data.auctionId);
+    });
+
+    socket.on("blockchain:auctionEnded", (data) => {
+      console.log("Auction ended:", data);
+      toast.success(`Auction ended! Winner: ${data.winner.slice(0, 6)}...`);
+      // Update auction status
+      setAuctionStart(false);
+      // Refresh auction data
+      // fetchAuctionData(data.auctionId);
     });
 
     return () => {
       if (socket) {
         socket.disconnect();
-        // console.log("Disconnected from WebSocket server in Bidder Page:");
+        console.log("Disconnected from WebSocket server in Bidder Page:");
       }
     };
   }, []);
@@ -103,12 +125,11 @@ export default function BidderViewpage() {
       try {
         const token = localStorage.getItem("token");
         if (!token) {
-          // console.log("Token not found");
+          console.error("Token not found");
           return;
         }
 
         const assets = await getAssetForAuction();
-
         if (assets != null) {
           const cleanedAssets = assets.map((auction: any) => {
             const {
@@ -131,11 +152,10 @@ export default function BidderViewpage() {
             );
 
             setAuctionTime(targetTime);
-
             return rest;
           });
 
-          setAuctionAssets(cleanedAssets);
+          setAuctionAssets(assets);
         } else {
           setIsAuctionExist(false);
           toast.custom((t) => (
@@ -143,26 +163,48 @@ export default function BidderViewpage() {
           ));
         }
 
-        setIsLoading(false);
+        setLoading(false);
 
         const videoType = assets[0]?.video_type;
-
         if (videoType !== undefined) {
           setStreamType(videoType);
         }
 
         setAuctionAssets(assets);
-        setIsLoading(false);
+        setLoading(false);
       } catch (error: any) {
         setErrors(error.message);
-        setIsLoading(false);
+        setLoading(false);
       }
     };
-
     fetchAssets();
-
-    console.log("isNotAllowChat:", isNotAllowChat);
   }, []);
+
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/auction/${auctionId}`, {
+      method: "GET",
+      headers: {
+        "ngrok-skip-browser-warning": "69420",
+        "Content-Type": "application/json",
+      },
+    })
+      .then((res) => res.json())
+      .then((data) => setAuction(data));
+
+    const interval = setInterval(() => {
+      fetch(`${API_BASE_URL}/auction/${auctionId}`, {
+        method: "GET",
+        headers: {
+          "ngrok-skip-browser-warning": "69420",
+          "Content-Type": "application/json",
+        },
+      })
+        .then((res) => res.json())
+        .then((data) => setAuction(data));
+    }, 5000);
+
+    return () => clearInterval(interval);
+  }, [auctionId]);
 
   const handleShowLive = () => {
     (async () => {
@@ -187,8 +229,8 @@ export default function BidderViewpage() {
 
   return (
     <>
-      {isLoading ? (
-        <div className="w-screen h-screen bg-white flex items-center justify-center">
+      {loading ? (
+        <div className="w-full min-h-[calc(100vh-249px)] bg-white flex items-center justify-center">
           <CustomSpinner />
         </div>
       ) : (
@@ -199,12 +241,8 @@ export default function BidderViewpage() {
                 <FadeLoader height={10} width={3} radius={1} color="#36d7b7" />
               }
             >
-              <div className="flex flex-col h-auto mt-[70px] sm:mt-[100px]">
-                <CountdownToAuction
-                  targetTime={auctionTime as Date}
-                  setAuctionStart={setAuctionStart}
-                />
-                {auctionStart && (
+              <div className="flex flex-col min-h-[calc(100vh-249px)] relative">
+                {auctionStart ? (
                   <div className="flex justify-center items-center max-w-[1280px] mx-auto">
                     <main className="w-[343px] sm:w-full pt-1 sm:pt-8">
                       <div className="hidden sm:flex justify-between items-center">
@@ -274,7 +312,10 @@ export default function BidderViewpage() {
                               />
                             )}
                           </div>
-                          <BidderCarousel auctionAssets={auctionAssets} />
+                          <BidderCarousel
+                            auctionAssets={auctionAssets}
+                            bidderNum={bidderNum}
+                          />
                         </div>
 
                         <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
@@ -348,6 +389,35 @@ export default function BidderViewpage() {
                       </div>
                     </main>
                   </div>
+                ) : (
+                  <>
+                    {" "}
+                    <CountdownToAuction
+                      targetTime={auctionTime as Date}
+                      setAuctionStart={setAuctionStart}
+                    />
+                    {auction?.mediaUrl ? (
+                      auction?.mediaType === "video" ? (
+                        <video
+                          controls
+                          className="max-w-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[70%] z-0"
+                        >
+                          <source
+                            src={`${API_BASE_URL}${auction?.mediaUrl}`}
+                            type="video/mp4"
+                          />
+                        </video>
+                      ) : (
+                        <img
+                          src={`${API_BASE_URL}${auction?.mediaUrl}`}
+                          alt="Uploaded Media"
+                          className="max-w-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[70%] z-0"
+                        />
+                      )
+                    ) : (
+                      <p></p>
+                    )}
+                  </>
                 )}
               </div>
             </Suspense>
