@@ -1,9 +1,28 @@
 import axios from "@/api/axios";
+import { ethers } from "ethers";
+import { DateTime } from "luxon";
+
+import { connectWallet, getContract, getSigner } from "@/utils/contract";
+
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-export const createAuction = async (auctionData: any) => {
+interface SaveAuctionAssetsResponse {
+  responseData: any;
+  success: boolean;
+}
+
+interface EndAuctionResponse {
+  success: boolean;
+  message: string;
+  data?: any;
+}
+
+// Save assets for auction
+export const SaveAuctionAssets = async (
+  auctionData: any
+): Promise<SaveAuctionAssetsResponse | null> => {
   try {
-    const response = await fetch(`${API_BASE_URL}/auction/create`, {
+    const response = await fetch(`${API_BASE_URL}/auction/saveAssets`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -18,13 +37,14 @@ export const createAuction = async (auctionData: any) => {
     }
 
     const responseData = await response.json();
-    return responseData;
+    return { responseData, success: response.ok };
   } catch (error: any) {
     console.log("Error saving auction:", error.message || error);
     return null;
   }
 };
 
+// Get Start date
 export const getStartDateOfAuction = async (token: string) => {
   try {
     const response = await axios.post("/auction/getStartDateOfAuction", token, {
@@ -35,5 +55,275 @@ export const getStartDateOfAuction = async (token: string) => {
   } catch (error) {
     console.error("fetching the start date:", error);
     throw error;
+  }
+};
+
+// Create NFT for Sale
+export const createNFTForSale = async (
+  metadataURI: string,
+  price: string,
+  recipients: string[],
+  percentages: string[]
+) => {
+  try {
+    const { provider } = await connectWallet();
+    const signer = await getSigner(provider);
+    const contract = await getContract(provider).connect(signer);
+
+    const priceInWei = ethers.parseEther(price.toString());
+    const percentageNumbers = percentages.map((p) => BigInt(p));
+    
+    // @ts-ignore
+    const tx = await contract.createSale(
+      metadataURI,
+      priceInWei,
+      recipients,
+      percentageNumbers
+    );
+
+    console.log("Transaction Sent:", tx.hash);
+
+    const receipt = await tx.wait();
+    console.log("Transaction confirmed:", receipt);
+
+    return {
+      success: true,
+      message: "Transaction confirmed",
+      transaction: receipt,
+    };
+  } catch (error: any) {
+    console.log("Error during transaction:", error);
+    return {
+      success: false,
+      message: "Transaction failed",
+      error: error.message || "Unknown error",
+    };
+  }
+};
+
+// Buy NFT
+export const buyNFT = async (
+  saleId: number,
+  metadataURI: string,
+  price: string
+) => {
+  try {
+    const { provider } = await connectWallet();
+    const signer = await getSigner(provider);
+    const contract = await getContract(provider).connect(signer);
+
+    // @ts-ignore
+    const tx = await contract.buyNFT(saleId, metadataURI, {
+      value: ethers.parseEther(price),
+    });
+
+    console.log("Transaction Hash:", tx.hash);
+
+    const receipt = await tx.hash();
+    console.log("Transaction Confirmed", receipt);
+
+    return { success: true, message: "Transaction Confirmed", txHash: receipt };
+  } catch (error) {
+    console.log("Error during transaction:", error);
+    return {
+      success: false,
+      message: "Transaction failed",
+    };
+  }
+};
+
+// Create NFT for auction
+export const createNFTForAuction = async (
+  metadataURI: string,
+  minBid: string,
+  duration: number,
+  recipients: string[],
+  percentages: string[]
+) => {
+  try {
+    const { provider } = await connectWallet();
+    const signer = await getSigner(provider);
+    const contract = await getContract(provider).connect(signer);
+    const minBidWei = ethers.parseEther(minBid);
+
+    console.log("duration in createNFTForAuction", duration);
+
+    // @ts-ignore
+    const tx = await contract.createAuction(
+      metadataURI,
+      minBidWei,
+      duration,
+      recipients,
+      percentages
+    );
+    await tx.wait();
+    console.log("Auction created successfully:", tx);
+    return { success: true, message: "Transaction Confirmed" };
+  } catch (error: any) {
+    console.log("Error during transaction:", error);
+    return {
+      success: false,
+      message: error.message || "Transaction failed",
+    };
+  }
+};
+
+// Place Bid
+export const placeBid = async (auctionId: number, bidAmount: string) => {
+  try {
+    console.log("Bid Amount in auctionService.ts:", bidAmount);
+    console.log("auction Id in auctionService.ts:", auctionId);
+    const { provider } = await connectWallet();
+    const signer = await getSigner(provider);
+    const contract = await getContract(provider).connect(signer);
+    const bidValue = ethers.parseEther(bidAmount);
+
+    // @ts-ignore
+    const tx = await contract.placeBid(auctionId, { value: bidValue });
+    await tx.wait();
+
+    console.log("Bid placed successfully:", tx);
+    return tx;
+  } catch (error) {
+    console.error("Error placing bid:", error);
+    throw error;
+  }
+};
+
+// End Auction
+export const endAuction = async (
+  auctionId: number,
+  finalMetadataURI: string
+): Promise<EndAuctionResponse> => {
+  try {
+    // Get contract and signer
+    const { provider } = await connectWallet();
+    const signer = await getSigner(provider);
+    if (!signer) {
+      return {
+        success: false,
+        message: "Please connect your wallet to end the auction",
+      };
+    }
+
+    const contract = await getContract(provider).connect(signer);
+    if (!contract) {
+      return {
+        success: false,
+        message: "Failed to get contract instance",
+      };
+    }
+
+    // @ts-ignore
+    const tx = await contract.endAuction(auctionId, finalMetadataURI);
+    await tx.wait();
+
+    // Complete the auction end process
+    // const result = await completeAuctionEnd(auctionId, finalMetadataURI);
+
+    return {
+      success: true,
+      message: "Auction ended successfully",
+      // data: result.data,
+    };
+  } catch (error: any) {
+    console.error("Error ending auction:", error);
+    return {
+      success: false,
+      message: error.message || "Failed to end auction",
+    };
+  }
+};
+
+export const completeAuctionEnd = async (
+  auctionId: number,
+  finalMetadataURI: string
+): Promise<EndAuctionResponse> => {
+  try {
+    const response = await axios.post(
+      `${API_BASE_URL}/auction/complete`,
+      {
+        auctionId,
+        finalMetadataURI,
+      },
+      {
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "69420",
+        },
+      }
+    );
+
+    return {
+      success: true,
+      message: "Auction completion process finished",
+      data: response.data,
+    };
+  } catch (error: any) {
+    console.error("Error completing auction end process:", error);
+    return {
+      success: false,
+      message:
+        error.response?.data?.message ||
+        "Failed to complete auction end process",
+    };
+  }
+};
+
+// Get Auction End Time
+export const getAuctionEndTime = (
+  startDate: string,
+  startTime: string,
+  timezone: string,
+  biddingValue: number,
+  biddingUnit: string
+): Date => {
+  if (!startDate || !startTime || !timezone || !biddingValue || !biddingUnit) {
+    console.error("Missing required parameters");
+    return new Date();
+  }
+
+  try {
+    // Parse start date with specific timezone
+    const parsedStartDate = new Date(`${startDate} ${startTime}`);
+
+    // Create a new date object for end date calculation
+    const endDate = new Date(parsedStartDate);
+
+    // Calculate end date based on bidding unit
+    switch (biddingUnit) {
+      case "days":
+        endDate.setDate(endDate.getDate() + biddingValue);
+        break;
+      case "hours":
+        endDate.setHours(endDate.getHours() + biddingValue);
+        break;
+      case "minutes":
+        endDate.setMinutes(endDate.getMinutes() + biddingValue);
+        break;
+      default:
+        throw new Error("Invalid bidding unit");
+    }
+
+    return endDate;
+  } catch (error) {
+    console.error("Error calculating auction end time:", error);
+    return new Date();
+  }
+};
+
+// Check Wallet Balance
+export const checkWalletBalance = async () => {
+  try {
+    const { provider } = await connectWallet();
+    const signer = await getSigner(provider);
+    const balance = await provider.getBalance(signer.address);
+    const formattedBalance = parseFloat(ethers.formatEther(balance));
+
+    console.log("Wallet Balance:", formattedBalance, "ETH");
+    return formattedBalance;
+  } catch (error) {
+    console.error("Failed to get balance:", error);
+    return null;
   }
 };

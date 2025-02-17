@@ -91,10 +91,6 @@ const CreateAuctionPage = () => {
           />
         );
     }
-
-    // if (
-    //   ["Art", "Inventing (Patentable)", "Trademarkable"].includes(videoContent)
-    // ) {
     sections.push(
       <LiveCreationSection
         key="LiveCreationSection"
@@ -102,8 +98,6 @@ const CreateAuctionPage = () => {
         handlePrevBtn={handleClickPrevBtn}
       />
     );
-    // }
-
     sections.push(
       <ChooseItemsToAuctionSection
         key="ChooseItemsToAuctionSection"
@@ -173,6 +167,7 @@ const CreateAuctionPage = () => {
               )}
             </>
           )}
+
           {/* Main Part */}
           <div className="my-10">
             {React.cloneElement(sections[currentSection], {

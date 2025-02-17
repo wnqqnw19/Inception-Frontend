@@ -44,7 +44,9 @@ const VideoContentSection: React.FC<VideoContentSectionProps> = ({
   };
 
   const handleClickNextBtn = () => {
-    handleNextBtn();
+    if (selectedItemContent) {
+      handleNextBtn();
+    }
   };
 
   return (
@@ -84,6 +86,7 @@ const VideoContentSection: React.FC<VideoContentSectionProps> = ({
       <PreviousNextBtn
         handleClickPreviousBtn={handleClickPreviousBtn}
         handleClickNextBtn={handleClickNextBtn}
+        disabled={!selectedItemContent}
       />
     </>
   );

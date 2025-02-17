@@ -3,11 +3,15 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { BeatLoader, ClipLoader } from "react-spinners";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { createAuction } from "@/services/auctionService";
+import {
+  createNFTForAuction,
+  createNFTForSale,
+  SaveAuctionAssets,
+} from "@/services/auctionService";
 import { toast, ToastContainer } from "react-toastify";
+import { ethers } from "ethers";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -27,14 +31,12 @@ interface LiveAuctionListItemSectionProps {
 const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   handlePrevBtn,
 }) => {
+  const router = useRouter();
   const token = localStorage.getItem("token");
   const userId = localStorage.getItem("userId");
   const walletAddress = localStorage.getItem("walletAddress");
 
-  const router = useRouter();
-
   const [loading, setLoading] = useState(false);
-
   const [formData, setFormData] = useState<FormData>({
     age: "",
     location: "",
@@ -184,12 +186,116 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
 
   const handleClickFinishBtn = async () => {
     setLoading(true);
+    const { groups } = formattedData;
+
+    if (!groups || groups.length === 0) {
+      toast.error("No assets available For NFT Creation");
+      setLoading(false);
+      return;
+    }
+
+    for (const group of groups) {
+      const { assets, wallets } = group;
+
+      if (!assets || assets.length === 0) {
+        console.error("No assets found for group", group.groupId);
+        continue;
+      }
+
+      const metadataURI = assets[0].title;
+
+      const recipients = wallets.map((wallet) => wallet.address);
+      const percentages = wallets.map((wallet) => wallet.percentage.toString());
+      const stringPercentages: string[] = percentages.map(String);
+      const percentageNumbers = stringPercentages.map((p) => BigInt(p));
+      const minBid = group.price;
+      const minBidInWei = BigInt(ethers.parseEther(group.price));
+
+      console.log("Start Date:", startDate);
+      console.log("Start Time:", startTime);
+      console.log("Time Zone:", timeZone);
+
+      const parsedStartDate = new Date(`${startDate} ${startTime}`);
+      parsedStartDate.toLocaleString("en-US", {
+        timeZone: timeZone,
+      });
+
+      console.log("Parsed Start Date:", parsedStartDate);
+
+      const currentTime = new Date();
+
+      console.log("Current Time:", currentTime);
+      console.log("Current Time in seconds:", currentTime.getTime());
+      const timeDifferenceSeconds = Math.floor(
+        (parsedStartDate.getTime() - currentTime.getTime()) / 1000
+      );
+
+      let durationInSeconds = 0;
+      let auctionDuration = 0;
+
+      if (biddingDuration.unit === "days") {
+        durationInSeconds = biddingDuration.value * 24 * 60 * 60;
+      } else if (biddingDuration.unit === "hours") {
+        durationInSeconds = biddingDuration.value * 60 * 60;
+      } else if (biddingDuration.unit === "minutes") {
+        durationInSeconds = biddingDuration.value * 60;
+      }
+      console.log("Duration in seconds:", durationInSeconds);
+      console.log("Time difference in seconds:", timeDifferenceSeconds);
+      auctionDuration = durationInSeconds + timeDifferenceSeconds;
+
+      console.log("Auction Duration:", auctionDuration);
+
+      try {
+        if (group.priceType === "Sale") {
+          console.log("Creating NFT for Sale...");
+          const response = await createNFTForSale(
+            metadataURI,
+            group.price,
+            recipients,
+            stringPercentages
+          );
+
+          if (response.success) {
+            toast.success("NFT created for sale successfully");
+          } else {
+            toast.error("User rejected");
+          }
+        } else if (group.priceType === "Auction") {
+          console.log("Creating NFT for Auction...");
+          const response = await createNFTForAuction(
+            metadataURI,
+            minBid,
+            auctionDuration,
+            recipients,
+            stringPercentages
+          );
+
+          if (response.success) {
+            console.log("NFT created for Auction successfully");
+            toast.success("NFT created for Auction successfully");
+          } else {
+            toast.error("User rejected");
+          }
+        }
+      } catch (error: any) {
+        console.error("Error creating NFT:", error);
+        toast.error("Error creating NFT:" + error.message);
+      }
+    }
+
     await handleSubmit();
 
-    const response = await createAuction(formattedData);
-    console.log(response);
-    
-    toast.success(response.message);
+    const response = await SaveAuctionAssets(formattedData);
+
+    if (!response || !response.success) {
+      console.log(
+        response?.responseData?.message || "Failed to save assets for auction"
+      );
+      setLoading(false);
+      return;
+    }
+
     setLoading(false);
     router.push("/auction/summary");
   };
@@ -201,7 +307,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   return (
     <>
       <ToastContainer
-        autoClose={3000}
+        autoClose={5000}
         closeOnClick
         hideProgressBar={true}
         draggable
@@ -312,25 +418,34 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
               <span className="gradient-text">Previous</span>{" "}
             </button>
           </div>
-          <button className="next-button" onClick={handleClickFinishBtn}>
-            {loading ? (
-              <ClipLoader
-                color="white"
-                size={25}
-                loading={true}
-                aria-label="Loading Spinner"
-                data-testid="loader"
-              />
-            ) : (
-              "Finish"
+          <button
+            className="next-button"
+            // disabled={loading}
+            onClick={handleClickFinishBtn}
+          >
+            Finish
+            {loading && (
+              <svg
+                className="animate-spin -ml-1 h-5 w-5 text-white"
+                xmlns="http://www.w3.org/2000/svg"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  className="opacity-25"
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                ></circle>
+                <path
+                  className="opacity-75"
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                ></path>
+              </svg>
             )}
-            <Image
-              src="/creator/next-arrow.svg"
-              alt="Previous Icon"
-              width={24}
-              height={24}
-              className="w-5 sm:w-6"
-            />
           </button>
         </div>
       </div>
