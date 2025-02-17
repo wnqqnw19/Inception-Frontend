@@ -72,7 +72,8 @@ export const createNFTForSale = async (
 
     const priceInWei = ethers.parseEther(price.toString());
     const percentageNumbers = percentages.map((p) => BigInt(p));
-
+    
+    // @ts-ignore
     const tx = await contract.createSale(
       metadataURI,
       priceInWei,
@@ -111,6 +112,7 @@ export const buyNFT = async (
     const signer = await getSigner(provider);
     const contract = await getContract(provider).connect(signer);
 
+    // @ts-ignore
     const tx = await contract.buyNFT(saleId, metadataURI, {
       value: ethers.parseEther(price),
     });
@@ -146,6 +148,7 @@ export const createNFTForAuction = async (
 
     console.log("duration in createNFTForAuction", duration);
 
+    // @ts-ignore
     const tx = await contract.createAuction(
       metadataURI,
       minBidWei,
@@ -175,6 +178,7 @@ export const placeBid = async (auctionId: number, bidAmount: string) => {
     const contract = await getContract(provider).connect(signer);
     const bidValue = ethers.parseEther(bidAmount);
 
+    // @ts-ignore
     const tx = await contract.placeBid(auctionId, { value: bidValue });
     await tx.wait();
 
@@ -210,7 +214,7 @@ export const endAuction = async (
       };
     }
 
-    // Call the smart contract to end the auction
+    // @ts-ignore
     const tx = await contract.endAuction(auctionId, finalMetadataURI);
     await tx.wait();
 
