@@ -82,11 +82,14 @@ export type Assets = {
   }[];
 };
 
-export type Auction = {
+export type AuctionState = {
   id: string;
   mediaUrl?: string;
   mediaType?: string;
   isLive: boolean;
+  currentBid?: string;
+  highestBidder?: string;
+  totalBids?: number;
 };
 
 // upcoming
@@ -111,7 +114,7 @@ export type GroupForUpcoming = {
   asset: AssetForUpcoming[];
 };
 
-export type AuctionForUpcoming  = {
+export type AuctionForUpcoming = {
   auctionId: number;
   video_type: number;
   video_content: string;
@@ -123,3 +126,29 @@ export type AuctionForUpcoming  = {
   bidding_duration: { value: number; unit: string };
   groups: GroupForUpcoming[];
 };
+
+export interface AuctionNfts {
+  auctionId: number;
+  bidderNum: number;
+  createdAt: string;
+  currentBid: string | null;
+  description: string | null;
+  endTime: string;
+  endedAt: string | null;
+  highestBid: string;
+  highestBidder: string | null;
+  id: number;
+  isActive: boolean;
+  mediaType: string | null;
+  mediaUrl: string | null;
+  metadataURI: string;
+  minBid: string;
+  startTime: string | null;
+  startedAt: string | null;
+  status: 'ACTIVE' | 'INACTIVE' | 'COMPLETED';
+  title: string | null;
+  totalBids: number;
+  updatedAt: string;
+  winner: string | null;
+  winningBid: string | null;
+}

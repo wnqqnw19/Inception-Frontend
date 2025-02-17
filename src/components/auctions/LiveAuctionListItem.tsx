@@ -210,9 +210,41 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
       const percentageNumbers = stringPercentages.map((p) => BigInt(p));
       const minBid = group.price;
       const minBidInWei = BigInt(ethers.parseEther(group.price));
-      const durationInSeconds = biddingDuration.value * 60;
 
-      console.log("durationInSeconds:", durationInSeconds);
+      console.log("Start Date:", startDate);
+      console.log("Start Time:", startTime);
+      console.log("Time Zone:", timeZone);
+
+      const parsedStartDate = new Date(`${startDate} ${startTime}`);
+      parsedStartDate.toLocaleString("en-US", {
+        timeZone: timeZone,
+      });
+
+      console.log("Parsed Start Date:", parsedStartDate);
+
+      const currentTime = new Date();
+
+      console.log("Current Time:", currentTime);
+      console.log("Current Time in seconds:", currentTime.getTime());
+      const timeDifferenceSeconds = Math.floor(
+        (parsedStartDate.getTime() - currentTime.getTime()) / 1000
+      );
+
+      let durationInSeconds = 0;
+      let auctionDuration = 0;
+
+      if (biddingDuration.unit === "days") {
+        durationInSeconds = biddingDuration.value * 24 * 60 * 60;
+      } else if (biddingDuration.unit === "hours") {
+        durationInSeconds = biddingDuration.value * 60 * 60;
+      } else if (biddingDuration.unit === "minutes") {
+        durationInSeconds = biddingDuration.value * 60;
+      }
+      console.log("Duration in seconds:", durationInSeconds);
+      console.log("Time difference in seconds:", timeDifferenceSeconds);
+      auctionDuration = durationInSeconds + timeDifferenceSeconds;
+
+      console.log("Auction Duration:", auctionDuration);
 
       try {
         if (group.priceType === "Sale") {
@@ -231,24 +263,16 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
           }
         } else if (group.priceType === "Auction") {
           console.log("Creating NFT for Auction...");
-          console.log("Calling createAuction with:", {
-            metadataURI,
-            minBid: minBidInWei.toString(),
-            duration: durationInSeconds.toString(),
-            recipients,
-            percentages: percentageNumbers.map((p) => p.toString()),
-          });
-
           const response = await createNFTForAuction(
             metadataURI,
             minBid,
-            durationInSeconds,
+            auctionDuration,
             recipients,
             stringPercentages
           );
 
           if (response.success) {
-            console.log("NFT created for Auction successfully")
+            console.log("NFT created for Auction successfully");
             toast.success("NFT created for Auction successfully");
           } else {
             toast.error("User rejected");
@@ -265,7 +289,9 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     const response = await SaveAuctionAssets(formattedData);
 
     if (!response || !response.success) {
-      console.log(response?.responseData?.message || "Failed to save assets for auction");
+      console.log(
+        response?.responseData?.message || "Failed to save assets for auction"
+      );
       setLoading(false);
       return;
     }
@@ -392,7 +418,11 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
               <span className="gradient-text">Previous</span>{" "}
             </button>
           </div>
-          <button className="next-button" onClick={handleClickFinishBtn}>
+          <button
+            className="next-button"
+            // disabled={loading}
+            onClick={handleClickFinishBtn}
+          >
             Finish
             {loading && (
               <svg

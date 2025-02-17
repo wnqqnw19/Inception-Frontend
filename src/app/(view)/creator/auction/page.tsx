@@ -245,15 +245,15 @@ export default function CreatorViewpage() {
                   <div className="flex flex-col lg:flex-row justify-between mt-1">
                     <div className="flex flex-col h-full justify-between items-center">
                       <div className="w-[971px] h-[550px] bg-[#1a1919] rounded-2xl flex gap-10 justify-center items-center">
-                        {/* {isHiddenStartBtn && (
+                        {isHiddenStartBtn && (
                           <button
                             onClick={startToShow}
                             className="w-[200px] h-[60px] bg-[#323233] text-white text-xl font-medium rounded-2xl"
                           >
                             Start Live
                           </button>
-                        )} */}
-                        <div className="flex flex-col gap-3 justify-center items-center">
+                        )}
+                        {/* <div className="flex flex-col gap-3 justify-center items-center">
                           {previewUrl && (
                             <div className="mt-4">
                               <p className="text-gray-500 mb-3">Preview:</p>
@@ -322,7 +322,7 @@ export default function CreatorViewpage() {
                               </button>
                             )}
                           </div>
-                        </div>
+                        </div> */}
                         {roomName && (
                           <>
                             <LiveRoom

@@ -5,15 +5,19 @@ import ModalCancelIcon from "@/assets/images/bidder/modal-cancel.svg";
 interface AuctionItemDetailCardProps {
   onClose: () => void;
   onBidNow: () => void;
-  minBid?: number;
-  priceUnit: string;
+  // selectedAuctionId: number;
+  currentBidPrice: number;
+  // endtime: string;
+  // totalBids: number;
 }
 
 const AuctionItemDetailCard: React.FC<AuctionItemDetailCardProps> = ({
   onClose,
   onBidNow,
-  minBid,
-  priceUnit,
+  // selectedAuctionId,
+  currentBidPrice,
+  // endtime,
+  // totalBids,
 }) => {
   return (
     <div className="w-full h-full flex justify-center items-center">
@@ -66,8 +70,9 @@ const AuctionItemDetailCard: React.FC<AuctionItemDetailCardProps> = ({
                 </div>
                 <div className="flex flex-col gap-2 text-center">
                   <p className="text-[56px] leading-[90px] font-bold text-[#010101]">
-                    {priceUnit?.toUpperCase() === "USD" ? "$" : ""}
-                    {minBid} {priceUnit.toLowerCase()}
+                    {/* {priceUnit?.toUpperCase() === "USD" ? "$" : ""} */}
+                    {currentBidPrice.toString()}
+                    {/* {priceUnit.toLowerCase()} */}
                   </p>
                   <div className="flex flex-col gap-2">
                     <p className="text-xl leading-8 font-bold text-[#010101]">

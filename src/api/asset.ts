@@ -88,3 +88,50 @@ export const fetchAuctionData = async (id: string) => {
     throw error;
   }
 };
+
+export const getAllAuctionNFTs = async () => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/auction/getAllAuctionNFTs`, {
+      method: "GET",
+      headers: {
+        "ngrok-skip-browser-warning": "69420",
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.data;
+  } catch (error: any) {
+    console.error(
+      "Failed to fetch auction NFTs:",
+      error.response?.data || error.message
+    );
+
+    return null;
+  }
+};
+
+export const getAuctionById = async (id: number) => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/auction/${id}`, {
+      method: "GET",
+      headers: {
+        "ngrok-skip-browser-warning": "69420",
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    } 
+    const data = await response.json();
+    return data;
+  } catch (error: any) {
+    console.log("Failed to fetch auction:", error.message || error);
+    return null;
+  }
+};

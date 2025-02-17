@@ -395,7 +395,7 @@ const ChooseItemsToAuctionSection: React.FC<
               <button
                 key={id}
                 onClick={() => handleAddCommonSelection(id)}
-                className="flex items-center w-fit px-3 py-[2px] text-xs leading-4 font-medium rounded-[26px] bg-[#F264231F] text-[#F26423]"
+                className="flex items-center w-fit px-[10px] py-[2px] text-xs leading-4 font-medium rounded-[26px] bg-[#F264231F] text-[#F26423]"
               >
                 {text}
               </button>

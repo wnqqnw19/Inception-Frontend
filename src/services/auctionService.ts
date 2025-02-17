@@ -11,8 +11,16 @@ interface SaveAuctionAssetsResponse {
   success: boolean;
 }
 
+interface EndAuctionResponse {
+  success: boolean;
+  message: string;
+  data?: any;
+}
+
 // Save assets for auction
-export const SaveAuctionAssets = async (auctionData: any): Promise<SaveAuctionAssetsResponse | null> => {
+export const SaveAuctionAssets = async (
+  auctionData: any
+): Promise<SaveAuctionAssetsResponse | null> => {
   try {
     const response = await fetch(`${API_BASE_URL}/auction/saveAssets`, {
       method: "POST",
@@ -62,7 +70,7 @@ export const createNFTForSale = async (
     const signer = await getSigner(provider);
     const contract = await getContract(provider).connect(signer);
 
-    const priceInWei = ethers.parseEther(price.toString()); 
+    const priceInWei = ethers.parseEther(price.toString());
     const percentageNumbers = percentages.map((p) => BigInt(p));
 
     const tx = await contract.createSale(
@@ -136,7 +144,8 @@ export const createNFTForAuction = async (
     const contract = await getContract(provider).connect(signer);
     const minBidWei = ethers.parseEther(minBid);
 
-    console.log("duration in auctionService.ts:", duration);
+    console.log("duration in createNFTForAuction", duration);
+
     const tx = await contract.createAuction(
       metadataURI,
       minBidWei,
@@ -159,7 +168,6 @@ export const createNFTForAuction = async (
 // Place Bid
 export const placeBid = async (auctionId: number, bidAmount: string) => {
   try {
-
     console.log("Bid Amount in auctionService.ts:", bidAmount);
     console.log("auction Id in auctionService.ts:", auctionId);
     const { provider } = await connectWallet();
@@ -178,6 +186,86 @@ export const placeBid = async (auctionId: number, bidAmount: string) => {
   }
 };
 
+// End Auction
+export const endAuction = async (
+  auctionId: number,
+  finalMetadataURI: string
+): Promise<EndAuctionResponse> => {
+  try {
+    // Get contract and signer
+    const { provider } = await connectWallet();
+    const signer = await getSigner(provider);
+    if (!signer) {
+      return {
+        success: false,
+        message: "Please connect your wallet to end the auction",
+      };
+    }
+
+    const contract = await getContract(provider).connect(signer);
+    if (!contract) {
+      return {
+        success: false,
+        message: "Failed to get contract instance",
+      };
+    }
+
+    // Call the smart contract to end the auction
+    const tx = await contract.endAuction(auctionId, finalMetadataURI);
+    await tx.wait();
+
+    // Complete the auction end process
+    // const result = await completeAuctionEnd(auctionId, finalMetadataURI);
+
+    return {
+      success: true,
+      message: "Auction ended successfully",
+      // data: result.data,
+    };
+  } catch (error: any) {
+    console.error("Error ending auction:", error);
+    return {
+      success: false,
+      message: error.message || "Failed to end auction",
+    };
+  }
+};
+
+export const completeAuctionEnd = async (
+  auctionId: number,
+  finalMetadataURI: string
+): Promise<EndAuctionResponse> => {
+  try {
+    const response = await axios.post(
+      `${API_BASE_URL}/auction/complete`,
+      {
+        auctionId,
+        finalMetadataURI,
+      },
+      {
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "69420",
+        },
+      }
+    );
+
+    return {
+      success: true,
+      message: "Auction completion process finished",
+      data: response.data,
+    };
+  } catch (error: any) {
+    console.error("Error completing auction end process:", error);
+    return {
+      success: false,
+      message:
+        error.response?.data?.message ||
+        "Failed to complete auction end process",
+    };
+  }
+};
+
 // Get Auction End Time
 export const getAuctionEndTime = (
   startDate: string,
@@ -185,32 +273,38 @@ export const getAuctionEndTime = (
   timezone: string,
   biddingValue: number,
   biddingUnit: string
-): { formatted: string; timestamp: number | null } => {
+): Date => {
   if (!startDate || !startTime || !timezone || !biddingValue || !biddingUnit) {
     console.error("Missing required parameters");
-    return { formatted: "Invalid Data", timestamp: null };
+    return new Date();
   }
 
   try {
-    const startDateTime = DateTime.fromFormat(
-      `${startDate} ${startTime}`,
-      "EEEE, MMMM d, yyyy h:mm a",
-      { zone: timezone }
-    );
+    // Parse start date with specific timezone
+    const parsedStartDate = new Date(`${startDate} ${startTime}`);
 
-    if (!startDateTime.isValid) {
-      throw new Error("Invalid start date/time format");
+    // Create a new date object for end date calculation
+    const endDate = new Date(parsedStartDate);
+
+    // Calculate end date based on bidding unit
+    switch (biddingUnit) {
+      case "days":
+        endDate.setDate(endDate.getDate() + biddingValue);
+        break;
+      case "hours":
+        endDate.setHours(endDate.getHours() + biddingValue);
+        break;
+      case "minutes":
+        endDate.setMinutes(endDate.getMinutes() + biddingValue);
+        break;
+      default:
+        throw new Error("Invalid bidding unit");
     }
 
-    const endDateTime = startDateTime.plus({ [biddingUnit]: biddingValue });
-
-    return {
-      formatted: endDateTime.toFormat("EEEE, MMMM d, yyyy h:mm a ZZZZ"),
-      timestamp: endDateTime.toSeconds(),
-    };
+    return endDate;
   } catch (error) {
     console.error("Error calculating auction end time:", error);
-    return { formatted: "Error in Calculation", timestamp: null };
+    return new Date();
   }
 };
 

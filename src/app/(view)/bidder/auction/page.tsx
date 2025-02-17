@@ -1,11 +1,10 @@
 "use client";
 
-import { Suspense, useContext, useEffect, useState } from "react";
+import { Suspense, useState } from "react";
 import Image from "next/image";
+import dynamic from "next/dynamic";
 import toast from "react-hot-toast";
 import { FadeLoader } from "react-spinners";
-import { useAccount, useConnect, useDisconnect } from "wagmi";
-import { useSocket } from "@/context/SocketContext";
 
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
 import WalletIcon from "@/assets/images/bidder/wallet.svg";
@@ -17,16 +16,29 @@ import { getStreamStatus } from "@/services/streamService";
 import { CustomSpinner } from "@/components/ui/CustomSpinner";
 import CustomToast from "@/components/ui/CustomToast";
 import CountdownToAuction from "@/components/auctions/Countdown";
-import { fetchAuctionData, getAssetForAuction } from "@/api/asset";
-import { Assets, Auction } from "@/types/index";
+import { Assets, AuctionNfts } from "@/types/index";
+
+const WalletConnectionButton = dynamic(
+  () => import("@/components/ui/WalletConnectionButton"),
+  {
+    ssr: false,
+    loading: () => (
+      <button className="flex justify-center items-center w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]">
+        <Image
+          src={WalletIcon}
+          alt="Wallet"
+          className="w-[21px] h-[18px] mr-2"
+        />
+        Loading...
+      </button>
+    ),
+  }
+);
 
 export default function BidderViewpage() {
-  const { isConnected } = useAccount();
-  const { connect, connectors } = useConnect();
-  const { disconnect } = useDisconnect();
   const [isHiddenShowBtn, setIsHiddenShowBtn] = useState(false);
 
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(false);
   const [isAuctionExist, setIsAuctionExist] = useState(true);
 
   const liveKitUrl = "wss://inceptiontest-l93sw7n7.livekit.cloud";
@@ -34,7 +46,7 @@ export default function BidderViewpage() {
 
   const codec = "vp9";
 
-  const { socket, isSocketConnected } = useSocket();
+  // const { socket, isSocketConnected } = useSocket();
 
   const [serverUrl, setServerUrl] = useState("");
   const [roomToken, setRoomToken] = useState("");
@@ -50,152 +62,154 @@ export default function BidderViewpage() {
 
   const [auctionTime, setAuctionTime] = useState<Date>();
 
-  const [errors, setErrors] = useState<string | null>(null);
-  const [auctionId, setAuctionId] = useState("1");
+  // const [errors, setErrors] = useState<string | null>(null);
+  // const [auctionId, setAuctionId] = useState("1");
   const [isNotAllowChat, setNotAllowChat] = useState(true);
-  const [auctionStart, setAuctionStart] = useState(false);
-  const [auction, setAuction] = useState<Auction | null>(null);
+  const [auctionStart, setAuctionStart] = useState(true);
+  const [auction, setAuction] = useState<AuctionNfts | null>(null);
 
-  const [bidderNum, setBidderNum] = useState(0);
-  const [currentBid, setCurrentBid] = useState(0);
-  const [highestBidder, setHighestBidder] = useState("");
+  // const [auctionNftData, setAuctionNftData] = useState<AuctionNfts[]>([]);
 
-  useEffect(() => {
-    if (isSocketConnected && socket) {
-      socket.emit("joinAuction", auctionId);
-      socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
-        setNotAllowChat(isNotAllowChat);
-      });
+  // const [bidderNum, setBidderNum] = useState(0);
+  // const [currentBid, setCurrentBid] = useState(0);
+  // const [highestBidder, setHighestBidder] = useState("");
 
-      // Listen for blockchain events
-      socket.on("blockchain:auctionCreated", (data) => {
-        console.log("New auction created:", data);
-        // Update auction data in your state
-        toast.success(`New auction created with ID: ${data.auctionId}`);
-        // Refresh auction data
-        // fetchAuctionData(data.auctionId);
-      });
+  // useEffect(() => {
+  //   if (isSocketConnected && socket) {
+  //     socket.emit("joinAuction", auctionId);
+  //     socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
+  //       setNotAllowChat(isNotAllowChat);
+  //     });
 
-      socket.on("blockchain:bidPlaced", (data) => {
-        console.log("New bid placed:", data);
-        setCurrentBid(data.highestBid);
-        setHighestBidder(data.highestBidder);
-        // Show toast notification for new bid
-        toast.success(
-          `New bid placed: ${data.highestBid} by ${data.highestBidder.slice(
-            0,
-            6
-          )}...`
-        );
-        // Update auction data
-        // fetchAuctionData(data.auctionId);
-      });
+  //     // Listen for blockchain events
+  //     socket.on("blockchain:auctionCreated", (data) => {
+  //       console.log("New auction created:", data);
+  //       // Update auction data in your state
+  //       toast.success(`New auction created with ID: ${data.auctionId}`);
+  //       // Refresh auction data
+  //       // fetchAuctionData(data.auctionId);
+  //     });
 
-      socket.on("blockchain:auctionEnded", (data) => {
-        console.log("Auction ended:", data);
-        toast.success(`Auction ended! Winner: ${data.winner.slice(0, 6)}...`);
-        // Update auction status
-        setAuctionStart(false);
-        // Refresh auction data
-        // fetchAuctionData(data.auctionId);
-      });
-    } else {
-      console.warn("Socket is not initialized");
-    }
+  //     socket.on("blockchain:bidPlaced", (data) => {
+  //       console.log("New bid placed:", data);
+  //       setCurrentBid(data.highestBid);
+  //       setHighestBidder(data.highestBidder);
 
-    return () => {
-      if (socket) {
-        socket.disconnect();
-        console.log("Disconnected from WebSocket server in Bidder Page:");
-      }
-    };
-  }, [isSocketConnected, socket]);
+  //       // Show toast notification for new bid
+  //       toast.success(
+  //         `New bid placed: ${data.highestBid} by ${data.highestBidder.slice(
+  //           0,
+  //           6
+  //         )}...`
+  //       );
 
-  useEffect(() => {
-    const fetchAssets = async () => {
-      try {
-        const token = localStorage.getItem("token");
-        if (!token) {
-          console.error("Token not found");
-          return;
-        }
+  //       // Update auction data
+  //       // fetchAuctionData(data.auctionId);
+  //     });
 
-        const assets = await getAssetForAuction();
-        if (assets != null) {
-          const cleanedAssets = assets.map((auction: any) => {
-            const {
-              firstName,
-              lastName,
-              video_content,
-              start_date,
-              start_time,
-              timezone,
-              ...rest
-            } = auction;
-            setFirstName(firstName);
-            setLastName(lastName);
-            setVideoContent(video_content);
+  //     socket.on("blockchain:auctionEnded", (data) => {
+  //       console.log("Auction ended:", data);
+  //       toast.success(`Auction ended! Winner: ${data.winner.slice(0, 6)}...`);
+  //       // Update auction status
+  //       setAuctionStart(false);
+  //       // Refresh auction data
+  //       // fetchAuctionData(data.auctionId);
+  //     });
+  //   } else {
+  //     console.warn("Socket is not initialized");
+  //   }
 
-            const targetTime = new Date(
-              new Date(`${start_date} ${start_time}`).toLocaleString("en-US", {
-                timeZone: timezone,
-              })
-            );
+  //   return () => {
+  //     if (socket) {
+  //       socket.disconnect();
+  //       console.log("Disconnected from WebSocket server in Bidder Page:");
+  //     }
+  //   };
+  // }, [isSocketConnected, socket]);
 
-            setAuctionTime(targetTime);
-            return rest;
-          });
+  // =====================
 
-          setAuctionAssets(assets);
-        } else {
-          setIsAuctionExist(false);
-          toast.custom((t) => (
-            <CustomToast t={t} message="No Assets for Auction!" />
-          ));
-        }
+  // useEffect(() => {
+  //   const fetchAssets = async () => {
+  //     try {
+  //       const token = localStorage.getItem("token");
+  //       if (!token) {
+  //         console.error("Token not found");
+  //         return;
+  //       }
 
-        setLoading(false);
+  //       const assets = await getAssetForAuction();
+  //       if (assets != null) {
+  //         const cleanedAssets = assets.map((auction: any) => {
+  //           const {
+  //             firstName,
+  //             lastName,
+  //             video_content,
+  //             start_date,
+  //             start_time,
+  //             timezone,
+  //             ...rest
+  //           } = auction;
+  //           setFirstName(firstName);
+  //           setLastName(lastName);
+  //           setVideoContent(video_content);
 
-        const videoType = assets[0]?.video_type;
-        if (videoType !== undefined) {
-          setStreamType(videoType);
-        }
+  //           const targetTime = new Date(
+  //             new Date(`${start_date} ${start_time}`).toLocaleString("en-US", {
+  //               timeZone: timezone,
+  //             })
+  //           );
 
-        setAuctionAssets(assets);
-        setLoading(false);
-      } catch (error: any) {
-        setErrors(error.message);
-        setLoading(false);
-      }
-    };
-    fetchAssets();
-  }, []);
+  //           setAuctionTime(targetTime);
+  //           return rest;
+  //         });
 
-  useEffect(() => {
-    fetch(`${API_BASE_URL}/auction/${auctionId}`, {
-      method: "GET",
-      headers: {
-        "ngrok-skip-browser-warning": "69420",
-        "Content-Type": "application/json",
-      },
-    })
-      .then((res) => res.json())
-      .then((data) => setAuction(data));
+  //         setAuctionAssets(assets);
+  //       } else {
+  //         setIsAuctionExist(false);
+  //         toast.custom((t) => (
+  //           <CustomToast t={t} message="No Assets for Auction!" />
+  //         ));
+  //       }
 
-    const interval = setInterval(() => {
-      fetch(`${API_BASE_URL}/auction/${auctionId}`, {
-        method: "GET",
-        headers: {
-          "ngrok-skip-browser-warning": "69420",
-          "Content-Type": "application/json",
-        },
-      })
-        .then((res) => res.json())
-        .then((data) => setAuction(data));
-    }, 5000);
+  //       setLoading(false);
 
-    return () => clearInterval(interval);
-  }, [auctionId]);
+  //       const videoType = assets[0]?.video_type;
+  //       if (videoType !== undefined) {
+  //         setStreamType(videoType);
+  //       }
+
+  //       setAuctionAssets(assets);
+  //       setLoading(false);
+  //     } catch (error: any) {
+  //       setErrors(error.message);
+  //       setLoading(false);
+  //     }
+  //   };
+  //   fetchAssets();
+  // }, []);
+
+  // useEffect(() => {
+  //   const fetchAuction = async () => {
+  //     try {
+  //       const auctionNftsData = await getAllAuctionNFTs();
+
+  //       if (auctionNftData != null) {
+  //         setAuctionNftData(auctionNftsData);
+  //       }
+  //     } catch (error: any) {
+  //       setErrors(error.message);
+  //       setLoading(false);
+  //     }
+  //   };
+
+  //   fetchAuction();
+  //   setLoading(false);
+  // }, []);
+
+  // useEffect(() => {
+  //   console.log("aucionNftData", auctionNftData);
+  // }, [auctionNftData]);
 
   const handleShowLive = () => {
     (async () => {
@@ -303,90 +317,24 @@ export default function BidderViewpage() {
                               />
                             )}
                           </div>
-                          <BidderCarousel
-                            auctionAssets={auctionAssets}
-                            bidderNum={bidderNum}
-                          />
+                          <BidderCarousel />
                         </div>
 
                         <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
                           {isNotAllowChat && <Chat />}
-                          {isNotAllowChat ? (
-                            <>
-                              {isConnected ? (
-                                <button
-                                  onClick={disconnect as any}
-                                  className="flex justify-center items-center w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
-                                >
-                                  {" "}
-                                  <Image
-                                    src={WalletIcon}
-                                    alt="Wallet"
-                                    className="w-[21px] h-[18px] mr-2"
-                                  />
-                                  DisConnect wallet
-                                </button>
-                              ) : (
-                                <button
-                                  onClick={() =>
-                                    connect({ connector: connectors[2] })
-                                  }
-                                  className="flex justify-center items-center w-[292px] h-[48px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
-                                >
-                                  {" "}
-                                  <Image
-                                    src={WalletIcon}
-                                    alt="Wallet"
-                                    className="w-[21px] h-[18px] mr-2"
-                                  />
-                                  Connect wallet
-                                </button>
-                              )}
-                            </>
-                          ) : (
-                            <>
-                              {isConnected ? (
-                                <button
-                                  onClick={disconnect as any}
-                                  className="flex justify-center items-center absolute z-50 top-[30px] right-[30px] w-[220px] h-[46px] bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
-                                >
-                                  {" "}
-                                  <Image
-                                    src={WalletIcon}
-                                    alt="Wallet"
-                                    className="w-[21px] h-[18px] mr-2"
-                                  />
-                                  DisConnect wallet
-                                </button>
-                              ) : (
-                                <button
-                                  onClick={() =>
-                                    connect({ connector: connectors[2] })
-                                  }
-                                  className="flex justify-center items-center z-50 top-[30px] right-[30px] w-[220px] h-[46px]  bg-gradient-to-r from-[#F26423] to-[#FEE403] rounded-full text-white font-bold text-base leading-[21px]"
-                                >
-                                  {" "}
-                                  <Image
-                                    src={WalletIcon}
-                                    alt="Wallet"
-                                    className="w-[21px] h-[18px] mr-2"
-                                  />
-                                  Connect wallet
-                                </button>
-                              )}
-                            </>
-                          )}
+                          <WalletConnectionButton
+                            isNotAllowChat={isNotAllowChat}
+                          />
                         </div>
                       </div>
                     </main>
                   </div>
                 ) : (
                   <>
-                    {" "}
-                    <CountdownToAuction
+                    {/* <CountdownToAuction
                       targetTime={auctionTime as Date}
                       setAuctionStart={setAuctionStart}
-                    />
+                    /> */}
                     {auction?.mediaUrl ? (
                       auction?.mediaType === "video" ? (
                         <video

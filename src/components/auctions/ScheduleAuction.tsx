@@ -121,8 +121,9 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
         year: "numeric",
         month: "long",
         day: "numeric",
-      }).format(new Date(selectedDate));
+      }).format(new Date(selectedDate + "T01:00"));
 
+      console.log(formattedDate);
       setFormattedStartDate(formattedDate);
     }
   };

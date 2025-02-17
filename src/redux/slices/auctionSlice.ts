@@ -69,6 +69,9 @@ interface AuctionState {
   liveDuration: number | null;
   biddingDuration: any;
   reminders: Reminder[];
+  currentBid: string;
+  highestBidder: string;
+  totalBids: number;
 }
 
 // interface CopyrightState {
@@ -93,6 +96,9 @@ const initialState: AuctionState = {
   liveDuration: 0,
   biddingDuration: null,
   reminders: [],
+  currentBid: "",
+  highestBidder: "",
+  totalBids: 0,
 };
 
 export const auctionSlice = createSlice({
@@ -299,6 +305,16 @@ export const auctionSlice = createSlice({
       state.biddingDuration = action.payload.biddingDuration ?? null;
       state.reminders = action.payload.reminders;
     },
+
+    updateCurrentBid: (state, action: PayloadAction<{
+      currentBid: string;
+      highestBidder: string;
+      totalBids: number;
+    }>) => {
+      state.currentBid = action.payload.currentBid;
+      state.highestBidder = action.payload.highestBidder;
+      state.totalBids = action.payload.totalBids;
+    },
   },
 });
 
@@ -317,4 +333,5 @@ export const {
   addBiddingPreferences,
   updateCopyrightTitle,
   scheduleAuction,
+  updateCurrentBid,
 } = auctionSlice.actions;
