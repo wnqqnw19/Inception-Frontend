@@ -2,6 +2,7 @@ const assets = [
   {
     number: 1,
     title: "Single/Dual Stream Video Digital Collectible",
+    description: "",
     hashtag: true,
     labels: [
       {
@@ -29,6 +30,7 @@ const assets = [
   {
     number: 2,
     title: "Single/Dual Video Copyright Rights",
+    description: "",
     hashtag: false,
     labels: [
       {
@@ -61,15 +63,26 @@ const assets = [
   {
     number: 3,
     title: ".mp3 File",
+    description: "mp3 from video; mp3 upload after auction",
     hashtag: true,
     labels: [
+      // {
+      //   text: "Non-exclusive",
+      //   isBorder: true,
+      //   text_color: "#1375BD",
+      // },
       {
-        text: "Non-exclusive",
+        text: "Exclusive License",
         isBorder: true,
         text_color: "#1375BD",
       },
       {
-        text: "transferrable, Personal copyright",
+        text: "transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Personal copyright",
         isBorder: false,
         text_color: "#000000",
       },
@@ -78,6 +91,7 @@ const assets = [
   {
     number: 4,
     title: ".WAV File(s)(Final stereo files)",
+    description: "",
     hashtag: true,
     labels: [
       {
@@ -100,6 +114,7 @@ const assets = [
   {
     number: 5,
     title: "LOGIC File(s)",
+    description: "",
     hashtag: true,
     labels: [
       {
@@ -122,8 +137,14 @@ const assets = [
   {
     number: 6,
     title: "Copyright Rights to Song",
+    description: "",
     hashtag: false,
     labels: [
+      {
+        text: "Included Rights",
+        isBorder: true,
+        text_color: "#7030A0",
+      },
       {
         text: "Full Copyright",
         isBorder: true,
@@ -150,7 +171,7 @@ const assets = [
         text_color: "#1375BD",
       },
       {
-        text: " No creator Royalties",
+        text: "No creator Royalties",
         isBorder: true,
         text_color: "#7030A0",
       },
@@ -159,6 +180,7 @@ const assets = [
   {
     number: 7,
     title: "Digital Art",
+    description: "",
     hashtag: false,
     labels: [
       {
@@ -191,6 +213,7 @@ const assets = [
   {
     number: 8,
     title: "Physical Artwork",
+    description: "",
     hashtag: false,
     labels: [
       {
@@ -218,6 +241,7 @@ const assets = [
   {
     number: 9,
     title: "Copyright Rights to Digital Art",
+    description: "",
     hashtag: false,
     labels: [
       {
@@ -255,6 +279,7 @@ const assets = [
   {
     number: 10,
     title: "Copyright Rights to Physical Art",
+    description: "",
     hashtag: false,
     labels: [
       {
@@ -292,6 +317,7 @@ const assets = [
   {
     number: 11,
     title: "Writing Sale",
+    description: "",
     hashtag: false,
     labels: [
       {
@@ -319,7 +345,7 @@ const assets = [
   {
     number: 12,
     title: "Writing License (Book, screenplay)",
-    description: true,
+    description: "",
     hashtag: false,
     labels: [
       {
@@ -347,6 +373,7 @@ const assets = [
   {
     number: 13,
     title: "Patent Sale",
+    description: "",
     hashtag: false,
     labels: [
       {
@@ -374,6 +401,7 @@ const assets = [
   {
     number: 14,
     title: "Patent License",
+    description: "",
     hashtag: false,
     labels: [
       {
@@ -401,6 +429,7 @@ const assets = [
   {
     number: 15,
     title: "Patent Exclusive License",
+    description: "",
     hashtag: false,
     labels: [
       {
@@ -428,6 +457,7 @@ const assets = [
   {
     number: 16,
     title: "Physical Artwork",
+    description: "",
     hashtag: false,
     labels: [
       {
@@ -450,6 +480,7 @@ const assets = [
   {
     number: 17,
     title: "Trademark Sale",
+    description: "",
     hashtag: false,
     labels: [
       {
