@@ -58,6 +58,28 @@ export const getStartDateOfAuction = async (token: string) => {
   }
 };
 
+export const getAuctionStartInfo = async () => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/auction/getAuctionStartInfo`,
+      {
+        method: "GET",
+        headers: { "ngrok-skip-browser-warning": "69420" },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.data;
+  } catch (error) {
+    console.error("fetching the start date:", error);
+    throw error;
+  }
+};
+
 // Create NFT for Sale
 export const createNFTForSale = async (
   metadataURI: string,
@@ -72,7 +94,7 @@ export const createNFTForSale = async (
 
     const priceInWei = ethers.parseEther(price.toString());
     const percentageNumbers = percentages.map((p) => BigInt(p));
-    
+
     // @ts-ignore
     const tx = await contract.createSale(
       metadataURI,

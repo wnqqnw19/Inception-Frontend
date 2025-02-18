@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
 import toast from "react-hot-toast";
@@ -16,7 +16,10 @@ import { getStreamStatus } from "@/services/streamService";
 import { CustomSpinner } from "@/components/ui/CustomSpinner";
 import CustomToast from "@/components/ui/CustomToast";
 import CountdownToAuction from "@/components/auctions/Countdown";
-import { Assets, AuctionNfts } from "@/types/index";
+import { AuctionNfts } from "@/types/index";
+import { useSelector } from "react-redux";
+import { RootState } from "@/redux/store";
+import { getAuctionStartInfo } from "@/services/auctionService";
 
 const WalletConnectionButton = dynamic(
   () => import("@/components/ui/WalletConnectionButton"),
@@ -38,6 +41,9 @@ const WalletConnectionButton = dynamic(
 export default function BidderViewpage() {
   const [isHiddenShowBtn, setIsHiddenShowBtn] = useState(false);
 
+  const startImmediately = useSelector(
+    (state: RootState) => state.auction.startImmediately
+  );
   const [loading, setLoading] = useState(false);
   const [isAuctionExist, setIsAuctionExist] = useState(true);
 
@@ -45,9 +51,6 @@ export default function BidderViewpage() {
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
   const codec = "vp9";
-
-  // const { socket, isSocketConnected } = useSocket();
-
   const [serverUrl, setServerUrl] = useState("");
   const [roomToken, setRoomToken] = useState("");
   const [authToken, setAuthToken] = useState("");
@@ -58,158 +61,64 @@ export default function BidderViewpage() {
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
   const [videoContent, setVideoContent] = useState("");
-  const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
-
   const [auctionTime, setAuctionTime] = useState<Date>();
-
-  // const [errors, setErrors] = useState<string | null>(null);
-  // const [auctionId, setAuctionId] = useState("1");
   const [isNotAllowChat, setNotAllowChat] = useState(true);
-  const [auctionStart, setAuctionStart] = useState(true);
+  const [auctionStart, setAuctionStart] = useState(false);
   const [auction, setAuction] = useState<AuctionNfts | null>(null);
 
-  // const [auctionNftData, setAuctionNftData] = useState<AuctionNfts[]>([]);
+  const [startDate, setStartDate] = useState();
+  const [startTime, setStartTime] = useState();
+  const [timezone, setTimezone] = useState();
 
-  // const [bidderNum, setBidderNum] = useState(0);
-  // const [currentBid, setCurrentBid] = useState(0);
-  // const [highestBidder, setHighestBidder] = useState("");
+  useEffect(() => {
+    const fetchStartInfo = async () => {
+      const response = await getAuctionStartInfo();
 
-  // useEffect(() => {
-  //   if (isSocketConnected && socket) {
-  //     socket.emit("joinAuction", auctionId);
-  //     socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
-  //       setNotAllowChat(isNotAllowChat);
-  //     });
+      if (response && response.length > 0) {
+        const { startDate, startTime, timezone } = response[0];
+        setStartDate(startDate);
+        setStartTime(startTime);
+        setTimezone(timezone);
+      }
+    };
 
-  //     // Listen for blockchain events
-  //     socket.on("blockchain:auctionCreated", (data) => {
-  //       console.log("New auction created:", data);
-  //       // Update auction data in your state
-  //       toast.success(`New auction created with ID: ${data.auctionId}`);
-  //       // Refresh auction data
-  //       // fetchAuctionData(data.auctionId);
-  //     });
+    fetchStartInfo();
+  }, []);
 
-  //     socket.on("blockchain:bidPlaced", (data) => {
-  //       console.log("New bid placed:", data);
-  //       setCurrentBid(data.highestBid);
-  //       setHighestBidder(data.highestBidder);
+  useEffect(() => {
+    if (startImmediately) {
+      setAuctionStart(true);
+      setAuctionTime(undefined);
+    } else if (startDate && startTime && typeof startDate === "string") {
+      try {
+        const dateTimeStr = `${startDate} ${startTime}`;
 
-  //       // Show toast notification for new bid
-  //       toast.success(
-  //         `New bid placed: ${data.highestBid} by ${data.highestBidder.slice(
-  //           0,
-  //           6
-  //         )}...`
-  //       );
+        const parsedDate = new Date(dateTimeStr);
+        if (isNaN(parsedDate.getTime())) {
+          console.error("Invalid date created from:", dateTimeStr);
+          return;
+        }
 
-  //       // Update auction data
-  //       // fetchAuctionData(data.auctionId);
-  //     });
+        const options = { timeZone: timezone };
+        const auctionDateTime = new Date(
+          parsedDate.toLocaleString("en-US", options)
+        );
+        const currentTime = new Date();
 
-  //     socket.on("blockchain:auctionEnded", (data) => {
-  //       console.log("Auction ended:", data);
-  //       toast.success(`Auction ended! Winner: ${data.winner.slice(0, 6)}...`);
-  //       // Update auction status
-  //       setAuctionStart(false);
-  //       // Refresh auction data
-  //       // fetchAuctionData(data.auctionId);
-  //     });
-  //   } else {
-  //     console.warn("Socket is not initialized");
-  //   }
-
-  //   return () => {
-  //     if (socket) {
-  //       socket.disconnect();
-  //       console.log("Disconnected from WebSocket server in Bidder Page:");
-  //     }
-  //   };
-  // }, [isSocketConnected, socket]);
-
-  // =====================
-
-  // useEffect(() => {
-  //   const fetchAssets = async () => {
-  //     try {
-  //       const token = localStorage.getItem("token");
-  //       if (!token) {
-  //         console.error("Token not found");
-  //         return;
-  //       }
-
-  //       const assets = await getAssetForAuction();
-  //       if (assets != null) {
-  //         const cleanedAssets = assets.map((auction: any) => {
-  //           const {
-  //             firstName,
-  //             lastName,
-  //             video_content,
-  //             start_date,
-  //             start_time,
-  //             timezone,
-  //             ...rest
-  //           } = auction;
-  //           setFirstName(firstName);
-  //           setLastName(lastName);
-  //           setVideoContent(video_content);
-
-  //           const targetTime = new Date(
-  //             new Date(`${start_date} ${start_time}`).toLocaleString("en-US", {
-  //               timeZone: timezone,
-  //             })
-  //           );
-
-  //           setAuctionTime(targetTime);
-  //           return rest;
-  //         });
-
-  //         setAuctionAssets(assets);
-  //       } else {
-  //         setIsAuctionExist(false);
-  //         toast.custom((t) => (
-  //           <CustomToast t={t} message="No Assets for Auction!" />
-  //         ));
-  //       }
-
-  //       setLoading(false);
-
-  //       const videoType = assets[0]?.video_type;
-  //       if (videoType !== undefined) {
-  //         setStreamType(videoType);
-  //       }
-
-  //       setAuctionAssets(assets);
-  //       setLoading(false);
-  //     } catch (error: any) {
-  //       setErrors(error.message);
-  //       setLoading(false);
-  //     }
-  //   };
-  //   fetchAssets();
-  // }, []);
-
-  // useEffect(() => {
-  //   const fetchAuction = async () => {
-  //     try {
-  //       const auctionNftsData = await getAllAuctionNFTs();
-
-  //       if (auctionNftData != null) {
-  //         setAuctionNftData(auctionNftsData);
-  //       }
-  //     } catch (error: any) {
-  //       setErrors(error.message);
-  //       setLoading(false);
-  //     }
-  //   };
-
-  //   fetchAuction();
-  //   setLoading(false);
-  // }, []);
-
-  // useEffect(() => {
-  //   console.log("aucionNftData", auctionNftData);
-  // }, [auctionNftData]);
+        if (currentTime >= auctionDateTime) {
+          setAuctionStart(true);
+          setAuctionTime(undefined);
+        } else {
+          setAuctionStart(false);
+          setAuctionTime(auctionDateTime);
+        }
+      } catch (error) {
+        console.error("Error parsing date:", error);
+        setAuctionStart(true);
+        setAuctionTime(undefined);
+      }
+    }
+  }, [startImmediately, startDate, startTime, timezone]);
 
   const handleShowLive = () => {
     (async () => {
@@ -331,31 +240,35 @@ export default function BidderViewpage() {
                   </div>
                 ) : (
                   <>
-                    {/* <CountdownToAuction
-                      targetTime={auctionTime as Date}
-                      setAuctionStart={setAuctionStart}
-                    /> */}
-                    {auction?.mediaUrl ? (
-                      auction?.mediaType === "video" ? (
-                        <video
-                          controls
-                          className="max-w-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[70%] z-0"
-                        >
-                          <source
-                            src={`${API_BASE_URL}${auction?.mediaUrl}`}
-                            type="video/mp4"
-                          />
-                        </video>
-                      ) : (
-                        <img
-                          src={`${API_BASE_URL}${auction?.mediaUrl}`}
-                          alt="Uploaded Media"
-                          className="max-w-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[70%] z-0"
+                    {!auctionStart && auctionTime ? (
+                      <>
+                        <CountdownToAuction
+                          targetTime={auctionTime as Date}
+                          setAuctionStart={setAuctionStart}
                         />
-                      )
-                    ) : (
-                      <p></p>
-                    )}
+                        {auction?.mediaUrl ? (
+                          auction?.mediaType === "video" ? (
+                            <video
+                              controls
+                              className="max-w-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[70%] z-0"
+                            >
+                              <source
+                                src={`${API_BASE_URL}${auction?.mediaUrl}`}
+                                type="video/mp4"
+                              />
+                            </video>
+                          ) : (
+                            <img
+                              src={`${API_BASE_URL}${auction?.mediaUrl}`}
+                              alt="Uploaded Media"
+                              className="max-w-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[70%] z-0"
+                            />
+                          )
+                        ) : (
+                          <p></p>
+                        )}
+                      </>
+                    ) : null}
                   </>
                 )}
               </div>

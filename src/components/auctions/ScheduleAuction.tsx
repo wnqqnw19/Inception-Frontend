@@ -172,17 +172,30 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
     handlePrevBtn();
   };
 
+  const handleStartImmediately = () => {
+    console.log("start immediately:", startImmediately);
+    setStartImmediately(!startImmediately);
+  };
+
   useEffect(() => {
-    dispatch(
-      scheduleAuction({
-        formattedStartDate,
-        formattedStartTime,
-        timeZone,
-        liveDuration,
-        biddingDuration,
-        reminders,
-      })
-    );
+    const scheduleData = {
+      startImmediately,
+      startDate: startImmediately
+        ? new Date().toISOString().split("T")[0]
+        : startDate,
+      formattedStartDate: startImmediately
+        ? new Date().toISOString().slice(0, 5)
+        : formattedStartDate,
+      formattedStartTime: startImmediately
+        ? new Date().toISOString().slice(0, 5)
+        : formattedStartTime,
+      timeZone,
+      liveDuration,
+      biddingDuration,
+      reminders,
+    };
+
+    dispatch(scheduleAuction(scheduleData));
   }, [
     startDate,
     startTime,
@@ -196,8 +209,13 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   const handleClickNextBtn = () => {
     dispatch(
       scheduleAuction({
-        formattedStartDate,
-        formattedStartTime,
+        startImmediately,
+        formattedStartDate: startImmediately
+        ? new Date().toISOString().split("T")[0]
+        : startDate,
+        formattedStartTime: startImmediately
+          ? new Date().toTimeString().slice(0, 5)
+          : formattedStartTime,
         timeZone,
         liveDuration,
         biddingDuration: biddingDuration.value ? biddingDuration : undefined,
@@ -228,6 +246,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   id="startDate"
                   name="startDate"
                   value={startDate}
+                  min={new Date().toISOString().split("T")[0]}
                   disabled={startImmediately}
                   onChange={handleDateChange}
                   className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
@@ -281,7 +300,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   type="checkbox"
                   id="startImmediately"
                   checked={startImmediately}
-                  onChange={() => setStartImmediately(!startImmediately)}
+                  onChange={() => handleStartImmediately()}
                   className="w-4 h-4"
                 />
                 <label htmlFor="liveDuration" className="text-20">
