@@ -8,6 +8,8 @@ import CreatorRoyaltieOption from "./CreatorRoyaltieOption";
 import LicenseOption from "./LicenseOption";
 import CopyrightOption from "./CopyrightOption";
 import DescribeAsset from "./DescribeAsset";
+import IncludedRightModal from "../modal/IncludedRightModal";
+import IncludedRightOption from "./IncludedRight";
 
 type Label = {
   text: string | number;
@@ -18,6 +20,7 @@ type Label = {
 type Asset = {
   number: number;
   title: string;
+  description?: string;
   hashtag: boolean;
   labels: Label[];
 };
@@ -60,13 +63,14 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                   onClick={() => handleRemoveAsset(aindex, asset.number)}
                   className="absolute top-2 right-2 cursor-pointer"
                 />
-                <div className="flex justify-center items-center w-fit px-1 h-[24px] md:h-[25px] bg-[#F26423] rounded-[4px] text-white text-center text-sm md:text-base leading-5 md:leading-[21px]">
-                  {/* Assets #{asset.number} */}
-                  Assets: {asset.title}
+                <div className="flex items-center gap-3">
+                  <div className="flex justify-center items-center w-fit px-1 h-[24px] md:h-[25px] bg-[#F26423] rounded-[4px] text-white text-center text-sm md:text-base leading-5 md:leading-[21px]">
+                    Assets: {asset.title}
+                  </div>
+                  <p className="text-base leading-[26px] font-normal text-black">
+                    {asset?.description}
+                  </p>
                 </div>
-                {/* <p className="text-base leading-[26px] font-normal text-black">
-                  {asset.title}
-                </p> */}
                 <div className="flex flex-wrap items-center gap-2">
                   {asset.labels
                     .filter((label) => label.text_color === "#e9182a")
@@ -108,6 +112,23 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                         </span>
                       );
                     })}
+
+                  {asset.labels
+                    .map((label, idx) => ({ ...label, originalIndex: idx }))
+                    .filter(
+                      (label) =>
+                        label.text_color === "#7030A0" &&
+                        label.text.toString().includes("Included Rights")
+                    )
+                    .map((label) => (
+                      <div key={label.text}>
+                        <IncludedRightOption
+                          assetId={asset.number}
+                          text={label.text}
+                          labelIndex={label.originalIndex}
+                        />
+                      </div>
+                    ))}
 
                   {asset.labels
                     .map((label, idx) => ({ ...label, originalIndex: idx }))
