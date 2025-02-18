@@ -63,6 +63,7 @@ interface AuctionState {
       textareas: string[];
     };
   };
+  startImmediately: boolean;
   startDate: string;
   startTime: string;
   timeZone: string;
@@ -90,6 +91,7 @@ const initialState: AuctionState = {
   termsData: {},
   biddingPreferences: {},
   copyrightTitle: {},
+  startImmediately: false,
   startDate: "",
   startTime: "",
   timeZone: "",
@@ -290,6 +292,7 @@ export const auctionSlice = createSlice({
     scheduleAuction: (
       state,
       action: PayloadAction<{
+        startImmediately: boolean;
         formattedStartDate: string;
         formattedStartTime: string;
         timeZone: string;
@@ -298,6 +301,7 @@ export const auctionSlice = createSlice({
         reminders: Reminder[];
       }>
     ) => {
+      state.startImmediately = action.payload.startImmediately;
       state.startDate = action.payload.formattedStartDate;
       state.startTime = action.payload.formattedStartTime;
       state.timeZone = action.payload.timeZone;

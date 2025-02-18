@@ -11,6 +11,10 @@ const CountdownToAuction = ({
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
 
   function calculateTimeLeft() {
+    if (!targetTime) {
+      return null;
+    }
+
     const now = new Date();
     const difference = targetTime.getTime() - now.getTime();
 
