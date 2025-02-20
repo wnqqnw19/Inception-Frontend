@@ -185,104 +185,94 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   };
 
   const handleClickFinishBtn = async () => {
-    // setLoading(true);
-    // const { groups } = formattedData;
+    setLoading(true);
+    const { groups } = formattedData;
 
-    // if (!groups || groups.length === 0) {
-    //   toast.error("No assets available For NFT Creation");
-    //   setLoading(false);
-    //   return;
-    // }
+    if (!groups || groups.length === 0) {
+      toast.error("No assets available For NFT Creation");
+      setLoading(false);
+      return;
+    }
 
-    // for (const group of groups) {
-    //   const { assets, wallets } = group;
+    for (const group of groups) {
+      const { assets, wallets } = group;
 
-    //   if (!assets || assets.length === 0) {
-    //     console.error("No assets found for group", group.groupId);
-    //     continue;
-    //   }
+      if (!assets || assets.length === 0) {
+        console.error("No assets found for group", group.groupId);
+        continue;
+      }
 
-    //   const metadataURI = assets[0].title;
+      const metadataURI = assets[0].title;
 
-    //   const recipients = wallets.map((wallet) => wallet.address);
-    //   const percentages = wallets.map((wallet) => wallet.percentage.toString());
-    //   const stringPercentages: string[] = percentages.map(String);
-    //   const percentageNumbers = stringPercentages.map((p) => BigInt(p));
-    //   const minBid = group.price;
-    //   const minBidInWei = BigInt(ethers.parseEther(group.price));
+      const recipients = wallets.map((wallet) => wallet.address);
+      const percentages = wallets.map((wallet) => wallet.percentage.toString());
+      const stringPercentages: string[] = percentages.map(String);
+      const percentageNumbers = stringPercentages.map((p) => BigInt(p));
+      const minBid = group.price;
+      const minBidInWei = BigInt(ethers.parseEther(group.price));
 
-    //   console.log("Start Date:", startDate);
-    //   console.log("Start Time:", startTime);
-    //   console.log("Time Zone:", timeZone);
+      const parsedStartDate = new Date(`${startDate} ${startTime}`);
+      parsedStartDate.toLocaleString("en-US", {
+        timeZone: timeZone,
+      });
+      const currentTime = new Date();
 
-    //   const parsedStartDate = new Date(`${startDate} ${startTime}`);
-    //   parsedStartDate.toLocaleString("en-US", {
-    //     timeZone: timeZone,
-    //   });
+      const timeDifferenceSeconds = Math.floor(
+        (parsedStartDate.getTime() - currentTime.getTime()) / 1000
+      );
 
-    //   console.log("Parsed Start Date:", parsedStartDate);
+      let durationInSeconds = 0;
+      let auctionDuration = 0;
 
-    //   const currentTime = new Date();
+      if (biddingDuration.unit === "days") {
+        durationInSeconds = biddingDuration.value * 24 * 60 * 60;
+      } else if (biddingDuration.unit === "hours") {
+        durationInSeconds = biddingDuration.value * 60 * 60;
+      } else if (biddingDuration.unit === "minutes") {
+        durationInSeconds = biddingDuration.value * 60;
+      }
 
-    //   console.log("Current Time:", currentTime);
-    //   console.log("Current Time in seconds:", currentTime.getTime());
-    //   const timeDifferenceSeconds = Math.floor(
-    //     (parsedStartDate.getTime() - currentTime.getTime()) / 1000
-    //   );
+      auctionDuration = durationInSeconds + timeDifferenceSeconds;
 
-    //   let durationInSeconds = 0;
-    //   let auctionDuration = 0;
+      try {
+        if (group.priceType === "Sale") {
+          console.log("Creating NFT for Sale...");
+          const response = await createNFTForSale(
+            metadataURI,
+            group.price,
+            recipients,
+            stringPercentages
+          );
 
-    //   if (biddingDuration.unit === "days") {
-    //     durationInSeconds = biddingDuration.value * 24 * 60 * 60;
-    //   } else if (biddingDuration.unit === "hours") {
-    //     durationInSeconds = biddingDuration.value * 60 * 60;
-    //   } else if (biddingDuration.unit === "minutes") {
-    //     durationInSeconds = biddingDuration.value * 60;
-    //   }
-    //   console.log("Duration in seconds:", durationInSeconds);
-    //   console.log("Time difference in seconds:", timeDifferenceSeconds);
-    //   auctionDuration = durationInSeconds + timeDifferenceSeconds;
+          if (response.success) {
+            toast.success("NFT created for sale successfully");
+          } else {
+            toast.error("User rejected");
+          }
+        } else if (group.priceType === "Auction") {
+          console.log("Creating NFT for Auction...");
+          const response = await createNFTForAuction(
+            metadataURI,
+            minBid,
+            auctionDuration,
+            recipients,
+            stringPercentages
+          );
 
-    //   console.log("Auction Duration:", auctionDuration);
+          console.log({ response });
 
-    //   try {
-    //     if (group.priceType === "Sale") {
-    //       console.log("Creating NFT for Sale...");
-    //       const response = await createNFTForSale(
-    //         metadataURI,
-    //         group.price,
-    //         recipients,
-    //         stringPercentages
-    //       );
-
-    //       if (response.success) {
-    //         toast.success("NFT created for sale successfully");
-    //       } else {
-    //         toast.error("User rejected");
-    //       }
-    //     } else if (group.priceType === "Auction") {
-    //       console.log("Creating NFT for Auction...");
-    //       const response = await createNFTForAuction(
-    //         metadataURI,
-    //         minBid,
-    //         auctionDuration,
-    //         recipients,
-    //         stringPercentages
-    //       );
-
-    //       if (response.success) {
-    //         console.log("NFT created for Auction successfully");
-    //         toast.success("NFT created for Auction successfully");
-    //       } else {
-    //         toast.error("User rejected");
-    //       }
-    //     }
-    //   } catch (error: any) {
-    //     console.error("Error creating NFT:", error);
-    //     toast.error("Error creating NFT:" + error.message);
-    //   }
-    // }
+          if (response.success) {
+            console.log("NFT created for Auction successfully");
+            toast.success("NFT created for Auction successfully");
+          } else {
+            toast.error("User rejected");
+          }
+        }
+      } catch (error: any) {
+        console.error("Error creating NFT:", error);
+        toast.error("Error creating NFT:" + error.message);
+      }
+    }
 
     // await handleSubmit();
 
@@ -296,8 +286,8 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     //   return;
     // }
 
-    setLoading(false);
-    router.push("/auction/summary");
+    // setLoading(false);
+    // router.push("/auction/summary");
   };
 
   const handleClickPreviousBtn = () => {

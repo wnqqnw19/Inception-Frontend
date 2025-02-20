@@ -180,7 +180,7 @@ export const createNFTForAuction = async (
     );
     await tx.wait();
     console.log("Auction created successfully:", tx);
-    return { success: true, message: "Transaction Confirmed" };
+    return { success: true, message: "Transaction Confirmed", tx: tx };
   } catch (error: any) {
     console.log("Error during transaction:", error);
     return {

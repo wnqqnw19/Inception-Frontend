@@ -70,6 +70,7 @@ export default function BidderViewpage() {
   const [startTime, setStartTime] = useState();
   const [timezone, setTimezone] = useState();
 
+  // Get Auction Start Date Info
   useEffect(() => {
     const fetchStartInfo = async () => {
       const response = await getAuctionStartInfo();
@@ -85,6 +86,7 @@ export default function BidderViewpage() {
     fetchStartInfo();
   }, []);
 
+  // Set Auction Start Time
   useEffect(() => {
     if (startImmediately) {
       setAuctionStart(true);
