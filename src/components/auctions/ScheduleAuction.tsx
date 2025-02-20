@@ -29,10 +29,12 @@ const formatDate = (dateString: string | undefined) => {
 };
 
 const formatTime = (timeString: string | undefined) => {
-  if (!timeString) return "";
-
+  if (!timeString || !timeString.includes(" ")) return "";
   const [time, meridian] = timeString.split(" ");
+  if (!time || !meridian) return "";
+
   const [hours, minutes] = time.split(":").map(Number);
+  if (isNaN(hours) || isNaN(minutes)) return "";
 
   const adjustedHours =
     meridian.toUpperCase() === "PM" && hours < 12
@@ -87,15 +89,15 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   const [startTime, setStartTime] = useState(formatTime(initStartTime) || "");
   const [formattedStartTime, setFormattedStartTime] = useState("");
 
-  const [timeZone, setTimeZone] = useState<string>(
-    typeof initTimeZone === "string" ? initTimeZone : timeZones[0] || ""
-  );
+  const [timeZone, setTimeZone] = useState<string>(() => {
+    if (typeof initTimeZone === "string" && initTimeZone) {
+      return initTimeZone;
+    }
+    return timeZones[0] || "UTC";
+  });
 
   const [liveDuration, setLiveDuration] = useState(initLiveDuration || 10);
-  const [biddingDuration, setBiddingDuration] = useState<{
-    value: number;
-    unit: string;
-  }>({
+  const [biddingDuration, setBiddingDuration] = useState({
     value:
       typeof initBiddingDurationValue === "number"
         ? initBiddingDurationValue
@@ -178,16 +180,22 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   };
 
   useEffect(() => {
+    const now = new Date();
+    const isoString = now.toISOString();
+    const defaultFormattedTime = new Intl.DateTimeFormat("en-US", {
+      hour: "numeric",
+      minute: "numeric",
+      hour12: true,
+    }).format(now);
+
     const scheduleData = {
       startImmediately,
-      startDate: startImmediately
-        ? new Date().toISOString().split("T")[0]
-        : startDate,
+      startDate: startImmediately ? isoString.split("T")[0] : startDate,
       formattedStartDate: startImmediately
-        ? new Date().toISOString().slice(0, 5)
+        ? isoString.split("T")[0]
         : formattedStartDate,
       formattedStartTime: startImmediately
-        ? new Date().toISOString().slice(0, 5)
+        ? defaultFormattedTime
         : formattedStartTime,
       timeZone,
       liveDuration,
@@ -197,6 +205,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
 
     dispatch(scheduleAuction(scheduleData));
   }, [
+    startImmediately,
     startDate,
     startTime,
     timeZone,
@@ -211,8 +220,8 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
       scheduleAuction({
         startImmediately,
         formattedStartDate: startImmediately
-        ? new Date().toISOString().split("T")[0]
-        : startDate,
+          ? new Date().toISOString().split("T")[0]
+          : startDate,
         formattedStartTime: startImmediately
           ? new Date().toTimeString().slice(0, 5)
           : formattedStartTime,
