@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -9,6 +9,7 @@ import {
   createNFTForAuction,
   createNFTForSale,
   SaveAuctionAssets,
+  SaveNFTForAuction,
 } from "@/services/auctionService";
 import { toast, ToastContainer } from "react-toastify";
 import { ethers } from "ethers";
@@ -28,12 +29,71 @@ interface LiveAuctionListItemSectionProps {
   handlePrevBtn: () => void;
 }
 
+interface GroupedNFT {
+  groupId: number;
+  assets: any[];
+  wallets: {
+    address: string;
+    percentage: number;
+  }[];
+  price: string;
+  priceUnit: string;
+  priceType: string;
+}
+
+const extractCreatorRoyalty = (royaltyText: string): string => {
+  const match = royaltyText.match(/\d+/);
+  return match ? `${match[0]}%` : "0%";
+};
+
+const getInceptionRoyalty = (royaltyText: string): string => {
+  if (royaltyText.includes("Guaranteed Royalties")) {
+    return "3%";
+  } else if (royaltyText.includes("Standard Royalties")) {
+    return "2%";
+  }
+  return "0%";
+};
+
+const convertGroupToNFTAssets = (group: any) => {
+  return group.assets.map((asset: any) => ({
+    type: asset.title.toLowerCase().includes("mp3")
+      ? "audio"
+      : asset.title.toLowerCase().includes("video")
+      ? "video"
+      : asset.title.toLowerCase().includes("copyright")
+      ? "copyright"
+      : "other",
+    title: asset.title,
+    url: "",
+    exclusivity: asset.exclusive,
+    transferType: asset.transferrable,
+    duration: asset.term || "",
+    geography: "",
+    transferrability: asset.transferrable,
+    license: asset.license,
+    copyright:
+      asset.copyright || "Spark Non-Exclusive License v.1 (with IPFS link)",
+    royalties: {
+      creator: asset.royalty ? extractCreatorRoyalty(asset.royalty) : "0%",
+      inception: asset.royalty ? getInceptionRoyalty(asset.royalty) : "0%",
+    },
+  }));
+};
+
 const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   handlePrevBtn,
 }) => {
   const router = useRouter();
   const token = localStorage.getItem("token");
   const userId = localStorage.getItem("userId");
+  const [creator, setCreator] = useState<string>("");
+
+  useEffect(() => {
+    const storedCreator = localStorage.getItem("creator_name");
+    setCreator(storedCreator || "");
+  }, []);
+
   const walletAddress = localStorage.getItem("walletAddress");
 
   const [loading, setLoading] = useState(false);
@@ -44,6 +104,8 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     talent: "",
     auctionItem: "",
   });
+
+  const [metadata, setMetadata] = useState<any>(null);
 
   const auctionState = useSelector((state: RootState) => state.auction);
   const {
@@ -125,7 +187,6 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
         (biddingPreferences[groupId]?.startingBid &&
           biddingPreferences[groupId]?.startingBidCurrency);
 
-      // Format wallets for the current group
       const wallets = biddingPreferences[groupId]?.wallets.map(
         (wallet: { address: string; percentage: number }) => ({
           address: wallet.address,
@@ -149,6 +210,86 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     biddingDuration,
     reminders,
   };
+
+  useEffect(() => {
+    console.log(formattedData);
+  }, [formattedData]);
+
+  // Detailed Metadata
+  // const metadata = {
+  //   title: `[Name of Artwork/song given after auction] by ${creator}`,
+  //   description: `A unique Spark capturing the live ${videoContent} video by ${creator} on ${startDate}.`,
+  //   associated_artwork: "",
+  //   video_url: "",
+  //   audio_url: "",
+  //   attributes: {
+  //     creator: `${creator}`,
+  //     mood_theme: "",
+  //     key: "",
+  //     bpm: "",
+  //     date_created: "",
+  //     session_details: "",
+  //     collaborators: "",
+  //     limited_edition: "",
+  //   },
+  //   royalties: {
+  //     creator: "5%",
+  //     inception: "20%",
+  //   },
+  //   license: "",
+  //   features: {
+  //     dynamic_metadata: "",
+  //     unlockable_content: "",
+  //     provenance_data: "",
+  //   },
+  // };
+
+  const nft = {
+    title: `[Name of Artwork/song given after auction] by ${creator}`,
+    description: `A unique Spark capturing the live ${videoContent} video by ${creator} on ${startDate}.`,
+    associated_artwork: "",
+    assets: [
+      {
+        type: "audio",
+        title: "",
+        url: "ipfs://mp3-file",
+        exclusivity: "",
+        transferType: "",
+        duration: "",
+        geography: "",
+        transferrability: "",
+        license: "ipfs://license-file",
+        copyright: "Spark Non-Exclusive License v.1 (with IPFS link)",
+        royalties: {
+          creator: "5%",
+          inception: "20%",
+        },
+      },
+    ],
+  };
+
+  const groupedNFTs = formattedData.groups.reduce<GroupedNFT[]>(
+    (acc, group) => {
+      const existingGroup = acc.find(
+        (g) => g.groupId === Number(group.groupId)
+      );
+
+      if (existingGroup) {
+        existingGroup.assets.push(...convertGroupToNFTAssets(group));
+      } else {
+        acc.push({
+          groupId: Number(group.groupId),
+          assets: convertGroupToNFTAssets(group),
+          wallets: group.wallets,
+          price: group.price,
+          priceUnit: group.priceUnit,
+          priceType: group.priceType,
+        });
+      }
+      return acc;
+    },
+    []
+  );
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const { name, value } = e.target;
@@ -194,8 +335,17 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
       return;
     }
 
-    for (const group of groups) {
+    const processedGroups = new Set();
+    console.log({ groupedNFTs });
+    for (const group of groupedNFTs) {
+      if (processedGroups.has(group.groupId)) {
+        console.warn(`Skipping duplicate group: ${group.groupId}`);
+        continue;
+      }
+      processedGroups.add(group.groupId);
+
       const { assets, wallets } = group;
+      console.log({ group });
 
       if (!assets || assets.length === 0) {
         console.error("No assets found for group", group.groupId);
@@ -203,11 +353,10 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
       }
 
       const metadataURI = assets[0].title;
-
       const recipients = wallets.map((wallet) => wallet.address);
-      const percentages = wallets.map((wallet) => wallet.percentage.toString());
-      const stringPercentages: string[] = percentages.map(String);
-      const percentageNumbers = stringPercentages.map((p) => BigInt(p));
+      const stringPercentages = wallets.map((wallet) =>
+        wallet.percentage.toString()
+      );
       const minBid = group.price;
       const minBidInWei = BigInt(ethers.parseEther(group.price));
 
@@ -222,7 +371,6 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
       );
 
       let durationInSeconds = 0;
-      let auctionDuration = 0;
 
       if (biddingDuration.unit === "days") {
         durationInSeconds = biddingDuration.value * 24 * 60 * 60;
@@ -232,7 +380,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
         durationInSeconds = biddingDuration.value * 60;
       }
 
-      auctionDuration = durationInSeconds + timeDifferenceSeconds;
+      const auctionDuration = durationInSeconds + timeDifferenceSeconds;
 
       try {
         if (group.priceType === "Sale") {
@@ -251,6 +399,18 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
           }
         } else if (group.priceType === "Auction") {
           console.log("Creating NFT for Auction...");
+          const nft = {
+            title: `[Name of Artwork/song given after auction] by ${creator}`,
+            description: `A unique Spark capturing the live ${formattedData.videoContent} video by ${creator} on ${formattedData.startDate}.`,
+            associated_artwork: "",
+            assets: group.assets,
+            additional_metadata: {
+              video_type: formattedData.videoType,
+              content_type: formattedData.videoContent,
+              sub_content: formattedData.subContent,
+              wallets: group.wallets,
+            },
+          };
           const response = await createNFTForAuction(
             metadataURI,
             minBid,
@@ -259,35 +419,39 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
             stringPercentages
           );
 
-          console.log({ response });
-
           if (response.success) {
-            console.log("NFT created for Auction successfully");
-            toast.success("NFT created for Auction successfully");
+            await new Promise((resolve) => setTimeout(resolve, 3000));
+            const nftSavedResponse = await SaveNFTForAuction(nft);
+
+            if (nftSavedResponse?.success) {
+              toast.success("NFT created for Auction successfully");
+            } else {
+              toast.error("Failed to save NFT for Auction, please try again");
+            }
           } else {
             toast.error("User rejected");
           }
         }
       } catch (error: any) {
         console.error("Error creating NFT:", error);
-        toast.error("Error creating NFT:" + error.message);
+        toast.error("Error creating NFT: " + error.message);
       }
     }
 
-    // await handleSubmit();
+    await handleSubmit();
 
-    // const response = await SaveAuctionAssets(formattedData);
+    const response = await SaveAuctionAssets(formattedData);
 
-    // if (!response || !response.success) {
-    //   console.log(
-    //     response?.responseData?.message || "Failed to save assets for auction"
-    //   );
-    //   setLoading(false);
-    //   return;
-    // }
+    if (!response || !response.success) {
+      console.log(
+        response?.responseData?.message || "Failed to save assets for auction"
+      );
+      setLoading(false);
+      return;
+    }
 
-    // setLoading(false);
-    // router.push("/auction/summary");
+    setLoading(false);
+    router.push("/auction/summary");
   };
 
   const handleClickPreviousBtn = () => {
