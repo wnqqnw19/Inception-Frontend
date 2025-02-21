@@ -44,6 +44,31 @@ export const SaveAuctionAssets = async (
   }
 };
 
+export const SaveNFTForAuction = async (nftData: any) => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/auction/saveNFTForAuction`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "ngrok-skip-browser-warning": "69420",
+      },
+      body: JSON.stringify(nftData),
+    });
+
+    if (!response.ok) {
+      const errorBody = await response.text();
+      console.log("Failed to save NFT:", errorBody);
+      return null;
+    }
+
+    const responseData = await response.json();
+    return { responseData, success: response.ok };
+  } catch (error: any) {
+    console.log("Error saving NFT:", error.message || error);
+    return null;
+  }
+};
+
 // Get Start date
 export const getStartDateOfAuction = async (token: string) => {
   try {

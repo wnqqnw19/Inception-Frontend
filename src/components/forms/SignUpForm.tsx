@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import countries from "@/data/countries";
 import { useRouter } from "next/navigation";
 import "react-toastify/dist/ReactToastify.css";

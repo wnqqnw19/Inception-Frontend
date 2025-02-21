@@ -132,6 +132,8 @@ const BaseSignupPage = () => {
         { headers: { "ngrok-skip-browser-warning": "69420" } }
       );
 
+      localStorage.setItem("creator_name", response.data.result.creator_name)
+
       dispatch(
         setUserStatus({
           isExistingUser: false,
