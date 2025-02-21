@@ -145,10 +145,36 @@ export interface AuctionNfts {
   minBid: string;
   startTime: string | null;
   startedAt: string | null;
-  status: 'ACTIVE' | 'INACTIVE' | 'COMPLETED';
+  status: "ACTIVE" | "INACTIVE" | "COMPLETED";
   title: string | null;
   totalBids: number;
   updatedAt: string;
   winner: string | null;
   winningBid: string | null;
+}
+
+interface NFTAsset {
+  id: string;
+  tokenId: string;
+  title: string;
+  description: string;
+  associatedArtwork: string | null;
+  assets: any[];
+  status: string;
+}
+
+interface Bid {
+  // Add bid properties if needed
+}
+
+export interface NFTAuction {
+  id: number;
+  nftId: string;
+  status: string;
+  currentBid: string;
+  endTime: string;
+  minBid: string;
+  totalBids: number;
+  bids: Bid[];
+  nft: NFTAsset;
 }

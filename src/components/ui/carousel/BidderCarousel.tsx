@@ -10,12 +10,16 @@ import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import CustomBidModal from "@/components/modal/CustomBidModal";
 import { buyNFT, endAuction } from "@/services/auctionService";
 import { toast } from "react-toastify";
-import { AuctionNfts } from "@/types";
+import { AuctionNfts, NFTAuction } from "@/types";
 import { ethers } from "ethers";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { useSocket } from "@/context/SocketContext";
-import { getAllAuctionNFTs, getAuctionById } from "@/api/asset";
+import {
+  getAllAuctionNFTs,
+  getAuctionById,
+  getNFTsForBidder,
+} from "@/api/asset";
 
 type newGroup = {
   groupId: number;
@@ -67,27 +71,42 @@ const BidderCarousel = () => {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<string | null>(null);
 
-  // useEffect(() => {
-  //   setAuctionAssets(auctionNftData);
-  // }, [auctionNftData]);
+  const [nfts, setNfts] = useState<NFTAuction[]>([]);
 
   useEffect(() => {
-    const fetchAuction = async () => {
-      try {
-        const auctionNftsData = await getAllAuctionNFTs();
+    setAuctionAssets(auctionNftData);
+  }, [auctionNftData]);
 
-        if (auctionNftData != null) {
-          setAuctionNftData(auctionNftsData);
-        }
-      } catch (error: any) {
-        setErrors(error.message);
-        setLoading(false);
+  useEffect(() => {
+    const fetchNFTInfo = async () => {
+      const nftData = await getNFTsForBidder();
+
+      if (nftData != null) {
+        setNfts(nftData);
       }
+      console.log("NFT Response: ", nftData);
     };
 
-    fetchAuction();
-    setLoading(false);
+    fetchNFTInfo();
   }, []);
+
+  // useEffect(() => {
+  //   const fetchAuction = async () => {
+  //     try {
+  //       const auctionNftsData = await getAllAuctionNFTs();
+
+  //       if (auctionNftData != null) {
+  //         setAuctionNftData(auctionNftsData);
+  //       }
+  //     } catch (error: any) {
+  //       setErrors(error.message);
+  //       setLoading(false);
+  //     }
+  //   };
+
+  //   fetchAuction();
+  //   setLoading(false);
+  // }, []);
 
   const fetchAuctionData = async (auctionId: number) => {
     try {
@@ -103,8 +122,8 @@ const BidderCarousel = () => {
   };
 
   useEffect(() => {
-    console.log("aucionNftData", auctionNftData);
-  }, [auctionNftData]);
+    console.log("Nft:", nfts);
+  }, [nfts]);
 
   useEffect(() => {
     if (isSocketConnected && socket) {
@@ -264,7 +283,11 @@ const BidderCarousel = () => {
     }
   };
 
-  const checkAuctionEnd = (endtime: number, auctionId: number, finalMetadataURI: string) => {
+  const checkAuctionEnd = (
+    endtime: number,
+    auctionId: number,
+    finalMetadataURI: string
+  ) => {
     const currentTime = new Date();
     const endTime = new Date(endtime);
 
@@ -319,9 +342,9 @@ const BidderCarousel = () => {
           transform: `translateX(-${currentIndex * 100}%)`,
         }}
       >
-        {auctionNftData.map((auctionNft) => (
+        {nfts.map((auction_nft) => (
           <div
-            key={auctionNft.auctionId}
+            key={auction_nft?.nft?.id}
             className="flex flex-col md:flex-row gap-4 mt-4"
           >
             <div className="w-[281px] h-[141px] relative bg-white rounded-2xl">
@@ -357,9 +380,9 @@ const BidderCarousel = () => {
                 <div className="flex items-center justify-center gap-[18px]">
                   <div className="flex items-center gap-2">
                     <p className="font-semibold text-2xl leading-10 sm:leading-[42px]">
-                      {auctionNft.currentBid
-                        ? ethers.formatEther(auctionNft.currentBid)
-                        : ethers.formatEther(auctionNft.minBid)}
+                      {auction_nft?.currentBid
+                        ? ethers.formatEther(auction_nft?.currentBid)
+                        : ethers.formatEther(auction_nft?.minBid)}
                     </p>
                     {/* <p className="text-2xl font-medium">
                       {group.priceUnit?.toLowerCase()}
@@ -369,11 +392,13 @@ const BidderCarousel = () => {
                     onClick={() =>
                       handleClickBidNow(
                         parseFloat(
-                          ethers.formatEther(auctionNft.currentBid ?? BigInt(0))
+                          ethers.formatEther(
+                            auction_nft?.currentBid ?? BigInt(0)
+                          )
                         ),
-                        auctionNft.auctionId,
-                        auctionNft.endTime,
-                        auctionNft.totalBids
+                        Number(auction_nft?.nft.tokenId),
+                        auction_nft?.endTime,
+                        auction_nft?.totalBids
                       )
                     }
                     className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
