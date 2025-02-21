@@ -127,11 +127,34 @@ export const getAuctionById = async (id: number) => {
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
-    } 
+    }
     const data = await response.json();
     return data;
   } catch (error: any) {
     console.log("Failed to fetch auction:", error.message || error);
     return null;
+  }
+};
+
+export const getNFTsForBidder = async () => {
+  console.log("Fetching NFTs data in GetNFTData...");
+  try {
+    const response = await fetch(`${API_BASE_URL}/auction/getNFTsForBidder`, {
+      method: "GET",
+      headers: {
+        "ngrok-skip-browser-warning": "69420",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    console.log("NFT data:", data.data);
+    return data.data;
+  } catch (error) {
+    console.error("fetching the start date:", error);
+    throw error;
   }
 };
