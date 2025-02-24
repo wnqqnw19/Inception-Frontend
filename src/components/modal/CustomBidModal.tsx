@@ -11,6 +11,7 @@ import {
 
 interface CustomBidModalProps {
   onClose: () => void;
+  setEndAuction: (end: boolean) => void;
   // setLoading: () => void;
   currentBidPrice: number;
   selectedAuctionId: number;
@@ -38,6 +39,7 @@ const BidOption = ({ label, price }: BidOptionProps) => (
 // Main Component
 const CustomBidModal = ({
   onClose,
+  setEndAuction,
   selectedAuctionId,
   currentBidPrice,
   totalBids,
@@ -79,7 +81,9 @@ CustomBidModalProps) => {
   // }, [selectedAuctionId]);
 
   useEffect(() => {
-    const endTime = new Date("2025-02-18T10:50:09.000Z");
+    const endTime = new Date(endtime);
+
+    console.log("end time in customBidModal", endTime);
 
     const updateTimeLeft = () => {
       const now = new Date();
@@ -112,6 +116,11 @@ CustomBidModalProps) => {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    if (Number(timeLeft) === 0) {
+      setEndAuction(true);
+    }
+  }, [timeLeft])
   useEffect(() => {
     setCurrentBid(currentBidPrice);
   }, [currentBidPrice]);

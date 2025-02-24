@@ -68,6 +68,8 @@ const BidderCarousel = () => {
   const [currentBid, setCurrentBid] = useState(0);
   const [highestBidder, setHighestBidder] = useState("");
 
+  const [endAuction, setEndAuction] = useState(false);
+
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<string | null>(null);
 
@@ -124,6 +126,11 @@ const BidderCarousel = () => {
   useEffect(() => {
     console.log("Nft:", nfts);
   }, [nfts]);
+
+  useEffect(() => {
+    console.log("End Auction from CustomBidModal", endAuction);
+
+  }, [endAuction])
 
   useEffect(() => {
     if (isSocketConnected && socket) {
@@ -234,6 +241,10 @@ const BidderCarousel = () => {
     setTotalBids(totalBids);
   };
 
+  useEffect(() => {
+    console.log("endtime", endtime);
+  }, [endtime]);
+
   const handleClickBuyNow = async (
     saleId: number,
     metadataURI: string,
@@ -269,18 +280,18 @@ const BidderCarousel = () => {
     auctionId: number,
     finalMetadataURI: string
   ) => {
-    try {
-      const result = await endAuction(auctionId, finalMetadataURI);
+    // try {
+    //   const result = await endAuction(auctionId, finalMetadataURI);
 
-      if (result.success) {
-        toast.success("Auction ended successfully!");
-      } else {
-        toast.error(result.message);
-      }
-    } catch (error: any) {
-      console.error("Error in handleEndAuction", error);
-      toast.error("Failed to end the auction");
-    }
+    //   if (result.success) {
+    //     toast.success("Auction ended successfully!");
+    //   } else {
+    //     toast.error(result.message);
+    //   }
+    // } catch (error: any) {
+    //   console.error("Error in handleEndAuction", error);
+    //   toast.error("Failed to end the auction");
+    // }
   };
 
   const checkAuctionEnd = (
@@ -330,7 +341,9 @@ const BidderCarousel = () => {
               totalBids={totalBids}
               priceUnit={priceUnit}
               // setLoading={setLoading}
+              setEndAuction={setEndAuction}
               onClose={handleCloseCustomBidModal}
+
             />
           </div>
         </div>
