@@ -49,6 +49,22 @@ const formatTime = (timeString: string | undefined) => {
   return `${formattedHours}:${formattedMinutes}`;
 };
 
+const getLocalTimezone = () => {
+  const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+  return timezone;
+}
+
+const getTimezoneAbbreviation = (timezone: string) => {
+  const timezoneMap: { [key: string]: string } = {
+    'America/Los_Angeles': 'PST',
+    'America/New_York': 'EST',
+    'America/Chicago': 'CST',
+    'America/Denver': 'MST',
+  };
+
+  return timezoneMap[timezone] || '';
+}
+
 const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
@@ -84,16 +100,25 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   ) as Reminder[];
 
   const [startDate, setStartDate] = useState(formatDate(initStartDate) || "");
+  const [localStartDate, setLocalStartDate] = useState(
+    formatDate(initStartDate) || ""
+  );
+
   const [formattedStartDate, setFormattedStartDate] = useState("");
+  const [localStartTime, setLocalStartTime] = useState(
+    formatTime(initStartTime) || ""
+  );
 
   const [startTime, setStartTime] = useState(formatTime(initStartTime) || "");
   const [formattedStartTime, setFormattedStartTime] = useState("");
 
   const [timeZone, setTimeZone] = useState<string>(() => {
-    if (typeof initTimeZone === "string" && initTimeZone) {
-      return initTimeZone;
-    }
-    return timeZones[0] || "UTC";
+    const localTimezone = getLocalTimezone();
+    return localTimezone;
+  });
+  const [timezoneAbbreviation, setTimezoneAbbreviation] = useState(() => {
+    const localTimezone = getLocalTimezone();
+    return getTimezoneAbbreviation(localTimezone);
   });
 
   const [liveDuration, setLiveDuration] = useState(initLiveDuration || 10);
@@ -125,7 +150,6 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
         day: "numeric",
       }).format(new Date(selectedDate + "T01:00"));
 
-      console.log(formattedDate);
       setFormattedStartDate(formattedDate);
     }
   };
@@ -175,29 +199,38 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   };
 
   const handleStartImmediately = () => {
-    console.log("start immediately:", startImmediately);
     setStartImmediately(!startImmediately);
   };
 
   useEffect(() => {
     const now = new Date();
-    const isoString = now.toISOString();
+
+    const year = now.getFullYear();
+    const month = String(now.getMonth() + 1).padStart(2, "0");
+    const day = String(now.getDate()).padStart(2, "0");
+
+    const localDate = `${year}-${month}-${day}`;
+    setLocalStartDate(localDate);
+
     const defaultFormattedTime = new Intl.DateTimeFormat("en-US", {
       hour: "numeric",
       minute: "numeric",
       hour12: true,
     }).format(now);
 
+    setLocalStartTime(defaultFormattedTime)
+    const localTimezone = getLocalTimezone();
+    const timezoneAbbreviation = getTimezoneAbbreviation(localTimezone);
+    setTimezoneAbbreviation(timezoneAbbreviation)
+
     const scheduleData = {
       startImmediately,
-      startDate: startImmediately ? isoString.split("T")[0] : startDate,
-      formattedStartDate: startImmediately
-        ? isoString.split("T")[0]
-        : formattedStartDate,
+      startDate: startImmediately ? localDate : startDate,
+      formattedStartDate: startImmediately ? localDate : formattedStartDate,
       formattedStartTime: startImmediately
         ? defaultFormattedTime
         : formattedStartTime,
-      timeZone,
+      timeZone: startImmediately ? timezoneAbbreviation : timeZone,
       liveDuration,
       biddingDuration,
       reminders,
@@ -219,13 +252,11 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
     dispatch(
       scheduleAuction({
         startImmediately,
-        formattedStartDate: startImmediately
-          ? new Date().toISOString().split("T")[0]
-          : startDate,
+        formattedStartDate: startImmediately ? localStartDate : startDate,
         formattedStartTime: startImmediately
-          ? new Date().toTimeString().slice(0, 5)
+          ? localStartTime
           : formattedStartTime,
-        timeZone,
+        timeZone: startImmediately ? timezoneAbbreviation : timeZone,
         liveDuration,
         biddingDuration: biddingDuration.value ? biddingDuration : undefined,
         reminders,
@@ -255,7 +286,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   id="startDate"
                   name="startDate"
                   value={startDate}
-                  min={new Date().toISOString().split("T")[0]}
+                  min={localStartDate}
                   disabled={startImmediately}
                   onChange={handleDateChange}
                   className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"

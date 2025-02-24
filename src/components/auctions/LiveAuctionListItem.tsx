@@ -420,7 +420,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
           );
 
           if (response.success) {
-            await new Promise((resolve) => setTimeout(resolve, 3000));
+            await new Promise((resolve) => setTimeout(resolve, 10000));
             const nftSavedResponse = await SaveNFTForAuction(nft);
 
             if (nftSavedResponse?.success) {
