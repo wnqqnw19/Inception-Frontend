@@ -176,5 +176,5 @@ export interface NFTAuction {
   minBid: string;
   totalBids: number;
   bids: Bid[];
-  nft: NFTAsset;
+  nft: NFTAsset[];
 }

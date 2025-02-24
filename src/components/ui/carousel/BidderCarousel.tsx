@@ -86,7 +86,6 @@ const BidderCarousel = () => {
       if (nftData != null) {
         setNfts(nftData);
       }
-      console.log("NFT Response: ", nftData);
     };
 
     fetchNFTInfo();
@@ -129,8 +128,7 @@ const BidderCarousel = () => {
 
   useEffect(() => {
     console.log("End Auction from CustomBidModal", endAuction);
-
-  }, [endAuction])
+  }, [endAuction]);
 
   useEffect(() => {
     if (isSocketConnected && socket) {
@@ -282,7 +280,6 @@ const BidderCarousel = () => {
   ) => {
     // try {
     //   const result = await endAuction(auctionId, finalMetadataURI);
-
     //   if (result.success) {
     //     toast.success("Auction ended successfully!");
     //   } else {
@@ -343,7 +340,6 @@ const BidderCarousel = () => {
               // setLoading={setLoading}
               setEndAuction={setEndAuction}
               onClose={handleCloseCustomBidModal}
-
             />
           </div>
         </div>
@@ -355,9 +351,9 @@ const BidderCarousel = () => {
           transform: `translateX(-${currentIndex * 100}%)`,
         }}
       >
-        {nfts.map((auction_nft) => (
+        {nfts.map((auction_nft, index) => (
           <div
-            key={auction_nft?.nft?.id}
+            key={auction_nft.nft[0].id || index}
             className="flex flex-col md:flex-row gap-4 mt-4"
           >
             <div className="w-[281px] h-[141px] relative bg-white rounded-2xl">
@@ -379,7 +375,7 @@ const BidderCarousel = () => {
                     height={32}
                   />
                   <div>
-                    <p className="text-base font-semibold leading-[21px]">
+                    {/* <p className="text-base font-semibold leading-[21px]">
                       Inception Video
                     </p>
                     <a
@@ -387,7 +383,12 @@ const BidderCarousel = () => {
                       className="text-xs font-normal leading-[18px] text-[#2700C1] underline decoration-2"
                     >
                       Standard Personal Right
-                    </a>
+                    </a> */}
+                    <p className="text-base font-medium leading-base text-black">
+                      {auction_nft?.nft?.[0]?.assets
+                        ?.map((asset) => asset.title)
+                        .join(" and ")}
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-center justify-center gap-[18px]">
@@ -409,7 +410,7 @@ const BidderCarousel = () => {
                             auction_nft?.currentBid ?? BigInt(0)
                           )
                         ),
-                        Number(auction_nft?.nft.tokenId),
+                        Number(auction_nft?.nft[0].tokenId),
                         auction_nft?.endTime,
                         auction_nft?.totalBids
                       )
