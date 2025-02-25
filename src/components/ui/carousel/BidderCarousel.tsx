@@ -15,17 +15,18 @@ import { ethers } from "ethers";
 import { useSocket } from "@/context/SocketContext";
 import { getAuctionById, getNFTsForBidder } from "@/api/asset";
 
-const BidderCarousel = () => {
+interface BidderCarouselProps {
+  setAuctionEnd: (auctionEnd: boolean) => void;
+}
+
+const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   const { socket, isSocketConnected } = useSocket();
 
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
-  // const [auctionAssets, setAuctionAssets] = useState<AuctionNfts[]>([]);
-  // const [auctionNftData, setAuctionNftData] = useState<AuctionNfts[]>([]);
   const [nftAssets, setNftAssets] = useState<NFTAsset[]>([]);
 
-  const [minBid, setMinBid] = useState(0);
   const [priceUnit, setPriceUnit] = useState("");
   const [currentBidPrice, setCurrentBidPrice] = useState(0);
   const [selectedAuctionId, setSelectedAuctionId] = useState(0);
@@ -33,9 +34,6 @@ const BidderCarousel = () => {
   const [totalBids, setTotalBids] = useState(0);
   const [auctionId, setAuctionId] = useState("1");
   const [isNotAllowChat, setNotAllowChat] = useState(true);
-  const [currentBid, setCurrentBid] = useState(0);
-  const [highestBidder, setHighestBidder] = useState("");
-
   const [endAuction, setEndAuction] = useState(false);
 
   const [loading, setLoading] = useState(false);
@@ -51,9 +49,27 @@ const BidderCarousel = () => {
         setNfts(fetchedNFTs);
       }
     };
-
     fetchNFTInfo();
   }, []);
+
+  useEffect(() => {
+    const checkEndAuction = () => {
+      if (!nfts || nfts.length === 0) {
+        return;
+      }
+
+      const endtime = new Date(nfts[0].endTime);
+      const now = new Date();
+
+      if (endtime < now) {
+        setEndAuction(true);
+        setAuctionEnd(true);
+      }
+    };
+
+    const interval = setInterval(checkEndAuction, 1000);
+    return () => clearInterval(interval);
+  }, [nfts]);
 
   const fetchAuctionData = async (auctionId: number) => {
     try {
@@ -67,14 +83,6 @@ const BidderCarousel = () => {
       setLoading(false);
     }
   };
-
-  useEffect(() => {
-    console.log("Nft:", nfts);
-  }, [nfts]);
-
-  useEffect(() => {
-    console.log("End Auction from CustomBidModal", endAuction);
-  }, [endAuction]);
 
   useEffect(() => {
     if (isSocketConnected && socket) {
@@ -245,174 +253,187 @@ const BidderCarousel = () => {
   }, [endtime, selectedAuctionId]);
 
   return (
-    <div className="relative w-full max-w-[959px] mx-auto overflow-hidden">
-      {isAuctionModalOpen && (
-        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-          <div className="bg-white max-md mx-auto rounded-lg relative">
-            <AuctionItemDetailCard
-              // selectedAuctionId={selectedAuctionId}
-              currentBidPrice={currentBidPrice}
-              nftAssets={nftAssets}
-              // endtime={endtime}
-              // totalBids={totalBids}
-              onClose={handleCloseAuctionModal}
-              onBidNow={handleOpenCustomBidModal}
-            />
-          </div>
+    <>
+      {endAuction ? (
+        <div className="flex justify-center items-center mt-10">
+          <p className="text-xl font-bold">No NFT For Auction</p>
         </div>
-      )}
-
-      {isCustomBidModalOpen && (
-        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-          <div className="bg-white max-md mx-auto rounded-lg relative">
-            <CustomBidModal
-              selectedAuctionId={selectedAuctionId}
-              currentBidPrice={currentBidPrice}
-              endtime={endtime}
-              totalBids={totalBids}
-              priceUnit={priceUnit}
-              // setLoading={setLoading}
-              setEndAuction={setEndAuction}
-              setIsCustomBidModalOpen={setIsCustomBidModalOpen}
-              onClose={handleCloseCustomBidModal}
-            />
-          </div>
-        </div>
-      )}
-
-      <div
-        className="flex transition-transform duration-500 ease-in-out gap-2"
-        style={{
-          transform: `translateX(-${currentIndex * 100}%)`,
-        }}
-      >
-        {nfts.map((auction_nft, index) => (
-          <div
-            key={auction_nft.nft[0].id || index}
-            className="flex flex-col md:flex-row gap-4 mt-4"
-          >
-            <div className="w-[281px] h-[141px] relative bg-white rounded-2xl">
-              {/* <button
-                onClick={() => togglePin(auction_nft.nft[0].id, index)}
-                title="Pin this item"
-                className={`flex w-[28px] h-[28px] rounded-[500px] bg-gradient-to-r from-[#F2642310] to-[#FEE40310] absolute -top-2 right-0 justify-center items-center ${
-                  group.pinned ? "opacity-100" : "opacity-50"
-                }`}
-              >
-                <Image src={PinIcon} alt="Pin" width={16} height={16} />
-              </button> */}
-              <div className="flex flex-col gap-[21px] py-[19px] px-4">
-                <div className="flex gap-3">
-                  <Image
-                    src={VideoIcon}
-                    alt="Video Image"
-                    width={32}
-                    height={32}
-                  />
-                  <div>
-                    {/* <p className="text-base font-semibold leading-[21px]">
-                      Inception Video
-                    </p>
-                    <a
-                      href="#"
-                      className="text-xs font-normal leading-[18px] text-[#2700C1] underline decoration-2"
-                    >
-                      Standard Personal Right
-                    </a> */}
-                    <p className="text-base font-medium leading-base text-black">
-                      {auction_nft?.nft?.[0]?.assets
-                        ?.map((asset) => asset.title)
-                        .join(" and ")}
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-center justify-center gap-[18px]">
-                  <div className="flex items-center gap-2">
-                    <p className="font-semibold text-2xl leading-10 sm:leading-[42px]">
-                      {auction_nft?.currentBid
-                        ? ethers.formatEther(auction_nft?.currentBid)
-                        : ethers.formatEther(auction_nft?.minBid)}
-                    </p>
-                    {/* <p className="text-2xl font-medium">
-                      {group.priceUnit?.toLowerCase()}
-                    </p> */}
-                  </div>
-                  <button
-                    onClick={() =>
-                      handleClickBidNow(
-                        parseFloat(
-                          ethers.formatEther(
-                            auction_nft?.currentBid ?? BigInt(0)
-                          )
-                        ),
-                        Number(auction_nft?.tokenId),
-                        auction_nft?.endTime,
-                        auction_nft?.totalBids,
-                        auction_nft?.nft?.[0]?.assets
-                      )
-                    }
-                    className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
-                  >
-                    Bid Now
-                  </button>
-                  {/* {group?.priceType === "Sale" ? (
-                    <button
-                      onClick={() =>
-                        handleClickBuyNow(group.groupId, "ipfs://", group.price)
-                      }
-                      className="bg-green-500 text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
-                    >
-                      Buy Now
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() =>
-                        handleClickBidNow(
-                          parseFloat(group?.price),
-                          auction.auctionId,
-                          auction.start_date,
-                          auction.start_time,
-                          auction.timezone,
-                          auction.bidding_duration.value,
-                          auction.bidding_duration.unit,
-                          group.priceUnit
-                        )
-                      }
-                      className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
-                    >
-                      Bid Now
-                    </button>
-                  )} */}
-                </div>
+      ) : (
+        <div className="relative w-full max-w-[959px] mx-auto overflow-hidden">
+          {isAuctionModalOpen && (
+            <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+              <div className="bg-white max-md mx-auto rounded-lg relative">
+                <AuctionItemDetailCard
+                  // selectedAuctionId={selectedAuctionId}
+                  currentBidPrice={currentBidPrice}
+                  nftAssets={nftAssets}
+                  // endtime={endtime}
+                  // totalBids={totalBids}
+                  onClose={handleCloseAuctionModal}
+                  onBidNow={handleOpenCustomBidModal}
+                />
               </div>
             </div>
-          </div>
-        ))}
-      </div>
-      <button
-        // onClick={prevSlide}
-        disabled={currentIndex === 0}
-        className={`absolute left-4 top-1/2 transform -translate-y-1/2 w-[40px] h-[40px] rounded-full flex justify-center items-center ${
-          currentIndex === 0
-            ? "bg-gray-200 cursor-not-allowed"
-            : "bg-[#0000000A] hover:bg-gray-300"
-        }`}
-      >
-        <Image src={PreviousIcon} alt="Previous Icon" width={8} height={14} />
-      </button>
+          )}
 
-      {/* <button
-        onClick={nextSlide}
-        disabled={currentIndex === totalItems - 1}
-        className={`absolute right-4 top-1/2 transform -translate-y-1/2 w-[40px] h-[40px] rounded-full flex justify-center items-center ${
-          currentIndex === totalItems - 1
-            ? "bg-gray-200 cursor-not-allowed"
-            : "bg-gradient-to-r from-[#F26423] to-[#FEE403] hover:bg-orange-400"
-        }`}
-      >
-        <Image src={NextIcon} alt="Next Icon" width={8} height={14} />
-      </button> */}
-    </div>
+          {isCustomBidModalOpen && (
+            <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+              <div className="bg-white max-md mx-auto rounded-lg relative">
+                <CustomBidModal
+                  selectedAuctionId={selectedAuctionId}
+                  currentBidPrice={currentBidPrice}
+                  endtime={endtime}
+                  totalBids={totalBids}
+                  priceUnit={priceUnit}
+                  // setLoading={setLoading}
+                  setEndAuction={setEndAuction}
+                  setIsCustomBidModalOpen={setIsCustomBidModalOpen}
+                  onClose={handleCloseCustomBidModal}
+                />
+              </div>
+            </div>
+          )}
+
+          <div
+            className="flex transition-transform duration-500 ease-in-out gap-2"
+            style={{
+              transform: `translateX(-${currentIndex * 100}%)`,
+            }}
+          >
+            {nfts.map((auction_nft, index) => (
+              <div
+                key={auction_nft.nft[0].id || index}
+                className="flex flex-col md:flex-row gap-4 mt-4"
+              >
+                <div className="w-[281px] h-[141px] relative bg-white rounded-2xl">
+                  {/* <button
+                    onClick={() => togglePin(auction_nft.nft[0].id, index)}
+                    title="Pin this item"
+                    className={`flex w-[28px] h-[28px] rounded-[500px] bg-gradient-to-r from-[#F2642310] to-[#FEE40310] absolute -top-2 right-0 justify-center items-center ${
+                      group.pinned ? "opacity-100" : "opacity-50"
+                    }`}
+                  >
+                    <Image src={PinIcon} alt="Pin" width={16} height={16} />
+                  </button> */}
+                  <div className="flex flex-col gap-[21px] py-[19px] px-4">
+                    <div className="flex gap-3">
+                      <Image
+                        src={VideoIcon}
+                        alt="Video Image"
+                        width={32}
+                        height={32}
+                      />
+                      <div>
+                        {/* <p className="text-base font-semibold leading-[21px]">
+                          Inception Video
+                        </p>
+                        <a
+                          href="#"
+                          className="text-xs font-normal leading-[18px] text-[#2700C1] underline decoration-2"
+                        >
+                          Standard Personal Right
+                        </a> */}
+                        <p className="text-base font-medium leading-base text-black">
+                          {auction_nft?.nft?.[0]?.assets
+                            ?.map((asset) => asset.title)
+                            .join(" and ")}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-center gap-[18px]">
+                      <div className="flex items-center gap-2">
+                        <p className="font-semibold text-2xl leading-10 sm:leading-[42px]">
+                          {auction_nft?.currentBid
+                            ? ethers.formatEther(auction_nft?.currentBid)
+                            : ethers.formatEther(auction_nft?.minBid)}
+                        </p>
+                        {/* <p className="text-2xl font-medium">
+                          {group.priceUnit?.toLowerCase()}
+                        </p> */}
+                      </div>
+                      <button
+                        onClick={() =>
+                          handleClickBidNow(
+                            parseFloat(
+                              ethers.formatEther(
+                                auction_nft?.currentBid ?? BigInt(0)
+                              )
+                            ),
+                            Number(auction_nft?.tokenId),
+                            auction_nft?.endTime,
+                            auction_nft?.totalBids,
+                            auction_nft?.nft?.[0]?.assets
+                          )
+                        }
+                        className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
+                      >
+                        Bid Now
+                      </button>
+                      {/* {group?.priceType === "Sale" ? (
+                        <button
+                          onClick={() =>
+                            handleClickBuyNow(group.groupId, "ipfs://", group.price)
+                          }
+                          className="bg-green-500 text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
+                        >
+                          Buy Now
+                        </button>
+                      ) : (
+                        <button
+                          onClick={() =>
+                            handleClickBidNow(
+                              parseFloat(group?.price),
+                              auction.auctionId,
+                              auction.start_date,
+                              auction.start_time,
+                              auction.timezone,
+                              auction.bidding_duration.value,
+                              auction.bidding_duration.unit,
+                              group.priceUnit
+                            )
+                          }
+                          className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
+                        >
+                          Bid Now
+                        </button>
+                      )} */}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+          <button
+            // onClick={prevSlide}
+            disabled={currentIndex === 0}
+            className={`absolute left-4 top-1/2 transform -translate-y-1/2 w-[40px] h-[40px] rounded-full flex justify-center items-center ${
+              currentIndex === 0
+                ? "bg-gray-200 cursor-not-allowed"
+                : "bg-[#0000000A] hover:bg-gray-300"
+            }`}
+          >
+            <Image
+              src={PreviousIcon}
+              alt="Previous Icon"
+              width={8}
+              height={14}
+            />
+          </button>
+
+          {/* <button
+            onClick={nextSlide}
+            disabled={currentIndex === totalItems - 1}
+            className={`absolute right-4 top-1/2 transform -translate-y-1/2 w-[40px] h-[40px] rounded-full flex justify-center items-center ${
+              currentIndex === totalItems - 1
+                ? "bg-gray-200 cursor-not-allowed"
+                : "bg-gradient-to-r from-[#F26423] to-[#FEE403] hover:bg-orange-400"
+            }`}
+          >
+            <Image src={NextIcon} alt="Next Icon" width={8} height={14} />
+          </button> */}
+        </div>
+      )}
+    </>
   );
 };
 
