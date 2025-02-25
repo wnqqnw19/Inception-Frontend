@@ -153,28 +153,89 @@ export interface AuctionNfts {
   winningBid: string | null;
 }
 
-interface NFTAsset {
+interface NFTRoyalty {
   id: string;
-  tokenId: string;
+  creator: string;
+  inception: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface NFTAsset {
+  id: string;
+  nftId: string;
+  type: string;
+  title: string;
+  url: string;
+  exclusivity: string;
+  transferType: string;
+  duration: string;
+  geography: string;
+  transferrability: string;
+  license: string;
+  copyright: string;
+  royaltyId: string;
+  createdAt: string;
+  updatedAt: string;
+  nFTRoyalty: NFTRoyalty;
+}
+
+interface Wallet {
+  id: string;
+  additionalMetadataId: string;
+  address: string;
+  percentage: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+interface AdditionalMetadata {
+  id: string;
+  nftId: string;
+  videoType: number;
+  contentType: string;
+  subContent: string[];
+  createdAt: string;
+  updatedAt: string;
+  wallets: Wallet[];
+}
+
+interface NFTItem {
+  id: string;
+  nFTAuctionId: string;
   title: string;
   description: string;
   associatedArtwork: string | null;
-  assets: any[];
+  additionalMetadataId: string | null;
   status: string;
+  createdAt: string;
+  updatedAt: string;
+  additionalMetadata?: AdditionalMetadata;
+  assets: NFTAsset[];
 }
 
-interface Bid {
-  // Add bid properties if needed
-}
-
-export interface NFTAuction {
-  id: number;
-  nftId: string;
-  status: string;
-  currentBid: string;
-  endTime: string;
+export interface AuctionNFT {
+  id: string;
+  tokenId: string;
   minBid: string;
+  currentBid: string;
+  startTime: string | null;
+  endTime: string;
+  metadataURI: string;
+  mediaUrl: string | null;
+  mediaType: string | null;
+  highestBidder: string | null;
+  highestBid: string | null;
+  bidderNum: number;
   totalBids: number;
-  bids: Bid[];
-  nft: NFTAsset[];
+  winner: string | null;
+  winningBid: string | null;
+  status: string;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+  startedAt: string | null;
+  endedAt: string | null;
+  nft: NFTItem[];
+  bids: any[]; 
 }

@@ -2,17 +2,12 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/bidder/modal-cancel.svg";
 import DocumentIcon from "@/assets/images/bidder/document.svg";
-import { CustomSpinner } from "@/components/ui/CustomSpinner";
-import {
-  checkWalletBalance,
-  getAuctionEndTime,
-  placeBid,
-} from "@/services/auctionService";
+import { checkWalletBalance, placeBid } from "@/services/auctionService";
 
 interface CustomBidModalProps {
   onClose: () => void;
   setEndAuction: (end: boolean) => void;
-  // setLoading: () => void;
+  setIsCustomBidModalOpen: (close: boolean) => void;
   currentBidPrice: number;
   selectedAuctionId: number;
   endtime: string;
@@ -36,17 +31,16 @@ const BidOption = ({ label, price }: BidOptionProps) => (
   </div>
 );
 
-// Main Component
 const CustomBidModal = ({
   onClose,
+  setIsCustomBidModalOpen,
   setEndAuction,
   selectedAuctionId,
   currentBidPrice,
   totalBids,
   endtime,
   priceUnit,
-}: // setLoading,
-CustomBidModalProps) => {
+}: CustomBidModalProps) => {
   const [timeLeft, setTimeLeft] = useState<string>("");
   const [daysLeft, setDaysLeft] = useState<number>(0);
   const [hoursLeft, setHoursLeft] = useState<number>(0);
@@ -60,25 +54,6 @@ CustomBidModalProps) => {
   const [insufficientFunds, setInsufficientFunds] = useState(false);
 
   const [error, setError] = useState<string>("");
-
-  // useEffect(() => {
-  //   async function fetchAuctionDetails() {
-  //     try {
-  //       const { data } = await axios.get(
-  //         `${API_BASE_URL}/auction/${selectedAuctionId}`,
-  //         { headers: { "ngrok-skip-browser-warning": "69420" } }
-  //       );
-
-  //       console.log(data);
-
-  //       setCurrentBid(data.highestBid);
-  //     } catch (error: any) {
-  //       console.error("Failed to fetch auction details");
-  //     }
-  //   }
-
-  //   fetchAuctionDetails();
-  // }, [selectedAuctionId]);
 
   useEffect(() => {
     const endTime = new Date(endtime);
@@ -120,7 +95,7 @@ CustomBidModalProps) => {
     if (Number(timeLeft) === 0) {
       setEndAuction(true);
     }
-  }, [timeLeft])
+  }, [timeLeft]);
   useEffect(() => {
     setCurrentBid(currentBidPrice);
   }, [currentBidPrice]);
@@ -176,16 +151,13 @@ CustomBidModalProps) => {
         setInsufficientFunds(true);
       } else {
         setInsufficientFunds(false);
-        console.log("Place Bid ...");
         try {
           setLoading(true);
           const response = await placeBid(selectedAuctionId, bidAmount);
 
           if (response) {
-            console.log("Bid placed Successfully:", response);
-            setCurrentBid(parseFloat(bidAmount));
-            setBidAmount("");
             setLoading(false);
+            setIsCustomBidModalOpen(false);
           }
         } catch (error) {
           console.error("Bid failed:", error);
@@ -201,11 +173,6 @@ CustomBidModalProps) => {
   return (
     <>
       <div className="w-full h-full flex justify-center items-center relative">
-        {/* {loading && (
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-white flex items-center justify-center">
-            <CustomSpinner />
-          </div>
-        )} */}
         <div className="flex flex-col justify-center items-center bg-white rounded-2xl border relative">
           <button
             className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
