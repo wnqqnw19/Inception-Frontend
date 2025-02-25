@@ -3,7 +3,6 @@
 import { Suspense, useEffect, useState } from "react";
 import Image from "next/image";
 import dynamic from "next/dynamic";
-import toast from "react-hot-toast";
 import { FadeLoader } from "react-spinners";
 
 import MdiEye from "@/assets/images/bidder/mdi_eye.png";
@@ -58,8 +57,7 @@ export default function BidderViewpage() {
   const [streamType, setStreamType] = useState<number>(0);
   const [username, setUsername] = useState("");
 
-  const [firstName, setFirstName] = useState("");
-  const [lastName, setLastName] = useState("");
+  const [creatorName, setCreatorName] = useState("");
   const [videoContent, setVideoContent] = useState("");
   const [auctionTime, setAuctionTime] = useState<Date>();
   const [isNotAllowChat, setNotAllowChat] = useState(true);
@@ -70,6 +68,11 @@ export default function BidderViewpage() {
   const [startTime, setStartTime] = useState();
   const [timezone, setTimezone] = useState();
 
+  useEffect(() => {
+    const creator_name = localStorage.getItem("creator_name") || "";
+    setCreatorName(creator_name);
+  }, []);
+
   // Get Auction Start Date Info
   useEffect(() => {
     setLoading(true);
@@ -77,17 +80,17 @@ export default function BidderViewpage() {
       const response = await getAuctionStartInfo();
 
       if (response && response.length > 0) {
-        const { startDate, startTime, timezone } = response[0];
+        const { startDate, startTime, timezone, videoContent } = response[0];
         setStartDate(startDate);
         setStartTime(startTime);
         setTimezone(timezone);
+        setVideoContent(videoContent);
       }
     };
 
     fetchStartInfo();
     setLoading(false);
   }, []);
-
 
   // Set Auction Start Time
   useEffect(() => {
@@ -166,7 +169,7 @@ export default function BidderViewpage() {
                     <main className="w-[343px] sm:w-full pt-1 sm:pt-8">
                       <div className="hidden sm:flex justify-between items-center">
                         <p className="text-black text-4xl font-medium leading-[47px]">
-                          {firstName} {lastName}- {videoContent}
+                          {creatorName}- {videoContent}
                         </p>
                         <div className="flex gap-[7px]">
                           <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
@@ -226,7 +229,7 @@ export default function BidderViewpage() {
                             {roomName && (
                               <LiveRoom
                                 roomName={roomName}
-                                firstName={firstName}
+                                firstName={creatorName}
                                 onLeaveEvent={onLeaveEvent}
                               />
                             )}

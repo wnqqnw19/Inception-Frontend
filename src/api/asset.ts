@@ -137,7 +137,6 @@ export const getAuctionById = async (id: number) => {
 };
 
 export const getNFTsForBidder = async () => {
-  console.log("Fetching NFTs data in GetNFTData...");
   try {
     const response = await fetch(`${API_BASE_URL}/auction/getNFTsForBidder`, {
       method: "GET",
@@ -151,7 +150,6 @@ export const getNFTsForBidder = async () => {
     }
 
     const data = await response.json();
-    console.log("NFT data:", data.data);
     return data.data;
   } catch (error) {
     console.error("fetching the start date:", error);

@@ -8,45 +8,12 @@ import VideoIcon from "@/assets/images/bidder/video.svg";
 import PinIcon from "@/assets/images/bidder/pin.svg";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import CustomBidModal from "@/components/modal/CustomBidModal";
-import { buyNFT, endAuction } from "@/services/auctionService";
+import { buyNFT } from "@/services/auctionService";
 import { toast } from "react-toastify";
-import { AuctionNfts, NFTAuction } from "@/types";
+import { AuctionNFT, NFTAsset } from "@/types";
 import { ethers } from "ethers";
-import { useSelector } from "react-redux";
-import { RootState } from "@/redux/store";
 import { useSocket } from "@/context/SocketContext";
-import {
-  getAllAuctionNFTs,
-  getAuctionById,
-  getNFTsForBidder,
-} from "@/api/asset";
-
-type newGroup = {
-  groupId: number;
-  price: string;
-  priceType: string;
-  priceUnit: string;
-  asset: { id: number }[];
-  pinned?: boolean;
-};
-type Assets = {
-  auctionId: number;
-  start_date: string;
-  start_time: string;
-  timezone: string;
-  biddingValue: number;
-  biddingUnit: string;
-  live_duration: number;
-  bidding_duration: {
-    value: number;
-    unit: string;
-  };
-  groups: newGroup[];
-};
-
-interface BidderCarouselProps {
-  auctionNftData: AuctionNfts[];
-}
+import { getAuctionById, getNFTsForBidder } from "@/api/asset";
 
 const BidderCarousel = () => {
   const { socket, isSocketConnected } = useSocket();
@@ -54,8 +21,9 @@ const BidderCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
-  const [auctionAssets, setAuctionAssets] = useState<AuctionNfts[]>([]);
-  const [auctionNftData, setAuctionNftData] = useState<AuctionNfts[]>([]);
+  // const [auctionAssets, setAuctionAssets] = useState<AuctionNfts[]>([]);
+  // const [auctionNftData, setAuctionNftData] = useState<AuctionNfts[]>([]);
+  const [nftAssets, setNftAssets] = useState<NFTAsset[]>([]);
 
   const [minBid, setMinBid] = useState(0);
   const [priceUnit, setPriceUnit] = useState("");
@@ -73,42 +41,19 @@ const BidderCarousel = () => {
   const [loading, setLoading] = useState(false);
   const [errors, setErrors] = useState<string | null>(null);
 
-  const [nfts, setNfts] = useState<NFTAuction[]>([]);
-
-  useEffect(() => {
-    setAuctionAssets(auctionNftData);
-  }, [auctionNftData]);
+  const [nfts, setNfts] = useState<AuctionNFT[]>([]);
 
   useEffect(() => {
     const fetchNFTInfo = async () => {
-      const nftData = await getNFTsForBidder();
+      const fetchedNFTs = await getNFTsForBidder();
 
-      if (nftData != null) {
-        setNfts(nftData);
+      if (fetchedNFTs != null) {
+        setNfts(fetchedNFTs);
       }
-      console.log("NFT Response: ", nftData);
     };
 
     fetchNFTInfo();
   }, []);
-
-  // useEffect(() => {
-  //   const fetchAuction = async () => {
-  //     try {
-  //       const auctionNftsData = await getAllAuctionNFTs();
-
-  //       if (auctionNftData != null) {
-  //         setAuctionNftData(auctionNftsData);
-  //       }
-  //     } catch (error: any) {
-  //       setErrors(error.message);
-  //       setLoading(false);
-  //     }
-  //   };
-
-  //   fetchAuction();
-  //   setLoading(false);
-  // }, []);
 
   const fetchAuctionData = async (auctionId: number) => {
     try {
@@ -129,8 +74,7 @@ const BidderCarousel = () => {
 
   useEffect(() => {
     console.log("End Auction from CustomBidModal", endAuction);
-
-  }, [endAuction])
+  }, [endAuction]);
 
   useEffect(() => {
     if (isSocketConnected && socket) {
@@ -141,24 +85,28 @@ const BidderCarousel = () => {
 
       socket.on("blockchain:auctionCreated", (data) => {
         console.log("New auction created:", data);
-        // Update auction data in your state
         toast.success(`New auction created with ID: ${data.auctionId}`);
-        // Refresh auction data
-        // fetchAuctionData(data.auctionId);
       });
 
       socket.on("blockchain:bidPlaced", (data) => {
         console.log("New bid placed:", data);
-        setCurrentBid(data.highestBid);
-        setHighestBidder(data.highestBidder);
+        console.log("Place BId Listen Data:", data);
+        const current_bid = data.highestBid;
+        const total_bids = data.totalBids;
 
+        setNfts((prevNfts) =>
+          prevNfts.map((nft) =>
+            nft.tokenId === data.tokenId
+              ? { ...nft, current_bid, total_bids }
+              : nft
+          )
+        );
         toast.success(
           `New bid placed: ${data.highestBid} by ${data.highestBidder.slice(
             0,
             6
           )}...`
         );
-        fetchAuctionData(data.auctionId);
         setLoading(false);
         setIsCustomBidModalOpen(false);
       });
@@ -211,39 +159,22 @@ const BidderCarousel = () => {
   // };
 
   // // Pin Item
-  // const togglePin = (auctionId: number, groupId: number) => {
-  //   setAuctionAssets((prevAssets) =>
-  //     prevAssets.map((auction) =>
-  //       auction.auctionId === auctionId
-  //         ? {
-  //             ...auction,
-  //             groups: auction.groups.map((group) =>
-  //               group.groupId === groupId
-  //                 ? { ...group, pinned: !group.pinned }
-  //                 : group
-  //             ),
-  //           }
-  //         : auction
-  //     )
-  //   );
-  // };
+  const togglePin = (nftId: string, groupId: number) => {};
 
   const handleClickBidNow = (
     currentBid: number,
     auctionId: number,
     endTime: string,
-    totalBids: number
+    totalBids: number,
+    assets: NFTAsset[]
   ) => {
     setCurrentBidPrice(currentBid);
     setSelectedAuctionId(auctionId);
     setIsAuctionModalOpen(true);
     setEndTime(endTime);
     setTotalBids(totalBids);
+    setNftAssets(assets);
   };
-
-  useEffect(() => {
-    console.log("endtime", endtime);
-  }, [endtime]);
 
   const handleClickBuyNow = async (
     saleId: number,
@@ -282,7 +213,6 @@ const BidderCarousel = () => {
   ) => {
     // try {
     //   const result = await endAuction(auctionId, finalMetadataURI);
-
     //   if (result.success) {
     //     toast.success("Auction ended successfully!");
     //   } else {
@@ -322,6 +252,7 @@ const BidderCarousel = () => {
             <AuctionItemDetailCard
               // selectedAuctionId={selectedAuctionId}
               currentBidPrice={currentBidPrice}
+              nftAssets={nftAssets}
               // endtime={endtime}
               // totalBids={totalBids}
               onClose={handleCloseAuctionModal}
@@ -342,8 +273,8 @@ const BidderCarousel = () => {
               priceUnit={priceUnit}
               // setLoading={setLoading}
               setEndAuction={setEndAuction}
+              setIsCustomBidModalOpen={setIsCustomBidModalOpen}
               onClose={handleCloseCustomBidModal}
-
             />
           </div>
         </div>
@@ -355,21 +286,21 @@ const BidderCarousel = () => {
           transform: `translateX(-${currentIndex * 100}%)`,
         }}
       >
-        {nfts.map((auction_nft) => (
+        {nfts.map((auction_nft, index) => (
           <div
-            key={auction_nft?.nft?.id}
+            key={auction_nft.nft[0].id || index}
             className="flex flex-col md:flex-row gap-4 mt-4"
           >
             <div className="w-[281px] h-[141px] relative bg-white rounded-2xl">
               {/* <button
-                  onClick={() => togglePin(auction.auctionId, group.groupId)}
-                  title="Pin this item"
-                  className={`flex w-[28px] h-[28px] rounded-[500px] bg-gradient-to-r from-[#F2642310] to-[#FEE40310] absolute -top-2 right-0 justify-center items-center ${
-                    group.pinned ? "opacity-100" : "opacity-50"
-                  }`}
-                >
-                  <Image src={PinIcon} alt="Pin" width={16} height={16} />
-                </button> */}
+                onClick={() => togglePin(auction_nft.nft[0].id, index)}
+                title="Pin this item"
+                className={`flex w-[28px] h-[28px] rounded-[500px] bg-gradient-to-r from-[#F2642310] to-[#FEE40310] absolute -top-2 right-0 justify-center items-center ${
+                  group.pinned ? "opacity-100" : "opacity-50"
+                }`}
+              >
+                <Image src={PinIcon} alt="Pin" width={16} height={16} />
+              </button> */}
               <div className="flex flex-col gap-[21px] py-[19px] px-4">
                 <div className="flex gap-3">
                   <Image
@@ -379,7 +310,7 @@ const BidderCarousel = () => {
                     height={32}
                   />
                   <div>
-                    <p className="text-base font-semibold leading-[21px]">
+                    {/* <p className="text-base font-semibold leading-[21px]">
                       Inception Video
                     </p>
                     <a
@@ -387,7 +318,12 @@ const BidderCarousel = () => {
                       className="text-xs font-normal leading-[18px] text-[#2700C1] underline decoration-2"
                     >
                       Standard Personal Right
-                    </a>
+                    </a> */}
+                    <p className="text-base font-medium leading-base text-black">
+                      {auction_nft?.nft?.[0]?.assets
+                        ?.map((asset) => asset.title)
+                        .join(" and ")}
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-center justify-center gap-[18px]">
@@ -409,9 +345,10 @@ const BidderCarousel = () => {
                             auction_nft?.currentBid ?? BigInt(0)
                           )
                         ),
-                        Number(auction_nft?.nft.tokenId),
+                        Number(auction_nft?.tokenId),
                         auction_nft?.endTime,
-                        auction_nft?.totalBids
+                        auction_nft?.totalBids,
+                        auction_nft?.nft?.[0]?.assets
                       )
                     }
                     className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"

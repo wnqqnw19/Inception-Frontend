@@ -1,6 +1,5 @@
 import axios from "@/api/axios";
 import { ethers } from "ethers";
-import { DateTime } from "luxon";
 
 import { connectWallet, getContract, getSigner } from "@/utils/contract";
 
