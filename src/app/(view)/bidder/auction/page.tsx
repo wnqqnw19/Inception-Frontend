@@ -64,6 +64,8 @@ export default function BidderViewpage() {
   const [auctionStart, setAuctionStart] = useState(false);
   const [auction, setAuction] = useState<AuctionNfts | null>(null);
 
+  const [auctionEnd, setAuctionEnd] = useState(false);
+
   const [startDate, setStartDate] = useState();
   const [startTime, setStartTime] = useState();
   const [timezone, setTimezone] = useState();
@@ -72,6 +74,10 @@ export default function BidderViewpage() {
     const creator_name = localStorage.getItem("creator_name") || "";
     setCreatorName(creator_name);
   }, []);
+
+  useEffect(() => {
+    console.log("Auction End:", auctionEnd);
+  }, [auctionEnd]);
 
   // Get Auction Start Date Info
   useEffect(() => {
@@ -221,7 +227,12 @@ export default function BidderViewpage() {
                             {!isHiddenShowBtn && (
                               <button
                                 onClick={handleShowLive}
-                                className="w-[200px] h-[60px] bg-[#323233] text-white text-xl font-medium rounded-2xl"
+                                disabled={auctionEnd}
+                                className={`w-[200px] h-[60px] bg-[#323233] text-white text-xl font-medium rounded-2xl ${
+                                  auctionEnd
+                                    ? "bg-gray-500 cursor-not-allowed"
+                                    : "bg-red-500 hover:bg-red-600"
+                                }`}
                               >
                                 Show Live
                               </button>
@@ -234,7 +245,7 @@ export default function BidderViewpage() {
                               />
                             )}
                           </div>
-                          <BidderCarousel />
+                          <BidderCarousel setAuctionEnd={setAuctionEnd} />
                         </div>
 
                         <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
