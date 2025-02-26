@@ -25,6 +25,8 @@ export const EndAuctionModal = ({
   const [isEditing, setIsEditing] = useState(false);
   const [title, setTitle] = useState<string>("");
   const [loading, setLoading] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
+  const [isTransfering, setIsTransfering] = useState(false);
 
   useEffect(() => {
     const fetchAuctionNft = async () => {
@@ -84,6 +86,7 @@ export const EndAuctionModal = ({
       const IpfsHash = await uploadToPinata(metadata, ipfsName);
       setLoading(false);
       setIsEditing(false);
+      setIsSaved(true);
       console.log("Data pinned to IPFS:", IpfsHash);
       alert(`Data successfully uploaded to IPFS: ${IpfsHash}`);
     } catch (error) {
@@ -277,9 +280,14 @@ export const EndAuctionModal = ({
                     Edit
                   </button>
                 )}
-                <button className="flex justify-center items-center gap-3 bg-gradient-to-r from-[#F26423] to-[#FEE403] text-white w-[180px] h-[53px] py-4 px-8 rounded-full text-base font-bold">
+                <button
+                  disabled={!isSaved}
+                  className={`flex justify-center items-center gap-3 bg-gradient-to-r from-[#F26423] to-[#FEE403] text-white w-[180px] h-[53px] py-4 px-8 rounded-full text-base font-bold ${
+                    !isSaved ? "opacity-50 cursor-not-allowed" : ""
+                  }`}
+                >
                   Transfer
-                  {true && (
+                  {isTransfering && (
                     <svg
                       className="animate-spin -ml-1 h-5 w-5 text-white"
                       xmlns="http://www.w3.org/2000/svg"
