@@ -46,36 +46,36 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   const [nfts, setNfts] = useState<AuctionNFT[]>([]);
   const [endedNftTokenId, SetEndedNftTokenId] = useState("71");
 
-  useEffect(() => {
-    const fetchNFTInfo = async () => {
-      const fetchedNFTs = await getNFTsForBidder();
+  // useEffect(() => {
+  //   const fetchNFTInfo = async () => {
+  //     const fetchedNFTs = await getNFTsForBidder();
 
-      if (fetchedNFTs != null) {
-        setNfts(fetchedNFTs);
-      }
-    };
-    fetchNFTInfo();
-  }, []);
+  //     if (fetchedNFTs != null) {
+  //       setNfts(fetchedNFTs);
+  //     }
+  //   };
+  //   fetchNFTInfo();
+  // }, []);
 
-  useEffect(() => {
-    const checkEndAuction = () => {
-      if (!nfts || nfts.length === 0) {
-        return;
-      }
+  // useEffect(() => {
+  //   const checkEndAuction = () => {
+  //     if (!nfts || nfts.length === 0) {
+  //       return;
+  //     }
 
-      const endtime = new Date(nfts[0].endTime);
-      const now = new Date();
-      const remainingTime = endtime.getTime() - now.getTime();
+  //     const endtime = new Date(nfts[0].endTime);
+  //     const now = new Date();
+  //     const remainingTime = endtime.getTime() - now.getTime();
 
-      if (remainingTime < 0) {
-        setEndAuction(true);
-        setAuctionEnd(true);
-      }
-    };
+  //     if (remainingTime < 0) {
+  //       setEndAuction(true);
+  //       setAuctionEnd(true);
+  //     }
+  //   };
 
-    const interval = setInterval(checkEndAuction, 1000);
-    return () => clearInterval(interval);
-  }, [nfts]);
+  //   const interval = setInterval(checkEndAuction, 1000);
+  //   return () => clearInterval(interval);
+  // }, [nfts]);
 
   useEffect(() => {
     if (endAuction) {
@@ -223,19 +223,19 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
 
   return (
     <>
-      {endAuction ? (
+      {true ? (
         <>
           <div className="flex justify-center items-center mt-10">
             <p className="text-xl font-bold">
               Auction ended! No NFT For Auction
             </p>
           </div>
-          {isShowEndAuctionModal && (
+          {true && (
             <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
               <div className="bg-white max-md mx-auto rounded-lg relative">
                 <EndAuctionModal
                   // auctionId={endedNftTokenId}
-                  auctionId="71"
+                  auctionId="74"
                   onClose={handleCloseEndAuctionModal}
                 />
               </div>

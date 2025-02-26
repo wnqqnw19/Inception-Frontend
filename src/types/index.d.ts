@@ -157,8 +157,8 @@ interface NFTRoyalty {
   id: string;
   creator: string;
   inception: string;
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface NFTAsset {
@@ -174,29 +174,30 @@ export interface NFTAsset {
   transferrability: string;
   license: string;
   copyright: string;
-  royaltyId: string;
+  royaltyId?: string;
+  royalty?: NFTRoyalty;
   createdAt: string;
-  updatedAt: string;
-  nFTRoyalty: NFTRoyalty;
+  updatedAt?: string;
+  nFTRoyalty?: NFTRoyalty;
 }
 
 interface Wallet {
   id: string;
-  additionalMetadataId: string;
+  additionalMetadataId?: string;
   address: string;
   percentage: string;
-  createdAt: string;
-  updatedAt: string;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 interface AdditionalMetadata {
   id: string;
-  nftId: string;
-  videoType: number;
-  contentType: string;
-  subContent: string[];
-  createdAt: string;
-  updatedAt: string;
+  nftId: string?;
+  videoType: number?;
+  contentType: string?;
+  subContent: string[]?;
+  createdAt: string?;
+  updatedAt: string?;
   wallets: Wallet[];
 }
 
@@ -238,4 +239,13 @@ export interface AuctionNFT {
   endedAt: string | null;
   nft: NFTItem;
   bids: any[]; 
+}
+
+export interface AuctionNFTById {
+  id: string;
+  title: string;
+  description: string;
+  assets: NFTAsset[];
+  additionalMetadata: AdditionalMetadata;
+  wallets: Wallet[];
 }

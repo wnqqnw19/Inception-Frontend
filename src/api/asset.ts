@@ -131,8 +131,6 @@ export const getAuctionNFTById = async (tokenId: string) => {
     }
 
     const data = await response.json();
-    console.log("Get Auction NFT By Id: ", data.data);
-
     return data.data;
   } catch (error: any) {
     console.log("Failed to fetch auction:", error.message || error);
