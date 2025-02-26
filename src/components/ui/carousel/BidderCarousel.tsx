@@ -44,22 +44,22 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   const [errors, setErrors] = useState<string | null>(null);
 
   const [nfts, setNfts] = useState<AuctionNFT[]>([]);
-  const [endedNftTokenId, SetEndedNftTokenId] = useState("71");
+  const [endedNftTokenId, SetEndedNftTokenId] = useState("");
 
-  // useEffect(() => {
-  //   const fetchNFTInfo = async () => {
-  //     const fetchedNFTs = await getNFTsForBidder();
+  useEffect(() => {
+    const fetchNFTInfo = async () => {
+      const fetchedNFTs = await getNFTsForBidder();
 
-  //     if (fetchedNFTs != null) {
-  //       setNfts(fetchedNFTs);
-  //     }
-  //   };
-  //   fetchNFTInfo();
-  // }, []);
+      if (fetchedNFTs != null) {
+        setNfts(fetchedNFTs);
+      }
+    };
+    fetchNFTInfo();
+  }, []);
 
   // useEffect(() => {
   //   const checkEndAuction = () => {
-  //     if (!nfts || nfts.length === 0) {
+  //     if (!nfts || nfts.length === 0 || !nfts[0].endTime) {
   //       return;
   //     }
 
@@ -67,7 +67,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   //     const now = new Date();
   //     const remainingTime = endtime.getTime() - now.getTime();
 
-  //     if (remainingTime < 0) {
+  //     if (remainingTime < 0 && !endAuction) {
   //       setEndAuction(true);
   //       setAuctionEnd(true);
   //     }
@@ -75,7 +75,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
 
   //   const interval = setInterval(checkEndAuction, 1000);
   //   return () => clearInterval(interval);
-  // }, [nfts]);
+  // }, [nfts, endAuction]);
 
   useEffect(() => {
     if (endAuction) {
@@ -204,26 +204,9 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
     setIsShowEndAuctionModal(false);
   };
 
-  const handleEndAuction = async (
-    auctionId: number,
-    finalMetadataURI: string
-  ) => {
-    try {
-      const result = await endNFTAuction(auctionId, finalMetadataURI);
-      if (result.success) {
-        toast.success("Auction ended successfully!");
-      } else {
-        toast.error(result.message);
-      }
-    } catch (error: any) {
-      console.error("Error in handleEndAuction", error);
-      toast.error("Failed to end the auction");
-    }
-  };
-
   return (
     <>
-      {true ? (
+      {endAuction ? (
         <>
           <div className="flex justify-center items-center mt-10">
             <p className="text-xl font-bold">
@@ -234,8 +217,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
             <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
               <div className="bg-white max-md mx-auto rounded-lg relative">
                 <EndAuctionModal
-                  // auctionId={endedNftTokenId}
-                  auctionId="74"
+                  auction_id={endedNftTokenId}
                   onClose={handleCloseEndAuctionModal}
                 />
               </div>
