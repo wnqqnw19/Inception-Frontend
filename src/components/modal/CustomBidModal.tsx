@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/bidder/modal-cancel.svg";
 import DocumentIcon from "@/assets/images/bidder/document.svg";
-import { checkWalletBalance, placeBid } from "@/services/auctionService";
+import { checkWalletBalance, placeNFTBid } from "@/services/auctionService";
 
 interface CustomBidModalProps {
   onClose: () => void;
@@ -47,6 +47,8 @@ const CustomBidModal = ({
   const [minutesLeft, setMinutesLeft] = useState<number>(0);
   const [secondsLeft, setSecondsLeft] = useState<number>(0);
 
+  const [remaingTime, setRemainingTime] = useState<number>();
+
   const [loading, setLoading] = useState(false);
   const [userBalance, setUserBalance] = useState<number>(0);
   const [currentBid, setCurrentBid] = useState<number>(0);
@@ -57,22 +59,19 @@ const CustomBidModal = ({
 
   useEffect(() => {
     const endTime = new Date(endtime);
-
-    console.log("end time in customBidModal", endTime);
-
     const updateTimeLeft = () => {
       const now = new Date();
-      const remainingTime = endTime.getTime() - now.getTime();
+      const remaining_time = endTime.getTime() - now.getTime();
 
-      if (remainingTime > 0) {
-        const days = Math.floor(remainingTime / (1000 * 60 * 60 * 24));
+      if (remaining_time > 0) {
+        const days = Math.floor(remaining_time / (1000 * 60 * 60 * 24));
         const hours = Math.floor(
-          (remainingTime % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
+          (remaining_time % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)
         );
         const minutes = Math.floor(
-          (remainingTime % (1000 * 60 * 60)) / (1000 * 60)
+          (remaining_time % (1000 * 60 * 60)) / (1000 * 60)
         );
-        const seconds = Math.floor((remainingTime % (1000 * 60)) / 1000);
+        const seconds = Math.floor((remaining_time % (1000 * 60)) / 1000);
 
         setDaysLeft(days);
         setHoursLeft(hours);
@@ -80,23 +79,26 @@ const CustomBidModal = ({
         setSecondsLeft(seconds);
 
         const formattedTime = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+        setRemainingTime(remaining_time);
         setTimeLeft(formattedTime);
       } else {
         setTimeLeft("Auction ended");
+        setEndAuction(true);
         clearInterval(interval);
       }
     };
     updateTimeLeft();
-    
+
     const interval = setInterval(updateTimeLeft, 1000);
     return () => clearInterval(interval);
   }, []);
 
   useEffect(() => {
-    if (Number(timeLeft) === 0) {
+    if (remaingTime === 0) {
       setEndAuction(true);
     }
-  }, [timeLeft]);
+  }, [remaingTime]);
+
   useEffect(() => {
     setCurrentBid(currentBidPrice);
   }, [currentBidPrice]);
@@ -154,7 +156,7 @@ const CustomBidModal = ({
         setInsufficientFunds(false);
         try {
           setLoading(true);
-          const response = await placeBid(selectedAuctionId, bidAmount);
+          const response = await placeNFTBid(selectedAuctionId, bidAmount);
 
           if (response) {
             setLoading(false);
