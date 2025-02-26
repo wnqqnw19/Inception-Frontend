@@ -115,9 +115,10 @@ export const getAllAuctionNFTs = async () => {
   }
 };
 
-export const getAuctionById = async (id: number) => {
+export const getAuctionNFTById = async (tokenId: string) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/auction/${id}`, {
+    console.log("Token ID:", tokenId);
+    const response = await fetch(`${API_BASE_URL}/auction/NftTokenId/${tokenId}`, {
       method: "GET",
       headers: {
         "ngrok-skip-browser-warning": "69420",
@@ -128,8 +129,11 @@ export const getAuctionById = async (id: number) => {
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
     }
+
     const data = await response.json();
-    return data;
+    console.log("Get Auction NFT By Id: ", data.data);
+
+    return data.data;
   } catch (error: any) {
     console.log("Failed to fetch auction:", error.message || error);
     return null;

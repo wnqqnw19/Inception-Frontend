@@ -291,6 +291,10 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     []
   );
 
+  useEffect(() => {
+    console.log(formattedData);
+  }, [formattedData]);
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const { name, value } = e.target;
     setFormData((prevData) => ({

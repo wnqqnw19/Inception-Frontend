@@ -19,6 +19,7 @@ import { AuctionNfts } from "@/types/index";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { getAuctionStartInfo } from "@/services/auctionService";
+import { EndAuctionModal } from "@/components/modal/EndAuctionModal";
 
 const WalletConnectionButton = dynamic(
   () => import("@/components/ui/WalletConnectionButton"),
@@ -74,10 +75,6 @@ export default function BidderViewpage() {
     const creator_name = localStorage.getItem("creator_name") || "";
     setCreatorName(creator_name);
   }, []);
-
-  useEffect(() => {
-    console.log("Auction End:", auctionEnd);
-  }, [auctionEnd]);
 
   // Get Auction Start Date Info
   useEffect(() => {
@@ -163,6 +160,7 @@ export default function BidderViewpage() {
         </div>
       ) : (
         <>
+          {/* <EndAuctionModal auctionId="71" onClose={() => {}} /> */}
           {isAuctionExist ? (
             <Suspense
               fallback={

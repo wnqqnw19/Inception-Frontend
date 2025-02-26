@@ -217,10 +217,8 @@ export const createNFTForAuction = async (
 };
 
 // Place Bid
-export const placeBid = async (auctionId: number, bidAmount: string) => {
+export const placeNFTBid = async (auctionId: number, bidAmount: string) => {
   try {
-    console.log("Bid Amount in auctionService.ts:", bidAmount);
-    console.log("auction Id in auctionService.ts:", auctionId);
     const { provider } = await connectWallet();
     const signer = await getSigner(provider);
     const contract = await getContract(provider).connect(signer);
@@ -239,7 +237,7 @@ export const placeBid = async (auctionId: number, bidAmount: string) => {
 };
 
 // End Auction
-export const endAuction = async (
+export const endNFTAuction = async (
   auctionId: number,
   finalMetadataURI: string
 ): Promise<EndAuctionResponse> => {
