@@ -6,9 +6,11 @@ import { getAuctionNFTById } from "@/api/asset";
 import { AuctionNFTById } from "@/types";
 import { CustomSpinner } from "../ui/CustomSpinner";
 import { uploadToPinata } from "@/utils/pinata";
+import { endNFTAuction } from "@/services/auctionService";
+import { toast } from "react-toastify";
 
 interface EndAuctionModalProps {
-  auctionId: string;
+  auction_id: string;
   onClose: () => void;
 }
 const capitalizeFirstLetter = (text: string) => {
@@ -17,7 +19,7 @@ const capitalizeFirstLetter = (text: string) => {
 };
 
 export const EndAuctionModal = ({
-  auctionId,
+  auction_id,
   onClose,
 }: EndAuctionModalProps) => {
   const [auctionNft, setAuctionNft] = useState<AuctionNFTById>();
@@ -27,15 +29,20 @@ export const EndAuctionModal = ({
   const [loading, setLoading] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
   const [isTransfering, setIsTransfering] = useState(false);
+  const [ipfsHash, setIpfsHash] = useState<string>("");
 
   useEffect(() => {
     const fetchAuctionNft = async () => {
-      const auctionNftById = await getAuctionNFTById(auctionId);
+      const auctionNftById = await getAuctionNFTById(auction_id);
       setAuctionNft(auctionNftById);
     };
 
     fetchAuctionNft();
-  }, [auctionId]);
+  }, [auction_id]);
+
+  useEffect(() => {
+    console.log(auctionNft);
+  }, [auctionNft]);
 
   const handleEditClick = (title: string) => {
     setIsEditing(true);
@@ -81,9 +88,11 @@ export const EndAuctionModal = ({
       assets: auctionNft?.assets.map(cleanAssetData),
     };
     try {
-      const ipfsName = `auction_${auctionId}_metadata_${new Date().toISOString()}.json`;
+      const ipfsName = `auction_${auction_id}_metadata_${new Date().toISOString()}.json`;
 
       const IpfsHash = await uploadToPinata(metadata, ipfsName);
+      setIpfsHash(IpfsHash);
+
       setLoading(false);
       setIsEditing(false);
       setIsSaved(true);
@@ -93,6 +102,29 @@ export const EndAuctionModal = ({
       console.error("Error saving auction data to IPFS", error);
       alert("Failed to upload data to IPFS");
     }
+  };
+
+  const handleTransferClick = async () => {
+    if (!ipfsHash) {
+      console.error("Please upload data to IPFS first");
+      return;
+    }
+    const finalMetadataURI = `https://ipfs.io/ipfs/${ipfsHash}`;
+    console.log("Transfer metadata link:", finalMetadataURI);
+
+    try {
+      const auctionId = Number(auction_id);
+      const result = await endNFTAuction(auctionId, finalMetadataURI);
+      if (result.success) {
+        toast.success("Auction ended successfully!");
+      } else {
+        toast.error(result.message);
+      }
+    } catch (error: any) {
+      console.error("Error in handleEndAuction", error);
+      toast.error("Failed to end the auction");
+    }
+    onClose();
   };
 
   return (
@@ -282,6 +314,7 @@ export const EndAuctionModal = ({
                 )}
                 <button
                   disabled={!isSaved}
+                  onClick={handleTransferClick}
                   className={`flex justify-center items-center gap-3 bg-gradient-to-r from-[#F26423] to-[#FEE403] text-white w-[180px] h-[53px] py-4 px-8 rounded-full text-base font-bold ${
                     !isSaved ? "opacity-50 cursor-not-allowed" : ""
                   }`}
