@@ -3,17 +3,28 @@ import { useState } from "react";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/bidder/modal-cancel.svg";
 import { getAuctionNFTById } from "@/api/asset";
-import { AuctionNFT } from "@/types";
+import { AuctionNFTById } from "@/types";
+import { CustomSpinner } from "../ui/CustomSpinner";
+import { uploadToPinata } from "@/utils/pinata";
 
 interface EndAuctionModalProps {
   auctionId: string;
   onClose: () => void;
 }
+const capitalizeFirstLetter = (text: string) => {
+  if (!text) return text;
+  return text.charAt(0).toUpperCase() + text.slice(1);
+};
+
 export const EndAuctionModal = ({
   auctionId,
   onClose,
 }: EndAuctionModalProps) => {
-  const [auctionNft, setAuctionNft] = useState<AuctionNFT[]>([]);
+  const [auctionNft, setAuctionNft] = useState<AuctionNFTById>();
+
+  const [isEditing, setIsEditing] = useState(false);
+  const [title, setTitle] = useState<string>("");
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     const fetchAuctionNft = async () => {
@@ -23,6 +34,63 @@ export const EndAuctionModal = ({
 
     fetchAuctionNft();
   }, [auctionId]);
+
+  const handleEditClick = (title: string) => {
+    setIsEditing(true);
+    setTitle(title);
+  };
+
+  const handleSaveClick = async () => {
+    setLoading(true);
+
+    const cleanAssetData = (asset: any) => {
+      const cleanedAsset: any = { ...asset };
+      delete cleanedAsset.id;
+
+      if (cleanedAsset.royalty) {
+        delete cleanedAsset.royalty.id;
+        Object.keys(cleanedAsset.royalty).forEach((key) => {
+          if (
+            cleanedAsset.royalty[key] === null ||
+            cleanedAsset.royalty[key] === "" ||
+            cleanedAsset.royalty[key] === undefined
+          ) {
+            delete cleanedAsset.royalty[key];
+          }
+        });
+      }
+
+      Object.keys(cleanedAsset).forEach((key) => {
+        if (
+          cleanedAsset[key] === null ||
+          cleanedAsset[key] === "" ||
+          cleanedAsset[key] === undefined
+        ) {
+          delete cleanedAsset[key];
+        }
+      });
+
+      return cleanedAsset;
+    };
+
+    const metadata = {
+      title: title,
+      description: auctionNft?.description,
+      assets: auctionNft?.assets.map(cleanAssetData),
+    };
+    try {
+      const ipfsName = `auction_${auctionId}_metadata_${new Date().toISOString()}.json`;
+
+      const IpfsHash = await uploadToPinata(metadata, ipfsName);
+      setLoading(false);
+      setIsEditing(false);
+      console.log("Data pinned to IPFS:", IpfsHash);
+      alert(`Data successfully uploaded to IPFS: ${IpfsHash}`);
+    } catch (error) {
+      console.error("Error saving auction data to IPFS", error);
+      alert("Failed to upload data to IPFS");
+    }
+  };
 
   return (
     <>
@@ -47,113 +115,169 @@ export const EndAuctionModal = ({
               </h2>
             </div>
 
-            <div className="flex flex-col gap-5">
-              <div className="flex flex-col gap-2 divide-y divide-gray">
-                <div className="text-black flex flex-row gap-3 pt-2 pb-1">
-                  <label className="text-base font-bold min-w-[150px]">
-                    Name:
-                  </label>
-                  <p className="text-base max-w-[500px]">
-                    {" "}
-                    [Name of Artwork/song given after auction] by [Asset Creator
-                    NAME FROM SIGNUP]
-                  </p>
-                </div>
+            <div className="flex flex-col gap-5 min-w-[700px] min-h-[500px] justify-between">
+              {auctionNft ? (
+                <div className="flex flex-col gap-2 divide-y divide-gray">
+                  <div className="text-black flex flex-row gap-3 pt-2 pb-1 h-[55px] items-center">
+                    <label className="text-base font-bold min-w-[150px]">
+                      Title:
+                    </label>
+                    {isEditing ? (
+                      <input
+                        type="text"
+                        value={title}
+                        onChange={(e) => setTitle(e.target.value)}
+                        className="text-base max-w-[500px] w-full py-2 px-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      />
+                    ) : (
+                      <p className="text-base max-w-[500px]">
+                        {auctionNft.title}
+                      </p>
+                    )}
+                  </div>
 
-                <div className="text-black flex flex-row gap-3 pt-2 pb-1">
-                  <label className="text-base font-bold min-w-[150px]">
-                    Description:
-                  </label>
-                  <p className="text-base max-w-[500px]">
-                    A unique Spark capturing the live [category e.g., Art] video
-                    by [Asset Creator NAME FROM SIGNUP] on [Date Video/Auction
-                    Started]
-                  </p>
-                </div>
+                  <div className="text-black flex flex-row gap-3 pt-2 pb-1">
+                    <label className="text-base font-bold min-w-[150px]">
+                      Description:
+                    </label>
+                    <p className="text-base max-w-[500px]">
+                      {auctionNft?.description}
+                    </p>
+                  </div>
 
-                <div className="text-black flex flex-row gap-3 pt-2 pb-1">
-                  <label className="text-base font-bold min-w-[150px]">
-                    Image:
-                  </label>
-                  <p className="text-base max-w-[500px]">
-                    [image associated with the user's inceptionlive.com account]
-                  </p>
-                </div>
+                  {auctionNft.assets.map((asset, index) => (
+                    <div key={index}>
+                      <div className="text-black flex flex-row gap-3 pt-2 pb-1">
+                        <label className="text-base font-bold min-w-[150px]">
+                          {capitalizeFirstLetter(asset.type)} URL:
+                        </label>
+                        <p className="text-base max-w-[500px]">{asset.url}</p>
+                      </div>
 
-                <div className="text-black flex flex-row gap-3 pt-2 pb-1">
-                  <label className="text-base font-bold min-w-[150px]">
-                    File:
-                  </label>
-                  <p className="text-base max-w-[500px]">
-                    [.mp4 wherever it is stored IPFS?]
-                  </p>
-                </div>
+                      {asset.exclusivity && (
+                        <div className="text-black flex flex-row gap-3 pt-2 pb-1">
+                          <label className="text-base font-bold min-w-[150px]">
+                            Exclusivity:
+                          </label>
+                          <p className="text-base max-w-[500px]">
+                            {asset.exclusivity}
+                          </p>
+                        </div>
+                      )}
 
-                <div className="text-black flex flex-row gap-3 pt-2 pb-1">
-                  <label className="text-base font-bold min-w-[150px]">
-                    Exclusivity:
-                  </label>
-                  <p className="text-base max-w-[500px]">
-                    [Non-exclusive(Exclusive if limited or just 1)] (fromsetup)
-                  </p>
-                </div>
+                      {asset.transferType && (
+                        <div className="text-black flex flex-row gap-3 pt-2 pb-1">
+                          <label className="text-base font-bold min-w-[150px]">
+                            Transfer Type:
+                          </label>
+                          <p className="text-base max-w-[500px]">
+                            {asset.transferType}
+                          </p>
+                        </div>
+                      )}
 
-                <div className="text-black flex flex-row gap-3 pt-2 pb-1">
-                  <label className="text-base font-bold min-w-[150px]">
-                    Transfer Type:
-                  </label>
-                  <p className="text-base max-w-[500px]">
-                    License (fixed for this asset type)
-                  </p>
-                </div>
+                      {asset.duration && (
+                        <div className="text-black flex flex-row gap-3 pt-2 pb-1">
+                          <label className="text-base font-bold min-w-[150px]">
+                            Duration:
+                          </label>
+                          <p className="text-base max-w-[500px]">
+                            {asset.duration}
+                          </p>
+                        </div>
+                      )}
 
-                <div className="text-black flex flex-row gap-3 pt-2 pb-1">
-                  <label className="text-base font-bold min-w-[150px]">
-                    Duration:
-                  </label>
-                  <p className="text-base max-w-[500px]">
-                    Unlimited (fixed for this asset type)
-                  </p>
-                </div>
+                      {asset.geography && (
+                        <div className="text-black flex flex-row gap-3 pt-2 pb-1">
+                          <label className="text-base font-bold min-w-[150px]">
+                            Geography:
+                          </label>
+                          <p className="text-base max-w-[500px]">
+                            {asset.geography}
+                          </p>
+                        </div>
+                      )}
 
-                <div className="text-black flex flex-row gap-3 pt-2 pb-1">
-                  <label className="text-base font-bold min-w-[150px]">
-                    Geography:
-                  </label>
-                  <p className="text-base max-w-[500px]">
-                    Worldwide (fixed for this asset type)
-                  </p>
-                </div>
+                      {asset.transferrability && (
+                        <div className="text-black flex flex-row gap-3 pt-2 pb-1">
+                          <label className="text-base font-bold min-w-[150px]">
+                            Transferability:
+                          </label>
+                          <p className="text-base max-w-[500px]">
+                            {asset.transferrability}
+                          </p>
+                        </div>
+                      )}
 
-                <div className="text-black flex flex-row gap-3 pt-2 pb-1">
-                  <label className="text-base font-bold min-w-[150px]">
-                    Transferability:
-                  </label>
-                  <p className="text-base max-w-[500px]">
-                    Yes (fixed for this asset type)
-                  </p>
+                      {asset.exclusivity.includes("Non-Exclusive") && (
+                        <div className="text-black flex flex-row gap-3 pt-2 pb-1">
+                          <label className="text-base font-bold min-w-[150px]">
+                            Template:
+                          </label>
+                          <p className="text-base max-w-[500px]">
+                            Spark Non-Exclusive License v.1 (with IPFS link)
+                          </p>
+                        </div>
+                      )}
+                      {asset?.royalty && (
+                        <div className="text-black flex flex-row gap-3 pt-2 pb-1">
+                          <label className="text-base font-bold min-w-[150px]">
+                            Royalty:
+                          </label>
+                          <p className="text-base max-w-[500px]">
+                            Creator: {asset.royalty.creator}, &nbsp; &nbsp;
+                            Inception: {asset.royalty.inception}
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  ))}
                 </div>
-
-                <div className="text-black flex flex-row gap-3 pt-2 pb-1">
-                  <label className="text-base font-bold min-w-[150px]">
-                    Template:
-                  </label>
-                  <p className="text-base max-w-[500px]">
-                    Spark Non-Exclusive License v.1 (with IPFS link) (fixed for
-                    this asset type)
-                  </p>
+              ) : (
+                <div className="w-full md:h-[450px] bg-white flex items-center justify-center">
+                  <CustomSpinner />
                 </div>
+              )}
 
-                <div className="text-black flex flex-row gap-3 pt-2 pb-1">
-                  <label className="text-base font-bold min-w-[150px]">
-                    Creator Royalties:
-                  </label>
-                  <p className="text-base max-w-[500px]">[5%]</p>
-                </div>
-              </div>
-
-              <div className="flex justify-end">
-                <button className="flex justify-center items-center gap-3 bg-gradient-to-r from-[#F26423] to-[#FEE403] text-white w-[216px] h-[53px] py-4 px-8 rounded-full text-base font-bold">
+              <div className="flex justify-end gap-3">
+                {isEditing ? (
+                  <button
+                    onClick={handleSaveClick}
+                    className="flex justify-center items-center gap-3 bg-gradient-to-r from-[#F26423] to-[#FEE403] text-white w-[180px] h-[53px] py-4 px-8 rounded-full text-base font-bold"
+                  >
+                    Save
+                    {loading && (
+                      <svg
+                        className="animate-spin -ml-1 h-5 w-5 text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle
+                          className="opacity-25"
+                          cx="12"
+                          cy="12"
+                          r="10"
+                          stroke="currentColor"
+                          strokeWidth="4"
+                        ></circle>
+                        <path
+                          className="opacity-75"
+                          fill="currentColor"
+                          d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                        ></path>
+                      </svg>
+                    )}
+                  </button>
+                ) : (
+                  <button
+                    onClick={() => handleEditClick(auctionNft?.title as string)}
+                    className="flex justify-center items-center gap-3 bg-gradient-to-r from-[#F26423] to-[#FEE403] text-white w-[180px] h-[53px] py-4 px-8 rounded-full text-base font-bold"
+                  >
+                    Edit
+                  </button>
+                )}
+                <button className="flex justify-center items-center gap-3 bg-gradient-to-r from-[#F26423] to-[#FEE403] text-white w-[180px] h-[53px] py-4 px-8 rounded-full text-base font-bold">
                   Transfer
                   {true && (
                     <svg
