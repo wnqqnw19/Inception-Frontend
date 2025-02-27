@@ -219,7 +219,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
             <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
               <div className="bg-white max-md mx-auto rounded-lg relative">
                 <EndAuctionModal
-                  auction_id={endedNftTokenId}
+                  auction_id={selectedAuctionId}
                   onClose={handleCloseEndAuctionModal}
                 />
               </div>

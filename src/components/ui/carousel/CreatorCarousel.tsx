@@ -8,12 +8,9 @@ import PinIcon from "@/assets/images/creator/pin.svg";
 import VideoIcon from "@/assets/images/creator/video.svg";
 import { AuctionNFT } from "@/types";
 import { ethers } from "ethers";
+import { getNFTsForCreator } from "@/api/asset";
 
-interface CreatorCarouselProps {
-  auctionNft: AuctionNFT[];
-}
-const CreatorAssetCarousel = ({ auctionNft }: CreatorCarouselProps) => {
-  console.log({ auctionNft });
+const CreatorAssetCarousel = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [auctionNftState, setAuctionNftState] = useState<AuctionNFT[]>([]);
   // const totalItems = auctionNft.reduce(
@@ -22,8 +19,20 @@ const CreatorAssetCarousel = ({ auctionNft }: CreatorCarouselProps) => {
   // );
 
   useEffect(() => {
-    setAuctionNftState(auctionNft);
-  }, [auctionNft]);
+    const fetchNFTInfo = async () => {
+      const fetchedNFTs = await getNFTsForCreator();
+
+      console.log(fetchedNFTs);
+      if (fetchedNFTs != null) {
+        setAuctionNftState(fetchedNFTs);
+      }
+    };
+    fetchNFTInfo();
+  }, []);
+
+  // useEffect(() => {
+  //   setAuctionNftState(auctionNft);
+  // }, [auctionNft]);
 
   const prevSlide = () => {
     // setCurrentIndex((prev) => (prev - 1 + totalItems) % totalItems);
@@ -93,7 +102,7 @@ const CreatorAssetCarousel = ({ auctionNft }: CreatorCarouselProps) => {
                   height={32}
                 />
                 <div>
-                  <p className="text-base font-semibold leading-[21px]">
+                  {/* <p className="text-base font-semibold leading-[21px]">
                     Inception Video
                   </p>
                   <a
@@ -101,12 +110,17 @@ const CreatorAssetCarousel = ({ auctionNft }: CreatorCarouselProps) => {
                     className="text-xs font-normal leading-[18px] text-[#2700C1] underline decoration-2"
                   >
                     Standard Personal Right
-                  </a>
+                  </a> */}
+                  <p className="text-base font-medium leading-base text-black">
+                    {auction_nft?.nft?.assets
+                      ?.map((asset) => asset.title)
+                      .join(" and ")}
+                  </p>
                 </div>
               </div>
               <div className="flex items-center gap-2">
                 <p className="font-semibold text-[30px] sm:text-[32px] leading-10 sm:leading-[42px]">
-                {ethers.formatEther(auction_nft?.minBid || "0")}
+                  {ethers.formatEther(auction_nft?.minBid || "0")}
                 </p>
                 {/* <p className="text-2xl font-medium">
                     {auction_nft.minBidUnit?.toLowerCase()}

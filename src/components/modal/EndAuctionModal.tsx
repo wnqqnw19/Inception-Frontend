@@ -10,7 +10,7 @@ import { endNFTAuction } from "@/services/auctionService";
 import { toast } from "react-toastify";
 
 interface EndAuctionModalProps {
-  auction_id: string;
+  auction_id: number;
   onClose: () => void;
 }
 const capitalizeFirstLetter = (text: string) => {
@@ -33,7 +33,7 @@ export const EndAuctionModal = ({
 
   useEffect(() => {
     const fetchAuctionNft = async () => {
-      const auctionNftById = await getAuctionNFTById(auction_id);
+      const auctionNftById = await getAuctionNFTById(auction_id.toString());
       setAuctionNft(auctionNftById);
     };
 

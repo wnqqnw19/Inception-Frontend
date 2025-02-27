@@ -105,20 +105,7 @@ export default function CreatorViewpage() {
     };
   }, [isSocketConnected, socket]);
 
-  useEffect(() => {
-    const fetchNFTInfo = async () => {
-      const fetchedNFTs = await getNFTsForCreator();
 
-      console.log(fetchedNFTs);
-      setNft(fetchedNFTs);
-
-      if (fetchedNFTs != null) {
-        setNft(fetchedNFTs);
-      }
-    };
-    setLoading(false);
-    fetchNFTInfo();
-  }, []);
 
   useEffect(() => {
     const fetchAssets = async () => {
@@ -353,7 +340,7 @@ export default function CreatorViewpage() {
                       </div>
 
                       <div className="flex flex-col md:flex-row gap-4 mt-4">
-                        <CreatorAssetCarousel auctionNft={nft} />
+                        <CreatorAssetCarousel />
                       </div>
                     </div>
 
