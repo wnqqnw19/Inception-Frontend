@@ -13,6 +13,7 @@ import {
 } from "@/services/auctionService";
 import { toast, ToastContainer } from "react-toastify";
 import { ethers } from "ethers";
+import { constrainedMemory } from "process";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -303,7 +304,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     }));
   };
 
-  const handleSubmit = async (): Promise<boolean> => {
+  const handleSaveOptionalListItem = async (): Promise<boolean> => {
     try {
       const response = await fetch(
         `${API_BASE_URL}/auction/saveOptionalListItem`,
@@ -331,6 +332,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
 
   const handleClickFinishBtn = async () => {
     setLoading(true);
+
     const { groups } = formattedData;
 
     if (!groups || groups.length === 0) {
@@ -340,7 +342,6 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     }
 
     const processedGroups = new Set();
-    console.log({ groupedNFTs });
     for (const group of groupedNFTs) {
       if (processedGroups.has(group.groupId)) {
         console.warn(`Skipping duplicate group: ${group.groupId}`);
@@ -424,7 +425,9 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
           );
 
           if (response.success) {
-            await new Promise((resolve) => setTimeout(resolve, 10000));
+            console.log("start timer : 00")
+            await new Promise((resolve) => setTimeout(resolve, 30000));
+            console.log("end timer : 30")
             const nftSavedResponse = await SaveNFTForAuction(nft);
 
             if (nftSavedResponse?.success) {
@@ -442,7 +445,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
       }
     }
 
-    await handleSubmit();
+    await handleSaveOptionalListItem();
 
     const response = await SaveAuctionAssets(formattedData);
 
@@ -473,7 +476,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
       <form
         onSubmit={(e) => {
           e.preventDefault();
-          handleSubmit();
+          handleSaveOptionalListItem();
         }}
         className="flex flex-col w-full sm:w-[400px] md:w-[610px] lg:w-[808px] mx-auto"
       >

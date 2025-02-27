@@ -1,4 +1,4 @@
-import axios, { AxiosResponse } from "axios";
+import axios from "axios";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 interface LoginOrRegisterParams {
@@ -57,9 +57,9 @@ export const loginOrRegister = async ({
       { headers: { "ngrok-skip-browser-warning": "69420" } }
     );
 
-    console.log(response);
     return {
       user: response.data.user,
+      token: response.data.token,
       userId: response.data.userId,
       isLoggedIn: response.data.isLoggedIn,
       isExistingUser: response.data.isExistingUser,
