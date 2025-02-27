@@ -18,6 +18,7 @@ import { EndAuctionModal } from "@/components/modal/EndAuctionModal";
 
 interface BidderCarouselProps {
   setAuctionEnd: (auctionEnd: boolean) => void;
+  setLoading?: (loading: boolean) => void;
 }
 
 const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
@@ -54,6 +55,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
         setNfts(fetchedNFTs);
       }
     };
+    setLoading(false);
     fetchNFTInfo();
   }, []);
 
