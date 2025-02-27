@@ -118,13 +118,16 @@ export const getAllAuctionNFTs = async () => {
 export const getAuctionNFTById = async (tokenId: string) => {
   try {
     console.log("Token ID:", tokenId);
-    const response = await fetch(`${API_BASE_URL}/auction/NftTokenId/${tokenId}`, {
-      method: "GET",
-      headers: {
-        "ngrok-skip-browser-warning": "69420",
-        "Content-Type": "application/json",
-      },
-    });
+    const response = await fetch(
+      `${API_BASE_URL}/auction/NftTokenId/${tokenId}`,
+      {
+        method: "GET",
+        headers: {
+          "ngrok-skip-browser-warning": "69420",
+          "Content-Type": "application/json",
+        },
+      }
+    );
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);
@@ -141,6 +144,27 @@ export const getAuctionNFTById = async (tokenId: string) => {
 export const getNFTsForBidder = async () => {
   try {
     const response = await fetch(`${API_BASE_URL}/auction/getNFTsForBidder`, {
+      method: "GET",
+      headers: {
+        "ngrok-skip-browser-warning": "69420",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.data;
+  } catch (error) {
+    console.error("fetching the start date:", error);
+    throw error;
+  }
+};
+
+export const getNFTsForCreator = async () => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/auction/getNFTsForCreator`, {
       method: "GET",
       headers: {
         "ngrok-skip-browser-warning": "69420",

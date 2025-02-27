@@ -238,7 +238,7 @@ export interface AuctionNFT {
   startedAt: string | null;
   endedAt: string | null;
   nft: NFTItem;
-  bids: any[]; 
+  bids?: any[]; 
 }
 
 export interface AuctionNFTById {

@@ -95,6 +95,10 @@ export default function BidderViewpage() {
     setLoading(false);
   }, []);
 
+  useEffect(() => {
+    console.log("loading", loading);
+  }, [loading]);
+
   // Set Auction Start Time
   useEffect(() => {
     if (startImmediately) {
@@ -160,7 +164,6 @@ export default function BidderViewpage() {
         </div>
       ) : (
         <>
-          {/* <EndAuctionModal auctionId="71" onClose={() => {}} /> */}
           {isAuctionExist ? (
             <Suspense
               fallback={

@@ -18,6 +18,7 @@ import { EndAuctionModal } from "@/components/modal/EndAuctionModal";
 
 interface BidderCarouselProps {
   setAuctionEnd: (auctionEnd: boolean) => void;
+  setLoading?: (loading: boolean) => void;
 }
 
 const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
@@ -54,6 +55,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
         setNfts(fetchedNFTs);
       }
     };
+    setLoading(false);
     fetchNFTInfo();
   }, []);
 
@@ -217,7 +219,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
             <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
               <div className="bg-white max-md mx-auto rounded-lg relative">
                 <EndAuctionModal
-                  auction_id={endedNftTokenId}
+                  auction_id={selectedAuctionId}
                   onClose={handleCloseEndAuctionModal}
                 />
               </div>

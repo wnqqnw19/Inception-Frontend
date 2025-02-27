@@ -9,11 +9,12 @@ import { endStream } from "@/services/streamService";
 import LiveRoom from "@/components/live-stream/creator/LiveRoom";
 import { Chat } from "@/components/chat/Chat";
 import { CustomSpinner } from "@/components/ui/CustomSpinner";
-import { getAssetForAuction } from "@/api/asset";
+import { getAssetForAuction, getNFTsForCreator } from "@/api/asset";
 import CustomToast from "@/components/ui/CustomToast";
 import toast from "react-hot-toast";
 import CreatorAssetCarousel from "@/components/ui/carousel/CreatorCarousel";
 import { useSocket } from "@/context/SocketContext";
+import { AuctionNFT, NFTAsset } from "@/types";
 
 interface newGroup {
   groupId: number;
@@ -66,6 +67,8 @@ export default function CreatorViewpage() {
     null
   );
 
+  const [nft, setNft] = useState<AuctionNFT[]>([]);
+
   const [textForUploadMedia, setTextForUploadMedia] = useState<string>(
     "Choose a media file to showcase to the buyer."
   );
@@ -101,6 +104,8 @@ export default function CreatorViewpage() {
       }
     };
   }, [isSocketConnected, socket]);
+
+
 
   useEffect(() => {
     const fetchAssets = async () => {
@@ -335,7 +340,7 @@ export default function CreatorViewpage() {
                       </div>
 
                       <div className="flex flex-col md:flex-row gap-4 mt-4">
-                        <CreatorAssetCarousel auctionAssets={auctionAssets} />
+                        <CreatorAssetCarousel />
                       </div>
                     </div>
 

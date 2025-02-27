@@ -12,13 +12,11 @@ import {
   setUserStatus,
 } from "@/redux/slices/authSlice";
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
-
 const AuthButton = () => {
   const dispatch = useDispatch();
   const router = useRouter();
   const { isConnected, provider, connect, logout, userInfo } = useWeb3Auth();
-  const { user, setUser } = useContext(UserContext);
+  const { setUser } = useContext(UserContext);
   const [isLogin, setIsLogin] = useState(false);
   const [initialized, setInitialized] = useState(false);
 
@@ -37,61 +35,25 @@ const AuthButton = () => {
           const walletAddress = await signer.getAddress();
           const user: any = await getUserStatus(walletAddress);
 
-          if (user?.isRegisteredUser) {
-            localStorage.setItem("walletAddress", walletAddress);
-            localStorage.setItem("token", user.token);
-            localStorage.setItem("userId", user.userId);
-            dispatch(setLoggedIn(true));
-            dispatch(
-              setUserStatus({
-                isExistingUser: true,
-              })
-            );
-            setInitialized(true);
-            setIsLogin(true);
-            router.push("/auction/create");
-          } else {
-            const {
-              data: { nonce },
-            } = await axios.post(
-              `${API_BASE_URL}/auth/request-nonce`,
-              {
-                walletAddress,
-              },
-              { headers: { "ngrok-skip-browser-warning": "69420" } }
-            );
-
-            const signature = await signer.signMessage(
-              `Sign this message to login: ${nonce}`
-            );
-
-            const {
-              data: { token, user },
-            } = await axios.post(
-              `${API_BASE_URL}/auth/verify-signature`,
-              {
-                walletAddress,
-                signature,
-              },
-              { headers: { "ngrok-skip-browser-warning": "69420" } }
-            );
-
+          if (!user?.isExistingUser) {
             dispatch(setLoading(true));
             setUser(user);
 
-            localStorage.setItem("token", token);
-            localStorage.setItem("username", name);
-            localStorage.setItem("walletAddress", walletAddress);
-            
             const userStatus = await loginOrRegister({
               name,
               email,
-              idToken: userInfo?.idToken || token,
+              idToken: idToken || "",
               profileImage,
               verifierId,
               walletAddress,
             });
-            
+
+            console.log("User Status", userStatus);
+            console.log("User Token:", userStatus.token);
+
+            localStorage.setItem("token", `${userStatus.token}`);
+            localStorage.setItem("username", name);
+            localStorage.setItem("walletAddress", walletAddress);
             localStorage.setItem("userId", userStatus.userId);
 
             if (userStatus.isLoggedIn) {
@@ -108,6 +70,21 @@ const AuthButton = () => {
             router.push("/auth/signup_type");
             dispatch(setLoading(false));
             setInitialized(true);
+          }
+
+          if (user?.isRegisteredUser) {
+            localStorage.setItem("walletAddress", walletAddress);
+            localStorage.setItem("token", user.token);
+            localStorage.setItem("userId", user.userId);
+            dispatch(setLoggedIn(true));
+            dispatch(
+              setUserStatus({
+                isExistingUser: true,
+              })
+            );
+            setInitialized(true);
+            setIsLogin(true);
+            router.push("/auction/create");
           }
         } catch (error) {
           console.error("Error initializing session:", error);
