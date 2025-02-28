@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 
 interface EndAuctionModalProps {
   auction_id: number;
+  setAuctionEnded: (ended: boolean) => void;
   onClose: () => void;
 }
 const capitalizeFirstLetter = (text: string) => {
@@ -21,6 +22,7 @@ const capitalizeFirstLetter = (text: string) => {
 export const EndAuctionModal = ({
   auction_id,
   onClose,
+  setAuctionEnded,
 }: EndAuctionModalProps) => {
   const [auctionNft, setAuctionNft] = useState<AuctionNFTById>();
 
@@ -116,6 +118,7 @@ export const EndAuctionModal = ({
       const auctionId = Number(auction_id);
       const result = await endNFTAuction(auctionId, finalMetadataURI);
       if (result.success) {
+        setAuctionEnded(true);
         toast.success("Auction ended successfully!");
       } else {
         toast.error(result.message);

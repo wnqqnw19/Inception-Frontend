@@ -22,6 +22,7 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
   const [selectedAuctionId, setSelectedAuctionId] = useState<number | null>(
     null
   );
+  const [auctionEnded, setAuctionEnded] = useState(false);
 
   useEffect(() => {
     const fetchNFTInfo = async () => {
@@ -61,8 +62,11 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
       }
     };
 
-    const interval = setInterval(checkEndAuction, 1000);
-    return () => clearInterval(interval);
+    if (!auctionEnded) {
+      setShowFinalizeMetadataMoal(false);
+      const interval = setInterval(checkEndAuction, 1000);
+      return () => clearInterval(interval);
+    }
   }, [auctionNfts]);
 
   const handleCloseEndAuctionModal = () => {
@@ -77,6 +81,7 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
           <div className="bg-white max-md mx-auto rounded-lg relative">
             <EndAuctionModal
               auction_id={selectedAuctionId}
+              setAuctionEnded={setAuctionEnded}
               onClose={handleCloseEndAuctionModal}
             />
           </div>
