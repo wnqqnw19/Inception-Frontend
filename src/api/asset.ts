@@ -204,17 +204,18 @@ export const getAuctionResults = async () => {
   }
 };
 
-export const getAuctionWinner = async (auctionId: string) => {
+export const getAuctionWinner = async (
+  auctionId: string,
+  onwerWalletAddress: string
+) => {
   try {
-    const response = await fetch(
-      `${API_BASE_URL}/auction/getAuctionWinner/${auctionId}`,
-      {
-        method: "GET",
-        headers: {
-          "ngrok-skip-browser-warning": "69420",
-        },
-      }
-    );
+    const response = await fetch(`${API_BASE_URL}/auction/getAuctionWinner/`, {
+      method: "POST",
+      headers: {
+        "ngrok-skip-browser-warning": "69420",
+      },
+      body: JSON.stringify({ auctionId, onwerWalletAddress }),
+    });
 
     if (!response.ok) {
       throw new Error(`HTTP error! status: ${response.status}`);

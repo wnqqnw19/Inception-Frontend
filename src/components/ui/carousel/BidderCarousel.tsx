@@ -49,8 +49,9 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   const [nfts, setNfts] = useState<AuctionNFT[]>([]);
   const [endedNftTokenId, SetEndedNftTokenId] = useState("");
 
-  const myWalletAddr = localStorage.getItem("walletAddress");
+  const onwerWalletAddress = localStorage.getItem("walletAddress") as string;
   const [isWinner, setIsWinner] = useState(false);
+  const [receivedMetadataURI, setReceivedMetadataURI] = useState("");
 
   useEffect(() => {
     const fetchNFTInfo = async () => {
@@ -75,26 +76,41 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
       const remainingTime = endtime.getTime() - now.getTime();
 
       const fetchAuctionResults = async () => {
-        const auctionResult = await getAuctionWinner(nfts[0].tokenId);
+        const auctionResult = await getAuctionWinner(
+          nfts[0].tokenId,
+          onwerWalletAddress
+        );
 
         console.log("Auction Results:", auctionResult);
-        console.log("Winner of Auction:", auctionResult.bidder);
+        console.log("My Wallet Address:", onwerWalletAddress);
+        // if (auctionResult.highestBidder === onwerWalletAddress) {
+        //   setIsWinner(true);
+        // }
+        console.log("MetadataURI:", auctionResult.metadataURI);
+        setIsWinnerNotifyModalOpen(true);
 
-        if (auctionResult.bidder === myWalletAddr) {
+        if (auctionResult.success) {
           setIsWinner(true);
-          setIsWinnerNotifyModalOpen(true);
+          setReceivedMetadataURI(auctionResult.metadataURI);
+        } else {
+          setIsWinner(false);
         }
       };
 
       if (remainingTime < 0 && !isAuctionEnded) {
         fetchAuctionResults();
         setIsAuctionEnded(true);
+        setAuctionEnd(true);
       }
     };
 
     const interval = setInterval(checkEndAuction, 1000);
     return () => clearInterval(interval);
   }, [nfts]);
+
+  // useEffect(() => {
+  //   setIsWinnerNotifyModalOpen(true);
+  // }, [isWinner]);
 
   // useEffect(() => {
   //   const fetchAuctionResults = async () => {
@@ -143,9 +159,17 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
       socket.on("blockchain:auctionEnded", (data) => {
         console.log("Auction ended:", data);
         SetEndedNftTokenId(data.tokenId);
-        toast.success(`Auction ended! Winner: ${data.winner.slice(0, 6)}...`);
 
+        toast.success(`Auction ended! Winner: ${data.winner.slice(0, 6)}...`);
+        console.log("MetadataURL:", data.finalMetadataURI);
+        console.log("Winner:", data.highestBidder);
+        console.log("Owner Address:", onwerWalletAddress);
+        if (data.highestBidder === onwerWalletAddress) {
+          setReceivedMetadataURI(data.finalMetadataURI);
+          setIsWinner(true);
+        }
         setIsAuctionEnded(true);
+
         // Refresh auction data
         // fetchAuctionData(data.auctionId);
       });
@@ -160,6 +184,10 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
       }
     };
   }, [isSocketConnected, socket]);
+
+  useEffect(() => {
+    console.log("Received Metadata URL:", receivedMetadataURI);
+  }, [receivedMetadataURI]);
 
   const totalItems = 1;
 
@@ -231,6 +259,8 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
             <WinnerNotifyModal
               onClose={handleCloseWinnerNotifyModal}
               nftAssets={nfts}
+              receivedMetadataURL={receivedMetadataURI}
+              isWinner={isWinner}
             />
           </div>
         </div>
