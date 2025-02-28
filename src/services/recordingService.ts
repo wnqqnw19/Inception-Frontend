@@ -233,6 +233,8 @@ export class RecordingService {
 
       const ipfsUrl = `https://gateway.pinata.cloud/ipfs/${response.data.IpfsHash}`;
       console.log("Uploaded to IPFS:", ipfsUrl);
+      const videoIpfsUrl = `https://fuchsia-necessary-ox-906.mypinata.cloud/ipfs/${response.data.IpfsHash}`;
+      localStorage.setItem("videoIpfsUrl", videoIpfsUrl);
       return ipfsUrl;
     } catch (error: any) {
       console.error("Error uploading to IPFS:", error.response?.data || error);
