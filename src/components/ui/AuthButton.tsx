@@ -74,6 +74,7 @@ const AuthButton = () => {
 
           if (user?.isRegisteredUser) {
             localStorage.setItem("walletAddress", walletAddress);
+            console.log("user token from isRegisterUser", user.token);
             localStorage.setItem("token", user.token);
             localStorage.setItem("userId", user.userId);
             dispatch(setLoggedIn(true));

@@ -182,3 +182,49 @@ export const getNFTsForCreator = async () => {
     throw error;
   }
 };
+
+export const getAuctionResults = async () => {
+  try {
+    const response = await fetch(`${API_BASE_URL}/auction/getAuctionResults`, {
+      method: "GET",
+      headers: {
+        "ngrok-skip-browser-warning": "69420",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.data;
+  } catch (error) {
+    console.error("fetching the start date:", error);
+    throw error;
+  }
+};
+
+export const getAuctionWinner = async (auctionId: string) => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/auction/getAuctionWinner/${auctionId}`,
+      {
+        method: "GET",
+        headers: {
+          "ngrok-skip-browser-warning": "69420",
+        },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    console.log(data.data);
+    return data.data;
+  } catch (error) {
+    console.error("fetching the start date:", error);
+    throw error;
+  }
+};

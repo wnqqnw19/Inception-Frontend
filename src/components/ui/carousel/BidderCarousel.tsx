@@ -13,8 +13,12 @@ import { toast } from "react-toastify";
 import { AuctionNFT, NFTAsset } from "@/types";
 import { ethers } from "ethers";
 import { useSocket } from "@/context/SocketContext";
-import { getNFTsForBidder } from "@/api/asset";
-import { EndAuctionModal } from "@/components/modal/EndAuctionModal";
+import {
+  getAuctionResults,
+  getNFTsForBidder,
+  getAuctionWinner,
+} from "@/api/asset";
+import { WinnerNotifyModal } from "@/components/modal/WinnerNotifyModal";
 
 interface BidderCarouselProps {
   setAuctionEnd: (auctionEnd: boolean) => void;
@@ -28,7 +32,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
 
   const [isAuctionModalOpen, setIsAuctionModalOpen] = useState(false);
   const [isCustomBidModalOpen, setIsCustomBidModalOpen] = useState(false);
-  const [isShowEndAuctionModal, setIsShowEndAuctionModal] = useState(false);
+  const [isWinnerNotifyModalOpen, setIsWinnerNotifyModalOpen] = useState(false);
 
   const [nftAssets, setNftAssets] = useState<NFTAsset[]>([]);
 
@@ -39,13 +43,14 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   const [totalBids, setTotalBids] = useState(0);
   const [auctionId, setAuctionId] = useState("1");
   const [isNotAllowChat, setNotAllowChat] = useState(true);
-  const [endAuction, setEndAuction] = useState(false);
+  const [isAuctionEnded, setIsAuctionEnded] = useState(false);
 
   const [loading, setLoading] = useState(false);
-  const [errors, setErrors] = useState<string | null>(null);
-
   const [nfts, setNfts] = useState<AuctionNFT[]>([]);
   const [endedNftTokenId, SetEndedNftTokenId] = useState("");
+
+  const myWalletAddr = localStorage.getItem("walletAddress");
+  const [isWinner, setIsWinner] = useState(false);
 
   useEffect(() => {
     const fetchNFTInfo = async () => {
@@ -59,31 +64,46 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
     fetchNFTInfo();
   }, []);
 
+  useEffect(() => {
+    const checkEndAuction = () => {
+      if (!nfts || nfts.length === 0 || !nfts[0].endTime) {
+        return;
+      }
+
+      const endtime = new Date(nfts[0].endTime);
+      const now = new Date();
+      const remainingTime = endtime.getTime() - now.getTime();
+
+      const fetchAuctionResults = async () => {
+        const auctionResult = await getAuctionWinner(nfts[0].tokenId);
+
+        console.log("Auction Results:", auctionResult);
+        console.log("Winner of Auction:", auctionResult.bidder);
+
+        if (auctionResult.bidder === myWalletAddr) {
+          setIsWinner(true);
+          setIsWinnerNotifyModalOpen(true);
+        }
+      };
+
+      if (remainingTime < 0 && !isAuctionEnded) {
+        fetchAuctionResults();
+        setIsAuctionEnded(true);
+      }
+    };
+
+    const interval = setInterval(checkEndAuction, 1000);
+    return () => clearInterval(interval);
+  }, [nfts]);
+
   // useEffect(() => {
-  //   const checkEndAuction = () => {
-  //     if (!nfts || nfts.length === 0 || !nfts[0].endTime) {
-  //       return;
-  //     }
-
-  //     const endtime = new Date(nfts[0].endTime);
-  //     const now = new Date();
-  //     const remainingTime = endtime.getTime() - now.getTime();
-
-  //     if (remainingTime < 0 && !endAuction) {
-  //       setEndAuction(true);
-  //       setAuctionEnd(true);
-  //     }
+  //   const fetchAuctionResults = async () => {
+  //     const auction_result = await getAuctionResults();
+  //     console.log(auction_result);
   //   };
 
-  //   const interval = setInterval(checkEndAuction, 1000);
-  //   return () => clearInterval(interval);
-  // }, [nfts, endAuction]);
-
-  useEffect(() => {
-    if (endAuction) {
-      setIsShowEndAuctionModal(true);
-    }
-  }, [endAuction]);
+  //   fetchAuctionResults();
+  // }, [isAuctionEnded]);
 
   useEffect(() => {
     if (isSocketConnected && socket) {
@@ -125,7 +145,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
         SetEndedNftTokenId(data.tokenId);
         toast.success(`Auction ended! Winner: ${data.winner.slice(0, 6)}...`);
 
-        setEndAuction(true);
+        setIsAuctionEnded(true);
         // Refresh auction data
         // fetchAuctionData(data.auctionId);
       });
@@ -143,17 +163,12 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
 
   const totalItems = 1;
 
-  // Move to Previous Slide
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev - 1 + totalItems) % totalItems);
   };
-
-  // Move to Next Slide
   const nextSlide = () => {
     setCurrentIndex((prev) => (prev + 1) % totalItems);
   };
-
-  // // Pin Item
   const togglePin = (nftId: string, groupId: number) => {};
 
   const handleClickBidNow = (
@@ -202,29 +217,27 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
     setIsCustomBidModalOpen(false);
   };
 
-  const handleCloseEndAuctionModal = () => {
-    setIsShowEndAuctionModal(false);
-  };
+  const handleCloseWinnerNotifyModal = () => {};
 
   return (
     <>
-      {endAuction ? (
+      {isWinnerNotifyModalOpen && (
+        <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
+          <div className="bg-white max-md mx-auto rounded-lg relative">
+            <WinnerNotifyModal
+              onClose={handleCloseWinnerNotifyModal}
+              nftAssets={nfts}
+            />
+          </div>
+        </div>
+      )}
+      {isAuctionEnded ? (
         <>
           <div className="flex justify-center items-center mt-10">
             <p className="text-xl font-bold">
               Auction ended! No NFT For Auction
             </p>
           </div>
-          {true && (
-            <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-              <div className="bg-white max-md mx-auto rounded-lg relative">
-                <EndAuctionModal
-                  auction_id={selectedAuctionId}
-                  onClose={handleCloseEndAuctionModal}
-                />
-              </div>
-            </div>
-          )}
         </>
       ) : (
         <div className="relative w-full max-w-[959px] mx-auto overflow-hidden">
@@ -250,7 +263,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
                   endtime={endTime}
                   totalBids={totalBids}
                   priceUnit={priceUnit}
-                  setEndAuction={setEndAuction}
+                  setEndAuction={setIsAuctionEnded}
                   setIsCustomBidModalOpen={setIsCustomBidModalOpen}
                   onClose={handleCloseCustomBidModal}
                 />
