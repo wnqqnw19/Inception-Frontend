@@ -61,13 +61,13 @@ const CreatorAssetCarousel = () => {
 
   return (
     <div className="relative w-full max-w-[959px] mx-auto overflow-hidden">
-      {/* {isShowFinalizeMetadataModal && selectedAuctionId !== null && (
+      {isShowFinalizeMetadataModal && selectedAuctionId !== null && (
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative">
             <EndAuctionModal auction_id={selectedAuctionId} onClose={handleCloseEndAuctionModal} />
           </div>
         </div>
-      )} */}
+      )}
 
       <div className="flex transition-transform duration-500 ease-in-out gap-2">
         {auctionNfts.map((auction_nft, nftIndex) => (

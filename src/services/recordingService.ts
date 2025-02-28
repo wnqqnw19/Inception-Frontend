@@ -194,42 +194,47 @@ export class RecordingService {
     if (!PINATA_API_KEY || !PINATA_API_SECRET) {
       throw new Error("Pinata credentials not configured");
     }
-    console.log("uploading to ipfs ... ");
+
+    console.log("Uploading to IPFS...");
+
     const videoBlob = new Blob(this.recordedChunks, { type: "video/webm" });
+    const file = new File([videoBlob], `stream-${Date.now()}.webm`, {
+      type: "video/webm",
+    });
 
     const formData = new FormData();
-    const fileName = `stream-${Date.now()}.webm`;
-    formData.append("file", videoBlob, fileName);
+    formData.append("file", file);
 
-    console.log("form data:", formData);
+    // Pinata Metadata (Optional)
+    const metadata = JSON.stringify({
+      name: file.name,
+    });
+    formData.append("pinataMetadata", metadata);
+
+    // Pinata Options (Optional)
+    const options = JSON.stringify({
+      cidVersion: 1,
+    });
+    formData.append("pinataOptions", options);
 
     try {
-      const url = "https://api.pinata.cloud/pinning/pinJSONToIPFS";
-      const liveVideoData = {
-        pinataMetadata: {
-          name: fileName || "file",
-        },
-        pinataContent: formData,
-      };
+      const response = await axios.post(
+        "https://api.pinata.cloud/pinning/pinFileToIPFS",
+        formData,
+        {
+          maxBodyLength: Infinity,
+          headers: {
+            pinata_api_key: PINATA_API_KEY!,
+            pinata_secret_api_key: PINATA_API_SECRET!,
+          },
+        }
+      );
 
-      const response = await axios.post(url, liveVideoData, {
-        maxBodyLength: Infinity,
-        headers: {
-          "Content-Type": "multipart/form-data",
-          // "Content-Type": "application/json",
-          pinata_api_key: PINATA_API_KEY!,
-          pinata_secret_api_key: PINATA_API_SECRET!,
-          // 'Authorization': `Bearer ${PINATA_JWT}`,
-          "ngrok-skip-browser-warning": "69420",
-        },
-      });
-
-      console.log(response.data);
       const ipfsUrl = `https://gateway.pinata.cloud/ipfs/${response.data.IpfsHash}`;
       console.log("Uploaded to IPFS:", ipfsUrl);
       return ipfsUrl;
-    } catch (error) {
-      console.error("Error uploading to IPFS:", error);
+    } catch (error: any) {
+      console.error("Error uploading to IPFS:", error.response?.data || error);
       throw error;
     }
   }
