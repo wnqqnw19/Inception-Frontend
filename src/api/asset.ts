@@ -228,3 +228,42 @@ export const getAuctionWinner = async (auctionId: string) => {
     throw error;
   }
 };
+
+export const saveLiveVideoIpfsUrl = async (
+  nftTokenId: string,
+  liveVideoIpfsUrl: string
+) => {
+  try {
+    console.log(
+      "NftTokenId:",
+      nftTokenId,
+      "LiveVideoIpfsUrl:",
+      liveVideoIpfsUrl
+    );
+    const response = await fetch(
+      `${API_BASE_URL}/auction/saveLiveVideoIpfsUrl/`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "ngrok-skip-browser-warning": "69420",
+        },
+        body: JSON.stringify({
+          nftTokenId: nftTokenId,
+          ipfsUrl: liveVideoIpfsUrl,
+        }),
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    console.log(data.data);
+    return data.data;
+  } catch (error) {
+    console.error("Error saving live video URL:", error);
+    throw error;
+  }
+};
