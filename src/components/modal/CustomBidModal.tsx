@@ -194,10 +194,16 @@ const CustomBidModal = ({
 
             <div className="flex flex-col gap-2 text-start">
               <p className="text-base font-semibold text-[#010101]">
-                {priceUnit?.toUpperCase() === "USD" ? "$" : ""}
-                {currentBidPrice} {priceUnit.toLowerCase()} + $22.49 shipping
+                {/* {priceUnit?.toUpperCase() === "USD" ? "$" : ""} */}
+                {/* eth */}
+                {currentBidPrice} {priceUnit.toLowerCase()} &nbsp;eth
+                {/* + $22.49 shipping */}
               </p>
-              <p className="text-base text-[#707070]">approx. US $50</p>
+              <p className="text-base text-[#707070]">
+                {/* approx. US $50 */}
+                approx.&nbsp;{currentBidPrice} {priceUnit.toLowerCase()}{" "}
+                &nbsp;eth
+              </p>
               <div className="text-base text-[#707070]">
                 {totalBids} bids · {timeLeft} Left
               </div>
@@ -247,8 +253,8 @@ const CustomBidModal = ({
                       </p>
                     )}
                     <p className="text-base text-[#707070]">
-                      Enter {priceUnit?.toUpperCase() === "USD" ? "$" : ""}
-                      {currentBidPrice} {priceUnit.toLowerCase()} or more.
+                      {/* Enter {priceUnit?.toUpperCase() === "USD" ? "$" : ""} */}
+                      {currentBidPrice + 0.001} {priceUnit.toLowerCase()} eth or more.
                     </p>
                   </div>
                   <button

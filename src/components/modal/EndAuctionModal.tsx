@@ -189,7 +189,7 @@ export const EndAuctionModal = ({
                         <label className="text-base font-bold min-w-[150px]">
                           {capitalizeFirstLetter(asset.type)} URL:
                         </label>
-                        <p className="text-base max-w-[500px]">{asset.url}</p>
+                        <p className="text-base max-w-[500px] break-words">{asset.url}</p>
                       </div>
 
                       {asset.exclusivity && (

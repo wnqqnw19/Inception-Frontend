@@ -148,7 +148,7 @@ const AuctionItemDetailCard: React.FC<AuctionItemDetailCardProps> = ({
           <div className="flex flex-col gap-2 text-center">
             <p className="text-[56px] leading-[90px] font-bold text-[#010101]">
               {/* {priceUnit?.toUpperCase() === "USD" ? "$" : ""} */}
-              {currentBidPrice.toString()}
+              {currentBidPrice.toString()} eth
               {/* {priceUnit.toLowerCase()} */}
             </p>
             <div className="flex flex-col gap-2">

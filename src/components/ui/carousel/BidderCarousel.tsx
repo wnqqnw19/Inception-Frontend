@@ -52,6 +52,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   const onwerWalletAddress = localStorage.getItem("walletAddress") as string;
   const [isWinner, setIsWinner] = useState(false);
   const [receivedMetadataURI, setReceivedMetadataURI] = useState("");
+  const [stopFetchInfo, setStopFetchInfo] = useState(false);
 
   useEffect(() => {
     const fetchNFTInfo = async () => {
@@ -66,47 +67,49 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   }, []);
 
   useEffect(() => {
-    const checkEndAuction = () => {
-      if (!nfts || nfts.length === 0 || !nfts[0].endTime) {
-        return;
-      }
+    if (!stopFetchInfo) {
+      const checkEndAuction = () => {
+        if (!nfts || nfts.length === 0 || !nfts[0].endTime) {
+          return;
+        }
 
-      const endtime = new Date(nfts[0].endTime);
-      const now = new Date();
-      const remainingTime = endtime.getTime() - now.getTime();
+        const endtime = new Date(nfts[0].endTime);
+        const now = new Date();
+        const remainingTime = endtime.getTime() - now.getTime();
 
-      const fetchAuctionResults = async () => {
-        const auctionResult = await getAuctionWinner(
-          nfts[0].tokenId,
-          onwerWalletAddress
-        );
+        // Only fetch auction results if the auction hasn't ended yet
+        if (remainingTime < 0 && !isAuctionEnded) {
+          const fetchAuctionResults = async () => {
+            const auctionResult = await getAuctionWinner(
+              nfts[0].tokenId,
+              onwerWalletAddress
+            );
 
-        console.log("Auction Results:", auctionResult);
-        console.log("My Wallet Address:", onwerWalletAddress);
-        // if (auctionResult.highestBidder === onwerWalletAddress) {
-        //   setIsWinner(true);
-        // }
-        console.log("MetadataURI:", auctionResult.metadataURI);
-        setIsWinnerNotifyModalOpen(true);
+            console.log("Auction Results:", auctionResult);
+            console.log("My Wallet Address:", onwerWalletAddress);
+            console.log("MetadataURI:", auctionResult.metadataURI);
+            setIsWinnerNotifyModalOpen(true);
 
-        if (auctionResult.success) {
-          setIsWinner(true);
-          setReceivedMetadataURI(auctionResult.metadataURI);
-        } else {
-          setIsWinner(false);
+            if (auctionResult.success) {
+              setIsWinner(true);
+              setReceivedMetadataURI(auctionResult.metadataURI);
+            } else {
+              setIsWinner(false);
+            }
+
+            // Set auction as ended after fetching results
+            setIsAuctionEnded(true);
+            setAuctionEnd(true);
+          };
+
+          fetchAuctionResults();
         }
       };
 
-      if (remainingTime < 0 && !isAuctionEnded) {
-        fetchAuctionResults();
-        setIsAuctionEnded(true);
-        setAuctionEnd(true);
-      }
-    };
-
-    const interval = setInterval(checkEndAuction, 1000);
-    return () => clearInterval(interval);
-  }, [nfts]);
+      const interval = setInterval(checkEndAuction, 1000);
+      return () => clearInterval(interval);
+    }
+  }, [nfts, stopFetchInfo]);
 
   // useEffect(() => {
   //   setIsWinnerNotifyModalOpen(true);
@@ -249,7 +252,10 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
     setIsCustomBidModalOpen(false);
   };
 
-  const handleCloseWinnerNotifyModal = () => {};
+  const handleCloseWinnerNotifyModal = () => {
+    setIsWinnerNotifyModalOpen(false);
+    setStopFetchInfo(true);
+  };
 
   return (
     <>
@@ -354,9 +360,10 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
                             ? ethers.formatEther(auction_nft?.currentBid)
                             : ethers.formatEther(auction_nft?.minBid)}
                         </p>
-                        {/* <p className="text-2xl font-medium">
-                          {group.priceUnit?.toLowerCase()}
-                        </p> */}
+                        <p className="text-2xl font-medium">
+                          eth
+                          {/* {group.priceUnit?.toLowerCase()} */}
+                        </p>
                       </div>
                       <button
                         onClick={() =>
