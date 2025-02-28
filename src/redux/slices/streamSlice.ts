@@ -2,10 +2,12 @@ import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
 interface StreamState {
   roomName: string | null;
+  liveVideoIpfsUrl: string | null;
 }
 
 const initialState: StreamState = {
   roomName: null,
+  liveVideoIpfsUrl: null,
 };
 
 export const streamSlice = createSlice({
@@ -13,10 +15,12 @@ export const streamSlice = createSlice({
   initialState,
   reducers: {
     setRoomName: (state, action: PayloadAction<string | null>) => {
-    //   console.log("room Name in redux:", action.payload);
       state.roomName = action.payload;
+    },
+    setLiveVideoIpfsUrl: (state, action: PayloadAction<string | null>) => {
+      state.liveVideoIpfsUrl = action.payload;
     },
   },
 });
 
-export const { setRoomName } = streamSlice.actions;
+export const { setRoomName, setLiveVideoIpfsUrl } = streamSlice.actions;

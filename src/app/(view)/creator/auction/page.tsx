@@ -9,12 +9,18 @@ import { endStream } from "@/services/streamService";
 import LiveRoom from "@/components/live-stream/creator/LiveRoom";
 import { Chat } from "@/components/chat/Chat";
 import { CustomSpinner } from "@/components/ui/CustomSpinner";
-import { getAssetForAuction, getNFTsForCreator } from "@/api/asset";
+import {
+  getAssetForAuction,
+  getNFTsForCreator,
+  saveLiveVideoIpfsUrl,
+} from "@/api/asset";
 import CustomToast from "@/components/ui/CustomToast";
 import toast from "react-hot-toast";
 import CreatorAssetCarousel from "@/components/ui/carousel/CreatorCarousel";
 import { useSocket } from "@/context/SocketContext";
 import { AuctionNFT, NFTAsset } from "@/types";
+import { RootState } from "@/redux/store";
+import { useSelector } from "react-redux";
 
 interface newGroup {
   groupId: number;
@@ -58,7 +64,8 @@ export default function CreatorViewpage() {
   const [lastName, setLastName] = useState("");
   const [videoContent, setVideoContent] = useState("");
 
-  const [auctionId, setAuctionId] = useState("1");
+  const [auctionId, setAuctionId] = useState("");
+  const [nftTokenId, setNftTokenId] = useState("");
   const [auction, setAuction] = useState<Auction | null>(null);
   const [file, setFile] = useState<File | null>(null);
 
@@ -104,8 +111,6 @@ export default function CreatorViewpage() {
       }
     };
   }, [isSocketConnected, socket]);
-
-
 
   useEffect(() => {
     const fetchAssets = async () => {
@@ -340,7 +345,7 @@ export default function CreatorViewpage() {
                       </div>
 
                       <div className="flex flex-col md:flex-row gap-4 mt-4">
-                        <CreatorAssetCarousel />
+                        <CreatorAssetCarousel setNftTokenId={setNftTokenId} />
                       </div>
                     </div>
 

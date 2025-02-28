@@ -23,11 +23,13 @@ import {
   DeviceUnsupportedError,
   RoomConnectOptions,
 } from "livekit-client";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { createStream } from "@/services/streamService";
 import { RecordingService } from "@/services/recordingService";
+import { useDispatch } from "react-redux";
+import { saveLiveVideoIpfsUrl } from "@/api/asset";
 
 const CONN_DETAILS_ENDPOINT =
   process.env.NEXT_PUBLIC_CONN_DETAILS_ENDPOINT ?? "/api/connection-details";
@@ -111,6 +113,7 @@ const VideoConferenceComponent = (props: {
   const e2eePassphrase =
     typeof window !== "undefined" &&
     decodePassphrase(location.hash.substring(1));
+  const pathname = usePathname();
 
   useEffect(() => {
     if (
@@ -395,6 +398,16 @@ const VideoConferenceComponent = (props: {
 
     try {
       const ipfsUrl = await recordingService!.stopRecording();
+      const nftTokenId = localStorage.getItem("tokenId") as string;
+
+      if (ipfsUrl) {
+        const saveVieoToIpfs = async () => {
+          await saveLiveVideoIpfsUrl(nftTokenId, ipfsUrl);
+        };
+
+        saveVieoToIpfs();
+      }
+
       setIsRecording(false);
       setRecordingUrl(ipfsUrl);
       toast.success("Recording successfully saved to IPFS!");
@@ -472,52 +485,56 @@ const VideoConferenceComponent = (props: {
             </div>
           </div>
         )}
-        <div className="recording-controls absolute top-[10px] right-[10px] z-50">
-          {!isRecording ? (
-            <button
-              onClick={startRecording}
-              className={`px-2 py-1 rounded-[6px] ${
-                isRoomReady
-                  ? "bg-blue-500 text-white cursor-pointer hover:bg-blue-600"
-                  : "bg-gray-400 text-gray-200 cursor-not-allowed"
-              }`}
-              disabled={!isRoomReady}
-            >
-              {isRoomReady ? "Start Recording" : "Connecting..."}
-            </button>
-          ) : (
-            <button
-              onClick={stopRecording}
-              disabled={isUploading}
-              className={`px-4 py-2 rounded ${
-                isUploading
-                  ? "bg-gray-500 cursor-not-allowed"
-                  : "bg-red-500 hover:bg-red-600"
-              } text-white flex items-center gap-2`}
-            >
-              {isUploading ? (
-                <>
-                  <span className="inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-white"></span>
-                  <span>Saving...</span>
-                </>
-              ) : (
-                "Stop Recording"
-              )}
-            </button>
-          )}
-        </div>
-        {recordingUrl && (
-          <div className="mt-4">
-            <p>
-              Recording saved:{" "}
-              <a href={recordingUrl} target="_blank" rel="noopener noreferrer">
-                {recordingUrl}
-              </a>
-            </p>
+
+        {pathname === "/creator/auction" && (
+          <div className="recording-controls absolute top-[10px] right-[10px] z-50">
+            {!isRecording ? (
+              <button
+                onClick={startRecording}
+                className={`px-2 py-1 rounded-[6px] ${
+                  isRoomReady
+                    ? "bg-blue-500 text-white cursor-pointer hover:bg-blue-600"
+                    : "bg-gray-400 text-gray-200 cursor-not-allowed"
+                }`}
+                disabled={!isRoomReady}
+              >
+                {isRoomReady ? "Start Recording" : "Connecting..."}
+              </button>
+            ) : (
+              <button
+                onClick={stopRecording}
+                disabled={isUploading}
+                className={`px-4 py-2 rounded ${
+                  isUploading
+                    ? "bg-gray-500 cursor-not-allowed"
+                    : "bg-red-500 hover:bg-red-600"
+                } text-white flex items-center gap-2`}
+              >
+                {isUploading ? (
+                  <>
+                    <span className="inline-block animate-spin rounded-full h-4 w-4 border-b-2 border-white"></span>
+                    <span>Saving...</span>
+                  </>
+                ) : (
+                  "Stop Recording"
+                )}
+              </button>
+            )}
           </div>
         )}
+
         <VideoConference />
       </LiveKitRoom>
+      {recordingUrl && (
+        <div className="mt-4">
+          <p>
+            Recording saved:{" "}
+            <a href={recordingUrl} target="_blank" rel="noopener noreferrer">
+              {recordingUrl}
+            </a>
+          </p>
+        </div>
+      )}
     </>
   );
 };

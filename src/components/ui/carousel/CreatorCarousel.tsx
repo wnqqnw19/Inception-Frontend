@@ -11,7 +11,10 @@ import { ethers } from "ethers";
 import { getNFTsForCreator } from "@/api/asset";
 import { EndAuctionModal } from "@/components/modal/EndAuctionModal";
 
-const CreatorAssetCarousel = () => {
+interface CreatorAssetCarouselProps {
+  setNftTokenId: (id: string) => void;
+}
+const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [auctionNfts, setAuctionNfts] = useState<AuctionNFT[]>([]);
   const [isShowFinalizeMetadataModal, setShowFinalizeMetadataMoal] =
@@ -19,16 +22,25 @@ const CreatorAssetCarousel = () => {
   const [selectedAuctionId, setSelectedAuctionId] = useState<number | null>(
     null
   );
+  const [auctionEnded, setAuctionEnded] = useState(false);
 
   useEffect(() => {
     const fetchNFTInfo = async () => {
       const fetchedNFTs = await getNFTsForCreator();
       if (fetchedNFTs != null) {
+        console.log(fetchedNFTs);
         setAuctionNfts(fetchedNFTs);
       }
     };
     fetchNFTInfo();
   }, []);
+
+  useEffect(() => {
+    const nft = auctionNfts.find((nft) => nft.tokenId);
+    if (nft && nft.tokenId) {
+      localStorage.setItem("tokenId", nft.tokenId);
+    }
+  }, [auctionNfts]);
 
   // Function to get auction status
   const getAuctionStatus = (auction: AuctionNFT) => {
@@ -50,8 +62,11 @@ const CreatorAssetCarousel = () => {
       }
     };
 
-    const interval = setInterval(checkEndAuction, 1000);
-    return () => clearInterval(interval);
+    if (!auctionEnded) {
+      setShowFinalizeMetadataMoal(false);
+      const interval = setInterval(checkEndAuction, 1000);
+      return () => clearInterval(interval);
+    }
   }, [auctionNfts]);
 
   const handleCloseEndAuctionModal = () => {
@@ -64,7 +79,11 @@ const CreatorAssetCarousel = () => {
       {isShowFinalizeMetadataModal && selectedAuctionId !== null && (
         <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
           <div className="bg-white max-md mx-auto rounded-lg relative">
-            <EndAuctionModal auction_id={selectedAuctionId} onClose={handleCloseEndAuctionModal} />
+            <EndAuctionModal
+              auction_id={selectedAuctionId}
+              setAuctionEnded={setAuctionEnded}
+              onClose={handleCloseEndAuctionModal}
+            />
           </div>
         </div>
       )}
