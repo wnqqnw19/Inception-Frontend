@@ -16,20 +16,6 @@ export default function LandingLayout({
 }: {
   children: React.ReactNode;
 }) {
-  // const socketServerUrl = "http://localhost:4000";
-
-  // const dispatch = useDispatch();
-  // const roomName = useSelector((state: RootState) => state.stream.roomName);
-
-  // useEffect(() => {
-  //   connectToWebSocket(socketServerUrl);
-  //   if (roomName) createdRoom(roomName);
-
-  //   return () => {
-  //     disconnectWebSocket();
-  //   };
-  // }, []);
-
   return (
     <section className="flex flex-col w-[100%] h-[100%]">
       {" "}
