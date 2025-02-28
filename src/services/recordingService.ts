@@ -205,12 +205,18 @@ export class RecordingService {
 
     try {
       const url = "https://api.pinata.cloud/pinning/pinJSONToIPFS";
+      const liveVideoData = {
+        pinataMetadata: {
+          name: fileName || "file",
+        },
+        pinataContent: formData,
+      };
 
-      const response = await axios.post(url, formData, {
+      const response = await axios.post(url, liveVideoData, {
         maxBodyLength: Infinity,
         headers: {
-          // "Content-Type": "multipart/form-data",
-          "Content-Type": "application/json",
+          "Content-Type": "multipart/form-data",
+          // "Content-Type": "application/json",
           pinata_api_key: PINATA_API_KEY!,
           pinata_secret_api_key: PINATA_API_SECRET!,
           // 'Authorization': `Bearer ${PINATA_JWT}`,
