@@ -19,7 +19,6 @@ import { AuctionNfts } from "@/types/index";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { getAuctionStartInfo } from "@/services/auctionService";
-import { EndAuctionModal } from "@/components/modal/EndAuctionModal";
 
 const WalletConnectionButton = dynamic(
   () => import("@/components/ui/WalletConnectionButton"),
@@ -44,7 +43,7 @@ export default function BidderViewpage() {
   const startImmediately = useSelector(
     (state: RootState) => state.auction.startImmediately
   );
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const [isAuctionExist, setIsAuctionExist] = useState(true);
 
   const liveKitUrl = "wss://inceptiontest-l93sw7n7.livekit.cloud";
@@ -78,10 +77,8 @@ export default function BidderViewpage() {
 
   // Get Auction Start Date Info
   useEffect(() => {
-    setLoading(true);
     const fetchStartInfo = async () => {
       const response = await getAuctionStartInfo();
-
       if (response && response.length > 0) {
         const { startDate, startTime, timezone, videoContent } = response[0];
         setStartDate(startDate);
@@ -94,10 +91,6 @@ export default function BidderViewpage() {
     fetchStartInfo();
     setLoading(false);
   }, []);
-
-  useEffect(() => {
-    console.log("loading", loading);
-  }, [loading]);
 
   // Set Auction Start Time
   useEffect(() => {
