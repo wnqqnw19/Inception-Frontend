@@ -149,6 +149,10 @@ export default function BidderViewpage() {
     setIsHiddenShowBtn(false);
   };
 
+  useEffect(() => {
+    console.log("Auction Ended in Bidder View Page:", auctionEnd);
+  }, [auctionEnd]);
+
   return (
     <>
       {loading ? (

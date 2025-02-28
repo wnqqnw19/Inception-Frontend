@@ -6,13 +6,19 @@ import { AuctionNFT, NFTAsset } from "@/types";
 interface WinnerNotifyModalProps {
   onClose: () => void;
   nftAssets: AuctionNFT[];
+  receivedMetadataURL?: string;
+  isWinner: boolean;
 }
 
 export const WinnerNotifyModal = ({
   onClose,
+  receivedMetadataURL,
   nftAssets,
+  isWinner,
 }: WinnerNotifyModalProps) => {
   const [auctoinAssets, setAuctionAssets] = useState<AuctionNFT[]>([]);
+  const [metadataURL, setMetadataURL] = useState("");
+  const [isAuctionWinner, setIsAuctionWinner] = useState(false);
 
   const handleConfirmClick = async () => {
     onClose();
@@ -23,8 +29,17 @@ export const WinnerNotifyModal = ({
   }, [nftAssets]);
 
   useEffect(() => {
+    setMetadataURL(receivedMetadataURL as string);
+  }, [receivedMetadataURL]);
+
+  useEffect(() => {
+    setIsAuctionWinner(isWinner);
+  }, [isWinner]);
+
+  useEffect(() => {
     console.log(auctoinAssets);
-  }, [auctoinAssets]);
+    console.log("Is this Winner?", isAuctionWinner);
+  }, [auctoinAssets, isAuctionWinner]);
 
   return (
     <>
@@ -51,20 +66,48 @@ export const WinnerNotifyModal = ({
 
             <div className="flex flex-col gap-5 min-w-[700px] min-h-[300px] justify-between">
               <div className="w-full h-full flex justify-center items-center">
-                <div className="text-2xl font-medium text-center max-w-[500px] leading-[2.5rem] flex flex-col gap-1">
-                  <p>
-                    {" "}
-                    You are the{" "}
-                    <span className="font-bold">winning bidder</span>{" "}
-                  </p>
-                  <p>
-                    {" "}
-                    {auctoinAssets[0]?.nft?.assets
-                      ?.map((asset) => asset.title)
-                      .join(" and ")}{" "}
-                    Assets will be transferred to your account within 30 minutes
-                  </p>
-                </div>
+                {isWinner ? (
+                  <>
+                    {metadataURL ? (
+                      <div className="text-2xl font-medium text-center max-w-[500px] leading-[2.5rem] flex flex-col gap-1">
+                        <p>
+                          {" "}
+                          You are the{" "}
+                          <span className="font-bold">winning bidder</span>{" "}
+                        </p>
+                        <p>
+                          {" "}
+                          {auctoinAssets[0]?.nft?.assets
+                            ?.map((asset) => asset.title)
+                            .join(" and ")}{" "}
+                          You've received Metadata URL! <br></br> {metadataURL}
+                        </p>
+                      </div>
+                    ) : (
+                      <div className="text-2xl font-medium text-center max-w-[500px] leading-[2.5rem] flex flex-col gap-1">
+                        <p>
+                          {" "}
+                          You are the{" "}
+                          <span className="font-bold">winning bidder</span>{" "}
+                        </p>
+                        <p>
+                          {" "}
+                          {auctoinAssets[0]?.nft?.assets
+                            ?.map((asset) => asset.title)
+                            .join(" and ")}{" "}
+                          Assets will be transferred to your account within 30
+                          minutes
+                        </p>
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="text-2xl font-medium text-center max-w-[500px] leading-[2.5rem] flex flex-col gap-1">
+                    <p>
+                      Sorry! You are not a Winner. Good luck in your Auction!
+                    </p>
+                  </div>
+                )}
               </div>
               <div className="flex justify-end gap-3">
                 <button
