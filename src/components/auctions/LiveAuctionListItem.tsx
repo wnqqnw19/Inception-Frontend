@@ -425,9 +425,9 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
           );
 
           if (response.success) {
-            console.log("start timer : 00")
+            console.log("start timer : 00");
             await new Promise((resolve) => setTimeout(resolve, 30000));
-            console.log("end timer : 30")
+            console.log("end timer : 30");
             const nftSavedResponse = await SaveNFTForAuction(nft);
 
             if (nftSavedResponse?.success) {
