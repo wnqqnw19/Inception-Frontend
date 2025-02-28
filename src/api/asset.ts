@@ -214,7 +214,10 @@ export const getAuctionWinner = async (
       headers: {
         "ngrok-skip-browser-warning": "69420",
       },
-      body: JSON.stringify({ auctionId, onwerWalletAddress }),
+      body: JSON.stringify({
+        auctionId: auctionId,
+        onwerWalletAddress: onwerWalletAddress,
+      }),
     });
 
     if (!response.ok) {
@@ -232,15 +235,10 @@ export const getAuctionWinner = async (
 
 export const saveLiveVideoIpfsUrl = async (
   nftTokenId: string,
-  liveVideoIpfsUrl: string
+  videoIpfsUrl: string
 ) => {
   try {
-    console.log(
-      "NftTokenId:",
-      nftTokenId,
-      "LiveVideoIpfsUrl:",
-      liveVideoIpfsUrl
-    );
+    console.log("NftTokenId:", nftTokenId, "LiveVideoIpfsUrl:", videoIpfsUrl);
     const response = await fetch(
       `${API_BASE_URL}/auction/saveLiveVideoIpfsUrl/`,
       {
@@ -251,7 +249,7 @@ export const saveLiveVideoIpfsUrl = async (
         },
         body: JSON.stringify({
           nftTokenId: nftTokenId,
-          ipfsUrl: liveVideoIpfsUrl,
+          ipfsUrl: videoIpfsUrl,
         }),
       }
     );

@@ -399,10 +399,11 @@ const VideoConferenceComponent = (props: {
     try {
       const ipfsUrl = await recordingService!.stopRecording();
       const nftTokenId = localStorage.getItem("tokenId") as string;
-
+      const videoIpfsUrl = localStorage.getItem("videoIpfsUrl") as string;
+      console.log("IPFS URL saved in LocalStorage:", videoIpfsUrl);
       if (ipfsUrl) {
         const saveVieoToIpfs = async () => {
-          await saveLiveVideoIpfsUrl(nftTokenId, ipfsUrl);
+          await saveLiveVideoIpfsUrl(nftTokenId, videoIpfsUrl);
         };
 
         saveVieoToIpfs();
