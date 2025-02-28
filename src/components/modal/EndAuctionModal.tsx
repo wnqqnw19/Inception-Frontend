@@ -13,6 +13,7 @@ interface EndAuctionModalProps {
   auction_id: number;
   setAuctionEnded: (ended: boolean) => void;
   onClose: () => void;
+  setConfirmTransfer: (confirm: boolean) => void;
 }
 const capitalizeFirstLetter = (text: string) => {
   if (!text) return text;
@@ -23,6 +24,7 @@ export const EndAuctionModal = ({
   auction_id,
   onClose,
   setAuctionEnded,
+  setConfirmTransfer,
 }: EndAuctionModalProps) => {
   const [auctionNft, setAuctionNft] = useState<AuctionNFTById>();
 
@@ -32,6 +34,7 @@ export const EndAuctionModal = ({
   const [isSaved, setIsSaved] = useState(false);
   const [isTransfering, setIsTransfering] = useState(false);
   const [ipfsHash, setIpfsHash] = useState<string>("");
+  const [confirm, setConfirm] = useState(false);
 
   useEffect(() => {
     const fetchAuctionNft = async () => {
@@ -45,6 +48,12 @@ export const EndAuctionModal = ({
   useEffect(() => {
     console.log(auctionNft);
   }, [auctionNft]);
+
+  useEffect(() => {
+    if (confirm) {
+      setConfirmTransfer(true);
+    }
+  }, [confirm]);
 
   const handleEditClick = (title: string) => {
     setIsEditing(true);
@@ -119,6 +128,7 @@ export const EndAuctionModal = ({
       const result = await endNFTAuction(auctionId, finalMetadataURI);
       if (result.success) {
         setAuctionEnded(true);
+        setConfirm(true);
         toast.success("Auction ended successfully!");
       } else {
         toast.error(result.message);
@@ -189,7 +199,9 @@ export const EndAuctionModal = ({
                         <label className="text-base font-bold min-w-[150px]">
                           {capitalizeFirstLetter(asset.type)} URL:
                         </label>
-                        <p className="text-base max-w-[500px]">{asset.url}</p>
+                        <p className="text-base max-w-[500px] break-words">
+                          {asset.url}
+                        </p>
                       </div>
 
                       {asset.exclusivity && (

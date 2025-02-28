@@ -29,6 +29,7 @@ export const WinnerNotifyModal = ({
   }, [nftAssets]);
 
   useEffect(() => {
+    console.log("Received MetadataURL", receivedMetadataURL);
     setMetadataURL(receivedMetadataURL as string);
   }, [receivedMetadataURL]);
 
@@ -39,7 +40,8 @@ export const WinnerNotifyModal = ({
   useEffect(() => {
     console.log(auctoinAssets);
     console.log("Is this Winner?", isAuctionWinner);
-  }, [auctoinAssets, isAuctionWinner]);
+    console.log("Metadata URL:", metadataURL);
+  }, [auctoinAssets, isAuctionWinner, metadataURL]);
 
   return (
     <>

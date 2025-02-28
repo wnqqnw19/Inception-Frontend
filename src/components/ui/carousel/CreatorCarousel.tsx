@@ -10,11 +10,14 @@ import { AuctionNFT } from "@/types";
 import { ethers } from "ethers";
 import { getNFTsForCreator } from "@/api/asset";
 import { EndAuctionModal } from "@/components/modal/EndAuctionModal";
+import { useSocket } from "@/context/SocketContext";
+import toast from "react-hot-toast";
 
 interface CreatorAssetCarouselProps {
   setNftTokenId: (id: string) => void;
 }
 const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
+  const { socket, isSocketConnected } = useSocket();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [auctionNfts, setAuctionNfts] = useState<AuctionNFT[]>([]);
   const [isShowFinalizeMetadataModal, setShowFinalizeMetadataMoal] =
@@ -23,6 +26,7 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
     null
   );
   const [auctionEnded, setAuctionEnded] = useState(false);
+  const [confirmTransfer, setConfirmTransfer] = useState(false);
 
   useEffect(() => {
     const fetchNFTInfo = async () => {
@@ -34,6 +38,41 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
     };
     fetchNFTInfo();
   }, []);
+
+  useEffect(() => {
+    if (isSocketConnected && socket) {
+      socket.emit("joinAuction", setNftTokenId);
+      socket.on("blockchain:bidPlaced", (data) => {
+        console.log("New bid placed:", data);
+        console.log("Place BId Listen Data:", data);
+
+        const fetchNFTInfo = async () => {
+          const fetchedNFTs = await getNFTsForCreator();
+          if (fetchedNFTs != null) {
+            console.log(fetchedNFTs);
+            setAuctionNfts(fetchedNFTs);
+          }
+        };
+        fetchNFTInfo();
+
+        toast.success(
+          `New bid placed: ${data.highestBid} by ${data.highestBidder.slice(
+            0,
+            6
+          )}...`
+        );
+      });
+    } else {
+      console.warn("Socket is not initialized");
+    }
+
+    return () => {
+      if (socket) {
+        socket.disconnect();
+        console.log("Disconnected from WebSocket server in Bidder Page:");
+      }
+    };
+  }, [isSocketConnected, socket]);
 
   useEffect(() => {
     const nft = auctionNfts.find((nft) => nft.tokenId);
@@ -51,21 +90,23 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
   };
 
   useEffect(() => {
-    const checkEndAuction = () => {
-      const endedAuction = auctionNfts.find(
-        (nft) => new Date(nft.endTime) <= new Date()
-      );
+    if (!confirmTransfer) {
+      const checkEndAuction = () => {
+        const endedAuction = auctionNfts.find(
+          (nft) => new Date(nft.endTime) <= new Date()
+        );
 
-      if (endedAuction) {
-        setSelectedAuctionId(Number(endedAuction.tokenId));
-        setShowFinalizeMetadataMoal(true);
+        if (endedAuction) {
+          setSelectedAuctionId(Number(endedAuction.tokenId));
+          setShowFinalizeMetadataMoal(true);
+        }
+      };
+
+      if (!auctionEnded) {
+        setShowFinalizeMetadataMoal(false);
+        const interval = setInterval(checkEndAuction, 1000);
+        return () => clearInterval(interval);
       }
-    };
-
-    if (!auctionEnded) {
-      setShowFinalizeMetadataMoal(false);
-      const interval = setInterval(checkEndAuction, 1000);
-      return () => clearInterval(interval);
     }
   }, [auctionNfts]);
 
@@ -82,6 +123,7 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
             <EndAuctionModal
               auction_id={selectedAuctionId}
               setAuctionEnded={setAuctionEnded}
+              setConfirmTransfer={setConfirmTransfer}
               onClose={handleCloseEndAuctionModal}
             />
           </div>

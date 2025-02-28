@@ -209,24 +209,31 @@ export const getAuctionWinner = async (
   onwerWalletAddress: string
 ) => {
   try {
-    const response = await fetch(`${API_BASE_URL}/auction/getAuctionWinner/`, {
-      method: "POST",
-      headers: {
-        "ngrok-skip-browser-warning": "69420",
-      },
-      body: JSON.stringify({
+    // const response = await fetch(`${API_BASE_URL}/auction/getAuctionWinner/`, {
+    //   method: "POST",
+    //   headers: {
+    //     "ngrok-skip-browser-warning": "69420",
+    //   },
+    //   body: JSON.stringify({
+    //     auctionId: auctionId,
+    //     onwerWalletAddress: onwerWalletAddress,
+    //   }),
+    // });
+    const response = await axios.post(
+      `${API_BASE_URL}/auction/getAuctionWinner/`,
+      {
         auctionId: auctionId,
         onwerWalletAddress: onwerWalletAddress,
-      }),
-    });
+      },
+      { headers: { "ngrok-skip-browser-warning": "69420" } }
+    );
+    // if (!response.ok) {
+    //   throw new Error(`HTTP error! status: ${response.status}`);
+    // }
 
-    if (!response.ok) {
-      throw new Error(`HTTP error! status: ${response.status}`);
-    }
-
-    const data = await response.json();
-    console.log(data.data);
-    return data.data;
+    // const data = await response.json();
+    console.log(response.data);
+    return response.data;
   } catch (error) {
     console.error("fetching the start date:", error);
     throw error;
