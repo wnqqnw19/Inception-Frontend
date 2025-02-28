@@ -52,18 +52,18 @@ const formatTime = (timeString: string | undefined) => {
 const getLocalTimezone = () => {
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   return timezone;
-}
+};
 
 const getTimezoneAbbreviation = (timezone: string) => {
   const timezoneMap: { [key: string]: string } = {
-    'America/Los_Angeles': 'PST',
-    'America/New_York': 'EST',
-    'America/Chicago': 'CST',
-    'America/Denver': 'MST',
+    "America/Los_Angeles": "PST",
+    "America/New_York": "EST",
+    "America/Chicago": "CST",
+    "America/Denver": "MST",
   };
 
-  return timezoneMap[timezone] || '';
-}
+  return timezoneMap[timezone] || "";
+};
 
 const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
   handleNextBtn,
@@ -204,6 +204,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
 
   useEffect(() => {
     const now = new Date();
+    now.setMinutes(now.getMinutes() + 5); // add start time to 5 min
 
     const year = now.getFullYear();
     const month = String(now.getMonth() + 1).padStart(2, "0");
@@ -218,10 +219,10 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
       hour12: true,
     }).format(now);
 
-    setLocalStartTime(defaultFormattedTime)
+    setLocalStartTime(defaultFormattedTime);
     const localTimezone = getLocalTimezone();
     const timezoneAbbreviation = getTimezoneAbbreviation(localTimezone);
-    setTimezoneAbbreviation(timezoneAbbreviation)
+    setTimezoneAbbreviation(timezoneAbbreviation);
 
     const scheduleData = {
       startImmediately,
