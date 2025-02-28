@@ -123,6 +123,9 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
         const current_bid = data.highestBid;
         const total_bids = data.totalBids;
 
+        console.log("current Bid:", current_bid);
+        console.log("total bids:", total_bids);
+
         setNfts((prevNfts) =>
           prevNfts.map((nft) =>
             nft.tokenId === data.tokenId
@@ -203,6 +206,10 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
       console.log("Failed to buy NFT...");
     }
   };
+
+  useEffect(() => {
+    console.log(nfts);
+  }, [nfts]);
 
   const handleCloseAuctionModal = () => {
     setIsAuctionModalOpen(false);
