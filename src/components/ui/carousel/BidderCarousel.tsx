@@ -120,19 +120,16 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
       socket.on("blockchain:bidPlaced", (data) => {
         console.log("New bid placed:", data);
         console.log("Place BId Listen Data:", data);
-        const current_bid = data.highestBid;
-        const total_bids = data.totalBids;
 
-        console.log("current Bid:", current_bid);
-        console.log("total bids:", total_bids);
+        const fetchNFTInfo = async () => {
+          const fetchedNFTs = await getNFTsForBidder();
 
-        setNfts((prevNfts) =>
-          prevNfts.map((nft) =>
-            nft.tokenId === data.tokenId
-              ? { ...nft, current_bid, total_bids }
-              : nft
-          )
-        );
+          if (fetchedNFTs != null) {
+            setNfts(fetchedNFTs);
+          }
+        };
+        fetchNFTInfo();
+
         toast.success(
           `New bid placed: ${data.highestBid} by ${data.highestBidder.slice(
             0,
