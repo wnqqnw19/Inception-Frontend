@@ -61,9 +61,11 @@ export const WinnerNotifyModal = ({
 
           <div className="flex flex-col items-start gap-14 px-10 pt-16 pb-8">
             <div className="flex justify-center w-full">
-              <h2 className="text-5xl font-bold text-center">
-                Congratulations!
-              </h2>
+              {isWinner && (
+                <h2 className="text-5xl font-bold text-center">
+                  Congratulations!
+                </h2>
+              )}
             </div>
 
             <div className="flex flex-col gap-5 min-w-[700px] min-h-[300px] justify-between">
