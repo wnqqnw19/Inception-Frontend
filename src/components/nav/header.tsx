@@ -33,11 +33,24 @@ const Header: React.FC<HeaderProps> = ({ isLoggIn }) => {
         }`}
       >
         {isLoggIn && (
-          <Image
-            src={Logo}
-            alt="Logo"
-            className="w-[137px] sm:w-[209px] h-[35px] sm:h-[53px]"
-          />
+          <>
+            <Image
+              src={Logo}
+              alt="Logo"
+              className="w-[137px] sm:w-[209px] h-[35px] sm:h-[53px]"
+            />
+            <div className="hidden md:flex">
+              {" "}
+              <nav className="flex items-center sm:space-x-3 lg:space-x-6 xl:space-x-12">
+                <Link
+                  href="/bidder/auction"
+                  className="text-base leading-6 font-normal text-white"
+                >
+                  Browse Auction
+                </Link>
+              </nav>
+            </div>
+          </>
         )}
         {!isLoggIn && (
           <>

@@ -78,7 +78,7 @@ const VideoContentSection: React.FC<VideoContentSectionProps> = ({
           </div>
         </div>
 
-        <p className="text-center text-base leading-[26px] font-normal mt-[15px]">
+        <p className="text-center text-base leading-[26px] font-normal mt-[15px] text-black">
           Arts, Trademark, and inventing will be categorized later
         </p>
       </div>

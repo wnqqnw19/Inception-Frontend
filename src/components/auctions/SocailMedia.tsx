@@ -79,7 +79,7 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
   return (
     <>
       <div className="flex flex-col justify-center items-center gap-6 md:gap-10">
-        <p className="text-32 text-center max-w-[700px]">
+        <p className="text-32 text-center max-w-[700px] text-black">
           Do you want to post this auction to your social media accounts?
         </p>
 
@@ -109,7 +109,7 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
 
           {/* Add Social Media Accounts */}
           <div className="flex flex-col gap-5">
-            <p className="text-20">Social Media Accounts</p>
+            <p className="text-20 text-black">Social Media Accounts</p>
 
             <div className="flex flex-col gap-8 items-start">
               <div className="flex flex-col gap-3 ml-5">
@@ -140,7 +140,7 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
                       handleAccountChange("platform", e.target.value)
                     }
                   >
-                    <option value="">Select Platform</option>
+                    <option value="" className="text-black">Select Platform</option>
                     {platforms.map((platform) => (
                       <option key={platform} value={platform}>
                         {platform}
@@ -180,7 +180,7 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
           </div>
 
           <div className="flex flex-col gap-5">
-            <p className="text-center text-sm mt-4">
+            <p className="text-center text-sm mt-4 text-black">
               This message will be posted when the auction setup is complete.
             </p>
           </div>

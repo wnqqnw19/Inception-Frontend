@@ -115,7 +115,7 @@ const SetBiddingPreferencesSection: React.FC<
   return (
     <>
       <div className="flex flex-col justify-center items-center gap-6 md:gap-10">
-        <p className="text-page-title text-center mb-4 md:mb-6">
+        <p className="text-page-title text-center mb-4 md:mb-6 text-black">
           Set Bidding Preferences
         </p>
 
@@ -126,7 +126,7 @@ const SetBiddingPreferencesSection: React.FC<
                 Auction Item #{item.groupId}
               </span> */}
               <span className="flex justify-center items-start bg-[#F26423] px-3 py-[5px] gap-1 rounded-[4px] w-fit h-fit text-white text-base leading-[21px] font-medium;">
-                <p>Auction Item #</p>
+                <p className="text-black">Auction Item #</p>
                 <p> {item.groupId}</p>
               </span>
               <div className="flex flex-col xl:flex-row gap-2 sm:gap-5 pt-2">

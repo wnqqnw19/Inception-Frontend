@@ -9,7 +9,7 @@ interface SetBiddingPreferenceProps {
 
 const SetBiddingPreference = forwardRef(
   ({ groupId }: SetBiddingPreferenceProps, ref) => {
-    const [startingBidCurrency, setStartingBidCurrency] = useState("USD");
+    const [startingBidCurrency, setStartingBidCurrency] = useState("ETH");
     const [feeCurrency, setFeeCurrency] = useState("USD");
 
     const [fee, setFee] = useState("");
