@@ -95,7 +95,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     setCreator(storedCreator || "");
   }, []);
 
-  const walletAddress = localStorage.getItem("walletAddress");
+  const walletAddress = localStorage.getItem("walletAddress") as string;
 
   const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState<FormData>({
@@ -350,7 +350,6 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
       processedGroups.add(group.groupId);
 
       const { assets, wallets } = group;
-      console.log({ group });
 
       if (!assets || assets.length === 0) {
         console.error("No assets found for group", group.groupId);
@@ -364,6 +363,8 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
       );
       const minBid = group.price;
       const minBidInWei = BigInt(ethers.parseEther(group.price));
+      const paymentToken = group.priceUnit;
+      const paymentTokenAddress = walletAddress;
 
       const parsedStartDate = new Date(`${startDate} ${startTime}`);
       parsedStartDate.toLocaleString("en-US", {
@@ -394,7 +395,9 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
             metadataURI,
             group.price,
             recipients,
-            stringPercentages
+            stringPercentages,
+            paymentToken,
+            paymentTokenAddress
           );
 
           if (response.success) {
@@ -421,13 +424,13 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
             minBid,
             auctionDuration,
             recipients,
-            stringPercentages
+            stringPercentages,
+            paymentToken,
+            paymentTokenAddress
           );
 
           if (response.success) {
-            console.log("start timer : 00");
             await new Promise((resolve) => setTimeout(resolve, 30000));
-            console.log("end timer : 30");
             const nftSavedResponse = await SaveNFTForAuction(nft);
 
             if (nftSavedResponse?.success) {
