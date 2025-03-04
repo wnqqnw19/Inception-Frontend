@@ -219,6 +219,7 @@ export interface AuctionNFT {
   id: string;
   tokenId: string;
   minBid: string;
+  paymentToken: String;
   currentBid: string;
   startTime: string | null;
   endTime: string;

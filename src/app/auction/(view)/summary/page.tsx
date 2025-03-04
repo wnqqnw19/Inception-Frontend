@@ -121,12 +121,14 @@ const SummaryPage = () => {
                         </p>
 
                         <div className="flex flex-col gap-1 mt-3">
-                          {asset.group.wallets.map((wallet, index) => (
-                            <div key={index} className="text-14">
-                              Wallet #{index + 1}: {wallet.address} -{" "}
-                              {wallet.percentage}%
-                            </div>
-                          ))}
+                          {asset.group.wallets.map((wallet, index) =>
+                            wallet.address ? (
+                              <div key={index} className="text-14">
+                                Wallet #{index + 1}: {wallet.address} -{" "}
+                                {wallet.percentage}%
+                              </div>
+                            ) : null
+                          )}
                         </div>
                       </div>
                     )}
