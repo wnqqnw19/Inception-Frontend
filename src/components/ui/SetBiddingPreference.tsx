@@ -66,27 +66,44 @@ const SetBiddingPreference = forwardRef(
     };
 
     const handleInputChange = (index: number, field: string, value: string) => {
-      setWallets((prevWallets) =>
-        prevWallets.map((wallet, i) =>
-          i === index ? { ...wallet, [field]: value } : wallet
-        )
+      const updatedWallets = [...wallets];
+      updatedWallets[index] = { ...updatedWallets[index], [field]: value };
+
+      const filledWallets = updatedWallets.filter((wallet) =>
+        wallet.address.trim()
       );
+
+      if (filledWallets.length === 1) {
+        filledWallets[0].percentage = 100;
+      } else if (filledWallets.length === 2) {
+        if (field === "percentage") {
+          updatedWallets[index].percentage = Math.min(
+            Math.max(Number(value), 0),
+            100
+          );
+          const otherIndex = index === 0 ? 1 : 0;
+          updatedWallets[otherIndex].percentage =
+            100 - updatedWallets[index].percentage;
+        }
+      }
+
+      setWallets(updatedWallets);
     };
 
     const validateWallets = () => {
       let totalPercentage = 0;
       const addressSet = new Set();
+      const filledWallets = wallets.filter((wallet) => wallet.address.trim());
 
-      for (const wallet of wallets) {
-        // Check for empty wallet address
-        if (!wallet.address.trim()) {
-          setErrors((prev) => ({
-            ...prev,
-            wallets: "All wallet addresses must be filled.",
-          }));
-          return false;
-        }
+      if (filledWallets.length === 0) {
+        setErrors((prev) => ({
+          ...prev,
+          wallets: "At least one wallet must be provided.",
+        }));
+        return false;
+      }
 
+      for (const wallet of filledWallets) {
         // Check for invalid wallet address format
         if (!/^0x[a-fA-F0-9]{40}$/.test(wallet.address)) {
           setErrors((prev) => ({
@@ -105,27 +122,32 @@ const SetBiddingPreference = forwardRef(
           return false;
         }
         addressSet.add(wallet.address);
+      }
 
-        // Check percentage validity
-        const percentage = Number(wallet.percentage);
-        if (percentage < 0 || percentage > 100) {
+      // Automatically adjust percentage based on the number of filled wallets
+      if (filledWallets.length === 1) {
+        filledWallets[0].percentage = 100;
+      } else {
+        for (const wallet of filledWallets) {
+          const percentage = Number(wallet.percentage);
+          if (percentage <= 0 || percentage > 100) {
+            setErrors((prev) => ({
+              ...prev,
+              wallets:
+                "Each wallet's percentage must be greater than 0 and up to 100.",
+            }));
+            return false;
+          }
+          totalPercentage += percentage;
+        }
+
+        if (totalPercentage !== 100) {
           setErrors((prev) => ({
             ...prev,
-            wallets: "Percentages must be between 0 and 100.",
+            wallets: "Total percentage must equal 100%.",
           }));
           return false;
         }
-
-        totalPercentage += percentage;
-      }
-
-      // Check total percentage equals 100
-      if (totalPercentage !== 100) {
-        setErrors((prev) => ({
-          ...prev,
-          wallets: "Total percentage must equal 100%.",
-        }));
-        return false;
       }
 
       setErrors((prev) => ({ ...prev, wallets: "" })); // Clear errors
