@@ -141,6 +141,31 @@ export const getAuctionNFTById = async (tokenId: string) => {
   }
 };
 
+export const getAuctionBidderStatus = async (tokenId: string) => {
+  try {
+    const response = await fetch(
+      `${API_BASE_URL}/auction/getAuctionBidderStatus/${tokenId}`,
+      {
+        method: "GET",
+        headers: {
+          "ngrok-skip-browser-warning": "69420",
+          "Content-Type": "application/json",
+        },
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+
+    const data = await response.json();
+    return data.data;
+  } catch (error: any) {
+    console.log("Failed to fetch auction:", error.message || error);
+    return null;
+  }
+};
+
 export const getNFTsForBidder = async () => {
   try {
     const response = await fetch(`${API_BASE_URL}/auction/getNFTsForBidder`, {
