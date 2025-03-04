@@ -13,7 +13,6 @@ import {
 } from "@/services/auctionService";
 import { toast, ToastContainer } from "react-toastify";
 import { ethers } from "ethers";
-import { constrainedMemory } from "process";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 

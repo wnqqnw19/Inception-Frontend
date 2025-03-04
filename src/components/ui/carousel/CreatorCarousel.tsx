@@ -40,6 +40,10 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
   }, []);
 
   useEffect(() => {
+    console.log(auctionNfts);
+  }, [auctionNfts]);
+
+  useEffect(() => {
     if (isSocketConnected && socket) {
       socket.emit("joinAuction", setNftTokenId);
       socket.on("blockchain:bidPlaced", (data) => {
@@ -155,7 +159,7 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
             </div>
 
             <div className="flex flex-row justify-between gap-[21px]">
-              <div className="flex gap-3">
+              <div className="flex gap-3 items-center">
                 <Image
                   src={VideoIcon}
                   alt="Video Image"
@@ -171,8 +175,16 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
                 </div>
               </div>
               <div className="flex items-center gap-2">
+                <p className="text-xl font-medium">
+                  {auction_nft?.paymentToken === "ETH" && "ETH"}
+                </p>
                 <p className="font-semibold text-[30px] sm:text-[32px] leading-10 sm:leading-[42px]">
-                  {ethers.formatEther(auction_nft?.minBid || "0")}
+                  {auction_nft?.paymentToken === "USDT"
+                    ? Number(auction_nft?.minBid) / 1e6
+                    : ethers.formatEther(auction_nft?.minBid || "0")}
+                </p>
+                <p className="text-xl font-medium">
+                  {auction_nft?.paymentToken === "USDT" && "USDT"}
                 </p>
               </div>
             </div>
@@ -180,8 +192,19 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
             <div className="flex justify-between gap-2">
               <div className="flex flex-col justify-center items-start sm:items-center">
                 <span className="flex items-center gap-1 text-[#51D623]">
-                  <p className="text-base sm:text-[22px] leading-[33px] font-semibold">
+                  {/* <p className="text-base sm:text-[22px] leading-[33px] font-semibold">
                     {ethers.formatEther(auction_nft?.highestBid || "0")}
+                  </p> */}
+                  <p className="text-base font-medium">
+                    {auction_nft?.paymentToken === "ETH" && "ETH"}
+                  </p>
+                  <p className="font-semibold text-[30px] sm:text-[32px] leading-10 sm:leading-[42px]">
+                    {auction_nft?.paymentToken === "USDT"
+                      ? Number(auction_nft?.highestBid) / 1e6
+                      : ethers.formatEther(auction_nft?.highestBid || "0")}
+                  </p>
+                  <p className="text-base font-medium">
+                    {auction_nft?.paymentToken === "USDT" && "USDT"}
                   </p>
                 </span>
                 <span className="text-xs font-semibold text-[#51D623]">
@@ -209,8 +232,16 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
 
               <div className="flex flex-col justify-center items-start sm:items-center">
                 <span className="flex items-center gap-1 text-[#F70000]">
-                  <p className="text-base sm:text-[22px] leading-[33px] font-semibold">
-                    {ethers.formatEther(auction_nft?.minBid || "0")}
+                  <p className="text-base font-medium">
+                    {auction_nft?.paymentToken === "ETH" && "ETH"}
+                  </p>
+                  <p className="font-semibold text-[30px] sm:text-[32px] leading-10 sm:leading-[42px]">
+                    {auction_nft?.paymentToken === "USDT"
+                      ? Number(auction_nft?.minBid) / 1e6
+                      : ethers.formatEther(auction_nft?.minBid || "0")}
+                  </p>
+                  <p className="text-base font-medium">
+                    {auction_nft?.paymentToken === "USDT" && "USDT"}
                   </p>
                 </span>
                 <span className="text-xs font-semibold text-[#F70000]">
