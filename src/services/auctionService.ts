@@ -109,7 +109,9 @@ export const createNFTForSale = async (
   metadataURI: string,
   price: string,
   recipients: string[],
-  percentages: string[]
+  percentages: string[],
+  paymentToken: string,
+  paymentTokenAddress: string
 ) => {
   try {
     const { provider } = await connectWallet();
@@ -124,7 +126,9 @@ export const createNFTForSale = async (
       metadataURI,
       priceInWei,
       recipients,
-      percentageNumbers
+      percentageNumbers,
+      paymentToken,
+      paymentTokenAddress
     );
 
     console.log("Transaction Sent:", tx.hash);
@@ -184,23 +188,52 @@ export const createNFTForAuction = async (
   minBid: string,
   duration: number,
   recipients: string[],
-  percentages: string[]
+  percentages: string[],
+  paymentToken: string,
+  paymentTokenAddress: string
 ) => {
   try {
     const { provider } = await connectWallet();
     const signer = await getSigner(provider);
     const contract = await getContract(provider).connect(signer);
-    const minBidWei = ethers.parseEther(minBid);
 
-    console.log("duration in createNFTForAuction", duration);
+    const filteredRecipients = recipients.filter(
+      (recipient) => recipient !== ""
+    );
+    const filteredPercentages = percentages.filter(
+      (percentage) => percentage !== "0"
+    );
+    if (filteredRecipients.length === 0 || filteredPercentages.length === 0) {
+      throw new Error("Recipients and percentages cannot be empty.");
+    }
+
+    let minBidWei;
+    let paymentTokenIndex
+    if (paymentToken == "USD") {
+      minBidWei = ethers.parseUnits(minBid.toString(), 6);
+      paymentTokenIndex = 1
+    } else {
+      minBidWei = ethers.parseEther(minBid);
+      paymentTokenIndex = 0
+    }
+
+    if (isNaN(Number(minBidWei))) {
+      throw new Error("Min Bid Wei must be a valid number");
+    }
+
+    if (!BigInt(minBidWei)) {
+      throw new Error("minBidWei conversion failed");
+    }
 
     // @ts-ignore
     const tx = await contract.createAuction(
       metadataURI,
       minBidWei,
       duration,
-      recipients,
-      percentages
+      filteredRecipients ,
+      filteredPercentages,
+      paymentTokenIndex,
+      paymentTokenAddress
     );
     await tx.wait();
     console.log("Auction created successfully:", tx);

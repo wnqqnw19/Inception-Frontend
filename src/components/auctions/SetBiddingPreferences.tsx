@@ -73,7 +73,6 @@ const SetBiddingPreferencesSection: React.FC<
     const groupPreferences: {
       groupId: number;
       preferences: {
-        // priceType: string;
         fee: string;
         feeCurrency: string;
         startingBid: string;
@@ -122,9 +121,6 @@ const SetBiddingPreferencesSection: React.FC<
         <div className="flex flex-col w-full xl:w-[1140px] h-auto rounded-xl sm:rounded-2xl lg:px-[50px] xl:px-0 divide-y-[2px]  divide-[#F2642380]">
           {mergedGroups.map((item: MergedGroup, index: number) => (
             <div key={index} className="flex flex-col pt-5 pb-3">
-              {/* <span className="text-xl font-medium">
-                Auction Item #{item.groupId}
-              </span> */}
               <span className="flex justify-center items-start bg-[#F26423] px-3 py-[5px] gap-1 rounded-[4px] w-fit h-fit text-white text-base leading-[21px] font-medium;">
                 <p>Auction Item #</p>
                 <p> {item.groupId}</p>

@@ -29,14 +29,15 @@ const SetBiddingPreference = forwardRef(
     });
 
     const validateStartingBid = () => {
-      if (!startingBid) {
+      if (startingBid.trim() === "") {
         setErrors((prev) => ({
           ...prev,
           startingBid: "Starting Bid cannot be empty.",
         }));
         return false;
       }
-      const numericValue = parseFloat(startingBid);
+
+      const numericValue = Number(startingBid);
       if (isNaN(numericValue) || numericValue <= 0) {
         setErrors((prev) => ({
           ...prev,
@@ -44,16 +45,18 @@ const SetBiddingPreference = forwardRef(
         }));
         return false;
       }
+
       setErrors((prev) => ({ ...prev, startingBid: "" }));
       return true;
     };
 
     const validateFee = () => {
-      if (!fee) {
+      if (fee.trim() === "") {
         setErrors((prev) => ({ ...prev, fee: "Fee cannot be empty." }));
         return false;
       }
-      const numericValue = parseFloat(fee);
+
+      const numericValue = Number(fee);
       if (isNaN(numericValue) || numericValue < 0) {
         setErrors((prev) => ({
           ...prev,
@@ -61,6 +64,7 @@ const SetBiddingPreference = forwardRef(
         }));
         return false;
       }
+
       setErrors((prev) => ({ ...prev, fee: "" }));
       return true;
     };
