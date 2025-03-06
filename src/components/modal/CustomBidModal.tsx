@@ -2,7 +2,12 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/bidder/modal-cancel.svg";
 import DocumentIcon from "@/assets/images/bidder/document.svg";
-import { checkWalletBalance, placeNFTBid } from "@/services/auctionService";
+import {
+  approveUSDT,
+  checkWalletBalance,
+  placeNFTBid,
+} from "@/services/auctionService";
+import { ethers } from "ethers";
 
 interface CustomBidModalProps {
   onClose: () => void;
@@ -121,9 +126,24 @@ const CustomBidModal = ({
       return "";
     }
 
-    if (numValue < currentBid + 0.001) {
-      setError(`Bid must be at least ${(currentBid + 0.001).toFixed(4)} ETH.`);
-      return "";
+    let bid_price = 0;
+
+    if (priceUnit === "USDT") {
+      bid_price = currentBidPrice / 1e6;
+
+      console.log("Bid Price: ", bid_price);
+
+      if (numValue < bid_price + 10) {
+        setError(`Bid must be at least ${(bid_price + 10).toFixed(2)} USDT.`);
+        return "";
+      }
+    } else {
+      bid_price = currentBidPrice;
+
+      if (numValue < bid_price + 0.001) {
+        setError(`Bid must be at least ${(bid_price + 0.001).toFixed(4)} ETH.`);
+        return "";
+      }
     }
 
     if (!/^\d+(\.\d{1,4})?$/.test(value)) {
@@ -144,18 +164,30 @@ const CustomBidModal = ({
       return;
     }
 
-    const formattedBalance = await checkWalletBalance();
+    const formattedBalance = await checkWalletBalance(priceUnit);
+    console.log("Balance:", formattedBalance);
     setLoading(false);
 
     if (formattedBalance !== null) {
       setUserBalance(formattedBalance);
-
+      console.log("Valid Bid:", validBid);
       if (validBid > formattedBalance) {
         setInsufficientFunds(true);
       } else {
         setInsufficientFunds(false);
         try {
           setLoading(true);
+
+          // here
+
+          const isApproved = await approveUSDT(Number(bidAmount));
+
+          if (!isApproved) {
+            setError("Apporval failed. Please try again");
+            setLoading(false);
+            return;
+          }
+
           const response = await placeNFTBid(selectedAuctionId, bidAmount);
 
           if (response) {
@@ -193,17 +225,26 @@ const CustomBidModal = ({
             <h2 className="text-2xl font-bold text-center">Place your bid</h2>
 
             <div className="flex flex-col gap-2 text-start">
-              <p className="text-base font-semibold text-[#010101]">
-                {/* {priceUnit?.toUpperCase() === "USD" ? "$" : ""} */}
-                {/* eth */}
-                {currentBidPrice} {priceUnit.toLowerCase()} &nbsp;eth
+              <div className="flex items-center gap-1 text-base font-semibold text-[#010101]">
+                <p>{priceUnit === "ETH" && "ETH"}</p>
+                <p>
+                  {priceUnit === "USDT"
+                    ? currentBidPrice / 1e6
+                    : currentBidPrice}
+                </p>
+                <p>{priceUnit === "USDT" && "USDT"}</p>
                 {/* + $22.49 shipping */}
-              </p>
-              <p className="text-base text-[#707070]">
+              </div>
+              <div className="flex items-center gap-1 text-base text-[#707070]">
                 {/* approx. US $50 */}
-                approx.&nbsp;{currentBidPrice} {priceUnit.toLowerCase()}{" "}
-                &nbsp;eth
-              </p>
+                approx.&nbsp; <p>{priceUnit === "ETH" && "ETH"}</p>
+                <p>
+                  {priceUnit === "USDT"
+                    ? currentBidPrice / 1e6
+                    : currentBidPrice}
+                </p>
+                <p>{priceUnit === "USDT" && "USDT"}</p>
+              </div>
               <div className="text-base text-[#707070]">
                 {totalBids} bids · {timeLeft} Left
               </div>
@@ -252,10 +293,15 @@ const CustomBidModal = ({
                         Insufficient funds! Please check your balance
                       </p>
                     )}
-                    <p className="text-base text-[#707070]">
-                      {/* Enter {priceUnit?.toUpperCase() === "USD" ? "$" : ""} */}
-                      {currentBidPrice + 0.001} {priceUnit.toLowerCase()} eth or more.
-                    </p>
+                    <div className="flex items-center gap-1 text-base text-[#707070]">
+                      <p>{priceUnit === "ETH" && "ETH"}</p>
+                      <p>
+                        {priceUnit === "USDT"
+                          ? currentBidPrice / 1e6
+                          : currentBidPrice}
+                      </p>
+                      <p>{priceUnit === "USDT" && "USDT"}</p> or more.
+                    </div>
                   </div>
                   <button
                     onClick={handleClickReviewBid}

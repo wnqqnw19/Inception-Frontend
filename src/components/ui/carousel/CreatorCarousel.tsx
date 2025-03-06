@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import PreviousIcon from "@/assets/images/creator/carousel-previous.svg";
 import NextIcon from "@/assets/images/creator/carousel-next.svg";
@@ -26,7 +26,8 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
     null
   );
   const [auctionEnded, setAuctionEnded] = useState(false);
-  const [confirmTransfer, setConfirmTransfer] = useState(false);
+  const [nftTransferConfirm, setNftTransferConfirm] = useState(false);
+  let auctionTimer = useRef<any>(null);
 
   useEffect(() => {
     const fetchNFTInfo = async () => {
@@ -89,32 +90,31 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
   const getAuctionStatus = (auction: AuctionNFT) => {
     const now = new Date();
     const endTime = new Date(auction.endTime);
-
     return now >= endTime ? "ENDED" : "ACTIVE";
   };
 
   useEffect(() => {
-    if (!confirmTransfer) {
-      const checkEndAuction = () => {
-        const endedAuction = auctionNfts.find(
-          (nft) => new Date(nft.endTime) <= new Date()
-        );
+    const checkEndAuction = () => {
+      const endedAuction = auctionNfts.find(
+        (nft) => new Date(nft.endTime) <= new Date()
+      );
 
-        if (endedAuction) {
-          setSelectedAuctionId(Number(endedAuction.tokenId));
-          setShowFinalizeMetadataMoal(true);
-        }
-      };
-
-      if (!auctionEnded) {
-        setShowFinalizeMetadataMoal(false);
-        const interval = setInterval(checkEndAuction, 1000);
-        return () => clearInterval(interval);
+      if (endedAuction) {
+        setSelectedAuctionId(Number(endedAuction.tokenId));
+        setShowFinalizeMetadataMoal(true);
       }
+    };
+
+    if (!auctionEnded || !nftTransferConfirm) {
+      setShowFinalizeMetadataMoal(false);
+      const interval = setInterval(checkEndAuction, 1000);
+      auctionTimer.current = interval;
+      return () => clearInterval(interval);
     }
   }, [auctionNfts]);
 
   const handleCloseEndAuctionModal = () => {
+    clearInterval(auctionTimer.current);
     setShowFinalizeMetadataMoal(false);
     setSelectedAuctionId(null);
   };
@@ -127,7 +127,7 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
             <EndAuctionModal
               auction_id={selectedAuctionId}
               setAuctionEnded={setAuctionEnded}
-              setConfirmTransfer={setConfirmTransfer}
+              setNftTransferConfirm={setNftTransferConfirm}
               onClose={handleCloseEndAuctionModal}
             />
           </div>

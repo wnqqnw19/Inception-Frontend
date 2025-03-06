@@ -68,7 +68,7 @@ export const WinnerNotifyModal = ({
               )}
             </div>
 
-            <div className="flex flex-col gap-5 min-w-[700px] min-h-[300px] justify-between">
+            <div className="flex flex-col gap-5 min-w-[700px] min-h-[300px] justify-between pt-12">
               <div className="w-full h-full flex justify-center items-center">
                 {isWinner ? (
                   <>
@@ -107,9 +107,8 @@ export const WinnerNotifyModal = ({
                   </>
                 ) : (
                   <div className="text-2xl font-medium text-center max-w-[500px] leading-[2.5rem] flex flex-col gap-1">
-                    <p>
-                      Sorry! You are not a Winner. Good luck in your Auction!
-                    </p>
+                    <p>Sorry! You are not a Winner. </p>{" "}
+                    <p>Good luck in Your Auction!</p>
                   </div>
                 )}
               </div>
