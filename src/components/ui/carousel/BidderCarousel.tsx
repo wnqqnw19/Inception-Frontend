@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import PreviousIcon from "@/assets/images/creator/carousel-previous.svg";
 import NextIcon from "@/assets/images/creator/carousel-next.svg";
@@ -38,9 +38,11 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
 
   const [priceUnit, setPriceUnit] = useState("");
   const [currentBidPrice, setCurrentBidPrice] = useState(0);
+  const [bidPaymentToken, setBidPaymentToken] = useState("");
   const [selectedAuctionId, setSelectedAuctionId] = useState(0);
   const [endTime, setEndTime] = useState("");
   const [totalBids, setTotalBids] = useState(0);
+
   const [auctionId, setAuctionId] = useState("1");
   const [isNotAllowChat, setNotAllowChat] = useState(true);
   const [isAuctionEnded, setIsAuctionEnded] = useState(false);
@@ -53,6 +55,8 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   const [isWinner, setIsWinner] = useState(false);
   const [receivedMetadataURI, setReceivedMetadataURI] = useState("");
   const [stopFetchInfo, setStopFetchInfo] = useState(false);
+
+  let auctionTimer = useRef<any>(null);
 
   useEffect(() => {
     const fetchNFTInfo = async () => {
@@ -107,22 +111,10 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
       };
 
       const interval = setInterval(checkEndAuction, 1000);
+      auctionTimer.current = interval;
       return () => clearInterval(interval);
     }
   }, [nfts, stopFetchInfo]);
-
-  // useEffect(() => {
-  //   setIsWinnerNotifyModalOpen(true);
-  // }, [isWinner]);
-
-  // useEffect(() => {
-  //   const fetchAuctionResults = async () => {
-  //     const auction_result = await getAuctionResults();
-  //     console.log(auction_result);
-  //   };
-
-  //   fetchAuctionResults();
-  // }, [isAuctionEnded]);
 
   useEffect(() => {
     if (isSocketConnected && socket) {
@@ -207,6 +199,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
     auctionId: number,
     endTime: string,
     totalBids: number,
+    payment_token: string,
     assets: NFTAsset[]
   ) => {
     setCurrentBidPrice(currentBid);
@@ -215,6 +208,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
     setEndTime(endTime);
     setTotalBids(totalBids);
     setNftAssets(assets);
+    setBidPaymentToken(payment_token);
   };
 
   const handleClickBuyNow = async (
@@ -249,10 +243,12 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   };
 
   const handleCloseCustomBidModal = () => {
+    clearInterval(auctionTimer.current);
     setIsCustomBidModalOpen(false);
   };
 
   const handleCloseWinnerNotifyModal = () => {
+    clearInterval(auctionTimer.current);
     setIsWinnerNotifyModalOpen(false);
     setStopFetchInfo(true);
   };
@@ -286,6 +282,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
               <div className="bg-white max-md mx-auto rounded-lg relative">
                 <AuctionItemDetailCard
                   currentBidPrice={currentBidPrice}
+                  paymentToken={bidPaymentToken}
                   nftAssets={nftAssets}
                   onClose={handleCloseAuctionModal}
                   onBidNow={handleOpenCustomBidModal}
@@ -302,7 +299,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
                   currentBidPrice={currentBidPrice}
                   endtime={endTime}
                   totalBids={totalBids}
-                  priceUnit={priceUnit}
+                  priceUnit={bidPaymentToken}
                   setEndAuction={setIsAuctionEnded}
                   setIsCustomBidModalOpen={setIsCustomBidModalOpen}
                   onClose={handleCloseCustomBidModal}
@@ -355,27 +352,34 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
                     </div>
                     <div className="flex items-center justify-center gap-[18px]">
                       <div className="flex items-center gap-2">
-                        <p className="font-semibold text-2xl leading-10 sm:leading-[42px]">
-                          {auction_nft?.currentBid
-                            ? ethers.formatEther(auction_nft?.currentBid)
-                            : ethers.formatEther(auction_nft?.minBid)}
+                        <p className="text-xl font-medium">
+                          {auction_nft?.paymentToken === "ETH" && "ETH"}
                         </p>
-                        <p className="text-2xl font-medium">
-                          eth
-                          {/* {group.priceUnit?.toLowerCase()} */}
+                        <p className="font-semibold text-[30px] sm:text-[32px] leading-10 sm:leading-[42px]">
+                          {auction_nft?.paymentToken === "USDT"
+                            ? Number(auction_nft?.minBid) / 1e6
+                            : ethers.formatEther(
+                                auction_nft?.currentBid || "0"
+                              )}
+                        </p>
+                        <p className="text-xl font-medium">
+                          {auction_nft?.paymentToken === "USDT" && "USDT"}
                         </p>
                       </div>
                       <button
                         onClick={() =>
                           handleClickBidNow(
-                            parseFloat(
-                              ethers.formatEther(
-                                auction_nft?.currentBid ?? BigInt(0)
-                              )
-                            ),
+                            auction_nft?.paymentToken === "USDT"
+                              ? Number(auction_nft?.currentBid) || 0
+                              : parseFloat(
+                                  ethers.formatEther(
+                                    auction_nft?.currentBid ?? BigInt(0)
+                                  )
+                                ),
                             Number(auction_nft?.tokenId),
                             auction_nft?.endTime,
                             auction_nft?.totalBids,
+                            auction_nft?.paymentToken as string,
                             auction_nft?.nft?.assets
                           )
                         }

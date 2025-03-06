@@ -228,6 +228,7 @@ export interface AuctionNFT {
   mediaType: string | null;
   highestBidder: string | null;
   highestBid: string | null;
+  paymentToken: string | null;
   bidderNum: number;
   totalBids: number;
   winner: string | null;

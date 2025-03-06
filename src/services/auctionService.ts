@@ -1,7 +1,8 @@
 import axios from "@/api/axios";
-import { ethers } from "ethers";
+import { Contract, ethers } from "ethers";
 
 import { connectWallet, getContract, getSigner } from "@/utils/contract";
+import { CONTRACT_ABI } from "@/utils/inceptioContractABI";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -208,13 +209,13 @@ export const createNFTForAuction = async (
     }
 
     let minBidWei;
-    let paymentTokenIndex
+    let paymentTokenIndex;
     if (paymentToken == "USD") {
       minBidWei = ethers.parseUnits(minBid.toString(), 6);
-      paymentTokenIndex = 1
+      paymentTokenIndex = 1;
     } else {
       minBidWei = ethers.parseEther(minBid);
-      paymentTokenIndex = 0
+      paymentTokenIndex = 0;
     }
 
     if (isNaN(Number(minBidWei))) {
@@ -230,7 +231,7 @@ export const createNFTForAuction = async (
       metadataURI,
       minBidWei,
       duration,
-      filteredRecipients ,
+      filteredRecipients,
       filteredPercentages,
       paymentTokenIndex,
       paymentTokenAddress
@@ -390,17 +391,54 @@ export const getAuctionEndTime = (
 };
 
 // Check Wallet Balance
-export const checkWalletBalance = async () => {
+export const checkWalletBalance = async (paymentToken: string) => {
   try {
     const { provider } = await connectWallet();
     const signer = await getSigner(provider);
-    const balance = await provider.getBalance(signer.address);
-    const formattedBalance = parseFloat(ethers.formatEther(balance));
+    let formattedBalance;
 
-    console.log("Wallet Balance:", formattedBalance, "ETH");
+    if (paymentToken === "USDT") {
+      const usdtContract = new ethers.Contract(
+        "0x88d16190b344f2D420e4F6c22F4Fe1861D830AB7",
+        CONTRACT_ABI,
+        provider
+      );
+      const balance = await usdtContract.balanceOf(signer.address);
+
+      formattedBalance = parseFloat(ethers.formatUnits(balance, 6));
+      console.log("USDT Wallet Balance:", formattedBalance, "USDT");
+    } else {
+      const balance = await provider.getBalance(signer.address);
+      formattedBalance = parseFloat(ethers.formatEther(balance));
+    }
+
     return formattedBalance;
   } catch (error) {
     console.error("Failed to get balance:", error);
     return null;
+  }
+};
+
+export const approveUSDT = async (amount: number) => {
+  try {
+    const { provider } = await connectWallet();
+    const usdtContract = new ethers.Contract(
+      "0x88d16190b344f2D420e4F6c22F4Fe1861D830AB7",
+      CONTRACT_ABI,
+      provider
+    );
+    const auctionContractAddress = "0xc255901399dd8b906A2Ce60e8BE3306c24CA3439";
+    const amountInUnits = ethers.parseUnits(amount.toString(), 6);
+
+    const tx = await usdtContract.approve(
+      auctionContractAddress,
+      amountInUnits
+    );
+    await tx.wait();
+    console.log("Approval successful:", tx);
+    return true;
+  } catch (error) {
+    console.error("Approval failed:", error);
+    return false;
   }
 };
