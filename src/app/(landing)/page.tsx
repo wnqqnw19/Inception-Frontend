@@ -30,17 +30,26 @@ import { BeatLoader, FadeLoader } from "react-spinners";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { Suspense } from "react";
+import { useWeb3Auth } from "@web3auth/modal-react-hooks";
 
 export default function Home() {
   const router = useRouter();
   const loading = useSelector((state: RootState) => state.auth.loading);
+  const { isConnected, provider, connect, logout, userInfo } = useWeb3Auth();
 
   const handleCreateAuction = () => {
-    router.push("/creator/auction");
+    if (!isConnected) {
+    } else {
+      router.push("/creator/auction");
+    }
   };
 
   const handleBrowseAuction = () => {
-    router.push("/bidder/auction");
+    if (!isConnected) {
+      return;
+    } else {
+      router.push("/bidder/auction");
+    }
   };
 
   return (

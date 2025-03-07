@@ -167,7 +167,7 @@ export default function BidderViewpage() {
                 <FadeLoader height={10} width={3} radius={1} color="#36d7b7" />
               }
             >
-              <div className="flex flex-col min-h-[calc(100vh-249px)] relative">
+              <div className="flex flex-col min-h-[calc(100vh-249px)] relative justify-center">
                 {auctionStart ? (
                   <div className="flex justify-center items-center max-w-[1280px] mx-auto">
                     <main className="w-[343px] sm:w-full pt-1 sm:pt-8">

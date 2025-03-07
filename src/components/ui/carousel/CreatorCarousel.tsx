@@ -8,7 +8,7 @@ import PinIcon from "@/assets/images/creator/pin.svg";
 import VideoIcon from "@/assets/images/creator/video.svg";
 import { AuctionNFT } from "@/types";
 import { ethers } from "ethers";
-import { getNFTsForCreator } from "@/api/asset";
+import { getNFTsForCreator, updateEndAuctionStatus } from "@/api/asset";
 import { EndAuctionModal } from "@/components/modal/EndAuctionModal";
 import { useSocket } from "@/context/SocketContext";
 import toast from "react-hot-toast";
@@ -100,6 +100,12 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
       );
 
       if (endedAuction) {
+        const updateAuctionStatus = async () => {
+          const res = await updateEndAuctionStatus(endedAuction.tokenId);
+          console.log(res);
+        };
+
+        updateAuctionStatus();
         setSelectedAuctionId(Number(endedAuction.tokenId));
         setShowFinalizeMetadataMoal(true);
       }
