@@ -63,6 +63,7 @@ interface AuctionState {
       textareas: string[];
     };
   };
+  categoryLiveCreation: string;
   startImmediately: boolean;
   startDate: string;
   startTime: string;
@@ -87,6 +88,7 @@ const initialState: AuctionState = {
   selectedAssets: [],
   royalties: {},
   typeOfLicense: {},
+  categoryLiveCreation: "",
   isLoading: true,
   termsData: {},
   biddingPreferences: {},
@@ -119,6 +121,10 @@ export const auctionSlice = createSlice({
     },
     setSelectedAssets: (state, action: PayloadAction<Asset[]>) => {
       state.selectedAssets = action.payload;
+    },
+
+    setCategoryLiveCreation: (state, action) => {
+      state.categoryLiveCreation = action.payload;
     },
 
     appendSelectedAssets: (state, action: PayloadAction<Asset[]>) => {
@@ -310,11 +316,14 @@ export const auctionSlice = createSlice({
       state.reminders = action.payload.reminders;
     },
 
-    updateCurrentBid: (state, action: PayloadAction<{
-      currentBid: string;
-      highestBidder: string;
-      totalBids: number;
-    }>) => {
+    updateCurrentBid: (
+      state,
+      action: PayloadAction<{
+        currentBid: string;
+        highestBidder: string;
+        totalBids: number;
+      }>
+    ) => {
       state.currentBid = action.payload.currentBid;
       state.highestBidder = action.payload.highestBidder;
       state.totalBids = action.payload.totalBids;
@@ -329,6 +338,7 @@ export const {
   setSelectedAssets,
   updateAssetLabel,
   appendSelectedAssets,
+  setCategoryLiveCreation,
   removeAsset,
   updateRoyalties,
   updateTermsModalData,

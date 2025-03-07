@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import Image from "next/image";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "@/redux/store";
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@/redux/store";
 import { setSubContent } from "@/redux/slices/auctionSlice";
 import culinary_art_styles from "@/data/culinary-art-styles";
 import DropdownSection from "@/components/ui/DropdownSection";
@@ -18,7 +17,18 @@ const CulinaryArtStyleSection: React.FC<CulinaryArtStyleSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
-  const [selectedItemTitle, setSelectedItemTitle] = useState<string | null>("");
+  const sub_content = useSelector<RootState>(
+    (state) => state.auction.subContent
+  ) as string;
+
+  const [selectedItemContent, setSelectedItemContent] = useState<string | null>(
+    sub_content[0]
+  );
+
+  useEffect(() => {
+    console.log("selectedItemContent:", selectedItemContent);
+  }, [selectedItemContent]);
+
   const dispatch = useDispatch<AppDispatch>();
 
   const handleItemClick = (item: any) => {
@@ -27,7 +37,7 @@ const CulinaryArtStyleSection: React.FC<CulinaryArtStyleSectionProps> = ({
     );
     const selItemContent = [selItem?.options[item.item].name || ""];
     dispatch(setSubContent(selItemContent));
-    setSelectedItemTitle(item.title);
+    setSelectedItemContent(selItemContent[0]);
   };
 
   const handleClickPreviousBtn = () => {
@@ -35,7 +45,7 @@ const CulinaryArtStyleSection: React.FC<CulinaryArtStyleSectionProps> = ({
   };
 
   const handleClickNextBtn = () => {
-    if (selectedItemTitle) {
+    if (selectedItemContent) {
       handleNextBtn();
     }
   };
@@ -59,7 +69,7 @@ const CulinaryArtStyleSection: React.FC<CulinaryArtStyleSectionProps> = ({
                     description: "",
                   }))}
                   initialVisibleItems={3}
-                  selectedItemTitle={selectedItemTitle ?? ""}
+                  selectedItemContent={selectedItemContent}
                   onItemClick={(item) => {
                     handleItemClick(item);
                   }}
@@ -73,7 +83,7 @@ const CulinaryArtStyleSection: React.FC<CulinaryArtStyleSectionProps> = ({
       <PreviousNextBtn
         handleClickPreviousBtn={handleClickPreviousBtn}
         handleClickNextBtn={handleClickNextBtn}
-        disabled={!selectedItemTitle}
+        disabled={!selectedItemContent}
       />
     </>
   );

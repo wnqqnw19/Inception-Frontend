@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "@/redux/store";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@/redux/store";
 import PreviousNextBtn from "../ui/PreviousNextBtn";
 import DropdownSection from "@/components/ui/DropdownSection";
 import { setVideoContent } from "@/redux/slices/auctionSlice";
@@ -18,9 +18,15 @@ const VideoContentSection: React.FC<VideoContentSectionProps> = ({
   handlePrevBtn,
 }) => {
   const dispatch = useDispatch<AppDispatch>();
-  const [selectedItemTitle, setSelectedItemTitle] = useState<string | null>("");
+  const video_content = useSelector<RootState>(
+    (state) => state.auction.videoContent
+  ) as string;
+
+  const [selectedItemTitle, setSelectedItemTitle] = useState<string | null>(
+    video_content
+  );
   const [selectedItemContent, setSelectedItemContent] = useState<string | null>(
-    ""
+    video_content
   );
 
   const handleItemClick = (item: any) => {
@@ -36,7 +42,7 @@ const VideoContentSection: React.FC<VideoContentSectionProps> = ({
   };
 
   useEffect(() => {
-    console.log("selectedItemContent:", selectedItemContent);
+    setSelectedItemContent(video_content);
   }, [selectedItemContent]);
 
   const handleClickPreviousBtn = () => {
@@ -69,6 +75,7 @@ const VideoContentSection: React.FC<VideoContentSectionProps> = ({
                   }))}
                   initialVisibleItems={6}
                   selectedItemTitle={selectedItemTitle ?? ""}
+                  selectedItemContent={selectedItemContent ?? ""}
                   onItemClick={(item) => {
                     handleItemClick(item);
                   }}

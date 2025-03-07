@@ -152,10 +152,14 @@ const UserPage = () => {
     try {
       const walletAddress = localStorage.getItem("walletAddress");
 
-      const response = await axios.post(`${API_BASE_URL}/auth/userInfo`, {
-        formData,
-        walletAddress,
-      }, {headers: {"ngrok-skip-browser-warning": "69420",}});
+      const response = await axios.post(
+        `${API_BASE_URL}/auth/userInfo`,
+        {
+          formData,
+          walletAddress,
+        },
+        { headers: { "ngrok-skip-browser-warning": "69420" } }
+      );
 
       const role: string = response.data.result.role;
 
