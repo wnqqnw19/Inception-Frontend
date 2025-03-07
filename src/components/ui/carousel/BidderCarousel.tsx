@@ -73,41 +73,52 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   useEffect(() => {
     if (!stopFetchInfo) {
       const checkEndAuction = () => {
-        if (!nfts || nfts.length === 0 || !nfts[0].endTime) {
+        if (!nfts || nfts.length === 0) {
           return;
         }
 
-        const endtime = new Date(nfts[0].endTime);
         const now = new Date();
-        const remainingTime = endtime.getTime() - now.getTime();
 
-        // Only fetch auction results if the auction hasn't ended yet
-        if (remainingTime < 0 && !isAuctionEnded) {
-          const fetchAuctionResults = async () => {
-            const auctionResult = await getAuctionWinner(
-              nfts[0].tokenId,
-              onwerWalletAddress
-            );
+        nfts.forEach(async (nft) => {
+          if (!nft.endTime) {
+            return;
+          }
 
-            console.log("Auction Results:", auctionResult);
-            console.log("My Wallet Address:", onwerWalletAddress);
-            console.log("MetadataURI:", auctionResult.metadataURI);
-            setIsWinnerNotifyModalOpen(true);
+          const endtime = new Date(nft.endTime);
+          const remainingTime = endtime.getTime() - now.getTime();
 
-            if (auctionResult.success) {
-              setIsWinner(true);
-              setReceivedMetadataURI(auctionResult.metadataURI);
-            } else {
-              setIsWinner(false);
-            }
+          // Only fetch auction results if the auction hasn't ended yet
+          if (remainingTime < 0 && !isAuctionEnded) {
+            const fetchAuctionResults = async () => {
+              const auctionResult = await getAuctionWinner(
+                nft.tokenId,
+                onwerWalletAddress
+              );
 
-            // Set auction as ended after fetching results
-            setIsAuctionEnded(true);
-            setAuctionEnd(true);
-          };
+              console.log(
+                "Auction Results for Token ID:",
+                nft.tokenId,
+                auctionResult
+              );
+              console.log("My Wallet Address:", onwerWalletAddress);
+              console.log("MetadataURI:", auctionResult.metadataURI);
+              setIsWinnerNotifyModalOpen(true);
 
-          fetchAuctionResults();
-        }
+              if (auctionResult.success) {
+                setIsWinner(true);
+                setReceivedMetadataURI(auctionResult.metadataURI);
+              } else {
+                setIsWinner(false);
+              }
+
+              // Set auction as ended after fetching results
+              setIsAuctionEnded(true);
+              setAuctionEnd(true);
+            };
+
+            await fetchAuctionResults(); // Wait for the results to be fetched
+          }
+        });
       };
 
       const interval = setInterval(checkEndAuction, 1000);
@@ -196,14 +207,14 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
 
   const handleClickBidNow = (
     currentBid: number,
-    auctionId: number,
+    tokenId: number,
     endTime: string,
     totalBids: number,
     payment_token: string,
     assets: NFTAsset[]
   ) => {
     setCurrentBidPrice(currentBid);
-    setSelectedAuctionId(auctionId);
+    setSelectedAuctionId(tokenId);
     setIsAuctionModalOpen(true);
     setEndTime(endTime);
     setTotalBids(totalBids);
@@ -228,10 +239,6 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
       console.log("Failed to buy NFT...");
     }
   };
-
-  useEffect(() => {
-    console.log(nfts);
-  }, [nfts]);
 
   const handleCloseAuctionModal = () => {
     setIsAuctionModalOpen(false);
@@ -297,6 +304,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
                 <CustomBidModal
                   selectedAuctionId={selectedAuctionId}
                   currentBidPrice={currentBidPrice}
+                  paymentToken={bidPaymentToken}
                   endtime={endTime}
                   totalBids={totalBids}
                   priceUnit={bidPaymentToken}
@@ -313,113 +321,76 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
               transform: `translateX(-${currentIndex * 100}%)`,
             }}
           >
-            {nfts.map((auction_nft, index) => (
-              <div key={index} className="flex flex-col md:flex-row gap-4 mt-4">
-                <div className="w-[281px] h-[141px] relative bg-white rounded-2xl">
-                  {/* <button
-                    onClick={() => togglePin(auction_nft.nft[0].id, index)}
-                    title="Pin this item"
-                    className={`flex w-[28px] h-[28px] rounded-[500px] bg-gradient-to-r from-[#F2642310] to-[#FEE40310] absolute -top-2 right-0 justify-center items-center ${
-                      group.pinned ? "opacity-100" : "opacity-50"
-                    }`}
-                  >
-                    <Image src={PinIcon} alt="Pin" width={16} height={16} />
-                  </button> */}
-                  <div className="flex flex-col gap-[21px] py-[19px] px-4">
-                    <div className="flex gap-3">
-                      <Image
-                        src={VideoIcon}
-                        alt="Video Image"
-                        width={32}
-                        height={32}
-                      />
-                      <div>
-                        {/* <p className="text-base font-semibold leading-[21px]">
-                          Inception Video
-                        </p>
-                        <a
-                          href="#"
-                          className="text-xs font-normal leading-[18px] text-[#2700C1] underline decoration-2"
-                        >
-                          Standard Personal Right
-                        </a> */}
-                        <p className="text-base font-medium leading-base text-black">
-                          {auction_nft?.nft?.assets
-                            ?.map((asset) => asset.title)
-                            .join(" and ")}
-                        </p>
+            {nfts.map((auction_nft, index) => {
+              return (
+                <div
+                  key={index}
+                  className="flex flex-col md:flex-row gap-4 mt-4"
+                >
+                  <div className="w-[281px] h-[141px] relative bg-white rounded-2xl">
+                    <div className="flex flex-col gap-[21px] py-[19px] px-4">
+                      <div className="flex gap-3">
+                        <Image
+                          src={VideoIcon}
+                          alt="Video Image"
+                          width={32}
+                          height={32}
+                        />
+                        <div>
+                          <p className="text-base font-medium leading-base text-black">
+                            {auction_nft?.nft?.assets
+                              ?.map((asset) => asset.title)
+                              .join(" and ")}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                    <div className="flex items-center justify-center gap-[18px]">
-                      <div className="flex items-center gap-2">
-                        <p className="text-xl font-medium">
-                          {auction_nft?.paymentToken === "ETH" && "ETH"}
-                        </p>
-                        <p className="font-semibold text-[30px] sm:text-[32px] leading-10 sm:leading-[42px]">
-                          {auction_nft?.paymentToken === "USDT"
-                            ? Number(auction_nft?.minBid) / 1e6
-                            : ethers.formatEther(
-                                auction_nft?.currentBid || "0"
-                              )}
-                        </p>
-                        <p className="text-xl font-medium">
-                          {auction_nft?.paymentToken === "USDT" && "USDT"}
-                        </p>
-                      </div>
-                      <button
-                        onClick={() =>
-                          handleClickBidNow(
-                            auction_nft?.paymentToken === "USDT"
-                              ? Number(auction_nft?.currentBid) || 0
-                              : parseFloat(
-                                  ethers.formatEther(
-                                    auction_nft?.currentBid ?? BigInt(0)
-                                  )
-                                ),
-                            Number(auction_nft?.tokenId),
-                            auction_nft?.endTime,
-                            auction_nft?.totalBids,
-                            auction_nft?.paymentToken as string,
-                            auction_nft?.nft?.assets
-                          )
-                        }
-                        className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
-                      >
-                        Bid Now
-                      </button>
-                      {/* {group?.priceType === "Sale" ? (
+                      <div className="flex items-center justify-center gap-[18px]">
+                        <div className="flex items-center gap-2">
+                          <p className="text-xl font-medium">
+                            {auction_nft?.paymentToken === "ETH" && "ETH"}
+                          </p>
+                          <p className="font-semibold text-[30px] sm:text-[32px] leading-10 sm:leading-[42px]">
+                            {(() => {
+                              return auction_nft?.paymentToken === "USDT"
+                                ? Number(auction_nft?.currentBid) / 1e6
+                                : ethers.formatEther(
+                                    auction_nft?.currentBid || "0"
+                                  );
+                            })()}
+                          </p>
+                          <p className="text-xl font-medium">
+                            {auction_nft?.paymentToken === "USDT" && "USDT"}
+                          </p>
+                        </div>
                         <button
-                          onClick={() =>
-                            handleClickBuyNow(group.groupId, "ipfs://", group.price)
-                          }
-                          className="bg-green-500 text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
-                        >
-                          Buy Now
-                        </button>
-                      ) : (
-                        <button
-                          onClick={() =>
+                          onClick={() => {
+                            const current_nft = auction_nft;
+
                             handleClickBidNow(
-                              parseFloat(group?.price),
-                              auction.auctionId,
-                              auction.start_date,
-                              auction.start_time,
-                              auction.timezone,
-                              auction.bidding_duration.value,
-                              auction.bidding_duration.unit,
-                              group.priceUnit
-                            )
-                          }
+                              current_nft?.paymentToken === "USDT"
+                                ? Number(current_nft?.currentBid) || 0
+                                : parseFloat(
+                                    ethers.formatEther(
+                                      current_nft?.currentBid ?? BigInt(0)
+                                    )
+                                  ),
+                              Number(current_nft?.tokenId),
+                              current_nft?.endTime,
+                              current_nft?.totalBids,
+                              current_nft?.paymentToken as string,
+                              current_nft?.nft?.assets
+                            );
+                          }}
                           className="bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] px-[14px] py-[9px] rounded-[100px]"
                         >
                           Bid Now
                         </button>
-                      )} */}
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
           <button
             onClick={prevSlide}

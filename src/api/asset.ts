@@ -298,3 +298,24 @@ export const saveLiveVideoIpfsUrl = async (
     throw error;
   }
 };
+
+export const updateEndAuctionStatus = async (tokenId: string) => {
+  try {
+    const response = await axios.post(
+      `/auction/updateEndAuctionStatus`,
+      {
+        tokenId,
+      },
+      { headers: { "ngrok-skip-browser-warning": "69420" } }
+    );
+
+    console.log(response);
+    return { message: response.data.message };
+  } catch (error: any) {
+    console.log(
+      "Failed to fetch assets:",
+      error.response?.data || error.message
+    );
+    return null;
+  }
+};

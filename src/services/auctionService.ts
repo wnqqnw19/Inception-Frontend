@@ -249,15 +249,24 @@ export const createNFTForAuction = async (
 };
 
 // Place Bid
-export const placeNFTBid = async (auctionId: number, bidAmount: string) => {
+export const placeNFTBid = async (
+  auctionId: number,
+  bidAmount: string,
+  paymentToken: string
+) => {
   try {
     const { provider } = await connectWallet();
     const signer = await getSigner(provider);
     const contract = await getContract(provider).connect(signer);
-    const bidValue = ethers.parseEther(bidAmount);
 
+    let bidValue;
+    if (paymentToken == "USDT") {
+      bidValue = ethers.parseUnits(bidAmount.toString(), 6);
+    } else {
+      bidValue = ethers.parseEther(bidAmount);
+    }
     // @ts-ignore
-    const tx = await contract.placeBid(auctionId, { value: bidValue });
+    const tx = await contract.placeBid(auctionId, bidValue);
     await tx.wait();
 
     console.log("Bid placed successfully:", tx);
@@ -404,9 +413,7 @@ export const checkWalletBalance = async (paymentToken: string) => {
         provider
       );
       const balance = await usdtContract.balanceOf(signer.address);
-
       formattedBalance = parseFloat(ethers.formatUnits(balance, 6));
-      console.log("USDT Wallet Balance:", formattedBalance, "USDT");
     } else {
       const balance = await provider.getBalance(signer.address);
       formattedBalance = parseFloat(ethers.formatEther(balance));
@@ -419,16 +426,19 @@ export const checkWalletBalance = async (paymentToken: string) => {
   }
 };
 
-export const approveUSDT = async (amount: number) => {
+export const approveUSDT = async () => {
   try {
     const { provider } = await connectWallet();
+    const signer = await getSigner(provider);
     const usdtContract = new ethers.Contract(
       "0x88d16190b344f2D420e4F6c22F4Fe1861D830AB7",
       CONTRACT_ABI,
-      provider
+      signer
     );
     const auctionContractAddress = "0xc255901399dd8b906A2Ce60e8BE3306c24CA3439";
-    const amountInUnits = ethers.parseUnits(amount.toString(), 6);
+
+    const balance = await usdtContract.balanceOf(await signer.getAddress());
+    const amountInUnits = balance.toString();
 
     const tx = await usdtContract.approve(
       auctionContractAddress,

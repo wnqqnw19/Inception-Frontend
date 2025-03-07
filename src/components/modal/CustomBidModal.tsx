@@ -15,6 +15,7 @@ interface CustomBidModalProps {
   setIsCustomBidModalOpen: (close: boolean) => void;
   currentBidPrice: number;
   selectedAuctionId: number;
+  paymentToken: string;
   endtime: string;
   totalBids: number;
   priceUnit: string;
@@ -42,6 +43,7 @@ const CustomBidModal = ({
   setEndAuction,
   selectedAuctionId,
   currentBidPrice,
+  paymentToken,
   totalBids,
   endtime,
   priceUnit,
@@ -178,9 +180,7 @@ const CustomBidModal = ({
         try {
           setLoading(true);
 
-          // here
-
-          const isApproved = await approveUSDT(Number(bidAmount));
+          const isApproved = await approveUSDT();
 
           if (!isApproved) {
             setError("Apporval failed. Please try again");
@@ -188,7 +188,11 @@ const CustomBidModal = ({
             return;
           }
 
-          const response = await placeNFTBid(selectedAuctionId, bidAmount);
+          const response = await placeNFTBid(
+            selectedAuctionId,
+            bidAmount,
+            paymentToken
+          );
 
           if (response) {
             setLoading(false);

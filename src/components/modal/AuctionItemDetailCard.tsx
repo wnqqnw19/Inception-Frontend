@@ -2,36 +2,22 @@ import Image from "next/image";
 import VideoIcon from "@/assets/images/bidder/mid-video.svg";
 import ModalCancelIcon from "@/assets/images/bidder/modal-cancel.svg";
 import { NFTAsset } from "@/types";
-import { useEffect } from "react";
-import { ethers } from "ethers";
 
 interface AuctionItemDetailCardProps {
   onClose: () => void;
   onBidNow: () => void;
   nftAssets: NFTAsset[];
-  // selectedAuctionId: number;
   currentBidPrice: number;
   paymentToken: string;
-  // endtime: string;
-  // totalBids: number;
 }
 
 const AuctionItemDetailCard: React.FC<AuctionItemDetailCardProps> = ({
   onClose,
   onBidNow,
-  // selectedAuctionId,
   currentBidPrice,
   paymentToken,
   nftAssets,
-  // endtime,
-  // totalBids,
 }) => {
-  useEffect(() => {
-    console.log(nftAssets);
-    console.log("Payment Token:", paymentToken);
-    console.log("Currenet Bid:", currentBidPrice);
-  }, [nftAssets, paymentToken, currentBidPrice]);
-
   return (
     <div className="w-full h-full flex justify-center items-center">
       <div className="flex flex-col justify-center items-center bg-white rounded-2xl border relative">
@@ -153,13 +139,13 @@ const AuctionItemDetailCard: React.FC<AuctionItemDetailCardProps> = ({
           </div>
           <div className="flex flex-col gap-2 items-center text-center">
             <div className="flex items-center gap-2">
-              <p className="text-[56px] leading-[90px] font-bold text-[#010101]">
+              <p className="text-xl font-medium">
                 {paymentToken === "ETH" && "ETH"}
               </p>
               <p className="font-semibold text-[30px] sm:text-[32px] leading-10 sm:leading-[42px]">
                 {paymentToken === "USDT"
                   ? currentBidPrice / 1e6
-                  : ethers.formatEther(currentBidPrice || "0")}
+                  : currentBidPrice}
               </p>
               <p className="text-xl font-medium">
                 {paymentToken === "USDT" && "USDT"}
