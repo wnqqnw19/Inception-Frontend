@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import GuiterBackgroundImg from "@/assets/images/landing/homepage/guiter-background.png";
@@ -24,7 +23,7 @@ import SectionWithBtnSection from "@/components/sections/section-withbtn";
 import ServiceFeatureCard from "@/components/ui/FeatureCard";
 import AuctionCardList from "@/components/ui/AuctionCardList";
 import FAQAccordition from "@/components/ui/FAQAccordition";
-import { ToastContainer } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BeatLoader, FadeLoader } from "react-spinners";
 import { useSelector } from "react-redux";
@@ -35,10 +34,12 @@ import { useWeb3Auth } from "@web3auth/modal-react-hooks";
 export default function Home() {
   const router = useRouter();
   const loading = useSelector((state: RootState) => state.auth.loading);
-  const { isConnected, provider, connect, logout, userInfo } = useWeb3Auth();
+  const { isConnected } = useWeb3Auth();
 
   const handleCreateAuction = () => {
     if (!isConnected) {
+      toast.info("Please Log In");
+      return;
     } else {
       router.push("/creator/auction");
     }
@@ -46,6 +47,7 @@ export default function Home() {
 
   const handleBrowseAuction = () => {
     if (!isConnected) {
+      toast.info("Please Log In");
       return;
     } else {
       router.push("/bidder/auction");
