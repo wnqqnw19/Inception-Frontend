@@ -17,10 +17,13 @@ const ChooseSportsSection: React.FC<ChooseSportsSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
-  const [selectedItemTitle, setSelectedItemTitle] = useState<string[]>([]);
   const dispatch = useDispatch<AppDispatch>();
   const subContent = useSelector<RootState, string[]>(
     (state) => state.auction.subContent
+  );
+
+  const [selectedItemContent, setSelectedItemContent] = useState<string | null>(
+    subContent[0]
   );
 
   const handleItemClick = (item: any) => {
@@ -28,8 +31,8 @@ const ChooseSportsSection: React.FC<ChooseSportsSectionProps> = ({
       (iitem) => iitem.title === item.title
     );
     const selItemContent = [selItem?.options[item.item].name || ""];
+    setSelectedItemContent(selItemContent[0]);
     dispatch(setSubContent(selItemContent));
-    setSelectedItemTitle(item.title);
   };
 
   const handleClickPreviousBtn = () => {
@@ -37,7 +40,7 @@ const ChooseSportsSection: React.FC<ChooseSportsSectionProps> = ({
   };
 
   const handleClickNextBtn = () => {
-    if (selectedItemTitle) {
+    if (selectedItemContent) {
       handleNextBtn();
     }
   };
@@ -61,7 +64,7 @@ const ChooseSportsSection: React.FC<ChooseSportsSectionProps> = ({
                     description: "",
                   }))}
                   initialVisibleItems={3}
-                  selectedItemTitle={selectedItemTitle}
+                  selectedItemContent={selectedItemContent ?? ""}
                   onItemClick={(item) => {
                     handleItemClick(item);
                   }}
@@ -75,7 +78,7 @@ const ChooseSportsSection: React.FC<ChooseSportsSectionProps> = ({
       <PreviousNextBtn
         handleClickPreviousBtn={handleClickPreviousBtn}
         handleClickNextBtn={handleClickNextBtn}
-        disabled={!selectedItemTitle}
+        disabled={!selectedItemContent}
       />
     </>
   );

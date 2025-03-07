@@ -3,6 +3,9 @@ import { useState } from "react";
 import RadioButton from "@/components/ui/radio/RadioButton";
 import PreviousNextBtn from "../ui/PreviousNextBtn";
 import axios from "axios";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@/redux/store";
+import { setCategoryLiveCreation } from "@/redux/slices/auctionSlice";
 
 interface LiveCreationSectionProps {
   handleNextBtn: () => void;
@@ -13,9 +16,14 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
   handleNextBtn,
   handlePrevBtn,
 }) => {
+  const dispatch = useDispatch<AppDispatch>();
+  const category_live = useSelector<RootState>(
+    (state) => state.auction.categoryLiveCreation
+  ) as string;
+
   const [file, setFile] = useState<File | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
-  const [selectedOption, setSelectedOption] = useState("");
+  const [selectedOption, setSelectedOption] = useState(category_live);
   const [description, setDescription] = useState<string>("");
   const [loading, setLoading] = useState(false);
 
@@ -48,6 +56,8 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
       return;
     }
 
+    dispatch(setCategoryLiveCreation(selectedOption));
+
     if (selectedOption === "PreCreated" && file) {
       try {
         setLoading(true);
@@ -66,11 +76,11 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
               "Content-Type": "multipart/form-data",
               pinata_api_key: pinataApiKey,
               pinata_secret_api_key: pinataSecretApiKey,
-              "ngrok-skip-browser-warning": "69420"
+              "ngrok-skip-browser-warning": "69420",
             },
           }
         );
-        
+
         const fileHash = fileResponse.data.IpfsHash;
 
         // Upload description to Pinata
@@ -87,7 +97,7 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
               "Content-Type": "application/json",
               pinata_api_key: pinataApiKey,
               pinata_secret_api_key: pinataSecretApiKey,
-              "ngrok-skip-browser-warning": "69420"
+              "ngrok-skip-browser-warning": "69420",
             },
           }
         );
@@ -97,7 +107,7 @@ const LiveCreationSection: React.FC<LiveCreationSectionProps> = ({
         console.log("Metadata uploaded successfully:", jsonHash);
 
         setLoading(false);
-       
+
         handleNextBtn();
       } catch (error) {
         console.error("Error uploading to IPFS:", error);
