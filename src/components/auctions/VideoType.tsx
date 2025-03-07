@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { setVideoType } from "@/redux/slices/auctionSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { AppDispatch, RootState } from "@/redux/store";
@@ -37,8 +37,11 @@ const VideoTypeSection = () => {
   const dispatch = useDispatch<AppDispatch>();
   const videoType = useSelector<RootState>((state) => state.auction.videoType);
 
+  const [initVideoType, setInitVideoType] = useState(videoType);
+
   useEffect(() => {
     console.log({ videoType });
+    setInitVideoType(videoType);
   }, [videoType]);
 
   const handleVideoTypeClick = (index: number) => {
@@ -56,9 +59,9 @@ const VideoTypeSection = () => {
           <div
             key={index}
             className={`cursor-pointer w-[211px] h-[202px] rounded-2xl ${
-              videoType != index ? "box-gradient-border" : ""
+              initVideoType != index ? "box-gradient-border" : ""
             } bg-gradient-to-r from-[#FEE40332] to-[#F2642332] flex justify-center items-center ${
-              videoType == index ? "box-select-gradient-border" : ""
+              initVideoType == index ? "box-select-gradient-border" : ""
             }`}
             onClick={() => handleVideoTypeClick(index)}
           >
