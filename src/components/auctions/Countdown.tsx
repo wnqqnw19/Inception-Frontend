@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 
 interface CountdownToAuctionProps {
-  targetTime: Date;
-  setAuctionStart: (start: boolean) => void;
+  targetTime: Date | string;
+  setAuctionStart?: (start: boolean) => void;
 }
 const CountdownToAuction = ({
   targetTime,
@@ -15,8 +15,9 @@ const CountdownToAuction = ({
       return null;
     }
 
-    const now = new Date();
-    const difference = targetTime.getTime() - now.getTime();
+    const now = new Date().getTime();
+    const endTime = new Date(targetTime).getTime();
+    const difference = endTime - now;
 
     if (difference > 0) {
       return {
@@ -45,21 +46,40 @@ const CountdownToAuction = ({
 
   useEffect(() => {
     if (!timeLeft) {
-      setAuctionStart(true);
+      if (setAuctionStart) {
+        setAuctionStart(true);
+      }
     }
   }, [timeLeft, setAuctionStart]);
 
   if (!timeLeft) return null;
 
   return (
-    <div className="text-center text-black flex flex-col justify-center items-center gap-3 mt-4">
-      <h2 className="text-xl font-bold">Auction starts in:</h2>
-      <div className="text-2xl font-semibold">
-        {timeLeft.days >= 1 && `${timeLeft.days} day `}
-        {timeLeft.hours != 0 && `${timeLeft.hours} h `}
-        {timeLeft.minutes != 0 && `${timeLeft.minutes} min `}
-        {timeLeft.seconds != 0 &&
-          `${String(timeLeft.seconds).padStart(2, "0")} seconds`}
+    <div className="text-center text-black flex flex-col justify-center items-center gap-3">
+      <div className="text-lg font-bold text-red-500 w-[145px] flex items-center justify-end gap-1">
+        {timeLeft.days >= 1 && (
+          <div className="flex items-center gap-[3px]">
+            <p className="w-[20px]">{timeLeft.days}</p> <p>d</p>
+          </div>
+        )}
+        {timeLeft.hours > 0 && (
+          <div className="flex items-center gap-[3px]">
+            <p className="w-[20px]">{timeLeft.hours}</p> <p>h</p>
+          </div>
+        )}
+        {timeLeft.minutes > 0 && (
+          <div className="flex items-center gap-[3px]">
+            <p className="w-[20px]">{timeLeft.minutes}</p> <p>m</p>
+          </div>
+        )}
+        {timeLeft.seconds > 0 && (
+          <div className="flex items-center gap-[3px]">
+            <p className="w-[20px]">
+              {String(timeLeft.seconds).padStart(2, "0")}
+            </p>
+            <p>s</p>
+          </div>
+        )}
       </div>
     </div>
   );

@@ -316,7 +316,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
             </div>
           )}
           <div
-            className="flex transition-transform duration-500 ease-in-out gap-2"
+            className="flex transition-transform duration-500 ease-in-out gap-2 pl-[75px]"
             style={{
               transform: `translateX(-${currentIndex * 100}%)`,
             }}

@@ -21,6 +21,8 @@ import { useSocket } from "@/context/SocketContext";
 import { AuctionNFT, NFTAsset } from "@/types";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
+import { checkCreatorAuctionStatus } from "@/services/auctionService";
+import CountdownToAuction from "@/components/auctions/Countdown";
 
 interface newGroup {
   groupId: number;
@@ -67,6 +69,7 @@ export default function CreatorViewpage() {
   const [auctionId, setAuctionId] = useState("");
   const [nftTokenId, setNftTokenId] = useState("");
   const [auction, setAuction] = useState<Auction | null>(null);
+  const [auctionEndTime, setAuctionEndTime] = useState<Date | string>("");
   const [file, setFile] = useState<File | null>(null);
 
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
@@ -81,21 +84,21 @@ export default function CreatorViewpage() {
   );
 
   useEffect(() => {
-    if (isSocketConnected && socket) {
-      socket.emit("joinAuction", auctionId);
-
-      socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
-        setNotAllowChat(isNotAllowChat);
-      });
-    } else {
-      console.warn("Socket is not initialized");
-    }
-    return () => {
-      if (socket) {
-        socket.disconnect();
+    const checkAuctionStatus = async () => {
+      const response = await checkCreatorAuctionStatus();
+      console.log(response);
+      if (response) {
+        if (response.isExistsAuction) {
+          setIsAuctionExist(true);
+          setAuctionEndTime(response.auctionEndTime);
+        }
+      } else {
+        console.error("No response received from checkAuctionExists.");
       }
     };
-  }, [isSocketConnected, socket]);
+
+    checkAuctionStatus();
+  }, []);
 
   useEffect(() => {
     if (isSocketConnected && socket) {
@@ -236,9 +239,18 @@ export default function CreatorViewpage() {
               <div className="flex justify-center items-center max-w-[1280px] mx-auto h-full">
                 <main className="w-[375px] sm:w-full py-1 sm:py-2 h-full">
                   <div className="hidden sm:flex justify-between items-center pt-2 sm:pt-6 pb-3">
-                    <p className="text-black text-4xl font-medium leading-[47px]">
-                      {firstName && `${firstName} ${lastName}- ${videoContent}`}
-                    </p>
+                    <div className="flex items-center justify-between w-[971px]">
+                      <p className="text-black text-4xl font-medium leading-[47px]">
+                        {firstName &&
+                          `${firstName} ${lastName}- ${videoContent}`}
+                      </p>
+                      {auctionEndTime && (
+                        <div className="flex items-center">
+                          <p className="text-lg font-bold">Time Left: </p>
+                          <CountdownToAuction targetTime={auctionEndTime} />
+                        </div>
+                      )}
+                    </div>
                     <div className="flex gap-[7px]">
                       <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
                         <Image src={MdiEye} alt="Eye" width={16} height={16} />
