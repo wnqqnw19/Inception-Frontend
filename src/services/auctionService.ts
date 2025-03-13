@@ -105,6 +105,7 @@ export const getAuctionStartInfo = async () => {
   }
 };
 
+// check auction exist on bidder side
 export const checkAuctionExists = async () => {
   try {
     const response = await axios.get(
@@ -118,6 +119,34 @@ export const checkAuctionExists = async () => {
       isExistsAuction: response.data.success,
       creator_name: response.data.data.creator_name,
     };
+  } catch (error: any) {
+    console.error("Error checking auction existence:", error);
+    return false;
+  }
+};
+
+// check auction status on creator side
+export const checkCreatorAuctionStatus = async () => {
+  try {
+    const response = await axios.get(
+      `${API_BASE_URL}/auction/checkCreatorAuctionStatus`,
+      {
+        headers: { "ngrok-skip-browser-warning": "69420" },
+      }
+    );
+    
+    if (response.data.success && response.data.active_auction && response.data.active_auction.length > 0) {
+      return {
+        isExistsAuction: true,
+        auctionEndTime: response.data.active_auction[0].endTime,
+      };
+    } else {
+      console.error("No active auction found or response indicates failure.");
+      return {
+        isExistsAuction: false,
+        auctionEndTime: null,
+      };
+    }
   } catch (error: any) {
     console.error("Error checking auction existence:", error);
     return false;
