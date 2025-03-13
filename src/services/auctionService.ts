@@ -105,6 +105,25 @@ export const getAuctionStartInfo = async () => {
   }
 };
 
+export const checkAuctionExists = async () => {
+  try {
+    const response = await axios.get(
+      `${API_BASE_URL}/auction/checkAuctionExists`,
+      {
+        headers: { "ngrok-skip-browser-warning": "69420" },
+      }
+    );
+
+    return {
+      isExistsAuction: response.data.success,
+      creator_name: response.data.data.creator_name,
+    };
+  } catch (error: any) {
+    console.error("Error checking auction existence:", error);
+    return false;
+  }
+};
+
 // Create NFT for Sale
 export const createNFTForSale = async (
   metadataURI: string,

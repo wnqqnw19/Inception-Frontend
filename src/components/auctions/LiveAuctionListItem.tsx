@@ -126,6 +126,10 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
 
   if (videoType) localStorage.setItem("videoType", String(videoType));
 
+  const user_id = localStorage.getItem("userId");
+
+  console.log("user_id:", user_id);
+
   const groupAssets = useSelector(
     (state: RootState) => state.groupAsset.groupedAssets
   );
@@ -407,6 +411,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
         } else if (group.priceType === "Auction") {
           console.log("Creating NFT for Auction...");
           const nft = {
+            userId: Number(user_id),
             title: `[Name of Artwork/song given after auction] by ${creator}`,
             description: `A unique Spark capturing the live ${formattedData.videoContent} video by ${creator} on ${formattedData.startDate}.`,
             associated_artwork: "",

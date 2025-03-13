@@ -18,7 +18,10 @@ import CountdownToAuction from "@/components/auctions/Countdown";
 import { AuctionNfts } from "@/types/index";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { getAuctionStartInfo } from "@/services/auctionService";
+import {
+  checkAuctionExists,
+  getAuctionStartInfo,
+} from "@/services/auctionService";
 
 const WalletConnectionButton = dynamic(
   () => import("@/components/ui/WalletConnectionButton"),
@@ -44,7 +47,7 @@ export default function BidderViewpage() {
     (state: RootState) => state.auction.startImmediately
   );
   const [loading, setLoading] = useState(true);
-  const [isAuctionExist, setIsAuctionExist] = useState(true);
+  const [isAuctionExist, setIsAuctionExist] = useState(false);
 
   const liveKitUrl = "wss://inceptiontest-l93sw7n7.livekit.cloud";
   const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -71,8 +74,20 @@ export default function BidderViewpage() {
   const [timezone, setTimezone] = useState();
 
   useEffect(() => {
-    const creator_name = localStorage.getItem("creator_name") || "";
-    setCreatorName(creator_name);
+    const checkAuctionStatus = async () => {
+      const response = await checkAuctionExists();
+
+      if (response) {
+        setCreatorName(response.creator_name);
+        if (response.isExistsAuction) {
+          setIsAuctionExist(true);
+        }
+      } else {
+        console.error("No response received from checkAuctionExists.");
+      }
+    };
+
+    checkAuctionStatus();
   }, []);
 
   // Get Auction Start Date Info
