@@ -14,7 +14,6 @@ import LiveRoom from "@/components/live-stream/creator/LiveRoom";
 import { getStreamStatus } from "@/services/streamService";
 import { CustomSpinner } from "@/components/ui/CustomSpinner";
 import CustomToast from "@/components/ui/CustomToast";
-import CountdownToAuction from "@/components/auctions/Countdown";
 import { AuctionNfts } from "@/types/index";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -22,6 +21,7 @@ import {
   checkAuctionExists,
   getAuctionStartInfo,
 } from "@/services/auctionService";
+import AuctionStartTimeDown from "@/components/auctions/AuctionStartTiemDown";
 
 const WalletConnectionButton = dynamic(
   () => import("@/components/ui/WalletConnectionButton"),
@@ -275,10 +275,7 @@ export default function BidderViewpage() {
                     {!auctionStart && auctionTime ? (
                       <>
                         <div className="flex items-center justify-center gap-1">
-                          <p className="text-lg font-normal">
-                            Auction Starts in
-                          </p>
-                          <CountdownToAuction
+                          <AuctionStartTimeDown
                             targetTime={auctionTime as Date}
                             setChangeAuctionStatus={setAuctionStart}
                           />

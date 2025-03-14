@@ -87,11 +87,14 @@ export default function CreatorViewpage() {
   useEffect(() => {
     const checkAuctionStatus = async () => {
       const response = await checkCreatorAuctionStatus();
-      console.log(response);
       if (response) {
         if (response.isExistsAuction) {
           setIsAuctionExist(true);
           setAuctionEndTime(response.auctionEndTime);
+          setLoading(false);
+        } else {
+          setIsAuctionExist(false);
+          setLoading(false);
         }
       } else {
         console.error("No response received from checkAuctionExists.");
@@ -117,34 +120,36 @@ export default function CreatorViewpage() {
   }, [isSocketConnected, socket]);
 
   useEffect(() => {
-    const fetchAssets = async () => {
-      try {
-        const assets = await getAssetForAuction();
-        if (assets != null) {
-          const cleanedAssets = assets.map((auction: any) => {
-            const { firstName, lastName, video_content, ...rest } = auction;
-            setFirstName(firstName);
-            setLastName(lastName);
-            setVideoContent(video_content);
-            return rest;
-          });
+    if (isAuctionExist) {
+      const fetchAssets = async () => {
+        try {
+          const assets = await getAssetForAuction();
+          if (assets != null) {
+            const cleanedAssets = assets.map((auction: any) => {
+              const { firstName, lastName, video_content, ...rest } = auction;
+              setFirstName(firstName);
+              setLastName(lastName);
+              setVideoContent(video_content);
+              return rest;
+            });
 
-          setAuctionAssets(cleanedAssets);
-        } else {
-          setIsAuctionExist(false);
-          toast.custom((t) => (
-            <CustomToast t={t} message="No Assets for Auction!" />
-          ));
+            setAuctionAssets(cleanedAssets);
+          } else {
+            setIsAuctionExist(false);
+            toast.custom((t) => (
+              <CustomToast t={t} message="No Assets for Auction!" />
+            ));
+          }
+          setLoading(false);
+        } catch (error: any) {
+          setErrors(error.message);
+          setLoading(false);
         }
-        setLoading(false);
-      } catch (error: any) {
-        setErrors(error.message);
-        setLoading(false);
-      }
-    };
+      };
 
-    fetchAssets();
-  }, []);
+      fetchAssets();
+    }
+  }, [isAuctionExist]);
 
   const toggleChat = () => {
     const newAllowChat = !isNotAllowChat;
@@ -274,7 +279,12 @@ export default function CreatorViewpage() {
                         {isHiddenStartBtn && (
                           <button
                             onClick={startToShow}
-                            className="w-[200px] h-[60px] bg-[#323233] text-white text-xl font-medium rounded-2xl"
+                            disabled={!isAuctionExist}
+                            className={`w-[200px] h-[60px] bg-[#323233] text-white text-xl font-medium rounded-2xl ${
+                              isAuctionExist
+                                ? "bg-red-500 hover:bg-red-600"
+                                : "bg-gray-500 cursor-not-allowed"
+                            }`}
                           >
                             Start Live
                           </button>
@@ -360,9 +370,15 @@ export default function CreatorViewpage() {
                         )}
                       </div>
 
-                      <div className="flex flex-col md:flex-row gap-4 mt-4">
-                        <CreatorAssetCarousel setNftTokenId={setNftTokenId} />
-                      </div>
+                      {isAuctionExist ? (
+                        <div className="flex flex-col md:flex-row gap-4 mt-4">
+                          <CreatorAssetCarousel setNftTokenId={setNftTokenId} />
+                        </div>
+                      ) : (
+                        <div className="text-xl font-semibold py-4">
+                          No NFT for Auction!
+                        </div>
+                      )}
                     </div>
 
                     <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
