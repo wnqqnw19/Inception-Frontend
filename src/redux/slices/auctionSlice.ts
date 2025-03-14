@@ -63,6 +63,7 @@ interface AuctionState {
       textareas: string[];
     };
   };
+  selectedSongVersion: number;
   categoryLiveCreation: string;
   startImmediately: boolean;
   startDate: string;
@@ -86,6 +87,7 @@ const initialState: AuctionState = {
   videoContent: "",
   subContent: [],
   selectedAssets: [],
+  selectedSongVersion: 0,
   royalties: {},
   typeOfLicense: {},
   categoryLiveCreation: "",
@@ -130,10 +132,15 @@ export const auctionSlice = createSlice({
     appendSelectedAssets: (state, action: PayloadAction<Asset[]>) => {
       state.selectedAssets = [...state.selectedAssets, ...action.payload];
     },
+
     removeAsset: (state, action: PayloadAction<number>) => {
       state.selectedAssets = state.selectedAssets.filter(
         (asset) => asset.number !== action.payload
       );
+    },
+
+    setSongVersion: (state, action: PayloadAction<number>) => {
+      state.selectedSongVersion = action.payload;
     },
 
     // Update a specific lable text for an asset
@@ -336,6 +343,7 @@ export const {
   setVideoContent,
   setSubContent,
   setSelectedAssets,
+  setSongVersion,
   updateAssetLabel,
   appendSelectedAssets,
   setCategoryLiveCreation,
