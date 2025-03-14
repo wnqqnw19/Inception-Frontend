@@ -117,6 +117,7 @@ export const checkAuctionExists = async () => {
 
     return {
       isExistsAuction: response.data.success,
+      auctionEndTime: response.data.data.auction_endTime,
       creator_name: response.data.data.creator_name,
     };
   } catch (error: any) {
