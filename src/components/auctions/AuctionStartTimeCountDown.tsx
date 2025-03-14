@@ -1,11 +1,11 @@
 import React, { useState, useEffect } from "react";
 
-interface AuctionStartTimeDownProps {
+interface AuctionStartTimeCountDownProps {
   targetTime: Date | string;
   setChangeAuctionStatus?: (start: boolean) => void;
 }
 
-const AuctionStartTimeDown = ({ targetTime, setChangeAuctionStatus }: AuctionStartTimeDownProps) => {
+const AuctionStartTimeCountDown = ({ targetTime, setChangeAuctionStatus }: AuctionStartTimeCountDownProps) => {
   const [timeLeft, setTimeLeft] = useState(() => calculateTimeLeft(targetTime));
 
   function calculateTimeLeft(target: Date | string) {
@@ -72,4 +72,4 @@ const AuctionStartTimeDown = ({ targetTime, setChangeAuctionStatus }: AuctionSta
   );
 };
 
-export default AuctionStartTimeDown;
+export default AuctionStartTimeCountDown;

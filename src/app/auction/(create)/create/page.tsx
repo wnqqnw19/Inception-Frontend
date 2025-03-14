@@ -23,6 +23,8 @@ import "react-toastify/dist/ReactToastify.css";
 // import { toast, ToastContainer } from "react-toastify";
 import ScheduleAuctionSection from "@/components/auctions/ScheduleAuction";
 import SocialMediaSection from "@/components/auctions/SocailMedia";
+import SongVersion from "@/components/auctions/SongVersion";
+import { handleWebpackExternalForEdgeRuntime } from "next/dist/build/webpack/plugins/middleware-plugin";
 // import CustomToast from "@/components/ui/CustomToast";
 // import toast  from "react-hot-toast";
 
@@ -91,6 +93,17 @@ const CreateAuctionPage = () => {
           />
         );
     }
+    
+    if (videoContent === "Music") {
+      sections.push(
+        <SongVersion
+          key="SongVersionSection"
+          handleNextBtn={handleClickNextBtn}
+          handlePrevBtn={handleClickPrevBtn}
+        />
+      );
+    }
+
     sections.push(
       <LiveCreationSection
         key="LiveCreationSection"

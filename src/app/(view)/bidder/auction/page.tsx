@@ -21,7 +21,7 @@ import {
   checkAuctionExists,
   getAuctionStartInfo,
 } from "@/services/auctionService";
-import AuctionStartTimeDown from "@/components/auctions/AuctionStartTiemDown";
+import AuctionStartTimeCountDown from "@/components/auctions/AuctionStartTimeCountDown";
 
 const WalletConnectionButton = dynamic(
   () => import("@/components/ui/WalletConnectionButton"),
@@ -275,7 +275,7 @@ export default function BidderViewpage() {
                     {!auctionStart && auctionTime ? (
                       <>
                         <div className="flex items-center justify-center gap-1">
-                          <AuctionStartTimeDown
+                          <AuctionStartTimeCountDown
                             targetTime={auctionTime as Date}
                             setChangeAuctionStatus={setAuctionStart}
                           />

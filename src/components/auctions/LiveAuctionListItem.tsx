@@ -127,9 +127,6 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   if (videoType) localStorage.setItem("videoType", String(videoType));
 
   const user_id = localStorage.getItem("userId");
-
-  console.log("user_id:", user_id);
-
   const groupAssets = useSelector(
     (state: RootState) => state.groupAsset.groupedAssets
   );
