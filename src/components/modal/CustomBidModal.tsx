@@ -180,12 +180,14 @@ const CustomBidModal = ({
         try {
           setLoading(true);
 
-          const isApproved = await approveUSDT();
+          if (paymentToken === "USDT") {
+            const isApproved = await approveUSDT();
 
-          if (!isApproved) {
-            setError("Apporval failed. Please try again");
-            setLoading(false);
-            return;
+            if (!isApproved) {
+              setError("Apporval failed. Please try again");
+              setLoading(false);
+              return;
+            }
           }
 
           const response = await placeNFTBid(

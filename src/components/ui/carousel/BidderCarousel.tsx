@@ -349,7 +349,7 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
                           <p className="text-xl font-medium">
                             {auction_nft?.paymentToken === "ETH" && "ETH"}
                           </p>
-                          <p className="font-semibold text-[30px] sm:text-[32px] leading-10 sm:leading-[42px]">
+                          <p className="font-semibold text-[28px] leading-10 sm:leading-9">
                             {(() => {
                               return auction_nft?.paymentToken === "USDT"
                                 ? Number(auction_nft?.currentBid) / 1e6

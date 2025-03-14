@@ -2,11 +2,11 @@ import React, { useState, useEffect } from "react";
 
 interface CountdownToAuctionProps {
   targetTime: Date | string;
-  setAuctionStart?: (start: boolean) => void;
+  setChangeAuctionStatus?: (start: boolean) => void;
 }
 const CountdownToAuction = ({
   targetTime,
-  setAuctionStart,
+  setChangeAuctionStatus,
 }: CountdownToAuctionProps) => {
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
 
@@ -46,11 +46,11 @@ const CountdownToAuction = ({
 
   useEffect(() => {
     if (!timeLeft) {
-      if (setAuctionStart) {
-        setAuctionStart(true);
+      if (setChangeAuctionStatus) {
+        setChangeAuctionStatus(true);
       }
     }
-  }, [timeLeft, setAuctionStart]);
+  }, [timeLeft, setChangeAuctionStatus]);
 
   if (!timeLeft) return null;
 

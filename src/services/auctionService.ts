@@ -134,8 +134,12 @@ export const checkCreatorAuctionStatus = async () => {
         headers: { "ngrok-skip-browser-warning": "69420" },
       }
     );
-    
-    if (response.data.success && response.data.active_auction && response.data.active_auction.length > 0) {
+
+    if (
+      response.data.success &&
+      response.data.active_auction &&
+      response.data.active_auction.length > 0
+    ) {
       return {
         isExistsAuction: true,
         auctionEndTime: response.data.active_auction[0].endTime,
@@ -308,13 +312,17 @@ export const placeNFTBid = async (
     const contract = await getContract(provider).connect(signer);
 
     let bidValue;
+    let tx;
     if (paymentToken == "USDT") {
       bidValue = ethers.parseUnits(bidAmount.toString(), 6);
+      // @ts-ignore
+      tx = await contract.placeBid(auctionId, bidValue);
     } else {
       bidValue = ethers.parseEther(bidAmount);
+      console.log("bid value:", bidValue);
+      // @ts-ignore
+      tx = await contract.placeBid(auctionId, bidValue, {value: bidValue });
     }
-    // @ts-ignore
-    const tx = await contract.placeBid(auctionId, bidValue);
     await tx.wait();
 
     console.log("Bid placed successfully:", tx);
