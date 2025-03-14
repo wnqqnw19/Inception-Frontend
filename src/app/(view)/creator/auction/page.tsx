@@ -252,7 +252,9 @@ export default function CreatorViewpage() {
                       </p>
                       {auctionEndTime && (
                         <div className="flex items-center">
-                          <p className="text-lg font-bold">Time Left: </p>
+                          <div className="text-lg font-bold">
+                            {auctionEnd ? <>Auction Ended</> : <>Time Left:</>}{" "}
+                          </div>
                           <CountdownToAuction
                             targetTime={auctionEndTime}
                             setChangeAuctionStatus={setAuctionEnd}

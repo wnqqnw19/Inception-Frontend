@@ -19,9 +19,11 @@ import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import {
   checkAuctionExists,
+  checkCreatorAuctionStatus,
   getAuctionStartInfo,
 } from "@/services/auctionService";
 import AuctionStartTimeCountDown from "@/components/auctions/AuctionStartTimeCountDown";
+import CountdownToAuction from "@/components/auctions/Countdown";
 
 const WalletConnectionButton = dynamic(
   () => import("@/components/ui/WalletConnectionButton"),
@@ -68,10 +70,12 @@ export default function BidderViewpage() {
   const [auction, setAuction] = useState<AuctionNfts | null>(null);
 
   const [auctionEnd, setAuctionEnd] = useState(false);
+  const [auctionEndTime, setAuctionEndTime] = useState<Date | string>("");
 
   const [startDate, setStartDate] = useState();
   const [startTime, setStartTime] = useState();
   const [timezone, setTimezone] = useState();
+
 
   useEffect(() => {
     const checkAuctionStatus = async () => {
@@ -80,6 +84,7 @@ export default function BidderViewpage() {
       if (response) {
         setCreatorName(response.creator_name);
         if (response.isExistsAuction) {
+          setAuctionEndTime(response.auctionEndTime);
           setIsAuctionExist(true);
         }
       } else {
@@ -187,9 +192,29 @@ export default function BidderViewpage() {
                   <div className="flex justify-center items-center max-w-[1280px] mx-auto">
                     <main className="w-[343px] sm:w-full pt-1 sm:pt-8">
                       <div className="hidden sm:flex justify-between items-center">
-                        <p className="text-black text-4xl font-medium leading-[47px]">
+                        {/* <p className="text-black text-4xl font-medium leading-[47px]">
                           {creatorName}- {videoContent}
-                        </p>
+                        </p> */}
+                        <div className="flex items-center justify-between w-[971px]">
+                          <p className="text-black text-4xl font-medium leading-[47px]">
+                            {creatorName}- {videoContent}
+                          </p>
+                          {auctionEndTime && (
+                            <div className="flex items-center">
+                              <div className="text-lg font-bold">
+                                {auctionEnd ? (
+                                  <>Auction Ended</>
+                                ) : (
+                                  <>Time Left:</>
+                                )}{" "}
+                              </div>
+                              <CountdownToAuction
+                                targetTime={auctionEndTime}
+                                setChangeAuctionStatus={setAuctionEnd}
+                              />
+                            </div>
+                          )}
+                        </div>
                         <div className="flex gap-[7px]">
                           <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
                             <Image
