@@ -231,7 +231,7 @@ export const getAuctionResults = async () => {
 
 export const getAuctionWinner = async (
   auctionId: string,
-  onwerWalletAddress: string
+  ownerWalletAddress: string
 ) => {
   try {
     // const response = await fetch(`${API_BASE_URL}/auction/getAuctionWinner/`, {
@@ -248,7 +248,7 @@ export const getAuctionWinner = async (
       `${API_BASE_URL}/auction/getAuctionWinner/`,
       {
         auctionId: auctionId,
-        onwerWalletAddress: onwerWalletAddress,
+        onwerWalletAddress: ownerWalletAddress,
       },
       { headers: { "ngrok-skip-browser-warning": "69420" } }
     );

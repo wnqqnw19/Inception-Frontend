@@ -316,6 +316,39 @@ export const EndAuctionModal = ({
                               </div>
                             </div>
                           )}
+                           {asset.type == "video" && (
+                            <div className="flex items-center gap-1">
+                              {selectedFile && (
+                                <button
+                                  onClick={() => handleUploadFileToIpfs(index)}
+                                  className="bg-blue-500 text-white px-3 py-[1px] text-[13px] rounded"
+                                >
+                                  Save
+                                </button>
+                              )}
+                              <div
+                                className="hover:cursor-pointer"
+                                onClick={() =>
+                                  document
+                                    .getElementById("file-upload")
+                                    ?.click()
+                                }
+                              >
+                                <Image
+                                  src={FileUploadImage}
+                                  alt="file upload"
+                                  width={25}
+                                  height={25}
+                                />
+                                <input
+                                  type="file"
+                                  onChange={handleFileChange}
+                                  className="hidden"
+                                  id="file-upload"
+                                />
+                              </div>
+                            </div>
+                          )}
                         </div>
 
                         {asset.exclusivity && (
