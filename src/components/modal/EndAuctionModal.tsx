@@ -7,7 +7,13 @@ import { AuctionNFTById } from "@/types";
 import { CustomSpinner } from "../ui/CustomSpinner";
 import { uploadToPinata } from "@/utils/pinata";
 import { endNFTAuction } from "@/services/auctionService";
-import { toast } from "react-toastify";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import FileUploadImage from "@/assets/images/creator/file_upload.png";
+import axios from "axios";
+
+const PINATA_API_KEY = process.env.NEXT_PUBLIC_PINATA_API_KEY;
+const PINATA_API_SECRET = process.env.NEXT_PUBLIC_PINATA_API_SECRET;
 
 interface EndAuctionModalProps {
   auction_id: number;
@@ -34,15 +40,16 @@ export const EndAuctionModal = ({
   const [isSaved, setIsSaved] = useState(false);
   const [isTransfering, setIsTransfering] = useState(false);
   const [ipfsHash, setIpfsHash] = useState<string>("");
-  const [noBidder, setNoBidder] = useState(true);
+  const [ishighestBidderExist, setHighestBidderExist] = useState(false);
+
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [uploadedFileIpfsUrl, setUploadedFileIpfsUrl] = useState("");
 
   useEffect(() => {
     const fetchAuctionBidderStatus = async () => {
       const bidder_status = await getAuctionBidderStatus(auction_id.toString());
-
-      console.log(bidder_status);
-      if (bidder_status.highestBidder === null) {
-        setNoBidder(true);
+      if (bidder_status.highestBidder !== null) {
+        setHighestBidderExist(true);
       }
     };
 
@@ -50,7 +57,7 @@ export const EndAuctionModal = ({
   }, [auction_id]);
 
   useEffect(() => {
-    if (!noBidder) {
+    if (ishighestBidderExist) {
       const fetchAuctionNft = async () => {
         const auctionNftById = await getAuctionNFTById(auction_id.toString());
         setAuctionNft(auctionNftById);
@@ -58,11 +65,7 @@ export const EndAuctionModal = ({
 
       fetchAuctionNft();
     }
-  }, [auction_id, noBidder]);
-
-  useEffect(() => {
-    console.log(auctionNft);
-  }, [auctionNft]);
+  }, [auction_id, ishighestBidderExist]);
 
   const handleEditClick = (title: string) => {
     setIsEditing(true);
@@ -148,11 +151,58 @@ export const EndAuctionModal = ({
     onClose();
   };
 
+  useEffect(() => {
+    console.log("No Bidder:", ishighestBidderExist);
+  }, [ishighestBidderExist]);
+
+  const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+    if (event.target.files && event.target.files[0]) {
+      setSelectedFile(event.target.files[0]);
+    }
+  };
+
+  const handleUploadFileToIpfs = async (index: number) => {
+    if (selectedFile) {
+      if (!PINATA_API_KEY || !PINATA_API_SECRET) {
+        throw new Error("Pinata credentials not configured");
+      }
+      const formData = new FormData();
+      formData.append("file", selectedFile);
+
+      try {
+        const response = await axios.post(
+          "https://api.pinata.cloud/pinning/pinFileToIPFS",
+          formData,
+          {
+            maxBodyLength: Infinity,
+            headers: {
+              pinata_api_key: PINATA_API_KEY!,
+              pinata_secret_api_key: PINATA_API_SECRET!,
+            },
+          }
+        );
+        toast.info("File uploaded successfully!");
+        if (response) {
+          const uploadedFileIpfsUrl = `https://fuchsia-necessary-ox-906.mypinata.cloud/ipfs/${response.data.IpfsHash}`;
+          setUploadedFileIpfsUrl(uploadedFileIpfsUrl);
+        }
+      } catch (error: any) {
+        console.error("Error uploading file:", error);
+      }
+    }
+  };
+
   return (
     <>
       <div className="w-full h-full flex justify-center items-center relative">
+        <ToastContainer
+          autoClose={2000}
+          closeOnClick
+          hideProgressBar={true}
+          draggable
+        />
         <div className="flex flex-col justify-center items-center bg-white rounded-2xl border relative">
-          {!noBidder && (
+          {!ishighestBidderExist && (
             <button
               className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
               onClick={onClose}
@@ -166,7 +216,7 @@ export const EndAuctionModal = ({
             </button>
           )}
 
-          {noBidder ? (
+          {!ishighestBidderExist ? (
             <div className="relative flex flex-col items-start gap-6 px-10 py-12 min-w-[700px] h-[350px]">
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
                 <h2 className="text-3xl leading-4xl font-bold">No Bidder!</h2>
@@ -220,13 +270,52 @@ export const EndAuctionModal = ({
 
                     {auctionNft.assets.map((asset, index) => (
                       <div key={index}>
-                        <div className="text-black flex flex-row gap-3 pt-2 pb-1">
-                          <label className="text-base font-bold min-w-[150px]">
-                            {capitalizeFirstLetter(asset.type)} URL:
-                          </label>
-                          <p className="text-base max-w-[500px] break-words">
-                            {asset.url}
-                          </p>
+                        <div className="text-black flex flex-row justify-between gap-3 pt-2 pb-1">
+                          <div className="flex items-center ">
+                            <label className="text-base font-bold min-w-[150px]">
+                              {capitalizeFirstLetter(asset.type)} URL:
+                            </label>
+                            <p className="text-base max-w-[500px] break-words pl-[10px]">
+                              {uploadedFileIpfsUrl
+                                ? uploadedFileIpfsUrl
+                                : selectedFile
+                                ? selectedFile.name
+                                : asset.url}
+                            </p>
+                          </div>
+                          {asset.type == "audio" && (
+                            <div className="flex items-center gap-1">
+                              {selectedFile && (
+                                <button
+                                  onClick={() => handleUploadFileToIpfs(index)}
+                                  className="bg-blue-500 text-white px-3 py-[1px] text-[13px] rounded"
+                                >
+                                  Save
+                                </button>
+                              )}
+                              <div
+                                className="hover:cursor-pointer"
+                                onClick={() =>
+                                  document
+                                    .getElementById("file-upload")
+                                    ?.click()
+                                }
+                              >
+                                <Image
+                                  src={FileUploadImage}
+                                  alt="file upload"
+                                  width={25}
+                                  height={25}
+                                />
+                                <input
+                                  type="file"
+                                  onChange={handleFileChange}
+                                  className="hidden"
+                                  id="file-upload"
+                                />
+                              </div>
+                            </div>
+                          )}
                         </div>
 
                         {asset.exclusivity && (

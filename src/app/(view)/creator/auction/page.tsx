@@ -60,6 +60,7 @@ export default function CreatorViewpage() {
   const [loading, setLoading] = useState(true);
   const [uploadLoading, setUploadLoading] = useState(false);
   const [isAuctionExist, setIsAuctionExist] = useState(true);
+  const [auctionEnd, setAuctionEnd] = useState(false);
   const [errors, setErrors] = useState<string | null>(null);
   const [auctionAssets, setAuctionAssets] = useState<Assets[]>([]);
   const [firstName, setFirstName] = useState("");
@@ -247,7 +248,10 @@ export default function CreatorViewpage() {
                       {auctionEndTime && (
                         <div className="flex items-center">
                           <p className="text-lg font-bold">Time Left: </p>
-                          <CountdownToAuction targetTime={auctionEndTime} />
+                          <CountdownToAuction
+                            targetTime={auctionEndTime}
+                            setChangeAuctionStatus={setAuctionEnd}
+                          />
                         </div>
                       )}
                     </div>

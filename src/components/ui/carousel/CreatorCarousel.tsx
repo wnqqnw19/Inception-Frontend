@@ -100,12 +100,12 @@ const CreatorAssetCarousel = ({ setNftTokenId }: CreatorAssetCarouselProps) => {
       );
 
       if (endedAuction) {
-        const updateAuctionStatus = async () => {
-          const res = await updateEndAuctionStatus(endedAuction.tokenId);
-          console.log(res);
-        };
+        // const updateAuctionStatus = async () => {
+        //   const res = await updateEndAuctionStatus(endedAuction.tokenId);
+        //   console.log(res);
+        // };
 
-        updateAuctionStatus();
+        // updateAuctionStatus();
         setSelectedAuctionId(Number(endedAuction.tokenId));
         setShowFinalizeMetadataMoal(true);
       }

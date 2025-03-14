@@ -274,10 +274,15 @@ export default function BidderViewpage() {
                   <>
                     {!auctionStart && auctionTime ? (
                       <>
-                        <CountdownToAuction
-                          targetTime={auctionTime as Date}
-                          setAuctionStart={setAuctionStart}
-                        />
+                        <div className="flex items-center justify-center gap-1">
+                          <p className="text-lg font-normal">
+                            Auction Starts in
+                          </p>
+                          <CountdownToAuction
+                            targetTime={auctionTime as Date}
+                            setChangeAuctionStatus={setAuctionStart}
+                          />
+                        </div>
                         {auction?.mediaUrl ? (
                           auction?.mediaType === "video" ? (
                             <video
@@ -306,7 +311,7 @@ export default function BidderViewpage() {
               </div>
             </Suspense>
           ) : (
-            <div className="w-screen h-screen flex justify-center items-center">
+            <div className="w-screen min-h-[calc(100vh-262px)] flex justify-center items-center">
               <p className="text-black text-xl font-normal">
                 No Auction. Please wait until the Next Auction
               </p>
