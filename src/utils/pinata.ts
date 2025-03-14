@@ -13,8 +13,6 @@ export const uploadToPinata = async (data: any, name?: string) => {
     pinataContent: data,
   };
 
-  console.log(dataWithMetadata);
-
   try {
     const response = await axios.post(url, dataWithMetadata, {
       headers: {
