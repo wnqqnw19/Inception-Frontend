@@ -151,10 +151,6 @@ export const EndAuctionModal = ({
     onClose();
   };
 
-  useEffect(() => {
-    console.log("No Bidder:", ishighestBidderExist);
-  }, [ishighestBidderExist]);
-
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files[0]) {
       setSelectedFile(event.target.files[0]);
@@ -167,7 +163,11 @@ export const EndAuctionModal = ({
         throw new Error("Pinata credentials not configured");
       }
       const formData = new FormData();
-      formData.append("file", selectedFile);
+      const fileIpfsName = `auction_${auction_id}_${
+        selectedFile.name
+      }_${new Date().toISOString()}.json`;
+
+      formData.append("file", selectedFile, fileIpfsName);
 
       try {
         const response = await axios.post(
