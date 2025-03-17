@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import "react-toastify/dist/ReactToastify.css";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 
 interface FormData {
@@ -96,12 +96,6 @@ const SignInForm = () => {
 
   return (
     <div className="flex flex-col gap-3 max-w-3xl w-[400px] mx-auto px-5 sm:px-14 py-16 shadow-lg rounded-lg bg-white">
-      <ToastContainer
-        autoClose={2000}
-        closeOnClick
-        hideProgressBar={true}
-        draggable
-      />
       <form
         // onSubmit={(e) => {
         //   e.preventDefault();

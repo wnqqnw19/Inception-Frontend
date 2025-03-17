@@ -9,17 +9,18 @@ import AssetBox from "@/components/asset-box/AssetBox";
 import AddAssetsModal from "@/components/modal/AddAssetsModal";
 import UnscalpableTicketsModal from "@/components/modal/UnscalpableTicketsModal";
 import FileUploadBeforeAuctionModal from "@/components/modal/FileUploadBeforeAuctionModal";
-import { useDispatch } from "react-redux";
-import { AppDispatch } from "@/redux/store";
+import { useDispatch, useSelector } from "react-redux";
+import { AppDispatch, RootState } from "@/redux/store";
 import {
   appendSelectedAssets,
   setSelectedAssets,
 } from "@/redux/slices/auctionSlice";
-import { Asset } from "next/font/google";
+import { Asset, Fascinate } from "next/font/google";
 import PreviousNextBtn from "../ui/PreviousNextBtn";
+import { toast } from "react-toastify";
 
 type Label = {
-  text: string | number;
+  text: string;
   isBorder: boolean;
   text_color: string;
 };
@@ -129,6 +130,15 @@ const ChooseItemsToAuctionSection: React.FC<
 
   const dispatch = useDispatch<AppDispatch>();
 
+  const selectedAssets = useSelector<RootState>(
+    (state) => state.auction.selectedAssets
+  ) as Asset[];
+
+  const [assetResults, setAssetResults] = useState<Asset[]>([]);
+  const [addAssetResults, setAddAssetResults] = useState<Asset[]>([]);
+  
+  const [updatedRoyalties, setUpdatedRoyalties] = useState(false);
+
   const handleRadioChange = (index: number) => {
     if (selectedRadioIndices.includes(index)) {
       SetSelectedRadioIndices((prev) => prev.filter((i) => i !== index));
@@ -138,8 +148,6 @@ const ChooseItemsToAuctionSection: React.FC<
       SetSelectedRadioIndices((prev) => [...prev, index]);
     }
   };
-
-  const [assetResults, setAssetResults] = useState<Asset[]>([]);
 
   const handleModalClose = () => {
     setIsModalVisible(false);
@@ -160,6 +168,7 @@ const ChooseItemsToAuctionSection: React.FC<
 
     const result = getAssetsByIndex(btnIndex);
     setAssetResults(result);
+    setAddAssetResults(result);
   };
 
   const handleModalSelection = (selectedTitles: string[]) => {
@@ -171,6 +180,7 @@ const ChooseItemsToAuctionSection: React.FC<
     const addAssetResults = getAssetsByTitle(selectedTitles);
 
     setAssetResults((prevAssets) => [...prevAssets, ...addAssetResults]);
+    setAddAssetResults((prevAssets) => [...prevAssets, ...addAssetResults]);
 
     if (addAssetResults.length > 0) {
       dispatch(appendSelectedAssets(addAssetResults));
@@ -192,14 +202,6 @@ const ChooseItemsToAuctionSection: React.FC<
     setUnscalpableTicketsModalVisible(true);
   };
 
-  const handleClickPreviousBtn = () => {
-    handlePrevBtn();
-  };
-
-  const handleClickNextBtn = () => {
-    handleNextBtn();
-  };
-
   useEffect(() => {
     const selectedAssets: Asset[] = selectedRadioIndices
       .map((index) => {
@@ -218,6 +220,43 @@ const ChooseItemsToAuctionSection: React.FC<
       .flat();
     dispatch(setSelectedAssets(selectedAssets));
   }, [selectedRadioIndices]);
+
+  useEffect(() => {
+    setAssetResults(selectedAssets);
+  }, [updatedRoyalties, selectedAssets]);
+
+  const handleClickPreviousBtn = () => {
+    handlePrevBtn();
+  };
+
+  const handleClickNextBtn = () => {
+    const allAssetValid = assetResults.every((asset) => {
+      if (asset.title.includes("No Creator Royalties")) {
+        return true;
+      }
+
+      for (const label of asset.labels) {
+        if (
+          label.text_color === "#7030A0" &&
+          label.text === "Creator Royalties"
+        ) {
+          return false;
+        }
+      }
+      return true;
+    });
+
+    if (allAssetValid) {
+      handleNextBtn();
+    } else {
+      toast.error(
+        "Please set the required creator royalties for all selected assets."
+      );
+      console.error(
+        "Please set the required creator royalties for all selected assets."
+      );
+    }
+  };
 
   return (
     <>
@@ -273,7 +312,7 @@ const ChooseItemsToAuctionSection: React.FC<
                     )}
                     <span className="text-base md:text-xl font-normal leading-5 md:leading-8">
                       {index == 1
-                        ? " Digital video collectibles from the live stream"
+                        ? "Digital video collectibles from the live stream"
                         : index == 2
                         ? "Copyright rights for the live stream video"
                         : "Asset(s) (physical or digital) created during the live stream"}
@@ -283,9 +322,15 @@ const ChooseItemsToAuctionSection: React.FC<
 
                 {selectedRadioIndices.includes(index) &&
                   (index === 1 ? (
-                    <AssetBox assets={[assets[0]]} />
+                    <AssetBox
+                      assets={[assets[0]]}
+                      updatedRoyalties={setUpdatedRoyalties}
+                    />
                   ) : index === 2 ? (
-                    <AssetBox assets={[assets[1]]} />
+                    <AssetBox
+                      assets={[assets[1]]}
+                      updatedRoyalties={setUpdatedRoyalties}
+                    />
                   ) : (
                     <button
                       onClick={() => handleAddPhysicalDigitalAsset()}
@@ -303,7 +348,10 @@ const ChooseItemsToAuctionSection: React.FC<
                     </button>
                   ))}
                 {index == 3 && selectedRadioIndices.includes(index) && (
-                  <AssetBox assets={assetResults} />
+                  <AssetBox
+                    assets={addAssetResults}
+                    updatedRoyalties={setUpdatedRoyalties}
+                  />
                 )}
               </div>
             ))}

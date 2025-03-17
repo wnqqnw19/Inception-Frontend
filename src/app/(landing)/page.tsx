@@ -23,7 +23,7 @@ import SectionWithBtnSection from "@/components/sections/section-withbtn";
 import ServiceFeatureCard from "@/components/ui/FeatureCard";
 import AuctionCardList from "@/components/ui/AuctionCardList";
 import FAQAccordition from "@/components/ui/FAQAccordition";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { BeatLoader, FadeLoader } from "react-spinners";
 import { useSelector } from "react-redux";
@@ -80,13 +80,6 @@ export default function Home() {
           }
         >
           <div className="w-full bg-[#FFFEF5] mx-auto mt-[70px] sm:mt-[100px]">
-            {" "}
-            <ToastContainer
-              autoClose={2000}
-              closeOnClick
-              hideProgressBar={true}
-              draggable
-            />
             <section className="flex justify-center relative w-full">
               <Image
                 src={HeroBackgroundImg}

@@ -3,8 +3,9 @@ import { DM_Sans, Inter } from "next/font/google";
 import "./globals.css";
 import Web3AuthProviderContext from "@/context/Web3AuthProviderContext";
 import UserProviderContext from "@/context/UserProviderContext";
-import '@livekit/components-styles';
-import '@livekit/components-styles/prefabs';
+import "@livekit/components-styles";
+import "@livekit/components-styles/prefabs";
+import { ToastContainer } from "react-toastify";
 
 const DMSans = DM_Sans({
   weight: ["400", "500", "600", "700"],
@@ -31,6 +32,13 @@ export default function RootLayout({
       <body
         className={`${DMSans.className} ${inter.variable} antialiased bg-[#f6f7f7]`}
       >
+        {" "}
+        <ToastContainer
+          autoClose={3500}
+          closeOnClick
+          hideProgressBar={true}
+          draggable
+        />
         <UserProviderContext>
           <Web3AuthProviderContext>{children}</Web3AuthProviderContext>
         </UserProviderContext>

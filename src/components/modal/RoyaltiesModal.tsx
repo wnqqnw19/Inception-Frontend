@@ -12,6 +12,7 @@ type onCloseProps = {
   assetId: number;
   labelIndex: number;
   setRoyaltiesText: (text: string) => void;
+  updatedRoyalties: (isUpdated: boolean) => void;
 };
 
 const RoyaltiesModal = ({
@@ -19,6 +20,7 @@ const RoyaltiesModal = ({
   assetId,
   labelIndex,
   setRoyaltiesText,
+  updatedRoyalties,
 }: onCloseProps) => {
   const dispatch = useDispatch();
 
@@ -106,6 +108,8 @@ const RoyaltiesModal = ({
     }
 
     setRoyaltiesText(newText);
+    updatedRoyalties(true);
+    // updateAssetResults(newText);
     dispatch(
       updateRoyalties({
         assetId,

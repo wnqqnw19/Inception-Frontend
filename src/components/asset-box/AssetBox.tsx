@@ -25,11 +25,12 @@ type Asset = {
   labels: Label[];
 };
 
-type Props = {
+type AssetBoxProps = {
   assets: Asset[];
+  updatedRoyalties: (isUpdated: boolean) => void;
 };
 
-const AssetBox: React.FC<Props> = ({ assets }) => {
+const AssetBox = ({ assets, updatedRoyalties }: AssetBoxProps) => {
   const dispatch = useDispatch();
 
   const [isVisible, setIsVisible] = useState<boolean[]>([]);
@@ -194,6 +195,7 @@ const AssetBox: React.FC<Props> = ({ assets }) => {
                           assetId={asset.number}
                           text={label.text}
                           labelIndex={label.originalIndex}
+                          updatedRoyalties={updatedRoyalties}
                         />
                       </div>
                     ))}
