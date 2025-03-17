@@ -12,7 +12,7 @@ import paint_draw_items from "@/data/paint-draw-items";
 import patentable_items from "@/data/patentable-items";
 import SearchBar, { SearchBarRef } from "@/components/ui/SearchBar";
 import RadioButtonWithHashtag from "@/components/ui/radio/RadioButtonWithHashtag";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import performance_arts from "@/data/performance-arts";
 import PreviousNextBtn from "../ui/PreviousNextBtn";
@@ -133,12 +133,6 @@ const ChooseItemsSection: React.FC<ChooseItemsSectionProps> = ({
   return (
     <>
       <div className="flex flex-col w-full sm:w-[400px] md:w-[610px] lg:w-[808px] mx-auto">
-        <ToastContainer
-          autoClose={5000}
-          closeOnClick
-          hideProgressBar={true}
-          draggable
-        />
         <div className="flex flex-col text-center mb-6 md:mb-10 gap-2">
           <p className="text-36  text-black">Choose Your {videoContent}</p>
           <p className="text-16">Add Up to 3</p>

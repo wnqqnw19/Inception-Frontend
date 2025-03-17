@@ -2,7 +2,7 @@ import { use, useState } from "react";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import CheckboxWithTextarea from "../ui/CheckboxWithTextarea";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { useDispatch } from "react-redux";
 import { updateCopyrightTitle } from "@/redux/slices/auctionSlice";
 
@@ -122,12 +122,6 @@ const CopyrightsModal = ({
 
   return (
     <div className="w-full flex justify-center items-center">
-      <ToastContainer
-        autoClose={2000}
-        closeOnClick
-        hideProgressBar={true}
-        draggable
-      />
       <div className="w-fit px-3 sm:px-6 md:px-16 xl:px-[117px] py-3 sm:py-16 bg-white rounded-2xl border-[1px] relative">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"

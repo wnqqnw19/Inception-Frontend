@@ -4,7 +4,7 @@ import { useState } from "react";
 import countries from "@/data/countries";
 import { useRouter } from "next/navigation";
 import "react-toastify/dist/ReactToastify.css";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import Link from "next/link";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -142,7 +142,6 @@ const SignUpForm = () => {
     }
   };
 
-
   const handleSubmit = async (): Promise<boolean> => {
     if (!validateForm()) return false;
 
@@ -179,12 +178,6 @@ const SignUpForm = () => {
 
   return (
     <div className="flex flex-col gap-3 max-w-3xl mx-auto px-14 py-16 shadow-lg rounded-lg bg-white">
-      <ToastContainer
-        autoClose={2000}
-        closeOnClick
-        hideProgressBar={true}
-        draggable
-      />
       <form onSubmit={handleSubmit} className="">
         <h2 className="text-2xl font-bold mb-6 text-center">Sign Up</h2>
         <div className="flex flex-col gap-3">

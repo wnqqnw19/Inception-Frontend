@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useState, useMemo, useCallback } from "react";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import {
   VideoTrack,
   useTracks,
@@ -70,12 +70,6 @@ export function LiveViewerImpl(props: {
       style={{ height: "100%" }}
       className="mt-[100px]"
     >
-      <ToastContainer
-        autoClose={3000}
-        closeOnClick
-        hideProgressBar={true}
-        draggable
-      />
       <LiveKitRoom
         connect={e2eeSetupComplete}
         room={room}

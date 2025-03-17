@@ -24,7 +24,7 @@ import {
   RoomConnectOptions,
 } from "livekit-client";
 import { usePathname, useRouter } from "next/navigation";
-import { ToastContainer, toast } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { createStream } from "@/services/streamService";
 import { RecordingService } from "@/services/recordingService";
@@ -434,12 +434,6 @@ const VideoConferenceComponent = (props: {
 
   return (
     <>
-      <ToastContainer
-        autoClose={3000}
-        closeOnClick
-        hideProgressBar={true}
-        draggable
-      />
       <LiveKitRoom
         room={room}
         connect={e2eeSetupComplete}

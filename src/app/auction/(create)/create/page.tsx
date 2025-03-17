@@ -20,7 +20,6 @@ import GroupAuctionItemsSection from "@/components/ui/GroupAuctionItems";
 
 import { FadeLoader } from "react-spinners";
 import "react-toastify/dist/ReactToastify.css";
-// import { toast, ToastContainer } from "react-toastify";
 import ScheduleAuctionSection from "@/components/auctions/ScheduleAuction";
 import SocialMediaSection from "@/components/auctions/SocailMedia";
 import SongVersion from "@/components/auctions/SongVersion";
@@ -151,12 +150,6 @@ const CreateAuctionPage = () => {
 
   return (
     <div className="container pt-9 sm:pt-11 mx-auto z-30 relative">
-      {/* <ToastContainer
-        autoClose={3000}
-        closeOnClick
-        hideProgressBar={true}
-        draggable
-      /> */}
       <Suspense
         fallback={
           <FadeLoader height={10} width={3} radius={1} color="#36d7b7" />

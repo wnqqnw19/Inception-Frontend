@@ -3,14 +3,17 @@ import { useState } from "react";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import CheckMarkIcon from "@/assets/images/creator/check-mark.svg";
 import add_asset_items from "@/data/add-asset-items";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 
 type AddAssetsModalProps = {
   onClose: () => void;
   onSelection: (selectedTitle: string[]) => void;
 };
 
-const AddAssetsModal = ({ onClose, onSelection }: AddAssetsModalProps) => {
+const AddAssetsModal = ({
+  onClose,
+  onSelection,
+}: AddAssetsModalProps) => {
   const [selectedItems, setSelectedItems] = useState<
     { parentIndex: number; childIndex: number }[]
   >([]);
@@ -52,12 +55,6 @@ const AddAssetsModal = ({ onClose, onSelection }: AddAssetsModalProps) => {
 
   return (
     <div className="w-full flex justify-center items-center relative z-50">
-      <ToastContainer
-        autoClose={3000}
-        closeOnClick
-        hideProgressBar={true}
-        draggable
-      />
       <div className="w-full md:w-[415px] px-10 py-10 bg-white rounded-2xl border-[1px]">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"

@@ -2,7 +2,7 @@ import { use, useState } from "react";
 import Image from "next/image";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
 import CheckboxWithTextarea from "../ui/CheckboxWithTextarea";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { useDispatch } from "react-redux";
 import { updateCopyrightTitle } from "@/redux/slices/auctionSlice";
 import CheckboxWithDescription from "../ui/CheckboxWithDescription";
@@ -101,12 +101,6 @@ const IncludedRightModal = ({
 
   return (
     <div className="w-full flex justify-center items-center relative">
-      <ToastContainer
-        autoClose={2000}
-        closeOnClick
-        hideProgressBar={true}
-        draggable
-      />
       <button onClick={onClose} className="absolute top-6 right-6">
         <Image src={ModalCancelIcon} alt="close" />
       </button>

@@ -5,12 +5,14 @@ interface TermSelectionProps {
   assetId: number;
   text: string | number;
   labelIndex: number;
+  updatedRoyalties: (isUpdated: boolean) => void;
 }
 
 const CreatorRoyaltieOption = ({
   assetId,
   text,
   labelIndex,
+  updatedRoyalties,
 }: TermSelectionProps) => {
   const [isShowRoyaltiesModal, setIsShowRoyaltiesModal] = useState(false);
   const [textValue, setTextValue] = useState(text);
@@ -40,6 +42,7 @@ const CreatorRoyaltieOption = ({
               assetId={assetId}
               labelIndex={labelIndex}
               setRoyaltiesText={setTextValue}
+              updatedRoyalties={updatedRoyalties}
             />
           </div>
         </div>

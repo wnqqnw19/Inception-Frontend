@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import countries from "@/data/countries";
 import { useRouter } from "next/navigation";
 import "react-toastify/dist/ReactToastify.css";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import axios from "axios";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -211,12 +211,6 @@ const UserPage = () => {
         </div>
       ) : (
         <div className="container mx-auto mt-[70px] sm:mt-[100px] z-30 relative">
-          <ToastContainer
-            autoClose={2000}
-            closeOnClick
-            hideProgressBar={true}
-            draggable
-          />
           <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
             <div className="flex flex-col items-end gap-5 py-[50px] w-full sm:w-[610px] lg:w-[808px] mx-auto">
               {/* <p className="text-36 mb-10 text-black text-center"></p> */}

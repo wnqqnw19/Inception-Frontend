@@ -7,7 +7,7 @@ import { AuctionNFTById } from "@/types";
 import { CustomSpinner } from "../ui/CustomSpinner";
 import { uploadToPinata } from "@/utils/pinata";
 import { endNFTAuction } from "@/services/auctionService";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import FileUploadImage from "@/assets/images/creator/file_upload.png";
 import axios from "axios";
@@ -195,12 +195,6 @@ export const EndAuctionModal = ({
   return (
     <>
       <div className="w-full h-full flex justify-center items-center relative">
-        <ToastContainer
-          autoClose={2000}
-          closeOnClick
-          hideProgressBar={true}
-          draggable
-        />
         <div className="flex flex-col justify-center items-center bg-white rounded-2xl border relative">
           {!ishighestBidderExist && (
             <button
@@ -316,7 +310,7 @@ export const EndAuctionModal = ({
                               </div>
                             </div>
                           )}
-                           {asset.type == "video" && (
+                          {asset.type == "video" && (
                             <div className="flex items-center gap-1">
                               {selectedFile && (
                                 <button

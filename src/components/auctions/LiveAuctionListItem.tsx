@@ -11,7 +11,7 @@ import {
   SaveAuctionAssets,
   SaveNFTForAuction,
 } from "@/services/auctionService";
-import { toast, ToastContainer } from "react-toastify";
+import { toast } from "react-toastify";
 import { ethers } from "ethers";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
@@ -471,12 +471,6 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
 
   return (
     <>
-      <ToastContainer
-        autoClose={5000}
-        closeOnClick
-        hideProgressBar={true}
-        draggable
-      />
       <form
         onSubmit={(e) => {
           e.preventDefault();
