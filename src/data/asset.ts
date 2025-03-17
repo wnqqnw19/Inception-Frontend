@@ -11,7 +11,12 @@ const assets = [
         text_color: "#1375BD",
       },
       {
-        text: "transferrable, Personal License",
+        text: "transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Personal License",
         isBorder: false,
         text_color: "#000000",
       },
@@ -66,11 +71,6 @@ const assets = [
     description: "mp3 from video; mp3 upload after auction",
     hashtag: true,
     labels: [
-      // {
-      //   text: "Non-exclusive",
-      //   isBorder: true,
-      //   text_color: "#1375BD",
-      // },
       {
         text: "Exclusive License",
         isBorder: true,
@@ -172,8 +172,8 @@ const assets = [
       },
       {
         text: "No creator Royalties",
-        isBorder: true,
-        text_color: "#7030A0",
+        isBorder: false,
+        text_color: "#000000",
       },
     ],
   },
@@ -222,7 +222,12 @@ const assets = [
         text_color: "#e9182a",
       },
       {
-        text: "Exclusive, transferrable",
+        text: "Exclusive",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "transferrable",
         isBorder: false,
         text_color: "#000000",
       },
@@ -255,7 +260,7 @@ const assets = [
         text_color: "#1375BD",
       },
       {
-        text: "Exclusive, transferrable",
+        text: "Transferrable",
         isBorder: false,
         text_color: "#000000",
       },
@@ -293,7 +298,7 @@ const assets = [
         text_color: "#1375BD",
       },
       {
-        text: "Exclusive, transferrable",
+        text: "Transferrable",
         isBorder: false,
         text_color: "#000000",
       },
@@ -321,7 +326,17 @@ const assets = [
     hashtag: false,
     labels: [
       {
-        text: "Copyright License, transferrable, Custom Copyright",
+        text: "Copyright License",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Custom Copyright",
         isBorder: false,
         text_color: "#000000",
       },
@@ -337,8 +352,8 @@ const assets = [
       },
       {
         text: "No Creator Royalties",
-        isBorder: true,
-        text_color: "#7030A0",
+        isBorder: false,
+        text_color: "#000000",
       },
     ],
   },
@@ -349,7 +364,17 @@ const assets = [
     hashtag: false,
     labels: [
       {
-        text: "Copyright sale, transferrable, Custom Copyright",
+        text: "Copyright sale",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Custom Copyright",
         isBorder: false,
         text_color: "#000000",
       },
@@ -365,8 +390,8 @@ const assets = [
       },
       {
         text: "No Creator Royalties",
-        isBorder: true,
-        text_color: "#7030A0",
+        isBorder: false,
+        text_color: "#000000",
       },
     ],
   },
@@ -405,12 +430,12 @@ const assets = [
     hashtag: false,
     labels: [
       {
-        text: "#",
+        text: "Non-Exclusive License",
         isBorder: false,
-        text_color: "#e9182a",
+        text_color: "#000000",
       },
       {
-        text: "Non-Exclusive License, Transferrable",
+        text: "Transferrable",
         isBorder: false,
         text_color: "#000000",
       },
@@ -438,6 +463,11 @@ const assets = [
         text_color: "#000000",
       },
       {
+        text: "Transferrable",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
         text: "Perpetual",
         isBorder: true,
         text_color: "#1375BD",
@@ -461,7 +491,12 @@ const assets = [
     hashtag: false,
     labels: [
       {
-        text: "Patent Non-Exclusive License, Transferrable",
+        text: "Patent Non-Exclusive License",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Transferrable",
         isBorder: false,
         text_color: "#000000",
       },
@@ -484,7 +519,12 @@ const assets = [
     hashtag: false,
     labels: [
       {
-        text: "Exclusive License, Transferrable",
+        text: "Exclusive License",
+        isBorder: false,
+        text_color: "#000000",
+      },
+      {
+        text: "Transferrable",
         isBorder: false,
         text_color: "#000000",
       },
