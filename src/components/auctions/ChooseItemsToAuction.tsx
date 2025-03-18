@@ -14,8 +14,9 @@ import { AppDispatch, RootState } from "@/redux/store";
 import {
   appendSelectedAssets,
   setSelectedAssets,
+  setSelectedItemIndices,
 } from "@/redux/slices/auctionSlice";
-import { Asset, Fascinate } from "next/font/google";
+import { Asset } from "next/font/google";
 import PreviousNextBtn from "../ui/PreviousNextBtn";
 import { toast } from "react-toastify";
 
@@ -32,6 +33,11 @@ type Asset = {
   labels: Label[];
 };
 
+type UpdatedRoyalty = {
+  assetId: number;
+  labelIndex: number;
+  royalty: string;
+};
 const quickAdd = [
   {
     id: 11,
@@ -124,28 +130,30 @@ interface ChooseItemsToAuctionSectionProps {
 const ChooseItemsToAuctionSection: React.FC<
   ChooseItemsToAuctionSectionProps
 > = ({ handleNextBtn, handlePrevBtn }) => {
-  const [selectedRadioIndices, SetSelectedRadioIndices] = useState<number[]>(
-    []
-  );
-
   const dispatch = useDispatch<AppDispatch>();
 
-  const selectedAssets = useSelector<RootState>(
+  const storedAssets = useSelector<RootState>(
     (state) => state.auction.selectedAssets
   ) as Asset[];
 
-  const [assetResults, setAssetResults] = useState<Asset[]>([]);
+  const selectedAssetIndices = useSelector<RootState>(
+    (state) => state.auction.selectedIndices
+  ) as number[];
+
+  const [selectedRadioIndices, setSelectedRadioIndices] =
+    useState<number[]>(selectedAssetIndices);
+  const [assetResults, setAssetResults] = useState<Asset[]>(storedAssets);
   const [addAssetResults, setAddAssetResults] = useState<Asset[]>([]);
-  
-  const [updatedRoyalties, setUpdatedRoyalties] = useState(false);
+
+  const [updatedRoyalties, setUpdatedRoyalties] = useState<UpdatedRoyalty>();
 
   const handleRadioChange = (index: number) => {
     if (selectedRadioIndices.includes(index)) {
-      SetSelectedRadioIndices((prev) => prev.filter((i) => i !== index));
+      setSelectedRadioIndices((prev) => prev.filter((i) => i !== index));
     } else if (selectedRadioIndices.length < 3) {
-      SetSelectedRadioIndices((prev) => [...prev, index]);
+      setSelectedRadioIndices((prev) => [...prev, index]);
     } else {
-      SetSelectedRadioIndices((prev) => [...prev, index]);
+      setSelectedRadioIndices((prev) => [...prev, index]);
     }
   };
 
@@ -164,7 +172,7 @@ const ChooseItemsToAuctionSection: React.FC<
 
   const handleAddCommonSelection = (btnIndex: number) => {
     const preselectIndices = [1, 2, 3];
-    SetSelectedRadioIndices(preselectIndices);
+    setSelectedRadioIndices(preselectIndices);
 
     const result = getAssetsByIndex(btnIndex);
     setAssetResults(result);
@@ -183,7 +191,6 @@ const ChooseItemsToAuctionSection: React.FC<
     setAddAssetResults((prevAssets) => [...prevAssets, ...addAssetResults]);
 
     if (addAssetResults.length > 0) {
-      dispatch(appendSelectedAssets(addAssetResults));
     } else {
       console.warn("No assets found for the selected titles.");
     }
@@ -218,12 +225,36 @@ const ChooseItemsToAuctionSection: React.FC<
         }
       })
       .flat();
-    dispatch(setSelectedAssets(selectedAssets));
+    setAssetResults(selectedAssets);
   }, [selectedRadioIndices]);
 
   useEffect(() => {
-    setAssetResults(selectedAssets);
-  }, [updatedRoyalties, selectedAssets]);
+    const updatedAssets = assetResults.map((assetResult) => {
+      const updatedLabels = assetResult.labels
+        .map((label) => {
+          if (assetResult.number === updatedRoyalties?.assetId) {
+            if (
+              label.text === "Creator Royalties" &&
+              label.text_color === "#7030A0"
+            ) {
+              return {
+                ...label,
+                text: updatedRoyalties.royalty,
+              };
+            }
+          }
+          return label;
+        })
+        .filter((label): label is Label => label !== undefined);
+
+      return {
+        ...assetResult,
+        labels: updatedLabels,
+      };
+    });
+
+    setAssetResults(updatedAssets);
+  }, [updatedRoyalties]);
 
   const handleClickPreviousBtn = () => {
     handlePrevBtn();
@@ -247,6 +278,8 @@ const ChooseItemsToAuctionSection: React.FC<
     });
 
     if (allAssetValid) {
+      dispatch(setSelectedAssets(assetResults));
+      dispatch(setSelectedItemIndices(selectedRadioIndices));
       handleNextBtn();
     } else {
       toast.error(
@@ -278,7 +311,6 @@ const ChooseItemsToAuctionSection: React.FC<
             </div>
           </div>
         )}
-
         {isFileUploadModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
             <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
@@ -322,15 +354,49 @@ const ChooseItemsToAuctionSection: React.FC<
 
                 {selectedRadioIndices.includes(index) &&
                   (index === 1 ? (
-                    <AssetBox
-                      assets={[assets[0]]}
-                      updatedRoyalties={setUpdatedRoyalties}
-                    />
+                    <>
+                      {storedAssets.length === 0 ? (
+                        <AssetBox
+                          assets={[assets[0]]}
+                          updatedRoyalties={setUpdatedRoyalties}
+                        />
+                      ) : (
+                        storedAssets.map((assetResult) => {
+                          if (assetResult.number === 1) {
+                            return (
+                              <AssetBox
+                                key={assetResult.number}
+                                assets={[assetResult]}
+                                updatedRoyalties={setUpdatedRoyalties}
+                              />
+                            );
+                          }
+                          return null;
+                        })
+                      )}
+                    </>
                   ) : index === 2 ? (
-                    <AssetBox
-                      assets={[assets[1]]}
-                      updatedRoyalties={setUpdatedRoyalties}
-                    />
+                    <>
+                      {storedAssets.length === 0 ? (
+                        <AssetBox
+                          assets={[assets[1]]}
+                          updatedRoyalties={setUpdatedRoyalties}
+                        />
+                      ) : (
+                        storedAssets.map((assetResult) => {
+                          if (assetResult.number === 2) {
+                            return (
+                              <AssetBox
+                                key={assetResult.number}
+                                assets={[assetResult]}
+                                updatedRoyalties={setUpdatedRoyalties}
+                              />
+                            );
+                          }
+                          return null;
+                        })
+                      )}
+                    </>
                   ) : (
                     <button
                       onClick={() => handleAddPhysicalDigitalAsset()}
@@ -348,10 +414,27 @@ const ChooseItemsToAuctionSection: React.FC<
                     </button>
                   ))}
                 {index == 3 && selectedRadioIndices.includes(index) && (
-                  <AssetBox
-                    assets={addAssetResults}
-                    updatedRoyalties={setUpdatedRoyalties}
-                  />
+                  <>
+                    {storedAssets.length === 0 ? (
+                      <AssetBox
+                        assets={addAssetResults}
+                        updatedRoyalties={setUpdatedRoyalties}
+                      />
+                    ) : (
+                      storedAssets.map((assetResult) => {
+                        if (assetResult.number > 2) {
+                          return (
+                            <AssetBox
+                              key={assetResult.number}
+                              assets={[assetResult]}
+                              updatedRoyalties={setUpdatedRoyalties}
+                            />
+                          );
+                        }
+                        return null;
+                      })
+                    )}
+                  </>
                 )}
               </div>
             ))}
