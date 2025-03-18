@@ -1,6 +1,6 @@
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 
-type Asset = {
+interface Asset {
   number: number | string;
   title: string;
   hashtag: boolean;
@@ -9,7 +9,7 @@ type Asset = {
     isBorder: boolean;
     text_color: string;
   }[];
-};
+}
 
 interface BiddingPreferences {
   // priceType: string;
@@ -23,9 +23,9 @@ interface BiddingPreferences {
   }[];
 }
 
-type Reminder = {
+interface Reminder {
   [key: string]: string | number;
-};
+}
 
 interface AuctionState {
   videoType: number;
@@ -33,6 +33,7 @@ interface AuctionState {
   subContent: any[];
   isLoading: boolean;
   selectedAssets: Asset[];
+  selectedIndices: number[];
   royalties: {
     [assetId: string]: {
       guaranteedPercentage: number | "";
@@ -87,6 +88,7 @@ const initialState: AuctionState = {
   videoContent: "",
   subContent: [],
   selectedAssets: [],
+  selectedIndices: [],
   selectedSongVersion: 0,
   royalties: {},
   typeOfLicense: {},
@@ -123,6 +125,10 @@ export const auctionSlice = createSlice({
     },
     setSelectedAssets: (state, action: PayloadAction<Asset[]>) => {
       state.selectedAssets = action.payload;
+    },
+
+    setSelectedItemIndices: (state, action: PayloadAction<number[]>) => {
+      state.selectedIndices = action.payload;
     },
 
     setCategoryLiveCreation: (state, action) => {
@@ -343,6 +349,7 @@ export const {
   setVideoContent,
   setSubContent,
   setSelectedAssets,
+  setSelectedItemIndices,
   setSongVersion,
   updateAssetLabel,
   appendSelectedAssets,

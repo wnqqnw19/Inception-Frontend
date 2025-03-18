@@ -1,11 +1,16 @@
 import { useState } from "react";
 import RoyaltiesModal from "../modal/RoyaltiesModal";
+type UpdatedRoyalty = {
+  assetId: number;
+  labelIndex: number;
+  royalty: string;
+}
 
 interface TermSelectionProps {
   assetId: number;
   text: string | number;
   labelIndex: number;
-  updatedRoyalties: (isUpdated: boolean) => void;
+  updatedRoyalties: (updatedRoylaties: UpdatedRoyalty) => void;
 }
 
 const CreatorRoyaltieOption = ({

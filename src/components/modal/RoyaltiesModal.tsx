@@ -1,18 +1,24 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 import RadioButton from "../ui/radio/RadioButton";
 import { updateRoyalties } from "@/redux/slices/auctionSlice";
 import ModalCancelIcon from "@/assets/images/creator/modal-cancel.svg";
+
+type UpdatedRoyalty = {
+  assetId: number;
+  labelIndex: number;
+  royalty: string;
+};
 
 type onCloseProps = {
   onClose: () => void;
   assetId: number;
   labelIndex: number;
   setRoyaltiesText: (text: string) => void;
-  updatedRoyalties: (isUpdated: boolean) => void;
+  updatedRoyalties: (updatedRoyalties: UpdatedRoyalty) => void;
 };
 
 const RoyaltiesModal = ({
@@ -26,7 +32,7 @@ const RoyaltiesModal = ({
 
   const [selectedOption, setSelectedOption] = useState<string>("");
   const [guaranteedPercentage, setGuaranteedPercentage] = useState<number | "">(
-    ""
+    10
   );
   const [standardPercentage, setStandardPercentage] = useState<number | "">(20);
 
@@ -108,8 +114,7 @@ const RoyaltiesModal = ({
     }
 
     setRoyaltiesText(newText);
-    updatedRoyalties(true);
-    // updateAssetResults(newText);
+    updatedRoyalties({ assetId, labelIndex, royalty: newText });
     dispatch(
       updateRoyalties({
         assetId,

@@ -25,9 +25,15 @@ type Asset = {
   labels: Label[];
 };
 
+type UpdatedRoyalty = {
+  assetId: number;
+  labelIndex: number;
+  royalty: string;
+}
+
 type AssetBoxProps = {
   assets: Asset[];
-  updatedRoyalties: (isUpdated: boolean) => void;
+  updatedRoyalties: (updatedRoyalty: UpdatedRoyalty) => void;
 };
 
 const AssetBox = ({ assets, updatedRoyalties }: AssetBoxProps) => {
