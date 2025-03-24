@@ -149,7 +149,7 @@ const CreateAuctionPage = () => {
   const progress = Math.round(((currentSection + 1) / 6) * 100);
 
   return (
-    <div className="container pt-9 sm:pt-11 mx-auto z-30 relative">
+    <div className="container pt-0 sm:pt-11 mx-auto z-30 relative">
       <Suspense
         fallback={
           <FadeLoader height={10} width={3} radius={1} color="#36d7b7" />

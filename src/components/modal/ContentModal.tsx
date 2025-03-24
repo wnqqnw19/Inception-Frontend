@@ -151,7 +151,7 @@ const PopUpModal = ({ onClose }: onCloseProps) => {
           ))}
         </div>
 
-        <div className="flex justify-end mt-12">
+        <div className="flex justify-end mt-7 sm:mt-12">
           <button
             onClick={handleDoneClick}
             className="w-[89px] h-[39px] bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] cursor-pointer rounded-full px-6 py-[9px]"

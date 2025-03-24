@@ -47,7 +47,7 @@ const ExclusiveOption = ({
   };
 
   return (
-    <div className="flex flex-row px-1">
+    <div className="flex flex-col sm:flex-row px-1 gap-1">
       {nonExclusiveInputShow && (
         <div className="px-2 text-[#e9182a] max-w-[350px]">
           <span className="text-16" onClick={() => setIsEditing(true)}>
@@ -72,7 +72,7 @@ const ExclusiveOption = ({
       )}
       <div
         onClick={handleToggleExclusive}
-        className="h-[28px] text-16 text-[#1375BD] border rounded-[34px] border-[#1375BD33] px-2 cursor-pointer"
+        className="w-fit h-[28px] text-16 text-[#1375BD] border rounded-[34px] border-[#1375BD33] px-2 cursor-pointer"
       >
         {exclusiveText}
       </div>
