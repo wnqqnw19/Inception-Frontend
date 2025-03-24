@@ -244,9 +244,9 @@ export default function CreatorViewpage() {
             <div className="relative flex flex-col w-full flex-grow">
               <div className="flex justify-center items-center max-w-[1280px] mx-auto h-full">
                 <main className="w-[375px] sm:w-full py-1 sm:py-2 h-full">
-                  <div className="hidden sm:flex justify-between items-center pt-2 sm:pt-6 pb-3">
-                    <div className="flex items-center justify-between w-[971px]">
-                      <p className="text-black text-4xl font-medium leading-[47px]">
+                  <div className="flex flex-col sm:flex-row justify-start sm:justify-between items-center pt-2 sm:pt-6 pb-3">
+                    <div className="flex items-center justify-between w-full md:w-[971px] px-3">
+                      <p className="text-black text-2xl sm:text-4xl font-medium leading-8 sm:leading-[47px]">
                         {firstName &&
                           `${firstName} ${lastName}- ${videoContent}`}
                       </p>
@@ -262,22 +262,29 @@ export default function CreatorViewpage() {
                         </div>
                       )}
                     </div>
-                    <div className="flex gap-[7px]">
-                      <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
-                        <Image src={MdiEye} alt="Eye" width={16} height={16} />
-                        <p className="text-xs leading-4 font-semibold">3K+</p>
-                      </div>
-                      <div className="bg-[#F70000] border rounded-[100px] w-[70px] h-[30px] text-center">
-                        <p className="text-white font-medium text-xl leading-[26px]">
-                          Live
-                        </p>
+                    <div className="w-full flex justify-end px-3">
+                      <div className="flex gap-[7px]">
+                        <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
+                          <Image
+                            src={MdiEye}
+                            alt="Eye"
+                            width={16}
+                            height={16}
+                          />
+                          <p className="text-xs leading-4 font-semibold">3K+</p>
+                        </div>
+                        <div className="bg-[#F70000] border rounded-[100px] w-[70px] h-[30px] text-center">
+                          <p className="text-white font-normal sm:font-medium text-base sm:text-xl leading-[26px]">
+                            Live
+                          </p>
+                        </div>
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex flex-col lg:flex-row justify-between mt-1">
+                  <div className="flex flex-col lg:flex-row justify-between mt-1 px-2 sm:px-0">
                     <div className="flex flex-col h-full justify-between items-center">
-                      <div className="w-[971px] h-[550px] bg-[#1a1919] rounded-2xl flex gap-10 justify-center items-center">
+                      <div className="w-full lg:w-[971px] h-[550px] bg-[#1a1919] rounded-2xl flex gap-10 justify-center items-center">
                         {isHiddenStartBtn && (
                           <button
                             onClick={startToShow}
@@ -383,7 +390,7 @@ export default function CreatorViewpage() {
                       )}
                     </div>
 
-                    <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
+                    <div className="flex flex-col items-center gap-3 sm:gap-4 sm:ml-5 py-2 sm:py-0">
                       {isNotAllowChat && isVisibleChat ? (
                         <Chat
                           toggleChat={toggleChat}

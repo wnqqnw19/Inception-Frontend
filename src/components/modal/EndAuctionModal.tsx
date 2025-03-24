@@ -211,7 +211,7 @@ export const EndAuctionModal = ({
           )}
 
           {!ishighestBidderExist ? (
-            <div className="relative flex flex-col items-start gap-6 px-10 py-12 min-w-[700px] h-[350px]">
+            <div className="relative flex flex-col items-start gap-6 px-10 py-12 min-w-[350px] w-full sm:w-[700px] min-h-[500px] sm:h-[350px]">
               <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
                 <h2 className="text-3xl leading-4xl font-bold">No Bidder!</h2>
               </div>

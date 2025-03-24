@@ -40,7 +40,8 @@ const RadioButton = ({
       ) : (
         <div className="min-w-6 h-6 border-2 border-[#00000050] rounded-full flex items-center justify-center"></div>
       )}
-      <div className="flex flex-col sm:flex-row items-center gap-2">
+      {/* <div className="flex flex-col sm:flex-row items-center gap-2"> */}
+      <div className="flex flex-row items-center gap-2">
         <div className="flex items-center gap-2">
           <span className="text-20">{label}</span>
           {hashtag && <p className="text-orange-20">{hashtag}</p>}

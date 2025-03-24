@@ -27,7 +27,7 @@ const CopyrightOption = ({
     <>
       <div
         onClick={handleShowCopyrightModal}
-        className="text-[#7030A0] border-[#7030A033] border rounded-[34px] px-2  cursor-pointer"
+        className="text-16 text-[#7030A0] border-[#7030A033] border rounded-[34px] px-2  cursor-pointer"
       >
         {textValue}
       </div>

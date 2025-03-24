@@ -136,7 +136,7 @@ const RoyaltiesModal = ({
 
   return (
     <div className="w-full flex justify-center items-center">
-      <div className="w-fit px-3 sm:px-6 md:px-16 xl:px-[117px] py-10 bg-white rounded-2xl border-[1px] relative">
+      <div className="w-fit px-3 sm:px-6 md:px-16 xl:px-[117px] pt-8 sm:pt-10 pb-5 sm:pb-10 bg-white rounded-2xl border-[1px] relative">
         <button
           className="absolute top-6 right-6 text-gray-600 hover:text-gray-800"
           onClick={onClose}
@@ -149,7 +149,7 @@ const RoyaltiesModal = ({
           />
         </button>
 
-        <div className="flex flex-col gap-10">
+        <div className="flex flex-col gap-5 sm:gap-10">
           <div className="flex justify-center">
             <p className="text-2xl leading-[38px] font-bold">Royalties</p>
           </div>
@@ -256,7 +256,7 @@ const RoyaltiesModal = ({
           </div>
         </div>
 
-        <div className="flex justify-end mt-12">
+        <div className="flex justify-end mt-7 sm:mt-12">
           <button
             onClick={handleClickDone}
             className="w-[89px] h-[39px] bg-gradient-to-r from-[#F26423] to-[#FEE403] text-[#FAFAFA] cursor-pointer rounded-full px-6 py-[9px]"

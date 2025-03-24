@@ -167,6 +167,12 @@ body {
   top: 10vh; */
 }
 
+@media (max-width: 976px) {
+  .lk-room-container {
+    width: 100% !important;
+  }
+}
+
 .lk-chat-toggle {
   display: none !important;
 }

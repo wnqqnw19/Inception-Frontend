@@ -84,7 +84,7 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
         </p>
 
         <div className="flex flex-col gap-5 border rounded-xl sm:rounded-2xl px-4 sm:px-12 py-6 sm:py-20 border-[#cbd0d7] mb-4 w-full xl:w-[1140px]">
-          <div className="flex flex-col">
+          <div className="flex flex-col gap-1">
             <RadioButton
               label="Yes"
               isSelected={selectedOption === "Yes"}
@@ -98,7 +98,7 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
             />
           </div>
           {selectedOption === "Yes" && (
-            <div className="flex gap-5 mt-3">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-5 mt-3">
               <label htmlFor="message" className="text-lg font-medium">
                 Message:
               </label>
@@ -111,7 +111,7 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
           <div className="flex flex-col gap-5">
             <p className="text-20 text-black">Social Media Accounts</p>
 
-            <div className="flex flex-col gap-8 items-start">
+            <div className="flex flex-col sm:gap-8 items-start">
               <div className="flex flex-col gap-3 ml-5">
                 {accounts.map((account, index) => (
                   <div key={index} className="flex gap-5 items-center">
@@ -131,7 +131,7 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
                   </div>
                 ))}
               </div>
-              <div className="flex gap-5">
+              <div className="flex flex-col sm:flex-row gap-2 sm:gap-5">
                 <div className="flex flex-col gap-1">
                   <select
                     className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 h-[45px]"
@@ -171,7 +171,7 @@ const SocialMediaSection: React.FC<SocialMediaSectionProps> = ({
                 </div>
               </div>
               <button
-                className="text-blue-600 text-lg"
+                className="text-blue-600 text-base sm:text-lg mt-2 sm:mt-0"
                 onClick={handleAddAccount}
               >
                 + Add New Social Media Account

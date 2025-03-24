@@ -333,7 +333,7 @@ export default function BidderViewpage() {
               </div>
             </Suspense>
           ) : (
-            <div className="w-screen min-h-[calc(100vh-262px)] flex justify-center items-center">
+            <div className="w-screen min-h-[calc(100vh-262px)] flex justify-center items-center px-4">
               <p className="text-black text-xl font-normal">
                 No Auction. Please wait until the Next Auction
               </p>

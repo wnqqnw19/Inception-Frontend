@@ -30,7 +30,7 @@ const DescribeAsset = ({ text, assetId }: DescribeAssetProps) => {
   };
 
   return (
-    <div className="flex flex-row px-1">
+    <div className="flex flex-col sm:flex-row px-1">
       <div className="px-2 text-[#e9182a] max-w-[350px]">
         <span className="text-16" onClick={() => setIsEditing(true)}>
           {isExistingValue ? "# Description:" : `${text}`}

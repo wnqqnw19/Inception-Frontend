@@ -296,7 +296,7 @@ const ChooseItemsToAuctionSection: React.FC<
       <div className="flex flex-col w-full mx-auto">
         {isModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
+            <div className="bg-white max-md mx-2 rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
               <AddAssetsModal
                 onClose={handleModalClose}
                 onSelection={handleModalSelection}
@@ -306,14 +306,14 @@ const ChooseItemsToAuctionSection: React.FC<
         )}
         {isUnscalpableTicketsModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
+            <div className="bg-white max-md mx-2 rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
               <UnscalpableTicketsModal onClose={handleModalClose} />
             </div>
           </div>
         )}
         {isFileUploadModalVisible && (
           <div className="fixed inset-0 flex justify-center items-center bg-black z-50 bg-opacity-50">
-            <div className="bg-white max-md mx-auto rounded-lg relative max-h-[85vh] overflow-y-auto mt-[100px]">
+            <div className="bg-white max-md mx-2 rounded-lg relative max-h-[85vh] overflow-y-auto mt-[70px] sm:mt-[100px]">
               <FileUploadBeforeAuctionModal onClose={handleModalClose} />
             </div>
           </div>

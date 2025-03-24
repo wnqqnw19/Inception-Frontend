@@ -10,7 +10,7 @@ interface SetBiddingPreferenceProps {
 const SetBiddingPreference = forwardRef(
   ({ groupId }: SetBiddingPreferenceProps, ref) => {
     const [startingBidCurrency, setStartingBidCurrency] = useState("ETH");
-    const [feeCurrency, setFeeCurrency] = useState("USD");
+    const [feeCurrency, setFeeCurrency] = useState("ETH");
 
     const [fee, setFee] = useState("");
     const [startingBid, setStartingBid] = useState("");
@@ -228,7 +228,7 @@ const SetBiddingPreference = forwardRef(
                     onChange={(e) => setStartingBidCurrency(e.target.value)}
                   >
                     <option value="ETH">ETH</option>
-                    <option value="USD">USD</option>
+                    <option value="USD">USDT</option>
                     <option value="GBP">GBP</option>
                     <option value="CAD">CAD</option>
                     <option value="AUD">AUD</option>
@@ -249,9 +249,9 @@ const SetBiddingPreference = forwardRef(
             onClick={() => handleOptionChange("Fixed Fee")}
           />
           <div className="flex">
-            <div className="w-9"></div>
+            <div className="w-[33px] sm:w-9"></div>
             <div className="flex flex-col gap-[10x]">
-              <div className="flex gap-[45px]">
+              <div className="flex gap-3 sm:gap-[45px]">
                 <li className="text-16" style={{ listStyleType: "none" }}>
                   Set fee:
                 </li>
@@ -308,21 +308,23 @@ const SetBiddingPreference = forwardRef(
                     // onBlur={validateWallets}
                   />
                 </div>
-                <div className="flex md:justify-between items-center gap-2">
+                <div className="flex justify-between items-center gap-2">
                   <span className="text-16">Percentage</span>
-                  <input
-                    type="number"
-                    className="input-percentage"
-                    min="0"
-                    max="100"
-                    step="1"
-                    value={wallet.percentage}
-                    onChange={(e) =>
-                      handleInputChange(index, "percentage", e.target.value)
-                    }
-                    // onBlur={validateWallets}
-                  />
-                  <span className="text-16">%</span>
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="number"
+                      className="input-percentage"
+                      min="0"
+                      max="100"
+                      step="1"
+                      value={wallet.percentage}
+                      onChange={(e) =>
+                        handleInputChange(index, "percentage", e.target.value)
+                      }
+                      // onBlur={validateWallets}
+                    />
+                    <span className="text-16">%</span>
+                  </div>
                 </div>
               </div>
             </div>

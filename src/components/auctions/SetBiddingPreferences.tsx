@@ -113,7 +113,7 @@ const SetBiddingPreferencesSection: React.FC<
 
   return (
     <>
-      <div className="flex flex-col justify-center items-center gap-6 md:gap-10">
+      <div className="flex flex-col justify-center items-center gap-0 sm:gap-6 md:gap-10">
         <p className="text-page-title text-center mb-4 md:mb-6 text-black">
           Set Bidding Preferences
         </p>

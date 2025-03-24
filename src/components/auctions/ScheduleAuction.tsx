@@ -290,7 +290,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                   min={localStartDate}
                   disabled={startImmediately}
                   onChange={handleDateChange}
-                  className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
+                  className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[191px] sm:w-[160px]"
                 />
               </div>
 
@@ -307,7 +307,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                     value={startTime}
                     disabled={startImmediately}
                     onChange={handleTimeChange}
-                    className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[160px]"
+                    className="px-3 py-2 border rounded-md border-[#01010133] outline-orange-300 w-[191px] sm:w-[160px]"
                   />
                 </div>
 
@@ -350,9 +350,9 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
                 </label>
               </div>
 
-              <div className="flex flex-col gap-2 ml-5">
+              <div className="flex flex-col gap-2 sm:ml-5">
                 <div className="flex items-center gap-3">
-                  <label htmlFor="liveDuration" className="text-20 w-[160px]">
+                  <label htmlFor="liveDuration" className="text-20 w-[145px] sm:w-[160px]">
                     Live Duration:{" "}
                   </label>
                   <input
@@ -458,7 +458,7 @@ const ScheduleAuctionSection: React.FC<ScheduleAuctionSectionProps> = ({
             {/* Add Calendar */}
             <div className="flex gap-3 my-3">
               <p className="text-20">Add to</p>
-              <div className="flex items-center gap-4">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
                 {/* Google Calendar */}
                 <a
                   href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Your+Event+Title&dates=20240101T100000Z/20240101T110000Z&details=Event+details+go+here"
