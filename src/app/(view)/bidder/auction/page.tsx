@@ -95,6 +95,7 @@ export default function BidderViewpage() {
     checkAuctionStatus();
   }, []);
 
+
   // Get Auction Start Date Info
   useEffect(() => {
     const fetchStartInfo = async () => {
@@ -278,7 +279,7 @@ export default function BidderViewpage() {
                             {roomName && (
                               <LiveRoom
                                 roomName={roomName}
-                                firstName={creatorName}
+                                firstName={"user"}
                                 onLeaveEvent={onLeaveEvent}
                               />
                             )}

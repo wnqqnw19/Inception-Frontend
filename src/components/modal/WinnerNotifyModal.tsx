@@ -68,7 +68,7 @@ export const WinnerNotifyModal = ({
               )}
             </div>
 
-            <div className="flex flex-col gap-5 min-w-[700px] min-h-[300px] justify-between pt-11">
+            <div className="flex flex-col gap-5 min-w-[700px] min-h-[300px] justify-between">
               <div className="w-full h-full flex justify-center items-center">
                 {isWinner ? (
                   <>

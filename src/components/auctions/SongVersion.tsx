@@ -52,7 +52,7 @@ const SongVersion: React.FC<SongVersionProps> = ({
           Choose a Song Version
         </p>
 
-        <div className="flex flex-col w-full md:w-[808px] h-auto border border-[#01010133] rounded-xl sm:rounded-2xl px-3 sm:px-8 py-8 gap-3">
+        <div className="flex flex-col w-full h-auto border border-[#01010133] rounded-xl sm:rounded-2xl px-3 sm:px-8 py-8 gap-3">
           <div className="flex flex-col gap-3">
             <SingleSelectRadioButton
               options={versionOptions}
