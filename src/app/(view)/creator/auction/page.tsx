@@ -262,7 +262,7 @@ export default function CreatorViewpage() {
                         </div>
                       )}
                     </div>
-                    <div className="w-full flex justify-end px-3">
+                    <div className="flex justify-end px-3">
                       <div className="flex gap-[7px]">
                         <div className="flex justify-between items-center pt-[2px] pr-1 pb-[2px] pl-1">
                           <Image

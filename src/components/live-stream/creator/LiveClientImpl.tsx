@@ -28,7 +28,6 @@ import { toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { createStream } from "@/services/streamService";
 import { RecordingService } from "@/services/recordingService";
-import { useDispatch } from "react-redux";
 import { saveLiveVideoIpfsUrl } from "@/api/asset";
 
 const CONN_DETAILS_ENDPOINT =

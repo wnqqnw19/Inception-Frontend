@@ -167,9 +167,9 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
           term: termsData[assetId]?.selectedTerm || null,
           royalty:
             (royalties[assetId]?.standardPercentage &&
-              `Guaranteed Royalties ${royalties[assetId]?.standardPercentage} to creator`) ||
+              `Standard Royalties ${royalties[assetId]?.standardPercentage} to creator`) ||
             (royalties[assetId]?.guaranteedPercentage &&
-              `Standard Royalties ${royalties[assetId]?.guaranteedPercentage} to creator`) ||
+              `Guaranteed Royalties ${royalties[assetId]?.guaranteedPercentage} to creator`) ||
             "No Creator royalties",
         };
       });
