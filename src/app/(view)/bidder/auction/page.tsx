@@ -169,6 +169,7 @@ export default function BidderViewpage() {
   };
 
   useEffect(() => {
+    console.log("Out of Socket Initization");
     if (isSocketConnected && socket) {
       console.log("Socket is initialized in Bidder Page");
       socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {

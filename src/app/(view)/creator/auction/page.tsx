@@ -136,10 +136,11 @@ export default function CreatorViewpage() {
     }
   }, [isAuctionExist]);
 
-  const toggleChat = () => {
+  const toggleAllowChat = () => {
     setNotAllowChat((prev) => !prev);
     const newAllowChat = !isNotAllowChat;
     if (isSocketConnected && socket) {
+      console.log("Auction Id for Socket:", auctionId);
       socket.emit("toggleChat", { auctionId, isNotAllowChat: newAllowChat });
     }
   };
@@ -379,7 +380,7 @@ export default function CreatorViewpage() {
                     <div className="flex flex-col items-center gap-3 sm:gap-4 sm:ml-5 py-2 sm:py-0">
                       {isNotAllowChat && isVisibleChat ? (
                         <Chat
-                          toggleChat={toggleChat}
+                          toggleChat={toggleAllowChat}
                           onVisibleChatChange={handleVisibleChat}
                         />
                       ) : (
@@ -387,7 +388,7 @@ export default function CreatorViewpage() {
                           {!isNotAllowChat && (
                             <p
                               className="text-base font-medium"
-                              onClick={toggleChat}
+                              onClick={toggleAllowChat}
                             >
                               Allow Chat
                             </p>
