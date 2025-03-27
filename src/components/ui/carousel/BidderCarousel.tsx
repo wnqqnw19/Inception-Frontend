@@ -8,13 +8,12 @@ import VideoIcon from "@/assets/images/bidder/video.svg";
 import PinIcon from "@/assets/images/bidder/pin.svg";
 import AuctionItemDetailCard from "@/components/modal/AuctionItemDetailCard";
 import CustomBidModal from "@/components/modal/CustomBidModal";
-import { buyNFT, endNFTAuction } from "@/services/auctionService";
+import { buyNFT } from "@/services/auctionService";
 import { toast } from "react-toastify";
 import { AuctionNFT, NFTAsset } from "@/types";
 import { ethers } from "ethers";
 import { useSocket } from "@/context/SocketContext";
 import {
-  getAuctionResults,
   getNFTsForBidder,
   getAuctionWinner,
 } from "@/api/asset";
@@ -35,8 +34,6 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   const [isWinnerNotifyModalOpen, setIsWinnerNotifyModalOpen] = useState(false);
 
   const [nftAssets, setNftAssets] = useState<NFTAsset[]>([]);
-
-  const [priceUnit, setPriceUnit] = useState("");
   const [currentBidPrice, setCurrentBidPrice] = useState(0);
   const [bidPaymentToken, setBidPaymentToken] = useState("");
   const [selectedAuctionId, setSelectedAuctionId] = useState(0);
@@ -44,7 +41,6 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   const [totalBids, setTotalBids] = useState(0);
 
   const [auctionId, setAuctionId] = useState("1");
-  const [isNotAllowChat, setNotAllowChat] = useState(true);
   const [isAuctionEnded, setIsAuctionEnded] = useState(false);
 
   const [loading, setLoading] = useState(false);
@@ -87,7 +83,6 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
           const endtime = new Date(nft.endTime);
           const remainingTime = endtime.getTime() - now.getTime();
 
-          // Only fetch auction results if the auction hasn't ended yet
           if (remainingTime < 0 && !isAuctionEnded) {
             const fetchAuctionResults = async () => {
               const auctionResult = await getAuctionWinner(
@@ -130,9 +125,6 @@ const BidderCarousel = ({ setAuctionEnd }: BidderCarouselProps) => {
   useEffect(() => {
     if (isSocketConnected && socket) {
       socket.emit("joinAuction", auctionId);
-      socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
-        setNotAllowChat(isNotAllowChat);
-      });
 
       socket.on("blockchain:auctionCreated", (data) => {
         console.log("New auction created:", data);
