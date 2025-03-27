@@ -170,7 +170,12 @@ export default function BidderViewpage() {
 
   useEffect(() => {
     if (isSocketConnected && socket) {
+      console.log("Socket is initialized in Bidder Page");
       socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
+        console.log(
+          "isNotAllowChat with ChatVisibilityChanged:",
+          isNotAllowChat
+        );
         setNotAllowChat(isNotAllowChat);
       });
     } else {
@@ -182,6 +187,10 @@ export default function BidderViewpage() {
       }
     };
   }, [isSocketConnected, socket]);
+
+  useEffect(() => {
+    console.log("IsNotAllowChat:", isNotAllowChat);
+  }, [isNotAllowChat]);
 
   return (
     <>
@@ -290,9 +299,7 @@ export default function BidderViewpage() {
                               />
                             )}
                           </div>
-                          <BidderCarousel
-                            setAuctionEnd={setAuctionEnd}
-                          />
+                          <BidderCarousel setAuctionEnd={setAuctionEnd} />
                         </div>
 
                         <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">
