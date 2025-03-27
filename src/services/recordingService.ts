@@ -11,6 +11,7 @@ export class RecordingService {
   private recordedChunks: Blob[] = [];
   private room: Room;
   private isRecording: boolean = false;
+  private isPaused: boolean = false;
 
   constructor(room: Room) {
     this.room = room;
@@ -121,6 +122,44 @@ export class RecordingService {
 
       this.mediaRecorder!.stop();
     });
+  }
+
+  async pauseRecording() {
+    if (!this.isRecording || !this.mediaRecorder) {
+      throw new Error("No recording in progress");
+    }
+
+    if (this.isPaused) {
+      throw new Error("Recording is already paused");
+    }
+
+    try {
+      this.mediaRecorder!.pause();
+      this.isPaused = true;
+      console.log("Recording paused");
+    } catch (error) {
+      console.error("Error pausing recording:", error);
+      throw error;
+    }
+  }
+
+  async resumeRecording() {
+    if (!this.isRecording || !this.mediaRecorder) {
+      throw new Error("No recording in progress");
+    }
+
+    if (!this.isPaused) {
+      throw new Error("Recording is not paused");
+    }
+
+    try {
+      this.mediaRecorder!.resume();
+      this.isPaused = false;
+      console.log("Recording resumed");
+    } catch (error) {
+      console.error("Error resuming recording:", error);
+      throw error;
+    }
   }
 
   private async restartRecording() {
