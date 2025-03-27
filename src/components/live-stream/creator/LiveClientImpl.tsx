@@ -186,6 +186,11 @@ const VideoConferenceComponent = (props: {
   const [isRecording, setIsRecording] = useState(false);
   const [recordingUrl, setRecordingUrl] = useState<string | null>(null);
   const [isRoomReady, setIsRoomReady] = useState(false);
+  const [recordingState, setRecordingState] = useState<
+    "idle" | "recording" | "paused"
+  >("idle");
+
+  const [isRecordingPaused, setIsRecordingPaused] = useState(false);
 
   // Keep track of the room instance
   const roomRef = useRef<Room | null>(null);
@@ -327,11 +332,54 @@ const VideoConferenceComponent = (props: {
       await new Promise((resolve) => setTimeout(resolve, 2000));
 
       await recordingService.startRecording();
+      setRecordingState("recording");
       setIsRecording(true);
       toast.success("Recording started");
     } catch (error: any) {
       console.error("Error starting recording:", error);
       toast.error(error.message || "Failed to start recording");
+    }
+  };
+
+  const pauseRecording = async () => {
+    if (!recordingService) {
+      console.error("Recording service not initialized");
+      return;
+    }
+
+    if (recordingState !== "recording") {
+      toast.warning("Recording must be active to pause");
+      return;
+    }
+
+    try {
+      await recordingService.pauseRecording();
+      setRecordingState("paused");
+      toast.success("Recording paused");
+    } catch (error: any) {
+      console.error("Error pausing recording:", error);
+      toast.error(error.message || "Failed to pause recording");
+    }
+  };
+
+  const resumeRecording = async () => {
+    if (!recordingService) {
+      console.error("Recording service not initialized");
+      return;
+    }
+
+    if (recordingState !== "paused") {
+      toast.warning("Recording must be paused to resume");
+      return;
+    }
+
+    try {
+      await recordingService.resumeRecording();
+      setRecordingState("recording");
+      toast.success("Recording resumed");
+    } catch (error: any) {
+      console.error("Error resuming recording:", error);
+      toast.error(error.message || "Failed to resume recording");
     }
   };
 
@@ -343,6 +391,15 @@ const VideoConferenceComponent = (props: {
 
     setShowSaveModal(true);
   };
+
+  const toggleRecording = useCallback(() => {
+    if (isRecordingPaused) {
+      resumeRecording();
+    } else {
+      pauseRecording();
+    }
+    setIsRecordingPaused(!isRecordingPaused);
+  }, [isRecordingPaused, pauseRecording, resumeRecording]);
 
   useEffect(() => {
     if (e2eeEnabled) {
@@ -481,7 +538,7 @@ const VideoConferenceComponent = (props: {
         )}
 
         {pathname === "/creator/auction" && (
-          <div className="recording-controls absolute top-[10px] right-[10px] z-50">
+          <div className="recording-controls absolute top-[10px] right-[40px] z-50 flex gap-2">
             {!isRecording ? (
               <button
                 onClick={startRecording}
@@ -512,6 +569,15 @@ const VideoConferenceComponent = (props: {
                 ) : (
                   "Stop Recording"
                 )}
+              </button>
+            )}
+            {isRecording && (
+              <button
+                onClick={toggleRecording}
+                className="px-2 py-1 rounded-[6px] bg-blue-500 text-white cursor-pointer hover:bg-blue-600"
+                disabled={!isRoomReady}
+              >
+                {isRecordingPaused ? "Resume" : "Pause"}
               </button>
             )}
           </div>
