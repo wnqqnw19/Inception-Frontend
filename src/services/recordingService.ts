@@ -202,26 +202,6 @@ export class RecordingService {
         }
       });
 
-      // Get remote participants' tracks
-      // const participants = Array.from(this.room.participants.values());
-      // console.log('Found remote participants:', participants.length);
-
-      // participants.forEach((participant) => {
-      //   const remoteTracks = Array.from(participant.trackPublications.values());
-      //   remoteTracks.forEach((publication) => {
-      //     const track = publication.track;
-      //     if (track?.mediaStreamTrack && track.mediaStreamTrack.enabled) {
-      //       console.log('Adding remote track:', {
-      //         kind: track.kind,
-      //         enabled: track.mediaStreamTrack.enabled,
-      //         id: track.mediaStreamTrack.id,
-      //         participant: participant.identity
-      //       });
-      //       tracks.push(track.mediaStreamTrack);
-      //     }
-      //   });
-      // });
-
       console.log(`Total tracks collected: ${tracks.length}`);
       return tracks;
     } catch (error) {

@@ -12,10 +12,15 @@ export default function LandingLayout({
 }) {
   return (
     <section className="flex flex-col w-[100%] h-[100%]">
-      {" "}
       <Header isLoggIn={true} />
       <div className="w-full mt-[100px] min-h-[calc(100vh-262px)]">
-        <SocketProvider socketServerUrl={socketServerUrl || 'https://c874-95-217-32-235.ngrok-free.app'}>{children}</SocketProvider>
+        <SocketProvider
+          socketServerUrl={
+            socketServerUrl || "https://c874-95-217-32-235.ngrok-free.app"
+          }
+        >
+          {children}
+        </SocketProvider>
       </div>
       <ViewFooter />
     </section>

@@ -115,14 +115,14 @@ export function Chat({ toggleChat, onVisibleChatChange }: ChatProps) {
     setShowChatCloseOption((prevStatus) => !prevStatus);
   };
 
-  const handleCloseJustForMe = () => {
-    setShowChatCloseOption(false);
-  };
+  // const handleCloseJustForMe = () => {
+  //   setShowChatCloseOption(false);
+  // };
 
-  const handleCloseForEveryone = () => {
-    () => toggleChat;
-    setShowChatCloseOption(false);
-  };
+  // const handleCloseForEveryone = () => {
+  //   () => toggleChat;
+  //   setShowChatCloseOption(false);
+  // };
 
   return (
     <div className="w-[343px] sm:w-[291px]">

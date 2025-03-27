@@ -13,17 +13,16 @@ import { Chat } from "@/components/chat/Chat";
 import LiveRoom from "@/components/live-stream/creator/LiveRoom";
 import { getStreamStatus } from "@/services/streamService";
 import { CustomSpinner } from "@/components/ui/CustomSpinner";
-import CustomToast from "@/components/ui/CustomToast";
 import { AuctionNfts } from "@/types/index";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import {
   checkAuctionExists,
-  checkCreatorAuctionStatus,
   getAuctionStartInfo,
 } from "@/services/auctionService";
 import AuctionStartTimeCountDown from "@/components/auctions/AuctionStartTimeCountDown";
 import CountdownToAuction from "@/components/auctions/Countdown";
+import { useSocket } from "@/context/SocketContext";
 
 const WalletConnectionButton = dynamic(
   () => import("@/components/ui/WalletConnectionButton"),
@@ -59,7 +58,6 @@ export default function BidderViewpage() {
   const [roomToken, setRoomToken] = useState("");
   const [authToken, setAuthToken] = useState("");
   const [roomName, setRoomName] = useState("");
-  const [streamType, setStreamType] = useState<number>(0);
   const [username, setUsername] = useState("");
 
   const [creatorName, setCreatorName] = useState("");
@@ -76,6 +74,7 @@ export default function BidderViewpage() {
   const [startTime, setStartTime] = useState();
   const [timezone, setTimezone] = useState();
 
+  const { socket, isSocketConnected } = useSocket();
 
   useEffect(() => {
     const checkAuctionStatus = async () => {
@@ -94,7 +93,6 @@ export default function BidderViewpage() {
 
     checkAuctionStatus();
   }, []);
-
 
   // Get Auction Start Date Info
   useEffect(() => {
@@ -171,8 +169,19 @@ export default function BidderViewpage() {
   };
 
   useEffect(() => {
-    console.log("Auction Ended in Bidder View Page:", auctionEnd);
-  }, [auctionEnd]);
+    if (isSocketConnected && socket) {
+      socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
+        setNotAllowChat(isNotAllowChat);
+      });
+    } else {
+      console.warn("Socket is not initialized");
+    }
+    return () => {
+      if (socket) {
+        socket.disconnect();
+      }
+    };
+  }, [isSocketConnected, socket]);
 
   return (
     <>
@@ -193,9 +202,6 @@ export default function BidderViewpage() {
                   <div className="flex justify-center items-center max-w-[1280px] mx-auto">
                     <main className="w-[343px] sm:w-full pt-1 sm:pt-8">
                       <div className="hidden sm:flex justify-between items-center">
-                        {/* <p className="text-black text-4xl font-medium leading-[47px]">
-                          {creatorName}- {videoContent}
-                        </p> */}
                         <div className="flex items-center justify-between w-[971px]">
                           <p className="text-black text-4xl font-medium leading-[47px]">
                             {creatorName}- {videoContent}
@@ -284,7 +290,9 @@ export default function BidderViewpage() {
                               />
                             )}
                           </div>
-                          <BidderCarousel setAuctionEnd={setAuctionEnd} />
+                          <BidderCarousel
+                            setAuctionEnd={setAuctionEnd}
+                          />
                         </div>
 
                         <div className="flex flex-col items-center gap-3 sm:gap-4 ml-5">

@@ -105,21 +105,6 @@ export default function CreatorViewpage() {
   }, []);
 
   useEffect(() => {
-    if (isSocketConnected && socket) {
-      socket.on("chatVisibilityChanged", ({ isNotAllowChat }) => {
-        setNotAllowChat(isNotAllowChat);
-      });
-    } else {
-      console.warn("Socket is not initialized");
-    }
-    return () => {
-      if (socket) {
-        socket.disconnect();
-      }
-    };
-  }, [isSocketConnected, socket]);
-
-  useEffect(() => {
     if (isAuctionExist) {
       const fetchAssets = async () => {
         try {
@@ -152,8 +137,9 @@ export default function CreatorViewpage() {
   }, [isAuctionExist]);
 
   const toggleChat = () => {
+    setNotAllowChat((prev) => !prev);
     const newAllowChat = !isNotAllowChat;
-    if (socket) {
+    if (isSocketConnected && socket) {
       socket.emit("toggleChat", { auctionId, isNotAllowChat: newAllowChat });
     }
   };
