@@ -64,6 +64,16 @@ interface AuctionState {
       textareas: string[];
     };
   };
+  compositionDefinition: string;
+  limitedEditionAssetNumber: {
+    [assetId: string]: {
+      total_number: number;
+    };
+  };
+  co_owner: {
+    address: string;
+    percentage: number;
+  }[];
   selectedSongVersion: number;
   categoryLiveCreation: string;
   startImmediately: boolean;
@@ -90,9 +100,12 @@ const initialState: AuctionState = {
   selectedAssets: [],
   selectedIndices: [],
   selectedSongVersion: 0,
+  co_owner: [],
   royalties: {},
   typeOfLicense: {},
   categoryLiveCreation: "",
+  compositionDefinition: "",
+  limitedEditionAssetNumber: {},
   isLoading: true,
   termsData: {},
   biddingPreferences: {},
@@ -133,6 +146,22 @@ export const auctionSlice = createSlice({
 
     setCategoryLiveCreation: (state, action) => {
       state.categoryLiveCreation = action.payload;
+    },
+
+    setCompositionDefinition: (state, action) => {
+      state.compositionDefinition = action.payload;
+    },
+
+    setLimitedEditionAssetNum: (
+      state,
+      action: PayloadAction<{ assetId: string; total_number: number }>
+    ) => {
+      const { assetId, total_number } = action.payload;
+      state.limitedEditionAssetNumber[assetId] = { total_number };
+    },
+
+    setCoOwner: (state, action) => {
+      state.co_owner = action.payload;
     },
 
     appendSelectedAssets: (state, action: PayloadAction<Asset[]>) => {
@@ -353,6 +382,9 @@ export const {
   setSongVersion,
   updateAssetLabel,
   appendSelectedAssets,
+  setLimitedEditionAssetNum,
+  setCoOwner,
+  setCompositionDefinition,
   setCategoryLiveCreation,
   removeAsset,
   updateRoyalties,
