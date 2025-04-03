@@ -1,5 +1,8 @@
-import { updateCustomLabel } from "@/redux/slices/auctionSlice";
-import { useState } from "react";
+import {
+  updateCustomLabel,
+  setLimitedEditionAssetNum,
+} from "@/redux/slices/auctionSlice";
+import { useEffect, useState } from "react";
 import { useDispatch } from "react-redux";
 
 interface ExclusiveOptionProps {
@@ -45,6 +48,15 @@ const ExclusiveOption = ({
     setExclusiveText(newValue);
     setNonExclusiveInputShow((prev) => !prev);
   };
+
+  useEffect(() => {
+    dispatch(
+      setLimitedEditionAssetNum({
+        assetId: assetId.toString(),
+        total_number: Number(value),
+      })
+    );
+  }, [value]);
 
   return (
     <div className="flex flex-col sm:flex-row px-1 gap-1">
