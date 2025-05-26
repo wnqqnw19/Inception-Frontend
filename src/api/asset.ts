@@ -1,8 +1,15 @@
+import { AuctionSummaryResponse } from "@/types";
 import axios from "./axios";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
-export const getAssetsForSummary = async (token: string) => {
+export const getAssetsForSummary = async (
+  token: string
+): Promise<AuctionSummaryResponse | null> => {
+  if (!API_BASE_URL) {
+    console.error("API_BASE_URL is not defined");
+    return null;
+  }
   try {
     const response = await fetch(
       `${API_BASE_URL}/auction/getAssetsForSummary`,
@@ -17,15 +24,19 @@ export const getAssetsForSummary = async (token: string) => {
     );
 
     if (!response.ok) {
-      const errorBody = await response.json();
-      console.log("Failed to fetch assets:", errorBody);
+      let errorBody;
+      try {
+        errorBody = await response.json();
+      } catch {
+        errorBody = await response.text();
+      }
       return null;
     }
 
     const data = await response.json();
-    return { message: data.message, assets: data.data };
+    return data.data as AuctionSummaryResponse;
   } catch (error: any) {
-    console.log("Failed to fetch assets:", error.message || error);
+    console.log("Failed to fetch assets:", error?.message || error);
     return null;
   }
 };
@@ -234,16 +245,6 @@ export const getAuctionWinner = async (
   ownerWalletAddress: string
 ) => {
   try {
-    // const response = await fetch(`${API_BASE_URL}/auction/getAuctionWinner/`, {
-    //   method: "POST",
-    //   headers: {
-    //     "ngrok-skip-browser-warning": "69420",
-    //   },
-    //   body: JSON.stringify({
-    //     auctionId: auctionId,
-    //     onwerWalletAddress: onwerWalletAddress,
-    //   }),
-    // });
     const response = await axios.post(
       `${API_BASE_URL}/auction/getAuctionWinner/`,
       {
@@ -252,12 +253,6 @@ export const getAuctionWinner = async (
       },
       { headers: { "ngrok-skip-browser-warning": "69420" } }
     );
-    // if (!response.ok) {
-    //   throw new Error(`HTTP error! status: ${response.status}`);
-    // }
-
-    // const data = await response.json();
-    console.log(response.data);
     return response.data;
   } catch (error) {
     console.error("fetching the start date:", error);
@@ -270,7 +265,6 @@ export const saveLiveVideoIpfsUrl = async (
   videoIpfsUrl: string
 ) => {
   try {
-    console.log("NftTokenId:", nftTokenId, "LiveVideoIpfsUrl:", videoIpfsUrl);
     const response = await fetch(
       `${API_BASE_URL}/auction/saveLiveVideoIpfsUrl/`,
       {
@@ -291,7 +285,6 @@ export const saveLiveVideoIpfsUrl = async (
     }
 
     const data = await response.json();
-    console.log(data.data);
     return data.data;
   } catch (error) {
     console.error("Error saving live video URL:", error);
@@ -309,7 +302,6 @@ export const updateEndAuctionStatus = async (tokenId: string) => {
       { headers: { "ngrok-skip-browser-warning": "69420" } }
     );
 
-    console.log(response);
     return { message: response.data.message };
   } catch (error: any) {
     console.log(

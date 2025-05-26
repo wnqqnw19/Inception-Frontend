@@ -29,34 +29,48 @@ export type BrandStory = {
 
 // summary
 
-export type Wallet = {
+export interface Wallet {
   address: string;
   percentage: number;
-};
+}
 
-export type Asset = {
+export interface Asset {
   id: number;
   title: string;
   exclusive?: string;
   transferrable?: string;
-  term?: string;
   license?: string;
-  copyright?: string;
+  term?: string;
+  copyright?: string | null;
   royalty?: string;
-  groupId: number;
-  group: {
-    priceType: string;
-    priceUnit: string;
-    price: string;
-    unit?: string;
-    wallets: Wallet[];
-  };
-};
+}
 
-export type GroupedAssets = {
+export interface GroupedAssets {
   groupId: number;
+  priceType: string;
+  priceUnit: string;
+  price: string;
+  wallets: Wallet[];
   assets: Asset[];
-};
+}
+
+export interface AuctionSummaryResponse {
+  auction: {
+    token: string;
+    video_type: number;
+    video_content: string;
+    sub_content: string[];
+    start_date: string;
+    start_time: string;
+    timezone: string;
+    live_duration: number;
+    bidding_duration: {
+      value: number;
+      unit: string;
+    };
+  };
+  groups: GroupedAssets[];
+}
 
 // Auction
 

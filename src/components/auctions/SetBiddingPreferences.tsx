@@ -21,8 +21,7 @@ interface SelectedAsset {
     text_color: string;
   }[];
 }
-
-interface MergedGroup {
+ interface MergedGroup {
   groupId: number;
   assets: SelectedAsset[];
 }

@@ -1,5 +1,7 @@
+import { RootState } from "@/redux/store";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 
 interface Label {
   text: string;
@@ -18,6 +20,20 @@ const SelectedAssetToAuctionItem: React.FC<SelectedAssetToAuctionItemProps> = ({
   labels,
   onClose,
 }) => {
+  const [limitedEditionAssetTotalNumber, setLimitedEditionAssetTotalNumber] =
+    useState(0);
+  const limitedEditionAssetNumber = useSelector(
+    (state: RootState) => state.auction?.limitedEditionAssetNumber
+  );
+
+  useEffect(() => {
+    if (limitedEditionAssetNumber && limitedEditionAssetNumber[Number(assetNumber)]) {
+      setLimitedEditionAssetTotalNumber(
+        limitedEditionAssetNumber[Number(assetNumber)].total_number || 0
+      );
+    }
+  }, [assetNumber, limitedEditionAssetNumber]);
+
   return (
     <div className="flex border border-[#F2642380] rounded-2xl w-full sm:w-[429px] h-fit p-4">
       <div className="flex flex-col gap-[10px] w-full">
@@ -37,14 +53,11 @@ const SelectedAssetToAuctionItem: React.FC<SelectedAssetToAuctionItemProps> = ({
             /> */}
           </div>
           <div className="flex flex-col text-16">
-            {/* <p>{title}</p> */}
+            <p className="pl-2 font-medium"># {limitedEditionAssetTotalNumber}</p>
             <div className="flex flex-wrap gap-1">
               {labels.map((label, index) => (
                 <span
                   key={index}
-                  // style={{
-                  //   color: label.text_color,
-                  // }}
                   className="px-2"
                 >
                   {label.text}

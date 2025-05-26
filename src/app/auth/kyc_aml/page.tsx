@@ -74,7 +74,7 @@ const KyCAMLPage = () => {
       {/* Main */}
       <div className="container pt-9 sm:pt-11 mx-auto z-30 relative sm:mt-[100px]">
         <div className="max-w-[764px] mx-auto px-4 lg:px-0 flex flex-col gap-3">
-          <div className="flex flex-col gap-16">
+          <div className="flex flex-col gap-4">
             <p className="text-32 text-center">Verify your identity</p>
 
             <div className="flex flex-col gap-8 items-start w-fit lg:w-[764px] py-8">

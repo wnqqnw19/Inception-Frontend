@@ -48,7 +48,7 @@ const SongVersion: React.FC<SongVersionProps> = ({
   return (
     <>
       <div className="flex flex-col justify-center items-center gap-6 md:gap-10">
-        <p className="text-page-title text-center mb-4 md:mb-6">
+        <p className="text-page-title text-center">
           Choose a Song Version
         </p>
 
