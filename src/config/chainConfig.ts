@@ -15,7 +15,7 @@ export const chain: {
   },
   sepolia: {
     chainNamespace: CHAIN_NAMESPACES.EIP155,
-    chainId: "0xaa36a7",
+    chainId: "0xaa36a7", 
     displayName: "Ethereum Sepolia",
     tickerName: "Ethereum",
     ticker: "ETH",

@@ -2,14 +2,6 @@
 
 import ViewFooter from "@/components/nav/footer/view-footer";
 import Header from "@/components/nav/header";
-import { RootState } from "@/redux/store";
-import {
-  connectToWebSocket,
-  createdRoom,
-  disconnectWebSocket,
-} from "@/services/webSocketService";
-import { useEffect } from "react";
-import { useDispatch, useSelector } from "react-redux";
 
 export default function LandingLayout({
   children,

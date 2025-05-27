@@ -13,6 +13,7 @@ import {
 } from "@/services/auctionService";
 import { toast } from "react-toastify";
 import { ethers } from "ethers";
+import _ from "lodash"; 
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
@@ -108,6 +109,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   const [metadata, setMetadata] = useState<any>(null);
 
   const auctionState = useSelector((state: RootState) => state.auction);
+  console.log("Auction State:", auctionState);
   const {
     videoType,
     videoContent,
@@ -131,87 +133,91 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
     (state: RootState) => state.groupAsset.groupedAssets
   );
 
-  // Format Data by Asset Unit
-  const formattedData = {
-    userId,
-    token,
-    walletAddress,
-    videoType,
-    videoContent,
-    subContent,
-    groups: groupAssets.map((group) => {
-      const groupId = group.groupId;
 
-      const assetsInGroup = selectedAssets.filter(
-        (asset) => group.assetId === asset.number.toString()
+const formattedData = {
+  userId,
+  token,
+  walletAddress,
+  videoType,
+  videoContent,
+  subContent,
+  groups: Object.entries(
+    _.groupBy(selectedAssets, (asset) => {
+      // Match each asset to the groupId from groupAssets
+      const match = groupAssets.find(
+        (group) => group.assetId === asset.number.toString()
       );
-
-      const formattedAssets = assetsInGroup.map((asset) => {
-        const assetId = asset.number.toString();
-        return {
-          title: asset.title,
-          exclusive: asset.labels.find(
-            (label) =>
-              typeof label.text === "string" && label.text.includes("Exclusive")
-          )?.text,
-          transferrable: asset.labels.find(
-            (label) =>
-              typeof label.text === "string" &&
-              label.text.includes("transferrable")
-          )?.text,
-          license: asset.labels.find(
-            (label) =>
-              typeof label.text === "string" && label.text.includes("License")
-          )?.text,
-          copyright: auctionState.copyrightTitle[assetId]?.title || null,
-          term: termsData[assetId]?.selectedTerm || null,
-          royalty:
-            (royalties[assetId]?.standardPercentage &&
-              `Standard Royalties ${royalties[assetId]?.standardPercentage} to creator`) ||
-            (royalties[assetId]?.guaranteedPercentage &&
-              `Guaranteed Royalties ${royalties[assetId]?.guaranteedPercentage} to creator`) ||
-            "No Creator royalties",
-        };
-      });
-
-      const price =
-        biddingPreferences[groupId]?.fee ||
-        biddingPreferences[groupId]?.startingBid;
-
-      const priceType =
-        (biddingPreferences[groupId]?.fee && "Sale") ||
-        (biddingPreferences[groupId]?.startingBid && "Auction");
-
-      const priceUnit =
-        (biddingPreferences[groupId]?.fee &&
-          biddingPreferences[groupId]?.feeCurrency) ||
-        (biddingPreferences[groupId]?.startingBid &&
-          biddingPreferences[groupId]?.startingBidCurrency);
-
-      const wallets = biddingPreferences[groupId]?.wallets.map(
-        (wallet: { address: string; percentage: number }) => ({
-          address: wallet.address,
-          percentage: wallet.percentage,
-        })
-      );
-
+      return match?.groupId ?? "ungrouped";
+    })
+  ).map(([groupId, assetsInGroup]) => {
+    const formattedAssets = assetsInGroup.map((asset) => {
+      const assetId = asset.number.toString();
       return {
-        groupId,
-        assets: formattedAssets,
-        price,
-        priceType,
-        priceUnit,
-        wallets,
+        title: asset.title,
+        exclusive: asset.labels.find(
+          (label) =>
+            typeof label.text === "string" &&
+            label.text.includes("Exclusive")
+        )?.text,
+        transferrable: asset.labels.find(
+          (label) =>
+            typeof label.text === "string" &&
+            label.text.includes("transferrable")
+        )?.text,
+        license: asset.labels.find(
+          (label) =>
+            typeof label.text === "string" &&
+            label.text.includes("License")
+        )?.text,
+        copyright: auctionState.copyrightTitle[assetId]?.title || null,
+        term: termsData[assetId]?.selectedTerm || null,
+        royalty:
+          (royalties[assetId]?.standardPercentage &&
+            `Standard Royalties ${royalties[assetId]?.standardPercentage} to creator`) ||
+          (royalties[assetId]?.guaranteedPercentage &&
+            `Guaranteed Royalties ${royalties[assetId]?.guaranteedPercentage} to creator`) ||
+          "No Creator royalties",
       };
-    }),
-    startDate,
-    startTime,
-    timeZone,
-    liveDuration,
-    biddingDuration,
-    reminders,
-  };
+    });
 
+    const numericGroupId = parseInt(groupId, 10);
+    const price =
+      biddingPreferences[numericGroupId]?.fee ||
+      biddingPreferences[numericGroupId]?.startingBid;
+
+    const priceType =
+      (biddingPreferences[numericGroupId]?.fee && "Sale") ||
+      (biddingPreferences[numericGroupId]?.startingBid && "Auction");
+
+    const priceUnit =
+      (biddingPreferences[numericGroupId]?.fee &&
+        biddingPreferences[numericGroupId]?.feeCurrency) ||
+      (biddingPreferences[numericGroupId]?.startingBid &&
+        biddingPreferences[numericGroupId]?.startingBidCurrency);
+
+    const wallets = biddingPreferences[numericGroupId]?.wallets.map(
+      (wallet: { address: string; percentage: number }) => ({
+        address: wallet.address,
+        percentage: wallet.percentage,
+      })
+    );
+
+    return {
+      groupId: parseInt(groupId),
+      assets: formattedAssets,
+      price,
+      priceType,
+      priceUnit,
+      wallets,
+    };
+  }),
+  startDate,
+  startTime,
+  timeZone,
+  liveDuration,
+  biddingDuration,
+  reminders,
+};
   useEffect(() => {
     console.log(formattedData);
   }, [formattedData]);
@@ -293,8 +299,8 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
   );
 
   useEffect(() => {
-    console.log(formattedData);
-  }, [formattedData]);
+    console.log("GroupedNFTs:", groupedNFTs);
+  }, [groupedNFTs]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>): void => {
     const { name, value } = e.target;
@@ -430,6 +436,8 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
             paymentTokenAddress
           );
 
+          console.log("NFT creation response:", response);
+
           if (response.success) {
             await new Promise((resolve) => setTimeout(resolve, 30000));
             const nftSavedResponse = await SaveNFTForAuction(nft);
@@ -483,7 +491,7 @@ const LiveAuctionListItemSection: React.FC<LiveAuctionListItemSectionProps> = ({
             Inception Live Auction List Item
           </p>
           <p className="text-16 max-w-[570px] text-center">
-            Hype your auction for the public to see on our homepage live feed.
+            Hope your auction for the public to see on our homepage live feed.
             Answer some or all of these questions: (OPTIONAL)
           </p>
         </div>

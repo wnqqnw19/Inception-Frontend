@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import { RootState } from "@/redux/store";
 import { useSelector } from "react-redux";
@@ -23,9 +23,6 @@ import "react-toastify/dist/ReactToastify.css";
 import ScheduleAuctionSection from "@/components/auctions/ScheduleAuction";
 import SocialMediaSection from "@/components/auctions/SocailMedia";
 import SongVersion from "@/components/auctions/SongVersion";
-import { handleWebpackExternalForEdgeRuntime } from "next/dist/build/webpack/plugins/middleware-plugin";
-// import CustomToast from "@/components/ui/CustomToast";
-// import toast  from "react-hot-toast";
 
 const CreateAuctionPage = () => {
   const videoContent = useSelector<RootState>(
@@ -47,12 +44,6 @@ const CreateAuctionPage = () => {
       setCurrentSection((prev) => prev - 1);
     }
   };
-
-  // useEffect(() => {
-  //   toast.custom((t) => (
-  //     <CustomToast t={t} message="Registered Successfully!" />
-  //   ));
-  // }, []);
 
   const sections = useMemo(() => {
     const sections = [
@@ -92,7 +83,7 @@ const CreateAuctionPage = () => {
           />
         );
     }
-    
+
     if (videoContent === "Music") {
       sections.push(
         <SongVersion
@@ -156,8 +147,6 @@ const CreateAuctionPage = () => {
         }
       >
         <div className="max-w-[1140px] mx-auto px-4 lg:px-0">
-          {/* ProgressBar and Video Content Category Part */}
-
           {currentSection <
             sections.findIndex(
               (section) => section.key === "SetBiddingPreferencesSection"
