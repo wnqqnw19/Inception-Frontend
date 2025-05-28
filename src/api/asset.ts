@@ -4,12 +4,14 @@ import axios from "./axios";
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL;
 
 export const getAssetsForSummary = async (
-  token: string
+  token: string,
+  userId: string
 ): Promise<AuctionSummaryResponse | null> => {
   if (!API_BASE_URL) {
     console.error("API_BASE_URL is not defined");
     return null;
   }
+
   try {
     const response = await fetch(
       `${API_BASE_URL}/auction/getAssetsForSummary`,
@@ -19,7 +21,7 @@ export const getAssetsForSummary = async (
           "Content-Type": "application/json",
           "ngrok-skip-browser-warning": "69420",
         },
-        body: JSON.stringify({ token }),
+        body: JSON.stringify({ token, userId }),
       }
     );
 

@@ -17,9 +17,10 @@ const SummaryPage = () => {
     const fetchAssets = async () => {
       try {
         const token = localStorage.getItem("token");
-        if (!token) return;
+        const userId = localStorage.getItem("userId");
+        if (!token || !userId) return;
 
-        const results = await getAssetsForSummary(token);
+        const results = await getAssetsForSummary(token, userId);
 
         if (results?.groups) {
           setAuctionGroups(results.groups);
