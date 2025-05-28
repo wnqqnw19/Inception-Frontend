@@ -17,12 +17,10 @@ const UpcomingAuctionPage = () => {
     const fetchAssets = async () => {
       try {
         const token = localStorage.getItem("token");
-        if (!token) {
-          console.error("Token not found");
-          return;
-        }
+        const userId = localStorage.getItem("userId");
+        if (!token || !userId) return;
 
-        const data = await getUpcomingData(token);
+        const data = await getUpcomingData(token, userId);
 
         setUpcomingData(data?.assets);
         setLoading(false);
