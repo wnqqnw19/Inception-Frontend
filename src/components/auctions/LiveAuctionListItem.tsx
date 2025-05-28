@@ -373,9 +373,12 @@ const formattedData = {
       const paymentTokenAddress = walletAddress;
 
       const parsedStartDate = new Date(`${startDate} ${startTime}`);
-      parsedStartDate.toLocaleString("en-US", {
-        timeZone: timeZone,
-      });
+
+      const validTimeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+      const options: Intl.DateTimeFormatOptions = {
+        timeZone: timeZone || validTimeZone || 'UTC',
+      };
+      parsedStartDate.toLocaleString("en-US", options);
       const currentTime = new Date();
 
       const timeDifferenceSeconds = Math.floor(
